@@ -20,4 +20,6 @@ Darktide patch notes and talent bugs, checked against the game's code.
 
 ## Credits
 
-Made by Keet ([keetseel-arch](https://github.com/keetseel-arch)).
+- Site: Keet ([keetseel-arch](https://github.com/keetseel-arch)).
+- Decompiled code of the game: [Aussiemon](https://github.com/Aussiemon/Darktide-Source-Code).
+- Warhammer 40,000: Darktide, its texts and its patch notes: [Fatshark](https://www.fatshark.se/).
