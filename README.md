@@ -1,0 +1,23 @@
+# Cogmaxxing
+
+Darktide patch notes and talent bugs, checked against the game's code.
+
+**Read the site: https://cogmaxxing.github.io/**
+
+[![The page of patch 1.14](images/patch-notes.png)](https://cogmaxxing.github.io/1.14.html)
+
+## Pages
+
+- [Patch notes: 1.14](https://cogmaxxing.github.io/1.14.html): each sentence of the notes of 1.14.0 to 1.14.3 beside what changed in the code, and the changes that the notes leave out.
+- [Talent bugs](https://cogmaxxing.github.io/bugs.html): talents that do something else than what the game announces, by class, in version 1.14.3.
+
+## What to know
+
+- Almost everything here was read in the code and not tested in game. Each page lists its limits.
+- The pages give the files and lines of the code, in the decompiled copy that [Aussiemon publishes](https://github.com/Aussiemon/Darktide-Source-Code).
+- An error on a page? [Open an issue](https://github.com/cogmaxxing/cogmaxxing.github.io/issues).
+- This site is not made or approved by Fatshark. The sentences between quotation marks are theirs.
+
+## Credits
+
+Made by Keet ([keetseel-arch](https://github.com/keetseel-arch)).
