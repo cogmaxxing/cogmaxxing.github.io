@@ -23,3 +23,4 @@ Darktide patch notes and talent bugs, checked against the game's code.
 - Site: Keet ([keetseel-arch](https://github.com/keetseel-arch)).
 - Decompiled code of the game: [Aussiemon](https://github.com/Aussiemon/Darktide-Source-Code).
 - Warhammer 40,000: Darktide, its texts and its patch notes: [Fatshark](https://www.fatshark.se/).
+- In doubt, always check [kuli's guides](https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides) first.
