@@ -11,6 +11,7 @@ Darktide patch notes, talent bugs and weapons, checked against the game's code.
 - [Patch notes: 1.14](https://cogmaxxing.github.io/1.14.html): each sentence of the notes of 1.14.0 to 1.14.3 beside what changed in the code, and the changes that the notes leave out.
 - [Talent bugs](https://cogmaxxing.github.io/bugs.html): talents that do something else than what the game announces, by class, in version 1.14.3.
 - [Weapons](https://cogmaxxing.github.io/weapons.html): the 140 weapons of version 1.14.3 in one table: damage, type and direction of each attack, speed, cleave, ammunition, reload and mobility. Filter by class, sort, compare up to four. For one weapon against one enemy, with talents and blessings, use the calculator of [Atoman Ledger](https://atomanledger.com/).
+- [Glossary](https://cogmaxxing.github.io/glossary.html): hit mass, cleave, stagger and weakspot: what they are in the code, with the numbers of each enemy in Auric and at Havoc 40.
 
 ## What to know
 

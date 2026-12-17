@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cogmaxxing: Darktide glossary</title><style>
+:root{--bg:#0f1318;--card:#181e26;--ink:#e4e8ee;--soft:#98a4b3;--line:#2f3945;--acc:#d9b25f;--link:#8fe6ff;--diff:#ff8d7a;--diffbg:#3a2320;--ok:#9bbf9a;--okbg:#1d2c26;--nbg:#26313d;--nink:#c3ccd8;--said:#8fb8ff;--code:#7fdcc6;--c:var(--acc);color-scheme:dark}
+.s-different{--c:#ff8d7a}.s-extra{--c:#ffb454}.s-not_found{--c:#b9a5f5}.s-agree{--c:#86d19a}.s-other{--c:#98a4b3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:72rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:0 0 .75rem;text-wrap:balance}
+h2{font-size:1.35rem;line-height:1.25;margin:2.5rem 0 .5rem}
+section>h2{font-size:1.7rem}
+h3{font-size:1.15rem;line-height:1.3;margin:2.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+h4{font-size:1rem;margin:.35rem 0}
+p{margin:0 0 .6rem;max-width:44rem}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+code{font:.8125rem/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#0a0d11;color:var(--code);border:1px solid #26313d;border-radius:4px;padding:.05rem .3rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a code{color:inherit}
+[hidden]{display:none!important}
+sup{font-size:.75rem;font-weight:600;line-height:1;color:var(--code);margin-left:.15em}
+.lead{font-size:1.1rem}
+.site{max-width:none;color:var(--soft);margin:0 0 .5rem}
+.pages{display:flex;gap:.25rem;border-bottom:1px solid var(--line)}
+.pages a{color:var(--soft);text-decoration:none;padding:.45rem .9rem;border-bottom:3px solid transparent;margin-bottom:-1px}
+.pages a:hover{color:var(--ink)}
+.pages a[aria-current]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.site b{color:var(--acc);font-size:1.25rem;margin-right:.6rem}
+.pages+h1{margin-top:1.5rem}
+.site b a{color:inherit;text-decoration:none}.site b a:hover{text-decoration:underline}
+.credits{margin:2.5rem 0 0;padding-top:.75rem;border-top:1px solid var(--line)}
+.n{color:var(--acc);font-weight:600}
+h3,.fold>summary{color:var(--c)}
+section>h2{color:var(--c)}
+ul{list-style:none;margin:0;padding:0}
+.menu{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem;background:var(--bg);padding:.75rem 0;margin:0 0 1.5rem;border-bottom:1px solid var(--line)}
+.menu a{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.25rem .6rem;text-decoration:none;font-size:.9375rem}
+.menu a:hover{border-color:var(--acc)}
+.menu a[style]{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.menu a[aria-current],.menu a[style][aria-current]{background:var(--c);border-color:var(--c);color:#14110a;font-weight:600}
+[data-view]{scroll-margin-top:20rem}
+[data-view][hidden]{display:none}
+.row,section>div,section>details{scroll-margin-top:6rem}
+.parts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;max-width:none}
+td .parts{margin:0}
+.parts a{border:1px solid var(--c);border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c);padding:.1rem .7rem;text-decoration:none;font-size:.9375rem}
+.parts a:hover{background:color-mix(in srgb,var(--c) 28%,var(--bg))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:.75rem;margin:1rem 0}
+.cards a{display:block;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 9%,var(--card));color:var(--ink);padding:.7rem .9rem;text-decoration:none}
+.cards a:hover{border-color:var(--c)}
+.cards b.n{display:inline;font-size:inherit;margin:0}
+.cards b{display:block;color:var(--c);font-size:1.1rem;margin-bottom:.25rem}
+.cards span{display:block;font-size:.9375rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;margin:.75rem 0;overflow:hidden}
+.row>div{padding:.9rem 1rem}
+.row>div:only-of-type{grid-column:1/-1}
+.row>div:only-of-type,.row>div+div{background:color-mix(in srgb,var(--c) 11%,var(--card))}
+.row>div+div{border-left:1px solid var(--line)}
+.row h4{color:var(--c)}
+.row>h4{grid-column:1/-1;margin:0;padding:.6rem 1rem;border-bottom:1px solid var(--line);font-size:1.1rem}
+.row h4,.row p,.row ol,.row blockquote,.row table{margin:0;max-width:none}
+.row table{display:block;overflow-x:auto;font-size:.9375rem}
+.row th{color:var(--soft);font-weight:600}
+.row td+td{font-variant-numeric:tabular-nums}
+.row>div>*+*,.row details>*+*,.row>footer>*+*{margin-top:.65rem}
+.row>footer{grid-column:1/-1;padding:.6rem 1rem;border-top:1px solid var(--line);background:var(--bg)}
+.seen{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.seen p{border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:6px;padding:.5rem .7rem;background:var(--card)}
+.seen p:first-child{border-left-color:var(--diff)}
+.seen b{display:block}
+.row .side+*,.row .under+*{margin-top:.25rem}
+.row ol{padding-left:1.4rem}
+.row ol li+li{margin-top:.3rem}
+.row summary{color:var(--link)}
+.row details[open]>summary{margin-bottom:.65rem}
+.lines{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:baseline}
+.lines span{white-space:nowrap}
+.lines code{white-space:normal}
+.lines sup{margin:0 .1em 0 0}
+.row>h4{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center}
+.row>h4 .st:first-of-type{margin-left:auto}
+.st.bug{background:var(--diff);color:#1c0b08}
+.row blockquote{border-left:3px solid var(--said);padding-left:.75rem}
+.bad{color:var(--diff)}.good{color:var(--ok)}
+.side{color:var(--said);font-size:.8125rem;font-weight:600}
+div+div>.side{color:var(--code)}
+.under{color:var(--soft);font-size:.875rem}
+blockquote{margin:0}
+a.s-different::before,span.s-different::before,dt.s-different::before,i.s-different::before{content:"≠"}
+a.s-extra::before,span.s-extra::before,dt.s-extra::before,i.s-extra::before{content:"+"}
+a.s-not_found::before,span.s-not_found::before,dt.s-not_found::before,i.s-not_found::before{content:"?"}
+a.s-agree::before,span.s-agree::before,dt.s-agree::before,i.s-agree::before{content:"✓"}
+a.s-other::before,span.s-other::before,dt.s-other::before,i.s-other::before{content:"○"}
+.parts a::before,.chip::before,.legend dt::before{margin-right:.35em;font-weight:700}
+.parts a[aria-current]{background:var(--c);color:#14110a;font-weight:600}
+.parts .all{--c:var(--soft);border-style:dashed}
+.thing{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:1rem 0;padding:0 1rem .9rem;scroll-margin-top:6rem}
+.thing:target{border-color:var(--acc)}
+.thing>h4{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:1.25rem;margin:0 -1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+.chip{border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));color:var(--c);border-radius:999px;font-size:.8125rem;font-weight:600;padding:.05rem .6rem}
+.chip:first-of-type{margin-left:auto}
+h5{font-size:1rem;margin:1.1rem 0 .3rem;color:var(--said)}
+.marks{display:flex;flex-wrap:wrap;gap:.3rem;font-size:.875rem;color:var(--soft);max-width:none;margin:0 0 .4rem}
+.marks span{background:var(--nbg);border-radius:4px;padding:.05rem .5rem}
+.marks b{color:var(--ink);font-weight:600;margin-right:.25rem}
+.thing table{table-layout:fixed;width:100%;margin:.2rem 0 .4rem;font-size:.9375rem}
+.thing th{font-size:.75rem;font-weight:600;color:var(--soft);padding:.1rem 1rem .1rem 0}
+.thing .at{width:20%}.thing .what{width:25%}.thing .old{width:15%}.thing .ar{width:2rem}.thing .to{width:20%}.thing .fresh .what{width:30%}.thing .fresh .to{width:34%}
+.thing td{padding:.2rem 1rem .2rem 0;font-variant-numeric:tabular-nums}
+.thing td.ar{color:var(--soft);padding-right:0}
+.thing td.to{color:var(--acc);font-weight:600}
+.thing td.tag{color:var(--c);font-size:.875rem}
+h5 small{color:var(--c);font-weight:400;font-size:.875rem;margin-left:.5rem}
+.thing tr:last-child td{border-bottom:0}
+.thing .row{border-width:0 0 0 3px;border-radius:0;background:none;margin:.9rem 0 0}
+.thing .row>div{padding:.1rem 1rem .1rem .9rem;background:none}
+.thing .row>div+div{border-left:1px solid var(--line)}
+.thing .row .side{color:var(--soft)}
+@media (min-width:641px){.thing .row+.row>div:not(:only-of-type)>.side{display:none}}
+.thing .row h4{font-size:1.05rem}
+.thing .fold>summary{font-size:.875rem;font-weight:400;color:var(--link);margin-top:.9rem}
+.index{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.25rem;margin:1.25rem 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--card);scroll-margin-top:6rem}
+.index dt a{color:var(--soft);font-weight:600;text-decoration:none}
+.index dd{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.15rem 1rem}
+.index dd a{color:var(--ink);text-decoration:none}
+.index a:hover{text-decoration:underline}
+.index i{font-style:normal;font-weight:700;color:var(--c);margin-left:.4em}
+.group{scroll-margin-top:6rem}
+.group>h3{color:var(--ink);font-size:1.3rem}
+.group>summary{font-size:1.3rem;font-weight:700;color:var(--ink);margin:2.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.up{position:sticky;bottom:.75rem;display:block;width:fit-content;margin:1rem 0 0 auto;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.25rem .7rem;text-decoration:none;font-size:.9375rem;box-shadow:0 0 0 4px var(--bg)}
+.up:hover{border-color:var(--acc)}
+.versions li{display:grid;grid-template-columns:6rem 1fr;gap:.1rem 1rem;align-items:baseline;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:.8rem 1rem;margin:.75rem 0}
+.versions li>a{font-size:1.3rem;font-weight:700;color:var(--acc)}
+.versions li>span{color:var(--soft)}
+.versions li>p{grid-column:2;margin:.2rem 0 0;max-width:46rem}
+.versions li>p:last-child{color:var(--soft);font-size:.9375rem;margin-top:.5rem}
+.legend{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;max-width:52rem;margin:.75rem 0}
+.legend dt{color:var(--c);font-weight:600}.legend dd{margin:0}
+.st{width:fit-content;font-size:.8125rem;font-weight:600;border-radius:4px;padding:.1rem .5rem;background:var(--nbg);color:var(--nink)}
+.st.tested{background:var(--okbg);color:var(--ok)}
+summary{cursor:pointer;color:var(--soft);font-size:.875rem}
+.places li{margin:.5rem 0;font-size:.875rem}
+.fold>summary{font-size:1.1rem;font-weight:700;margin-top:1.75rem}
+section h2{margin-top:0}
+table{border-collapse:collapse;margin:1rem 0}
+td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.row:target{border-color:var(--c)}
+.plain{list-style:disc;max-width:46rem;padding:.8rem 1rem .8rem 2.2rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.plain li+li{margin-top:.35rem}
+@media (max-width:640px){.index,.legend,.versions li{grid-template-columns:minmax(0,1fr)}.versions li>p{grid-column:1}.legend dd{margin-bottom:.4rem}.index dd{grid-template-columns:minmax(0,1fr)}.thing table,.thing tbody{display:block}.thing tr{display:block;padding:.3rem 0;border-bottom:1px solid var(--line)}.thing .h,.thing td:empty{display:none}.thing td{display:inline;border:0;padding:0;margin-right:.4rem}.thing .what{font-weight:600}.thing .at{color:var(--soft)}.thing .what::after{content:'';display:block}.thing td.tag{display:block}.chip:first-of-type{margin-left:0}.thing .row>div+div{border-left:0;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.5rem}#overview tr,#overview td{display:block}#overview th{display:none}#overview td{border:0;padding:0}#overview tr{border-bottom:1px solid var(--line);padding:.5rem 0}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px solid var(--line)}.seen{grid-template-columns:minmax(0,1fr)}.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.25rem;padding:.6rem 1rem}.menu a{flex:none}}
+
+.grid{display:block;overflow-x:auto;width:fit-content;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--card);margin:1rem 0 1.5rem;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.grid th,.grid td{padding:.35rem .75rem;text-align:right;white-space:nowrap}
+.grid th:first-child,.grid td:first-child{text-align:left;white-space:normal;min-width:9rem;max-width:26rem}
+.grid thead th{color:var(--soft);font-size:.8125rem;font-weight:600;vertical-align:bottom}
+.grid thead .over th{color:var(--c);text-align:center;border-bottom:0;padding-bottom:0}
+.grid tbody th{font-weight:600}
+.grid tbody tr:last-child>*{border-bottom:0}
+.grid td{color:var(--acc);font-weight:600}
+.grid td.na{color:var(--soft);font-weight:400}
+.grid .cut{border-left:1px solid var(--line)}
+.grid em{font-style:normal;font-weight:400;color:var(--soft)}
+.grid thead button{all:unset;cursor:pointer;color:var(--nink)}
+.grid thead button:hover{color:var(--ink);text-decoration:underline}
+.grid thead button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.grid thead button::after{content:"↕";display:inline-block;width:1em;margin-left:.15em;text-align:center;opacity:.45}
+.grid thead [aria-sort] button{color:var(--c)}
+.grid thead [aria-sort=ascending] button::after{content:"▲";opacity:1}
+.grid thead [aria-sort=descending] button::after{content:"▼";opacity:1}
+.where{font-size:.875rem;color:var(--soft);margin-top:1.5rem;max-width:none}
+.grid i.type{font-style:normal;font-weight:600;font-size:.8125rem;color:var(--t)}
+.grid td.type,.grid th.type{text-align:left}
+.where code{white-space:nowrap;margin-right:.3rem}
+.grid.words td{text-align:left;color:var(--ink);font-weight:400}.grid.words th{text-align:left}
+</style></head><body><main>
+<p class="site"><b><a href="index.html">Cogmaxxing</a></b> Darktide patch notes, talent bugs and weapons, checked against the game’s code</p>
+<nav class="pages" aria-label="Pages"><a href="1.14.html">Patch notes</a><a href="bugs.html">Talent bugs</a><a href="weapons.html">Weapons</a><a href="glossary.html" aria-current=page>Glossary</a></nav>
+<nav class="menu" aria-label="Parts of this page"><a href="#overview">Overview</a><a href="#hit-mass" style="--c:#ffa04d">Hit mass</a><a href="#cleave" style="--c:#7fdcc6">Cleave</a><a href="#stagger" style="--c:#8fb8ff">Stagger</a><a href="#weakspot" style="--c:#ff8d7a">Weakspot</a></nav>
+<div id="overview" data-view>
+<h1>Glossary</h1>
+<p class="lead">The words used on these pages: what they are in the game’s code, with the numbers of each enemy in Auric and at Havoc 40.</p>
+<nav class="cards"><a href="#hit-mass" style="--c:#ffa04d"><b>Hit mass</b><span>Every enemy has a hit mass: how much of an attack it uses up.</span></a><a href="#cleave" style="--c:#7fdcc6"><b>Cleave</b><span>How much hit mass an attack can go through.</span></a><a href="#stagger" style="--c:#8fb8ff"><b>Stagger</b><span>A hit that is strong enough makes an enemy stumble, and in most cases stops what it was doing.</span></a><a href="#weakspot" style="--c:#ff8d7a"><b>Weakspot</b><span>A part of the body that takes extra damage: the head, for almost every enemy.</span></a></nav>
+<h2>Limits</h2>
+<ul class="plain"><li>Read in the code of version 1.14.3, not tested in game.</li>
+<li>The numbers are those of Auric and Havoc 40. Lower difficulties can have others.</li>
+<li>Talents, blessings and mission modifiers change some of these numbers. They are not counted here.</li>
+<li>The type of each enemy is the one that the code gives it.</li>
+<li>Enemies that only come with a mission modifier or an event are left out.</li>
+<li>The code is the decompiled one that <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon publishes on GitHub</a>. File names and line numbers are those of that copy.</li>
+<li>This page is not made or approved by Fatshark.</li></ul>
+</div>
+<section id="hit-mass" data-view style="--c:#ffa04d"><h2>Hit mass</h2>
+<p class="lead">Every enemy has a hit mass: how much of an attack it uses up.</p>
+<p>Each enemy that an attack hits takes its hit mass off the <a href="#cleave">cleave</a> of that attack. An enemy that is already dead takes nothing.</p>
+<p>While an enemy is staggered, its hit mass is lower: ×0.9 in a light stagger, ×0.75 in a medium one, ×0.5 in a heavy one or in that of an explosion. It comes back when the stagger ends. The hit that starts the stagger still meets the full hit mass.</p>
+<h3>Horde enemies</h3>
+<p>At Havoc 40 their hit mass is multiplied by 2.7.</p>
+<table class="grid"><thead><tr class="over"><th></th><th colspan="4" class=cut>Auric</th><th colspan="4" class=cut>Havoc 40</th></tr><tr><th scope="col">Enemy</th><th scope="col" class=cut>Standing</th><th scope="col">Light stagger</th><th scope="col">Medium stagger</th><th scope="col">Heavy stagger</th><th scope="col" class=cut>Standing</th><th scope="col">Light stagger</th><th scope="col">Medium stagger</th><th scope="col">Heavy stagger</th></tr></thead><tbody><tr><th scope="row">Groaner</th><td class="cut">1.25</td><td>1.13</td><td>0.94</td><td>0.63</td><td class="cut">3.38</td><td>3.04</td><td>2.53</td><td>1.69</td></tr><tr><th scope="row">Armoured Groaner, Mutated Poxwalker, Poxwalker, Tentacled Poxwalker</th><td class="cut">1.5</td><td>1.35</td><td>1.13</td><td>0.75</td><td class="cut">4.05</td><td>3.65</td><td>3.04</td><td>2.03</td></tr></tbody></table>
+<h3>Every other enemy, in Auric and at Havoc 40</h3>
+<table class="grid"><thead><tr><th scope="col">Enemy</th><th scope="col" class=type>Type</th><th scope="col">Standing</th><th scope="col">Light stagger</th><th scope="col">Medium stagger</th><th scope="col">Heavy stagger</th></tr></thead><tbody><tr><th scope="row">Scab Shooter, Scab Stalker</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td>1.5</td><td>1.35</td><td>1.13</td><td>0.75</td></tr><tr><th scope="row">Dreg Stalker</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td>1.75</td><td>1.58</td><td>1.31</td><td>0.88</td></tr><tr><th scope="row">Dreg Bruiser</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td>2.5</td><td>2.25</td><td>1.88</td><td>1.25</td></tr><tr><th scope="row">Scab Bruiser</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td>3.5</td><td>3.15</td><td>2.63</td><td>1.75</td></tr><tr><th scope="row">Dreg Vanguard</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td>8</td><td>7.2</td><td>6</td><td>4</td></tr><tr><th scope="row">Scab Vanguard</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td>12</td><td>10.8</td><td>9</td><td>6</td></tr><tr><th scope="row">Dreg Gunner, Dreg Rager, Dreg Shotgunner, Scab Plasma Gunner</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td>4</td><td>3.6</td><td>3</td><td>2</td></tr><tr><th scope="row">Scab Gunner, Scab Radio Operator, Scab Shotgunner</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td>5</td><td>4.5</td><td>3.75</td><td>2.5</td></tr><tr><th scope="row">Scab Mauler, Scab Rager</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td>10</td><td>9</td><td>7.5</td><td>5</td></tr><tr><th scope="row">Bulwark, Crusher, Reaper</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td>12.5</td><td>11.3</td><td>9.38</td><td>6.25</td></tr><tr><th scope="row">Dreg Tox Bomber, Dreg Tox Flamer, Scab Bomber, Scab Flamer, Scab Sniper</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td>2</td><td>1.8</td><td>1.5</td><td>1</td></tr><tr><th scope="row">Poxwalker Spewer</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td>2.5</td><td>2.25</td><td>1.88</td><td class="na">–</td></tr><tr><th scope="row">Scab Trapper</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td>3</td><td>2.7</td><td>2.25</td><td>1.5</td></tr><tr><th scope="row">Pox Hound</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td>4</td><td>3.6</td><td>3</td><td>2</td></tr><tr><th scope="row">Poxburster</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td>5</td><td>4.5</td><td>3.75</td><td class="na">–</td></tr><tr><th scope="row">Armoured Pox Hound</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td>8</td><td>7.2</td><td>6</td><td>4</td></tr><tr><th scope="row">Mutant</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td>10</td><td>9</td><td>7.5</td><td>5</td></tr><tr><th scope="row">Beast of Nurgle</th><td class="type" data-v="4"><i class="type" style="--t:#ff8d7a">Monstrosity</i></td><td>20</td><td class="na">–</td><td class="na">–</td><td>10</td></tr><tr><th scope="row">Chaos Spawn, Daemonhost, Pack Master, Plague Ogryn</th><td class="type" data-v="4"><i class="type" style="--t:#ff8d7a">Monstrosity</i></td><td>20</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr><tr><th scope="row">Rinda Karnak, Rodin Karnak</th><td class="type" data-v="5"><i class="type" style="--t:#8fb8ff">Captain</i></td><td>4</td><td class="na">–</td><td>3</td><td>2</td></tr><tr><th scope="row">Admonition Champion, Scab Captain</th><td class="type" data-v="5"><i class="type" style="--t:#8fb8ff">Captain</i></td><td>20</td><td class="na">–</td><td>15</td><td>10</td></tr><tr><th scope="row">Dreg Ritualist</th><td class="type" data-v="6"><i class="type" style="--t:#e3d95b">Ritualist</i></td><td>2.5</td><td>2.25</td><td class="na">–</td><td class="na">–</td></tr></tbody></table>
+<p>A dash: no melee swing gives this enemy this stagger.</p>
+<p>Some mission modifiers raise the hit mass of the enemies they touch. These tables do not count them.</p>
+<p class="where">Read in the code of version 1.14.3, not tested in game. Used on: <a href="weapons.html">Weapons</a><br>In the code: <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/hit_mass.lua#L12"><code>hit_mass.lua:12</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/hit_mass.lua#L126"><code>hit_mass.lua:126</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/settings/difficulty/minion_difficulty_settings.lua#L363"><code>minion_difficulty_settings.lua:363</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/havoc.lua#L16"><code>havoc.lua:16</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/managers/difficulty/difficulty_manager.lua#L62"><code>difficulty_manager.lua:62</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/managers/game_mode/game_mode_extensions/game_mode_extension_havoc.lua#L234"><code>game_mode_extension_havoc.lua:234</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/extension_systems/behavior/nodes/actions/bt_stagger_action.lua#L14"><code>bt_stagger_action.lua:14</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/extension_systems/behavior/nodes/actions/bt_stagger_action.lua#L21"><code>bt_stagger_action.lua:21</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/extension_systems/behavior/nodes/actions/bt_stagger_action.lua#L226"><code>bt_stagger_action.lua:226</code></a> </p></section>
+<section id="cleave" data-view style="--c:#7fdcc6"><h2>Cleave</h2>
+<p class="lead">How much hit mass an attack can go through.</p>
+<p>A swing adds up the <a href="#hit-mass">hit mass</a> of the enemies it touches, and stops at the one that brings the sum to its cleave. That last enemy is still hit.</p>
+<h3>How many enemies one swing hits</h3>
+<table class="grid"><thead><tr class="over"><th></th><th colspan="5" class=cut>Auric</th><th colspan="2" class=cut>Havoc 40</th></tr><tr><th scope="col">Cleave of the swing</th><th scope="col" class=cut>Groaner</th><th scope="col">Poxwalker</th><th scope="col">Scab Bruiser</th><th scope="col">Dreg Rager</th><th scope="col">Scab Gunner</th><th scope="col" class=cut>Groaner</th><th scope="col">Poxwalker</th></tr></thead><tbody><tr><th scope="row">1.5</th><td class="cut">2</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="cut">1</td><td>1</td></tr><tr><th scope="row">3</th><td class="cut">3</td><td>2</td><td>1</td><td>1</td><td>1</td><td class="cut">1</td><td>1</td></tr><tr><th scope="row">4.5</th><td class="cut">4</td><td>3</td><td>2</td><td>2</td><td>1</td><td class="cut">2</td><td>2</td></tr><tr><th scope="row">6.5</th><td class="cut">6</td><td>5</td><td>2</td><td>2</td><td>2</td><td class="cut">2</td><td>2</td></tr><tr><th scope="row">8</th><td class="cut">7</td><td>6</td><td>3</td><td>2</td><td>2</td><td class="cut">3</td><td>2</td></tr><tr><th scope="row">11.1</th><td class="cut">9</td><td>8</td><td>4</td><td>3</td><td>3</td><td class="cut">4</td><td>3</td></tr></tbody></table>
+<p>Each column is a group of one kind of enemy, all standing, none staggered. The cleave of each attack is on the <a href="weapons.html">Weapons</a> page, where the damage on the second enemy, the third and so on is given too: for most attacks it is lower on each next enemy.</p>
+<h3>Carapace armour stops a swing</h3>
+<p>A swing that hits Carapace armour on a living enemy stops there, even when cleave is left. Some attacks, talents and blessings go through it, and some make the cleave unlimited.</p>
+<table class="grid words"><thead><tr><th scope="col">Enemy</th><th scope="col" class=type>Type</th><th scope="col">Carapace armour on</th></tr></thead><tbody><tr><th scope="row">Dreg Vanguard, Scab Vanguard</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td>shield</td></tr><tr><th scope="row">Bulwark</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td>shield, arms, lower legs</td></tr><tr><th scope="row">Crusher</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td>the whole body</td></tr><tr><th scope="row">Reaper</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td>right shoulder guard, lower arms</td></tr><tr><th scope="row">Scab Mauler, Scab Plasma Gunner</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td>head</td></tr><tr><th scope="row">Scab Rager</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td>torso</td></tr><tr><th scope="row">Armoured Pox Hound</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td>head</td></tr><tr><th scope="row">Pack Master</th><td class="type" data-v="4"><i class="type" style="--t:#ff8d7a">Monstrosity</i></td><td>canister, head, lower left arm, upper left arm</td></tr><tr><th scope="row">Rinda Karnak</th><td class="type" data-v="5"><i class="type" style="--t:#8fb8ff">Captain</i></td><td>head, upper right arm</td></tr><tr><th scope="row">Rodin Karnak</th><td class="type" data-v="5"><i class="type" style="--t:#8fb8ff">Captain</i></td><td>head, upper left arm</td></tr></tbody></table>
+<p class="where">Read in the code of version 1.14.3, not tested in game. Used on: <a href="1.14.html">Patch notes</a>, <a href="weapons.html">Weapons</a><br>In the code: <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/extension_systems/weapon/actions/action_sweep.lua#L1340"><code>action_sweep.lua:1340</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/extension_systems/weapon/actions/action_sweep.lua#L334"><code>action_sweep.lua:334</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/damage_profile.lua#L36"><code>damage_profile.lua:36</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/settings/damage/armor_settings.lua#L27"><code>armor_settings.lua:27</code></a> </p></section>
+<section id="stagger" data-view style="--c:#8fb8ff"><h2>Stagger</h2>
+<p class="lead">A hit that is strong enough makes an enemy stumble, and in most cases stops what it was doing.</p>
+<p>The code compares the strength of the hit with three numbers of the enemy, one for each kind of stagger: light, medium and heavy. The strength of each attack is on the <a href="weapons.html">Weapons</a> page, for each armour type. A Crusher takes a light stagger from a swing above 27.5, a medium one above 87.5, a heavy one above 167.5.</p>
+<h3>Each enemy</h3>
+<p>A click on the head of a column sorts the table. Strength: what one swing needs, on the body of an enemy that was not staggered just before. Lasts: the seconds of the stagger, to multiply by 0.625 to 1.375: the number grows with the strength above the one needed, and a part of it is random. Then: for this time after the start of a stagger, only a stronger kind of stagger works.</p>
+<table class="grid"><thead><tr class="over"><th></th><th colspan="1" class=cut></th><th colspan="3" class=cut>Strength</th><th colspan="3" class=cut>Lasts, s</th><th colspan="3" class=cut>Then only a stronger one, s</th></tr><tr><th scope="col">Enemy</th><th scope="col" class=type>Type</th><th scope="col" class=cut>Light</th><th scope="col">Medium</th><th scope="col">Heavy</th><th scope="col" class=cut>Light</th><th scope="col">Medium</th><th scope="col">Heavy</th><th scope="col" class=cut>Light</th><th scope="col">Medium</th><th scope="col">Heavy</th></tr></thead><tbody><tr><th scope="row">Groaner</th><td class="type" data-v="0"><i class="type" style="--t:#98a4b3">Horde</i></td><td class="cut">0.5</td><td>10</td><td>20</td><td class="cut">0.6</td><td>1</td><td>2.25</td><td class="cut">0.2</td><td>0.2</td><td>1.75</td></tr><tr><th scope="row">Mutated Poxwalker, Poxwalker, Tentacled Poxwalker</th><td class="type" data-v="0"><i class="type" style="--t:#98a4b3">Horde</i></td><td class="cut">0.75</td><td>7.5</td><td>15</td><td class="cut">0.5</td><td>0.8</td><td>2.4</td><td class="cut">0.2</td><td>0.2</td><td>2.25</td></tr><tr><th scope="row">Armoured Groaner</th><td class="type" data-v="0"><i class="type" style="--t:#98a4b3">Horde</i></td><td class="cut">0.85</td><td>17</td><td>34</td><td class="cut">0.7</td><td>1</td><td>2.5</td><td class="cut">0.2</td><td>0.2</td><td>1.75</td></tr><tr><th scope="row">Dreg Bruiser</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td class="cut">1</td><td>10</td><td>20</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.2</td><td>0.2</td><td>1.75</td></tr><tr><th scope="row">Scab Bruiser</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td class="cut">1</td><td>12</td><td>30</td><td class="cut">0.5</td><td>0.75</td><td>2.8</td><td class="cut">0.2</td><td>0.2</td><td>1.75</td></tr><tr><th scope="row">Scab Stalker</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td class="cut">1.15</td><td>11.5</td><td>23</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.2</td><td>0.2</td><td>1.75</td></tr><tr><th scope="row">Dreg Stalker</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td class="cut">1.5</td><td>15</td><td>30</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.2</td><td>0.2</td><td>1.75</td></tr><tr><th scope="row">Scab Shooter</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td class="cut">4</td><td>8</td><td>16</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.2</td><td>0.5</td><td>1.75</td></tr><tr><th scope="row">Dreg Vanguard, Scab Vanguard</th><td class="type" data-v="1"><i class="type" style="--t:#86d19a">Roamer</i></td><td class="cut">5</td><td>12.5</td><td>22.5</td><td class="cut">0.5</td><td>0.75</td><td>2.8</td><td class="cut">0.2</td><td>0.2</td><td>1.75</td></tr><tr><th scope="row">Dreg Gunner</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td class="cut">2</td><td>20</td><td>40</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.3</td><td>0.5</td><td>1.7</td></tr><tr><th scope="row">Dreg Rager, Scab Rager</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td class="cut">5.5</td><td>10.5</td><td>30.5</td><td class="cut">0.5</td><td>1</td><td>3</td><td class="cut">0.6</td><td>0.8</td><td>1.75</td></tr><tr><th scope="row">Dreg Shotgunner</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td class="cut">7.5</td><td>22.5</td><td>42.5</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.65</td><td>0.85</td><td>2</td></tr><tr><th scope="row">Scab Shotgunner</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td class="cut">7.5</td><td>42.5</td><td>62.5</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.65</td><td>0.85</td><td>2</td></tr><tr><th scope="row">Scab Gunner, Scab Radio Operator</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td class="cut">10</td><td>25</td><td>50</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.3</td><td>0.5</td><td>1.7</td></tr><tr><th scope="row">Scab Mauler</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td class="cut">10</td><td>45</td><td>85</td><td class="cut">0.5</td><td>1</td><td>3</td><td class="cut">0.85</td><td>1</td><td>3</td></tr><tr><th scope="row">Scab Plasma Gunner</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td class="cut">15</td><td>25</td><td>165</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.65</td><td>0.85</td><td>2</td></tr><tr><th scope="row">Reaper</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td class="cut">21.5</td><td>51.5</td><td>91.5</td><td class="cut">0.5</td><td>1</td><td>3.5</td><td class="cut">1.5</td><td>3</td><td>4</td></tr><tr><th scope="row">Crusher</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td class="cut">27.5</td><td>87.5</td><td>167.5</td><td class="cut">0.75</td><td>2</td><td>2.75</td><td class="cut">3</td><td>4</td><td>6</td></tr><tr><th scope="row">Bulwark</th><td class="type" data-v="2"><i class="type" style="--t:#ffa04d">Elite</i></td><td class="cut">32.5</td><td>62.5</td><td>122.5</td><td class="cut">2.67</td><td>2.67</td><td>3.5</td><td class="cut">4</td><td>4</td><td>5</td></tr><tr><th scope="row">Scab Sniper</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td class="cut">1</td><td>10</td><td>20</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.2</td><td>0.2</td><td>1.75</td></tr><tr><th scope="row">Scab Trapper</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td class="cut">1</td><td>10</td><td>25</td><td class="cut">1</td><td>2</td><td>3</td><td class="cut">0.5</td><td>0.5</td><td>2</td></tr><tr><th scope="row">Armoured Pox Hound, Pox Hound</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td class="cut">2</td><td>20</td><td>40</td><td class="cut">1</td><td>1</td><td>2</td><td class="cut">0.5</td><td>0.5</td><td>0.5</td></tr><tr><th scope="row">Dreg Tox Flamer, Scab Flamer</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td class="cut">2.5</td><td>10</td><td>25</td><td class="cut">0.75</td><td>1.25</td><td>2.75</td><td class="cut">0.5</td><td>1</td><td>3</td></tr><tr><th scope="row">Poxburster</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td class="cut">2.5</td><td>10.5</td><td class="na">–</td><td class="cut">3.67</td><td>3.67</td><td class="na">–</td><td class="cut">0</td><td>0</td><td class="na">–</td></tr><tr><th scope="row">Poxwalker Spewer</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td class="cut">2.5</td><td>10.5</td><td class="na">–</td><td class="cut">2</td><td>2</td><td class="na">–</td><td class="cut">1.5</td><td>1.5</td><td class="na">–</td></tr><tr><th scope="row">Dreg Tox Bomber, Scab Bomber</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td class="cut">5</td><td>15</td><td>30</td><td class="cut">0.75</td><td>1.25</td><td>2.8</td><td class="cut">0.2</td><td>0.2</td><td>1.75</td></tr><tr><th scope="row">Mutant</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td class="cut">2000</td><td>20000</td><td>40000</td><td class="cut">2</td><td>2</td><td>2</td><td class="cut">2.5</td><td>2.5</td><td>2.25</td></tr><tr><th scope="row">Beast of Nurgle</th><td class="type" data-v="4"><i class="type" style="--t:#ff8d7a">Monstrosity</i></td><td class="na cut">–</td><td class="na">–</td><td>170</td><td class="na cut">–</td><td class="na">–</td><td>2</td><td class="na cut">–</td><td class="na">–</td><td>10</td></tr><tr><th scope="row">Chaos Spawn, Daemonhost, Pack Master, Plague Ogryn</th><td class="type" data-v="4"><i class="type" style="--t:#ff8d7a">Monstrosity</i></td><td class="na cut">–</td><td class="na">–</td><td class="na">–</td><td class="na cut">–</td><td class="na">–</td><td class="na">–</td><td class="na cut">–</td><td class="na">–</td><td class="na">–</td></tr><tr><th scope="row">Rodin Karnak</th><td class="type" data-v="5"><i class="type" style="--t:#8fb8ff">Captain</i></td><td class="na cut">–</td><td>500</td><td>650</td><td class="na cut">–</td><td>1.5</td><td>3</td><td class="na cut">–</td><td>8</td><td>8</td></tr><tr><th scope="row">Admonition Champion, Scab Captain</th><td class="type" data-v="5"><i class="type" style="--t:#8fb8ff">Captain</i></td><td class="na cut">–</td><td>500</td><td>2250</td><td class="na cut">–</td><td>1.5</td><td>3</td><td class="na cut">–</td><td>8</td><td>8</td></tr><tr><th scope="row">Rinda Karnak</th><td class="type" data-v="5"><i class="type" style="--t:#8fb8ff">Captain</i></td><td class="na cut">–</td><td>500</td><td>2250</td><td class="na cut">–</td><td>0.5</td><td>2</td><td class="na cut">–</td><td>6</td><td>6</td></tr><tr><th scope="row">Dreg Ritualist</th><td class="type" data-v="6"><i class="type" style="--t:#e3d95b">Ritualist</i></td><td class="cut">5</td><td class="na">–</td><td class="na">–</td><td class="cut">1</td><td class="na">–</td><td class="na">–</td><td class="cut">0.75</td><td class="na">–</td><td class="na">–</td></tr></tbody></table>
+<p>A dash: no melee swing gives this enemy this stagger. Stabs have another number for the light stagger. Shots and explosions have others too. While an enemy does some of its own attacks, it resists differently, or cannot be staggered at all.</p>
+<p>These numbers are the same in Auric and at Havoc 40. The code has a list of higher ones for Havoc, but the function that staggers does not read it.</p>
+<h3>Several staggers in a row</h3>
+<p>Each hit that is strong enough to stagger is counted, until the enemy is out of the stagger. It counts even in the time when only a stronger one works. The count changes the strength of the next hits: for Bulwark, Dreg Rager, Dreg Vanguard, Scab Rager and Scab Vanguard they get weaker, for the others stronger.</p>
+<table class="grid"><thead><tr><th scope="col">Hits already counted</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><th scope="row">Most enemies</th><td>×1</td><td>×1.33</td><td>×2</td><td>×2.5</td><td>×2.5</td></tr><tr><th scope="row">Bulwark, Dreg Rager, Dreg Vanguard, Scab Rager, Scab Vanguard</th><td>×1</td><td>×0.8</td><td>×0.67</td><td>×0.57</td><td>×0.5</td></tr></tbody></table>
+<h3>Hits that are too weak</h3>
+<p>A hit that does not stagger is not lost. A part of its strength, half for most attacks, is added to the next hit. This reserve starts to fall after 0.2 s and is empty 1 s later. Some enemies keep less of it: Crusher ×0.1, Reaper ×0.25. Others keep nothing: Admonition Champion, Beast of Nurgle, Chaos Spawn, Pack Master, Plague Ogryn, Rinda Karnak, Rodin Karnak, Scab Captain.</p>
+<h3>Weakspot hits</h3>
+<p>A hit on a <a href="#weakspot">weakspot</a> needs less strength on an enemy that resists, and so does a push: 23.8 in place of 27.5 for a light stagger on a Crusher. A heavy stagger on the Beast of Nurgle needs 20 in place of 170.</p>
+<p class="where">Read in the code of version 1.14.3, not tested in game. Used on: <a href="1.14.html">Patch notes</a>, <a href="bugs.html">Talent bugs</a>, <a href="weapons.html">Weapons</a><br>In the code: <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/stagger_calculation.lua#L15"><code>stagger_calculation.lua:15</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/stagger_calculation.lua#L67"><code>stagger_calculation.lua:67</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/stagger_calculation.lua#L95"><code>stagger_calculation.lua:95</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/stagger_calculation.lua#L127"><code>stagger_calculation.lua:127</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/stagger_calculation.lua#L171"><code>stagger_calculation.lua:171</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/stagger.lua#L21"><code>stagger.lua:21</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/stagger.lua#L261"><code>stagger.lua:261</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/stagger.lua#L352"><code>stagger.lua:352</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/stagger.lua#L384"><code>stagger.lua:384</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/settings/damage/stagger_settings.lua#L7"><code>stagger_settings.lua:7</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/settings/damage/stagger_settings.lua#L83"><code>stagger_settings.lua:83</code></a> </p></section>
+<section id="weakspot" data-view style="--c:#ff8d7a"><h2>Weakspot</h2>
+<p class="lead">A part of the body that takes extra damage: the head, for almost every enemy.</p>
+<h3>Enemies with another weakspot</h3>
+<table class="grid words"><thead><tr><th scope="col">Enemy</th><th scope="col" class=type>Type</th><th scope="col">Head</th><th scope="col">Other part</th></tr></thead><tbody><tr><th scope="row">Armoured Pox Hound</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td>no</td><td>the tail</td></tr><tr><th scope="row">Dreg Tox Flamer, Scab Flamer</th><td class="type" data-v="3"><i class="type" style="--t:#b9a5f5">Specialist</i></td><td>yes</td><td>the backpack</td></tr><tr><th scope="row">Beast of Nurgle</th><td class="type" data-v="4"><i class="type" style="--t:#ff8d7a">Monstrosity</i></td><td>no</td><td>the tongue, a part that the code names weakspot</td></tr><tr><th scope="row">Pack Master</th><td class="type" data-v="4"><i class="type" style="--t:#ff8d7a">Monstrosity</i></td><td>yes</td><td>the canister</td></tr></tbody></table>
+<p>Every other enemy has one weakspot, its head. The shield of Bulwark, Dreg Vanguard and Scab Vanguard is not a weakspot.</p>
+<h3>What the hit gets</h3>
+<p>The bonus depends on the weapon and on the armour of the part that is hit. The <a href="weapons.html">Weapons</a> page gives the damage on the body and on a weakspot for each attack.</p>
+<p>A critical hit raises the same bonus, and that bonus has a ceiling. So the two bonuses of a critical weakspot hit do not simply add up.</p>
+<p>A weakspot hit also <a href="#stagger">staggers</a> an enemy that resists with less strength.</p>
+<p class="where">Read in the code of version 1.14.3, not tested in game. Used on: <a href="1.14.html">Patch notes</a>, <a href="bugs.html">Talent bugs</a>, <a href="weapons.html">Weapons</a><br>In the code: <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/weakspot.lua#L9"><code>weakspot.lua:9</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/damage_calculation.lua#L713"><code>damage_calculation.lua:713</code></a> <a href="https://github.com/Aussiemon/Darktide-Source-Code/blob/185d23f0469d9e90bf3db0f91dae99052ff35935/scripts/utilities/attack/stagger_calculation.lua#L95"><code>stagger_calculation.lua:95</code></a> </p></section>
+<p class="site credits">Site: Keet (<a href="https://github.com/keetseel-arch">keetseel-arch</a>). Decompiled code of the game: <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon</a>. Warhammer 40,000: Darktide, its texts and its patch notes: <a href="https://www.fatshark.se/">Fatshark</a>.<br>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.</p>
+</main>
+<script>
+const views = [...document.querySelectorAll("[data-view]")];
+function show() {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1))), view = target ? target.closest("[data-view]") : views[0];
+  views.forEach(v => { v.hidden = v !== view; });
+  // ?only=STATE keeps the cards that have a line in that state; a link to a card that it hides drops it, and a part that
+  // has no such line shows all its cards
+  let only = new URLSearchParams(location.search).get("only");
+  if (![...view.querySelectorAll(".parts a:not(.all)")].some(a => a.search === "?only=" + only)) only = null;
+  const out = x => !!only && !x.dataset.states.split(" ").includes(only), card = target && target.closest("[data-states]");
+  if (card && out(card)) { only = null; history.replaceState(null, "", location.pathname + location.hash); }
+  document.querySelectorAll("[data-states]").forEach(x => { x.hidden = out(x); });
+  document.querySelectorAll(".group").forEach(g => { g.hidden = !g.querySelector(".thing:not([hidden])"); });
+  document.querySelectorAll(".index dd").forEach(d => { d.hidden = d.previousElementSibling.hidden = !d.querySelector("a:not([hidden])"); });
+  document.querySelectorAll("section .parts a").forEach(a => {
+    if (a.className === "all") a.hidden = !only; else if (a.search === "?only=" + only) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll(".menu a").forEach(a => { if (a.getAttribute("href") === "#" + view.id) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block:"nearest", inline:"center" }); } else a.removeAttribute("aria-current"); });
+  if (!target || target === view) return scrollTo(0, 0);
+  for (let d = target; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+  target.scrollIntoView();
+}
+window.addEventListener("hashchange", show);
+window.addEventListener("popstate", show);
+document.addEventListener("click", ev => {
+  const a = ev.target.closest && ev.target.closest(".parts a");
+  if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  ev.preventDefault();  // a second click on the current choice shows all again
+  history.pushState(null, "", location.pathname + (a.className === "all" || a.hasAttribute("aria-current") ? "" : a.search) + a.hash);
+  show();
+});
+show();
+</script><script>
+document.querySelectorAll(".grid").forEach(table => {
+  const body = table.tBodies[0], heads = [...table.tHead.rows].pop().cells;
+  if (body.rows.length < 4) return;
+  const value = (row, k) => { if (row.cells[k].dataset.v) return +row.cells[k].dataset.v; const t = row.cells[k].textContent.trim(), n = parseFloat(t.replace("×", "")); return t === "–" ? null : isNaN(n) ? t : n; };
+  [...heads].forEach((head, k) => {
+    const button = document.createElement("button");
+    button.type = "button"; button.textContent = head.textContent; head.replaceChildren(button);
+    button.onclick = () => {
+      const words = body.rows[0].cells[k].dataset.v || typeof value(body.rows[0], k) === "string", before = head.getAttribute("aria-sort");
+      const up = before ? before === "descending" : words;
+      [...heads].forEach(h => h.removeAttribute("aria-sort"));
+      head.setAttribute("aria-sort", up ? "ascending" : "descending");
+      const order = (a, b) => { const x = value(a, k), y = value(b, k);
+        return x === null || y === null ? (x === null) - (y === null) : (up ? 1 : -1) * (typeof x === "string" ? x.localeCompare(y) : x - y); };
+      body.append(...[...body.rows].sort(order));
+    };
+  });
+});
+</script></body></html>
