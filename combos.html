@@ -452,9 +452,10 @@ const C = (() => {
 //               a push for the recharge of the special (weapon_action_handler_data.lua:212)
 //   end         an action ends by itself at the first step past its time (_update_action, action_handler.lua:179), a block at the first step at which
 //               its shortest time is over (_update_stop_input, :1029). The next action starts one step later: nothing starts in the step of an end
-//   hit         a swing hits from the first step of its window to the first one at its end or past it (ActionSweep._is_within_damage_window, action_sweep.lua:918,
-//               and `is_final_frame`, :509). A push and a shout: the first step at which their time is over (action_push.lua:38, action_weapon_shout.lua:86).
-//               A shot, and the special that turns on or off: the nearest step (ActionUtility.is_within_trigger_time, action_utility.lua:30)
+//   hit         a swing hits from the first step of its window to the first one past its end (ActionSweep._is_within_damage_window, action_sweep.lua:918-919,
+//               and `is_final_frame`, :509). A push, a shout and a throw: the first step at which their time is over (action_push.lua:38, action_weapon_shout.lua:86,
+//               action_spawn_projectile.lua:204). damage_target, and the special that turns on or off: the nearest step (ActionUtility.is_within_trigger_time,
+//               action_utility.lua:30). The same rules as `hit_steps` in tools/weapons.py: tests/test_combos.py checks that both give the same steps
 //   swing       ActionSweep._process_hit: the hit mass of each enemy is added, and the swing stops at the enemy that reaches the cleave
 //   stuck       ActionSweep._can_start_stickyness: the blade stays in the enemy that stopped the swing, and no attack starts before the step after it leaves
 //   stun        the state of the player changes one step after the hit, then its actions wait for the delay (player_character_state_stunned.lua:131)
@@ -610,7 +611,8 @@ function apply(data, mark, s, move, enemy, group) {
   }
   if (act.toggles) { next.on = act.toggles === "on"; next.since = t; } else next.on = isOn(mark, s, t);
   did.on = next.on;
-  did.hit = act.hit.map(x => (act.kind === "damage_target" || act.kind === "weapon_throw" ? near : up)(t + x));
+  const first = (act.kind === "damage_target" ? near : up)(t + act.hit[0]);
+  did.hit = [first, act.kind === "sweep" || act.kind === "melee_explosive" ? past(t + act.hit[1]) : first];
   const {hits, ...how} = strike(data, act, next.on, enemy, group);
   Object.assign(did, how);
   did.stuck = up(did.stuck);
