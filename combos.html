@@ -184,7 +184,7 @@ main{max-width:84rem}
 .sizes button:hover,.acts button:hover{border-color:var(--acc)}
 .sizes button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#14110a;font-weight:600}
 .small{color:var(--soft);font-size:.875rem;margin:.1rem 0 0;max-width:none}
-.small b{color:var(--nink);font-weight:600}
+.small b{color:var(--nink);font-weight:600}#placed b{color:inherit}
 /* a colour has one meaning: those of the steps are not those of the classes, and a stagger has a word and no colour */
 .t-light{--c:#4fc3dc}.t-heavy{--c:#ff5f8f}.t-push,.t-follow{--c:#3fcf7f}.t-special,.t-turn,.t-bless{--c:#e27dff}.t-block{--c:#a9b4c1}
 .st.r0{--c:var(--soft)}.st.r1{--c:var(--nink)}.st.r2,.st.r3{--c:var(--ink)}.st.r3{font-weight:800}
@@ -251,6 +251,7 @@ main{max-width:84rem}
 .lines2 .num{text-align:right;white-space:nowrap}
 .lines2 td.num{font-size:1.125rem}
 .lines2 td.num b{font-weight:600}
+.dmg{display:block;font-size:.75rem;font-weight:400;color:var(--soft);white-space:nowrap}.dmg .cols{display:flex;align-items:flex-end;gap:2px;height:12px;margin-top:2px}.dmg .cols i{display:block;width:5px;background:var(--soft)}.dmg .per{display:block;white-space:normal}
 .lines2 td.num .kinds{display:block;font-size:.75rem;white-space:normal;color:var(--soft)}
 /* issue 280: a screen reader says the highest, that the green box shows */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -374,7 +375,7 @@ main{max-width:84rem}
 /* « Every weapon »: the rank and the part of the first, then the name of the weapon and its classes, above the steps */
 #ranks .every .rank{display:block;color:var(--soft)}
 #ranks .every .wname{color:var(--ink);font-size:.95rem}
-#ranks .every .who .cls{display:inline-flex;vertical-align:middle}
+#ranks .every .who .cls{display:inline-flex;vertical-align:middle;margin-right:.35rem}
 details.out,details.searched{margin:.4rem 0 0}
 .stam h3{font-size:1rem;margin:0 0 .3rem}
 .stam .scroll{margin:.3rem 0}
@@ -424,7 +425,8 @@ details.searched .plain{margin:.3rem 0 0}
 <p class="small" id="placed"></p>
 <p class="small" id="searched"></p>
 <p class="small" id="added" role="status"></p>
-<div id="ranks"></div></section>
+<div id="ranks"></div>
+<p class="small" id="carapace" hidden>A swing stops on the first enemy in Carapace armour, here <span class="foe"></span>: the enemies behind it take nothing from that swing. A push or a shout still reaches them. Read in the game’s code, not tested in game.</p></section>
 <div class="versus"><h2 id="versus" tabindex="-1">Comparison</h2><div id="against"><label>Enemy<select id="e2" data-f="e2"></select></label> <label>Enemies within reach<select id="n2" data-f="n2"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="8">8</option><option value="12">12</option></select></label></div></div>
 <div id="compare"></div>
 <div id="tables"></div>
@@ -434,7 +436,7 @@ details.searched .plain{margin:.3rem 0 0}
 <li><b>H1</b> is Heavy 1, <b>L1</b> Light 1, <b>P</b> the push, <b>PF</b> the push follow-up, <b>S</b> the special attack, <b>B</b> the block. <b>On</b> and <b>Off</b> turn the special on and off. A star on an attack means: the special is active when it hits.</li>
 <li>An attack outside the numbers has the movement of the blade: <b>H-stab</b> is Heavy stab, <b>L-over</b> Light overhead, and so on with <b>horiz</b> (horizontal), <b>diag</b> (diagonal) and <b>diagup</b> (diagonal up). In the address, <b>-on</b> stands for the star.</li>
 <li><b>Vanguard</b>, <b>Strikedown</b>, <b>Relentless</b>, <b>Assassin</b>: the type of an attack, above its numbers. A type alone is the one of the weapon card of the game. « (code) »: the word in the name of its damage profile. « (card) » and « (code) » together: the two differ. <a href="weapons.html#two-types">Every attack with two types</a>.</li>
-<li><b>Damage, one enemy</b>: the damage to the nearest one, that each attack hits first. <b>Damage, group</b>: the damage to all the enemies, added.</li>
+<li><b>Damage, one enemy</b>: the damage to the nearest one, that each attack hits first. <b>Damage, group</b>: the damage to all the enemies, added. <b>Damaged</b>, under it: the enemies that take damage, then one column for each enemy, the nearest on the left, as high as its damage. <b>Hit</b>: reached by an attack, with damage or not, as in « 1 enemy hit » with its staggers.</li>
 <li><b>Damage / s</b> and <b>Staggers / s</b>: the combo again and again, what one turn does divided by its time. <b>Staggers</b>: each enemy that each hit staggers, light or stronger. An enemy staggered by two hits counts twice. In the comparison, under <b>Staggers / s</b>: the same number cut by the kind of stagger that the game gives.</li>
 <li><b>The comparison</b>: the same enemy and the same number of enemies for every combo. Each strip starts with the weapon at rest and repeats its combo, all on the same scale. On a green background: the highest of its column. One combo can win a column and lose the two others.</li>
 <li><b>Stagger</b>: the strongest one that the attack gives, with the name the game gives it: light, medium, heavy, killshot. <b>Knockback</b>: the one that the game code calls explosion, the strongest, the one of a grenade; a few special attacks give it too, such as the uppercut of the Latrine Shovel. <b>Held</b>: the enemy is held by a blade that stays in it. « Never »: no attack of this kind can give that stagger to this enemy.</li>
@@ -445,6 +447,7 @@ details.searched .plain{margin:.3rem 0 0}
 <li><b>The map of the attacks</b>: every attack of the weapon, always at its place. Lights on the first row, heavies on the second, the push and what follows it on the third, the attacks of the special button on the last. The white frame is where your combo is now: its arrows have their colour, and a click on the box where one ends adds that attack. The boxes already played are lighter, with their steps. Push, block and the special that turns on or off can follow almost every attack: they are buttons above the map. A weapon whose special turns on and off has one map for each state, and the button leads to the other one. The colour on the left of a box is its type, with its first letter in the corner: <b>V</b> Vanguard, <b>S</b> Strikedown, <b>R</b> Relentless, <b>A</b> Assassin. Two types, from the weapon card and from the code, have two colours. The mouse on a box, or a tap on it, gives its whole name, its type and where each type comes from, and lights its arrows.</li>
 <li>With the keyboard: the numbers choose the next attack, Backspace removes the last step.</li>
 <li>The address keeps the weapon, the enemy, the combo, the step from which it repeats, the comparison and the order of the lists: copy it to share.</li>
+<li id="carapace2" hidden>A swing stops on the first enemy in Carapace armour, here <span class="foe"></span>: the enemies behind it take nothing from that swing. A push or a shout still reaches them. Read in the game’s code, not tested in game. Sources: armor_settings.lua:27, action_sweep.lua:1387.</li>
 <li>The words: <a href="glossary.html#hit-mass">hit mass</a>, <a href="glossary.html#cleave">cleave</a>, <a href="glossary.html#stagger">stagger</a>. Every number of one weapon: <a href="weapons.html">Weapons</a>.</li></ul>
 <h2>What is not counted</h2>
 <ul class="plain"><li>Talents, blessings, perks and bonuses of attack speed. Every bar of the weapon is at 80 %.</li><li>Weakspots and critical hits. Every hit is on the body.</li><li>The lower hit mass of an enemy that is already staggered, and what a second stagger changes. Each stagger is the one of an enemy at rest.</li><li>Death: an enemy keeps taking hits and keeps its hit mass, whatever it has taken.</li><li>Explosions, electric arcs, burning and bleeding. What a blade does while it stays in the enemy is counted.</li><li>The cost of a special: charges, heat, Peril and recharge time. The combo always has enough.</li><li>What else moves the stamina: a hit that a block stops uses some, a sprint too. Talents and curios change the bar, its cost and how fast it comes back.</li><li>What the Blessed Blade and the Blessed Shield give once they are blessed. Their time is counted.</li><li>Your movement and the distance. All the enemies are the same and within reach, and the first one is in the center of a push.</li></ul>
@@ -665,6 +668,7 @@ function apply(data, mark, s, move, enemy, group) {
 // `staggered`: each enemy that each hit staggers, light or stronger, so one enemy staggered by two hits counts twice. `kinds`: the same, by the game's name of each stagger.
 // `strongest`: the enemies hit, counted by the game's name of their strongest stagger: [{kind, rank, held, n}], the strongest rank first, then the most,
 // and the enemies without a stagger last, with `kind` null
+// `each`: the damage of each enemy, the nearest first, in the order of the group, never sorted: its sum is `group`, its first term `first`
 function taken(group) {
   const hit = group.filter(e => e.hits), none = {rank: 0, held: false}, kinds = {}, strongest = new Map();
   for (const e of group) for (const k in e.kinds) kinds[k] = (kinds[k] || 0) + e.kinds[k];
@@ -673,7 +677,7 @@ function taken(group) {
     x.n++;
     strongest.set(kind, x);
   }
-  return {first: group.length ? group[0].damage : 0, group: sum(group.map(e => e.damage)), enemies: hit.length, staggered: sum(group.map(e => e.staggered)), kinds,
+  return {first: group.length ? group[0].damage : 0, group: sum(group.map(e => e.damage)), each: group.map(e => e.damage), enemies: hit.length, staggered: sum(group.map(e => e.staggered)), kinds,
     stagger: group.length ? group[0].stagger : none, staggers: [0, 1, 2, 3].map(r => hit.filter(e => e.stagger.rank === r).length),
     strongest: [...strongest.values()].sort((a, b) => b.rank - a.rank || b.n - a.n || (a.kind < b.kind ? -1 : 1))};
 }
@@ -718,7 +722,7 @@ function stamina(data, mark, pushes, time) {
 }
 
 // The combo again and again, from its step `from`: the time of one turn, what it does, and the three measures of the page (`first_s`, `group_s`,
-// `stagger_s`), each one divided by that time, or null when it cannot turn. `stagger_kinds`: `stagger_s` cut by the game's name of each stagger, {kind: per second}. `back`: the steps put
+// `stagger_s`), each one divided by that time, or null when it cannot turn. `each_s`: `each` divided by that time, the damage per second of each enemy. `stagger_kinds`: `stagger_s` cut by the game's name of each stagger, {kind: per second}. `back`: the steps put
 // before the first one to return to it. The turn is the same each time: the second and the third are compared. `block_at` and `next_at`: seconds after the
 // begin of the last step of a turn, the begin of the block put before the next turn (null without one), and the begin of the first step of the next turn
 function loop(data, mark, state, ids, from, enemy, size, back) {
@@ -733,7 +737,7 @@ function loop(data, mark, state, ids, from, enemy, size, back) {
   if (Math.abs(time - (turns[2].steps.at(-1).start - turns[1].steps.at(-1).start)) > 1e-6 || Math.abs(a.group - b.group) > 1e-6 || a.staggered !== b.staggered) return null;
   const pushes = turns[2].steps.filter(s => s.step === "push").map(s => s.hit[0]);
   const last = turns[1].steps.at(-1).begin, next = turns[2].steps[back.length];
-  return {from, back, time, block_at: back.length ? turns[2].steps[0].begin - last : null, next_at: next.begin - last, stamina: stamina(data, mark, pushes, time), ...b, first_s: b.first / time, group_s: b.group / time, stagger_s: b.staggered / time,
+  return {from, back, time, block_at: back.length ? turns[2].steps[0].begin - last : null, next_at: next.begin - last, stamina: stamina(data, mark, pushes, time), ...b, first_s: b.first / time, group_s: b.group / time, each_s: b.each.map(x => x / time), stagger_s: b.staggered / time,
     stagger_kinds: Object.fromEntries(Object.entries(b.kinds).map(([k, v]) => [k, v / time]))};
 }
 
@@ -1061,7 +1065,7 @@ function* searching(C, data, weapon, enemy, size, length) {
     const main = [...loops].sort((a, b) => b.group_s - a.group_s)[0];
     for (const l of loops) {
       const names = [...l.back, ...steps.slice(l.from).map(shown)], word = wordOf(names);
-      const x = {ids, names: steps.map(shown), turn: names, main: l === main, from: l.from, back: l.back, lead: steps[l.from].begin, time: l.time, first_s: l.first_s, group_s: l.group_s, stagger_s: l.stagger_s, stamina: l.stamina};
+      const x = {ids, names: steps.map(shown), turn: names, main: l === main, from: l.from, back: l.back, lead: steps[l.from].begin, time: l.time, first_s: l.first_s, group_s: l.group_s, stagger_s: l.stagger_s, each_s: l.each_s, stamina: l.stamina};
       const all = by.get(word) || by.set(word, []).get(word), at = all.findIndex(y => same(x, y));
       if (at < 0) all.push(x);
       else { out.again++; if (better(x, all[at])) all[at] = x; }
@@ -1206,6 +1210,27 @@ function spread(list) {
 
 const end = s => Math.max(s.hit ? s.hit[1] + s.stuck : 0, s.end || 0, s.start);
 // the line of steps: each one as long as it lasts, its hit in gold. `ghost`: the step under the mouse, not chosen yet
+// The enemies that take damage, under a number of damage of the group (Keet, 18.12.2026 20:58: « 1 of 3 damaged », « hit » stays for the staggers;
+// Dworkin's review of 18.12.2026, §§ 1-3): the count, then one column per enemy, the nearest on the left, in the order of the game, never sorted.
+// Its height follows its damage, the highest of the line at TALL px; 3 px at least when it takes some, a base line of 1 px when it takes none.
+// The drawing is hidden from a screen reader, which reads the numbers instead; `plain`: the numbers written out, in the maker.
+// `each`: the damage of each enemy, from C (`each` of a run, `each_s` of a loop); the page never computes it
+const TALL = 12;
+function damaged(each, plain) {
+  if (!each || each.length < 2) return "";
+  const top = Math.max(...each), k = each.filter(v => v > 0).length;
+  const cols = each.map(v => `<i style="height:${v > 0 ? Math.max(3, Math.round(TALL * v / top)) : 1}px"></i>`).join("");
+  const per = `Per enemy, nearest first: ${grouped(each)}`;
+  return `<span class="dmg">${k} of ${each.length} damaged<span class="cols" aria-hidden="true">${cols}</span>${plain ? `<span class="per">${per}</span>` : `<span class="vh">. ${per}</span>`}</span>`;
+}
+// the numbers of `damaged`, two neighbours with the same one written once: « 582.8, 0.0 ×2 »
+const grouped = each => each.map(v => v.toFixed(1)).reduce((out, v) => (out.length && out.at(-1)[0] === v ? out.at(-1)[1]++ : out.push([v, 1]), out), [])
+  .map(([v, k]) => k > 1 ? `${v} ×${k}` : v).join(", ");
+// the sentence on the armour that stops a swing, under the list and in the legend, only against an enemy that stops it (Crusher, Scab Rager)
+function carapace() {
+  const e = G.enemies[foe(S.e)[0]];
+  for (const id of ["carapace", "carapace2"]) { const p = $(id); p.hidden = !e.stops_swings; p.querySelector(".foe").textContent = e.name; }
+}
 function track(r, ghost) {
   const steps = r.steps;
   const real = ghost ? steps.slice(0, -1) : steps, loop = ghost ? null : loops(r)[0];
@@ -1281,9 +1306,9 @@ function sums(r) {
   const box = (label, value, unit, below) => `<div><dt>${label}</dt><dd><b>${value}${unit ? `<small>${unit}</small>` : ""}</b>${below ? `<span>${below}</span>` : ""}</dd></div>`;
   return "<dl>" + box("Time", s2(t.time), "s", t.time ? "to the end of the last hit" : "no hit yet")
     + box("Damage, one enemy", n(t.first), "", !t.enemies ? "no hit" : t.stagger.rank ? `${stag(t.stagger)} stagger` : "no stagger")
-    + box(`Damage, group of ${S.n}`, n(t.group), "", t.enemies ? `${many(t.enemies, "enemy", "enemies")} hit: ${spread(t.strongest)}` : "no hit")
+    + box(`Damage, group of ${S.n}`, n(t.group), "", t.enemies ? damaged(t.each) + `<span class="hit">${many(t.enemies, "enemy", "enemies")} hit: ${spread(t.strongest)}</span>` : "no hit")
     + `</dl><div class="rep"><p>${l ? `Repeated: ${how(l)}${other ? `, or ${how(other)}` : ""}` : `Not repeated${S.f && r.hits.length ? " from step " + S.f : ""}: ${why}`}</p>${l && l.stamina ? `<p>${stamina(l, weapon(S.w))}</p>` : ""}<dl>`
-    + MEASURES.map(([k, label]) => box(label, l ? l[k].toFixed(1) : "none", "", other ? `${other[k].toFixed(1)} ${way(other)}` : "")).join("") + "</dl></div>";
+    + MEASURES.map(([k, label]) => box(label, l ? l[k].toFixed(1) : "none", "", (other ? `${other[k].toFixed(1)} ${way(other)}` : "") + (l && k === "group_s" ? damaged(l.each_s, true) : ""))).join("") + "</dl></div>";
 }
 
 // the end of a last step in a strip: 0.3 s at least, because nothing follows it and some pushes hit as they start
@@ -1327,7 +1352,7 @@ function compare() {
     ].filter(Boolean).map(s => `<p class="small">${s}</p>`).join("") + (l && l.stamina ? `<details class="stam"><summary>Each class</summary>${classes(x.w, l.stamina.turns)}</details>` : "");
     return `<tr><th class="who" scope="row" title="${esc(x.mark.name)}"><b>${esc(x.w[2])}</b>${one ? "" : `<small>${esc(x.w[3])}</small>`}<small class="steps">${esc(all.join(" "))}</small>${l ? `<small>${how(l)}</small>` : ""}</th>`
       + `<td class="strip"><div class="beat">${x.strip}</div>${notes}</td>`
-      + (l ? MEASURES.map(([k, label], j) => { const v = l[k].toFixed(1); return `<td class="num${v === best[j] ? " best" : ""}" data-h="${label}"${v === best[j] ? ' title="The highest"' : ""}><b>${v}</b>${v === best[j] ? HIGHEST : ""}${k === "stagger_s" && l[k] ? `<small class="kinds">${kinds(l)}</small>` : ""}</td>`; }).join("") : `<td class="num none3" colspan="3"><span class="not">${r.valid ? "Does not repeat" : "Not played to its end"}</span></td>`)
+      + (l ? MEASURES.map(([k, label], j) => { const v = l[k].toFixed(1); return `<td class="num${v === best[j] ? " best" : ""}" data-h="${label}"${v === best[j] ? ' title="The highest"' : ""}><b>${v}</b>${v === best[j] ? HIGHEST : ""}${k === "stagger_s" && l[k] ? `<small class="kinds">${kinds(l)}</small>` : ""}${k === "group_s" ? damaged(l.each_s) : ""}</td>`; }).join("") : `<td class="num none3" colspan="3"><span class="not">${r.valid ? "Does not repeat" : "Not played to its end"}</span></td>`)
       + `<td class="go"><a href="${address({ w:x.w[1], c:x.steps.join("."), f:x.f })}" data-open data-f="open-${i}" aria-label="Open in the maker: ${esc(who)}">Open</a><button type="button" data-drop="${i}" data-f="drop-${i}" aria-label="Remove from the comparison: ${esc(who)}">Remove</button></td></tr>`;
   };
   const axis = `<div class="beat"><div class="axis" style="--t:${T}">${Array.from({ length:T }, (_, k) => `<span style="left:${(100 * k / T).toFixed(3)}%">${k}${k ? "" : " s"}</span>`).join("")}</div></div>`;
@@ -1520,11 +1545,12 @@ function advance(x) {
 const crowd = () => `${G.enemies[foe(S.e)[0]].name}, ${S.n === "1" ? "alone" : "a group of " + S.n}`;
 function ranks() {
   clearTimeout(LATER);
+  carapace();
   $("scope").innerHTML = [["weapon", "This weapon"], ["every", "Every weapon"]].map(([k, words]) => `<button type="button" data-scope="${k}" data-f="scope-${k}" aria-pressed="${k === SCOPE}">${words}</button>`).join("");
   $("holdl").hidden = SCOPE === "every"; $("clsl").hidden = SCOPE !== "every";
   $("ranked").textContent = SCOPE === "every" ? "Every weapon, in order" : TITLE;
   if (SCOPE === "every") { every(); $("placed").textContent = ""; return; }
-  $("placed").textContent = placed();
+  $("placed").innerHTML = placed();
   const x = results(), box = $("ranks");
   if (!x.out) {
     box.dataset.state = "searching";
@@ -1546,7 +1572,7 @@ function ranks() {
   const row = (y, i, part) => {
     const who = y.names.map(star).join(" ");
     return `<tr><th class="who" scope="row"><small class="steps">${stepsOf(weapon(S.w)[0], y.ids, y.names.map(star))}</small><small>${how(y)}</small>${part ? `<small>${esc(part(y))}</small>` : ""}</th>`
-      + by.map(([k, words], j) => { const v = shownValue(y, k); return `<td class="num${!part && v === best[j] ? " best" : ""}${k === BY ? " by" : ""}" data-h="${esc(words)}"${!part && v === best[j] ? ' title="The highest"' : ""}><b>${v}</b>${!part && v === best[j] ? HIGHEST : ""}</td>`; }).join("")
+      + by.map(([k, words], j) => { const v = shownValue(y, k); return `<td class="num${!part && v === best[j] ? " best" : ""}${k === BY ? " by" : ""}" data-h="${esc(words)}"${!part && v === best[j] ? ' title="The highest"' : ""}><b>${v}</b>${!part && v === best[j] ? HIGHEST : ""}${k === "group_s" ? damaged(y.each_s) : ""}</td>`; }).join("")
       + `<td class="go"><a href="${address({ c:y.ids.join("."), f:y.main ? "" : String(y.from + 1) })}" data-open data-f="${part ? "out" : "rank"}-${i}" aria-label="Open in the maker: ${esc(who)}">Open</a>${adds(combo(S.w, y.ids, y.main ? "" : String(y.from + 1)), `${part ? "out" : "rank"}-${i}`, who)}</td></tr>`;
   };
   const head = still => `<thead><tr><th>Combo</th>${heads(by, still)}<th></th></tr></thead>`;
@@ -1595,10 +1621,10 @@ const nth = k => k + (k % 100 > 10 && k % 100 < 14 ? "th" : ["th", "st", "nd", "
 function placed() {
   if (!measured(BY)) return "";
   const code = weapon(S.w)[0], all = bests(BY), mine = all.find(y => y.code === code);
-  const who = G.marks[code].name, words = MEASURES.find(([k]) => k === BY)[1].replace(/^[A-Z]/, c => c.toLowerCase());
+  const who = `<b>${esc(G.marks[code].name)}</b>`, words = MEASURES.find(([k]) => k === BY)[1].replace(/^[A-Z]/, c => c.toLowerCase());
   if (!mine) return `${who}: no combo of up to ${D.length} steps repeats here.`;
   const turn = [...mine.l.back, ...mine.names.slice(mine.l.from)];
-  return `${who}: its highest ${words} is ${mine.l[BY].toFixed(1)}, with ${turn.join(" ")} repeated, ${part(mine.l[BY], all[0].l[BY])} % of the first weapon, ${nth(all.indexOf(mine) + 1)} of ${all.length}.`;
+  return `${who}: its highest ${words} is ${mine.l[BY].toFixed(1)}, with ${esc(turn.join(" "))} repeated, ${part(mine.l[BY], all[0].l[BY])} % of the first weapon, ${nth(all.indexOf(mine) + 1)} of ${all.length}.`;
 }
 function every() {
   const box = $("ranks"), by = MEASURES.filter(([k]) => k !== "group_s" || S.n !== "1");
@@ -1612,7 +1638,7 @@ function every() {
     const who = `${G.marks[y.code].name}, ${y.names.join(" ")}`;
     return `<tr data-top="${esc(y.code)}"><th class="who" scope="row"><small class="rank">${i + 1}. ${part(y.l[BY], first.l[BY])} % of the first</small><b class="wname">${esc(G.marks[y.code].name)}</b>`
       + ` <span class="cls">${y.w[4].map(c => `<i style="--c:${D.classes[c][2]}" title="${D.classes[c][0]}">${D.classes[c][1]}</i>`).join("")}</span><small class="steps">${stepsOf(y.code, y.steps, y.names)}</small><small>${how(y.l)}</small></th>`
-      + by.map(([k, words], j) => { const v = y.l[k].toFixed(1); return `<td class="num${v === best[j] ? " best" : ""}${k === BY ? " by" : ""}" data-h="${esc(words)}"${v === best[j] ? ' title="The highest"' : ""}><b>${v}</b>${v === best[j] ? HIGHEST : ""}</td>`; }).join("")
+      + by.map(([k, words], j) => { const v = y.l[k].toFixed(1); return `<td class="num${v === best[j] ? " best" : ""}${k === BY ? " by" : ""}" data-h="${esc(words)}"${v === best[j] ? ' title="The highest"' : ""}><b>${v}</b>${v === best[j] ? HIGHEST : ""}${k === "group_s" ? damaged(y.l.each_s) : ""}</td>`; }).join("")
       + `<td class="go"><a href="${address({ w:y.w[1], c:y.steps.join("."), f:y.f })}" data-open data-f="top-${i}" aria-label="Open in the maker: ${esc(who)}">Open</a>${adds(combo(y.w[1], y.steps, y.f), `top-${i}`, who)}</td></tr>`;
   };
   $("searched").textContent = `The combo of each weapon${CLASS ? ` that the ${D.classes[CLASS][0]} can carry` : ""}, against ${crowd()}, the highest ${label.replace(/^[A-Z]/, c => c.toLowerCase())} first, one line for each weapon: ${rows.length} of ${all.length}. `
@@ -1719,7 +1745,8 @@ $("cls").addEventListener("change", ev => { CLASS = ev.target.value; render(); }
 $("hold").addEventListener("change", ev => { if (BY === HOLD) BY = "first_s"; HOLD = ev.target.value; if (HOLD) BY = HOLD; SHOWN = 10; render(); });
 // the strips move together, so that they stay on one scale
 $("compare").addEventListener("scroll", ev => { for (const b of document.querySelectorAll(".beat")) if (b !== ev.target && b.scrollLeft !== ev.target.scrollLeft) b.scrollLeft = ev.target.scrollLeft; }, true);
-const goTo = (where, title) => { $(where).scrollIntoView(); $(title).focus({ preventScroll:true }); };
+// below the bar that stays on top (`.now`), measured when it is used: its height changes with what it shows
+const goTo = (where, title) => { const e = $(where); if (where !== "app") e.style.scrollMarginTop = `${document.querySelector(".now").offsetHeight + 16}px`; e.scrollIntoView(); $(title).focus({ preventScroll:true }); };
 const add = id => go({ c:[...ids(), id].join(".") }), undo = () => go({ c:ids().slice(0, -1).join(".") });
 document.addEventListener("click", ev => {
   const b = ev.target.closest("button");
