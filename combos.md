@@ -1,0 +1,167 @@
+# Cogmaxxing: Darktide combo maker, in text
+
+The page https://cogmaxxing.github.io/combos.html builds a melee combo attack by attack, on one weapon, against one enemy or a group, and compares up to 8 combos. It computes in the browser, with JavaScript: this file has no number of a combo. It says what the page computes and what it leaves out, and how to write the link that opens a combo, so that a player can open it.
+
+Game version 1.14.3. Read in the code, not tested in game, except the time of one turn: measured in version 1.14.3 on six combos, ten turns each, it is the one of this page.
+
+## What the page computes
+
+For one combo, repeated again and again: the time of one turn, the damage to the nearest enemy (« Damage, one enemy ») and to all the enemies hit, added (« Damage, group »), the damage per second, and the staggers per second (each enemy that each hit staggers, light or stronger). Each step comes at the first moment when the game accepts it. For each attack that can follow, what it adds. Under it, the combos of the weapon in the order of one measure, and « Every weapon »: the best combo of each weapon on one measure, 20 weapons.
+
+## What is not counted
+
+- Talents, blessings, perks and bonuses of attack speed. Every bar of the weapon is at 80 %.
+- Weakspots and critical hits. Every hit is on the body.
+- The lower hit mass of an enemy that is already staggered, and what a second stagger changes. Each stagger is the one of an enemy at rest.
+- Death: an enemy keeps taking hits and keeps its hit mass, whatever it has taken.
+- Explosions, electric arcs, burning and bleeding. What a blade does while it stays in the enemy is counted.
+- The cost of a special: charges, heat, Peril and recharge time. The combo always has enough.
+- What else moves the stamina: a hit that a block stops uses some, a sprint too. Talents and curios change the bar, its cost and how fast it comes back.
+- What the Blessed Blade and the Blessed Shield give once they are blessed. Their time is counted.
+- Your movement and the distance. All the enemies are the same and within reach, and the first one is in the center of a push.
+- Hit mass is that of Auric. At Havoc 40 the enemies of the horde have more, so a swing hits fewer of them.
+- Melee weapons only. Content that is not in the game yet is left out.
+
+## The link of a combo
+
+`https://cogmaxxing.github.io/combos.html#w=WEAPON&e=ENEMY&n=SIZE&c=STEPS`
+
+- `w`: the address of a weapon, in the list below.
+- `e`: the address of an enemy, in the list below.
+- `n`: the enemies within reach: 1, 2, 3, 5, 8, 12, endless. « endless »: as many as each swing can hit.
+- `c`: the steps, with « . » between them, from the steps of the weapon below. L1 is Light 1, H1 Heavy 1, P the push, PF the push follow-up, S the special attack, B the block, On and Off turn the weapon special on and off. « -on » at the end: the attack with the special active. An attack without a number has the movement of the blade: H-stab is Heavy stab. A step that cannot follow the one before ends the combo there, and the page says so.
+- `f`, optional: the step from which the combo repeats, its number from 1. Without it the page chooses.
+- `cmp`, optional: up to 8 combos to compare against the same `e` and `n`, each « weapon~steps », with « _ » between them, and « ~3 » after the steps to repeat from step 3.
+
+Example, Mk IIb, Heavy 1 and block, against a group: https://cogmaxxing.github.io/combos.html#w=hallowed-mkiib-novitiate-blade-and-shield&e=dreg-rager&n=endless&c=H1.B
+
+« Every weapon » has no address of its own: open the link of a weapon, an enemy and a size, then choose « Every weapon » and a measure above the combos in order.
+
+## Weapons
+
+| Address | Weapon | Steps |
+|---|---|---|
+| branx-mk-iii-arbites-shock-maul | Branx Mk III Arbites Shock Maul | S S2 S3 S4 P PF H-horiz H2 H1 L2 L3 L4 L1 B |
+| branx-mk-iii-arc-maul | Branx Mk III Arc Maul | P H4 H3 L4 H1 H2 L3 L2 L1 PF-on PF B On Off |
+| orestes-mk-iv-assault-chainaxe | Orestes Mk IV Assault Chainaxe | P PF H1 H2 H-over-on L2 L3 H-horiz L1 L4 B On Off |
+| orestes-mk-xii-assault-chainaxe | Orestes Mk XII Assault Chainaxe | P PF H1 H2 L1 L2 B On Off |
+| cadia-mk-iv-assault-chainsword | Cadia Mk IV Assault Chainsword | P PF H-diag H1 H2 L3 L4 L1 H-over L2 B On Off |
+| cadia-mk-xiiig-assault-chainsword | Cadia Mk XIIIg Assault Chainsword | P PF H1 H2 H3 L3 L4 L1 L2 B On Off |
+| gromm-mk-i-mk-v-battle-maul-slab-shield | Gromm Mk I & Mk V Battle Maul & Slab Shield | P PF H2 H1 L2 L3 L4 L1 B |
+| orox-mk-ii-mk-iii-battle-maul-slab-shield | Orox Mk II & Mk III Battle Maul & Slab Shield | P PF H1 H2 L1 L2 L3 L4 L5 L6 B |
+| covenant-mk-vi-blaze-force-greatsword | Covenant Mk VI Blaze Force Greatsword | P PF-psy H-horiz-on H2 H1 L4 L1 L2 L3 H-diag L-horiz-on L-horiz B On Off |
+| covenant-mk-viii-blaze-force-greatsword | Covenant Mk VIII Blaze Force Greatsword | P PF-psy H-horiz-on H2 H3 L4 H1 L2 L3 L-horiz-on L1 H-stab L-stab B On Off |
+| deimos-mk-iv-blaze-force-sword | Deimos Mk IV Blaze Force Sword | P PF-psy H2 H1 L2 L3 L4 L1 B On Off |
+| illisi-mk-v-blaze-force-sword | Illisi Mk V Blaze Force Sword | P PF-psy H2 H1 L2 L3 L4 L1 B On Off |
+| obscurus-mk-ii-blaze-force-sword | Obscurus Mk II Blaze Force Sword | P PF-psy H1 H2 L-diagup L2 L3 L1 B On Off |
+| chirurgeon-s-mk-iv-bone-saw | Chirurgeon's Mk IV Bone Saw | P PF H-diag H2 H1 L2 L3 L4 L1 H-over B On Off |
+| brunt-special-mk-i-bully-club | Brunt Special Mk I Bully Club | S S2 P PF H1 H2 L3 L1 H-horiz L2 B |
+| brunt-s-basher-mk-iiib-bully-club | Brunt's Basher Mk IIIb Bully Club | S S2 P PF H1 H2 L3 H-over L1 L2 L4 L-diagup B |
+| brunt-s-pride-mk-ii-bully-club | Brunt's Pride Mk II Bully Club | S S2 P PF H1 H2 L3 L4 L1 L2 L-stab B |
+| bull-butcher-mk-iii-cleaver | Bull Butcher Mk III Cleaver | S P PF H2 H1 L2 L3 L1 L-stab B |
+| krourk-mk-iv-cleaver | Krourk Mk IV Cleaver | S P PF H2 H1 L1 L2 L3 B |
+| krourk-mk-vi-cleaver | Krourk Mk VI Cleaver | S P PF H2 H1 L2 L3 L1 H-over B |
+| achlys-mk-viii-combat-axe | Achlys Mk VIII Combat Axe | S P PF H1 H2 H3 L4 L1 L2 L3 B |
+| antax-mk-v-combat-axe | Antax Mk V Combat Axe | S P PF H1 H2 L3 L1 L2 B |
+| rashad-mk-iii-combat-axe | Rashad Mk III Combat Axe | S P PF H1 H2 L3 L1 L2 B |
+| catachan-mk-iii-combat-blade | Catachan Mk III Combat Blade | S P PF H2 H1 L4 L1 L2 L3 LH-over B |
+| catachan-mk-vi-combat-blade | Catachan Mk VI Combat Blade | S P PF H2 H3 H1 L2 L3 L4 L1 LH-over B |
+| enginseer-s-mk-vi-crowbar | Enginseer's Mk VI Crowbar | P PF-on H1-on H2-on L1-on L2-on H1 H2 L3 L4 L1 L2 PF H-over-on L-over2-on H-horiz L-over H-diag-on L-over-on H-diagup L-diagup B On Off |
+| krourk-mk-iia-cruncher | Krourk Mk IIa Cruncher | P PF H2-on H1-on L4 H1 H2 L1 L2 L3 B |
+| indignatus-mk-ive-crusher | Indignatus Mk IVe Crusher | P PF H2 H1 L2 L3 L4 L1 B On Off |
+| krourk-mk-vii-crusher | Krourk Mk VII Crusher | P PF H2 H3 L2 H1 L3 L4 L1 B On Off |
+| borovian-mk-iii-delver-s-pickaxe | Borovian Mk III Delver's Pickaxe | S P PF H1 H2 L3 L1 L2 L-diag B |
+| branx-mk-ia-delver-s-pickaxe | Branx Mk Ia Delver's Pickaxe | S P PF H2 H1 L2 L3 L1 L-horiz B |
+| karsolas-mk-ii-delver-s-pickaxe | Karsolas Mk II Delver's Pickaxe | S P PF H-over H2 H1 L2 L3 L4 L1 L-over B |
+| catachan-mk-i-devil-s-claw-sword | Catachan Mk I Devil's Claw Sword | P PF H1 H2 L3 H-over L1 L2 B |
+| catachan-mk-iv-devil-s-claw-sword | Catachan Mk IV Devil's Claw Sword | P PF H1 H2 L3 L4 L1 L2 B |
+| catachan-mk-vii-devil-s-claw-sword | Catachan Mk VII Devil's Claw Sword | P PF H1 H2 L3 L1 L2 B |
+| maccabian-mk-ii-duelling-sword | Maccabian Mk II Duelling Sword | P PF H1 H2 L3 L4 L1 L2 B |
+| maccabian-mk-iv-duelling-sword | Maccabian Mk IV Duelling Sword | P PF H1 H2 L3 L2 L1 B |
+| maccabian-mk-v-duelling-sword | Maccabian Mk V Duelling Sword | P PF H2 H1 L2 L3 L1 B |
+| tigrus-mk-iii-heavy-eviscerator | Tigrus Mk III Heavy Eviscerator | P PF H1 H2 L3 L4 L1 L2 B On Off |
+| tigrus-mk-xv-heavy-eviscerator | Tigrus Mk XV Heavy Eviscerator | P PF H2 H1 L2 L3 L4 L1 B On Off |
+| turtolsky-mk-vi-heavy-sword | Turtolsky Mk VI Heavy Sword | S P PF H2 H1 L2 L3 L4 L1 L-horiz B |
+| turtolsky-mk-vii-heavy-sword | Turtolsky Mk VII Heavy Sword | S P PF H2 H1 L2 L3 L4 L1 L-horiz B |
+| turtolsky-mk-ix-heavy-sword | Turtolsky Mk IX Heavy Sword | S P PF H2 H3 L2 L3 L4 H1 L1 L-horiz B |
+| brute-brainer-mk-iii-latrine-shovel | Brute-Brainer Mk III Latrine Shovel | S P PF H1 H2 L1 L2 L3 L-diag B |
+| brute-brainer-mk-v-latrine-shovel | Brute-Brainer Mk V Latrine Shovel | P H-over-on L-over-on H2 H1 L2 L3 L4 L1 PF B On Off |
+| brute-brainer-mk-xix-latrine-shovel | Brute-Brainer Mk XIX Latrine Shovel | P H-over-on L-over-on H2 H1 L2 L3 L4 L1 PF B On Off |
+| sanctified-mkii-mace-of-the-righteous | Sanctified Mk II Mace of the Righteous | S S2 S3 P PF H-diag H-over H2 H1 L2 L3 L1 B |
+| branx-mk-vi-mechanicus-power-sword | Branx Mk VI Mechanicus Power Sword | P PF H3-on H1-on H2-on L4-on L5-on H3 L1-on L2-on L3-on L4 H2 L5 L3 L2 H1 L1 B |
+| crucis-mki-novitiate-blade | Crucis Mk I Novitiate Blade | Bless P PF H2 H1 H2-on H1-on L4 H-over-on L2 L3 L1 B |
+| hallowed-mkia-novitiate-blade-and-shield | Hallowed Mk Ia Novitiate Blade and Shield | Bless P PF H-stab H1 H2 L-over L2 L1 B |
+| hallowed-mkiib-novitiate-blade-and-shield | Hallowed Mk IIb Novitiate Blade and Shield | Bless P PF H-stab H3 H2 L3 L1 L2 H1 B |
+| branx-mk-xi-paired-transonic-blades | Branx Mk XI Paired Transonic Blades | P H-turnoff H-turnon H2-on H1-on L2-on L3-on L1-on L-turnon H1 H2 L3 L1 L2 L-turnoff PF-on L-diag-on PF L-over B On Off |
+| gloriana-mkiii-penitent-eviscerator | Gloriana Mk III Penitent Eviscerator | S S2 P PF H1 H2 L1 L2 B |
+| aridin-mk-i-power-falchion | Aridin Mk I Power Falchion | P H2 H3 L2 L3 H1 L1 PF B On Off |
+| lawbringer-mk-iib-power-falchion | Lawbringer Mk IIb Power Falchion | P H2 H1 L2 L3 L4 L1 L-over PF B On Off |
+| achlys-mk-i-power-maul | Achlys Mk I Power Maul | P PF H1 H2 L3 L4 L5 L6 H-over L1 L2 L-diag B On Off |
+| achlys-mk-vi-power-sword | Achlys Mk VI Power Sword | P PF H2 H1 L2 L3 L4 L1 H-diag B On Off |
+| scandar-mk-iii-power-sword | Scandar Mk III Power Sword | P PF H1 H2 L1 L2 L3 B On Off |
+| munitorum-mk-ii-relic-blade | Munitorum Mk II Relic Blade | P H2 H3 H4 L1 L2 L3 PF H1 B On Off |
+| munitorum-mk-x-relic-blade | Munitorum Mk X Relic Blade | P H4 H3 L2 L3 H1 H2 L1 PF B On Off |
+| munitorum-mk-i-sapper-shovel | Munitorum Mk I Sapper Shovel | S P PF H1 H2 L3 L1 L2 B |
+| munitorum-mk-iii-sapper-shovel | Munitorum Mk III Sapper Shovel | P H-over-on L-over-on H1 H2 L3 L4 L1 L2 PF B On Off |
+| munitorum-mk-vii-sapper-shovel | Munitorum Mk VII Sapper Shovel | P H-diag-on L-over-on H1 H2 L3 L4 L1 L2 PF B On Off |
+| improvised-mk-i-shivs | Improvised Mk I Shivs | S P PF H2 H1 L-H1 L-diag L3 L4 L1 L2 B |
+| improvised-mk-iii-shivs | Improvised Mk III Shivs | S P PF H-stab H1 H2 L1 L2 L3 L4 L-diagup L-diag B |
+| agni-mk-ia-shock-maul | Agni Mk Ia Shock Maul | S P PF H2 H1 L2 L3 L4 L1 B |
+| munitorum-mk-iii-shock-maul | Munitorum Mk III Shock Maul | S P PF H2 H3 L2 L3 L4 H1 L1 B |
+| branx-mk-vi-shock-maul-and-suppression-shield | Branx Mk VI Shock Maul and Suppression Shield | S P PF H2 H1 L2 L3 L4 L1 B |
+| branx-mk-xi-shock-maul-and-suppression-shield | Branx Mk XI Shock Maul and Suppression Shield | S P PF H2 H3 L3 L4 H1 L2 L1 B |
+| atrox-mk-ii-tactical-axe | Atrox Mk II Tactical Axe | S S2 P PF H2 H1 L2 L3 L1 B |
+| atrox-mk-iv-tactical-axe | Atrox Mk IV Tactical Axe | S S2 S3 P PF H2 H1 L2 L3 L1 B |
+| atrox-mk-vii-tactical-axe | Atrox Mk VII Tactical Axe | S S2 P PF H1 H2 L3 L1 L2 B |
+| crucis-mk-ii-thunder-hammer | Crucis Mk II Thunder Hammer | P PF H2 H3 L2 L3 L1 H-over-on H1 B On Off |
+| ironhelm-mk-iv-thunder-hammer | Ironhelm Mk IV Thunder Hammer | P PF H2 H3 H1 L2 L1 L-diag L-over B On Off |
+
+## Enemies
+
+| Address | Enemy | Type |
+|---|---|---|
+| armoured-groaner | Armoured Groaner | Horde |
+| groaner | Groaner | Horde |
+| mutated-poxwalker | Mutated Poxwalker | Horde |
+| poxwalker | Poxwalker | Horde |
+| tentacled-poxwalker | Tentacled Poxwalker | Horde |
+| dreg-bruiser | Dreg Bruiser | Roamer |
+| dreg-stalker | Dreg Stalker | Roamer |
+| dreg-vanguard | Dreg Vanguard | Roamer |
+| scab-bruiser | Scab Bruiser | Roamer |
+| scab-shooter | Scab Shooter | Roamer |
+| scab-stalker | Scab Stalker | Roamer |
+| scab-vanguard | Scab Vanguard | Roamer |
+| bulwark | Bulwark | Elite |
+| crusher | Crusher | Elite |
+| dreg-gunner | Dreg Gunner | Elite |
+| dreg-rager | Dreg Rager | Elite |
+| dreg-shotgunner | Dreg Shotgunner | Elite |
+| reaper | Reaper | Elite |
+| scab-gunner | Scab Gunner | Elite |
+| scab-mauler | Scab Mauler | Elite |
+| scab-plasma-gunner | Scab Plasma Gunner | Elite |
+| scab-radio-operator | Scab Radio Operator | Elite |
+| scab-rager | Scab Rager | Elite |
+| scab-shotgunner | Scab Shotgunner | Elite |
+| armoured-pox-hound | Armoured Pox Hound | Specialist |
+| dreg-tox-bomber | Dreg Tox Bomber | Specialist |
+| dreg-tox-flamer | Dreg Tox Flamer | Specialist |
+| mutant | Mutant | Specialist |
+| pox-hound | Pox Hound | Specialist |
+| poxburster | Poxburster | Specialist |
+| poxwalker-spewer | Poxwalker Spewer | Specialist |
+| scab-bomber | Scab Bomber | Specialist |
+| scab-flamer | Scab Flamer | Specialist |
+| scab-sniper | Scab Sniper | Specialist |
+| scab-trapper | Scab Trapper | Specialist |
+| beast-of-nurgle | Beast of Nurgle | Monstrosity |
+| chaos-spawn | Chaos Spawn | Monstrosity |
+| daemonhost | Daemonhost | Monstrosity |
+| pack-master | Pack Master | Monstrosity |
+| plague-ogryn | Plague Ogryn | Monstrosity |
+| admonition-champion | Admonition Champion | Captain |
+| rinda-karnak | Rinda Karnak | Captain |
+| rodin-karnak | Rodin Karnak | Captain |
+| scab-captain | Scab Captain | Captain |
+| dreg-ritualist | Dreg Ritualist | Ritualist |
