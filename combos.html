@@ -201,6 +201,9 @@ main{max-width:84rem}
 .seg .hit{position:absolute;bottom:0;height:.55rem;min-width:3px;background:var(--acc);border-radius:2px 2px 0 0}
 .seg .stay{position:absolute;bottom:0;height:.55rem;background:repeating-linear-gradient(135deg,var(--acc) 0 3px,transparent 3px 6px)}
 .seg.ghost{border-style:dashed;opacity:.75;pointer-events:none;animation:none}
+/* the block that the repeat goes through, not a step of the combo: drawn as a block, dashed and paler, without a click */
+.rail .imp{position:absolute;top:0;height:2.9rem;box-sizing:border-box;border:1px dashed var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 10%,var(--card));color:var(--c);font-weight:700;overflow:hidden}
+.rail .imp b{position:absolute;left:.35rem;top:.1rem;font-size:1.0625rem;white-space:nowrap}
 .rail .at{position:absolute;top:3rem;font-size:.75rem;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rail .loop{position:absolute;top:4.15rem;height:.4rem;border:2px solid var(--ok);border-top:0;border-radius:0 0 6px 6px}
 /* the mark under each step, on the line of the part that repeats: a ring. At the step from which the combo repeats, a thick green ring when the page chose
@@ -414,7 +417,7 @@ details.searched .plain{margin:.3rem 0 0}
 <li><b>Damage, one enemy</b>: the damage to the nearest one, that each attack hits first. <b>Damage, group</b>: the damage to all the enemies, added.</li>
 <li><b>Damage / s</b> and <b>Staggers / s</b>: the combo again and again, what one turn does divided by its time. <b>Staggers</b>: each enemy that each hit staggers, light or stronger. An enemy staggered by two hits counts twice. In the comparison, under <b>Staggers / s</b>: the same number cut by the kind of stagger that the game gives.</li>
 <li><b>The comparison</b>: the same enemy and the same number of enemies for every combo. Each strip starts with the weapon at rest and repeats its combo, all on the same scale. On a green background: the highest of its column. One combo can win a column and lose the two others.</li>
-<li><b>Stagger</b>: the strongest one that the attack gives, with the name the game gives it: light, medium, heavy, killshot. <b>Knockback</b>: the one that the game code calls explosion, the strongest, the one of a grenade; a few special attacks give it too, such as the uppercut of the Latrine Shovel. <b>Held</b>: the enemy is held by a blade that stays in it. In the totals it counts as a heavy one, a killshot as a light one and a knockback as a heavy one. « Never »: no attack of this kind can give that stagger to this enemy.</li>
+<li><b>Stagger</b>: the strongest one that the attack gives, with the name the game gives it: light, medium, heavy, killshot. <b>Knockback</b>: the one that the game code calls explosion, the strongest, the one of a grenade; a few special attacks give it too, such as the uppercut of the Latrine Shovel. <b>Held</b>: the enemy is held by a blade that stays in it. « Never »: no attack of this kind can give that stagger to this enemy.</li>
 <li><b>Endless</b>: as many enemies as each swing can hit. An attack without a limit counts 24 enemies.</li>
 <li><b>Repeated</b>: the time of a turn is the time to come back to the first attack. The pale green line shows the part that repeats. When the first attack cannot follow the last one, the page tries through a block, and from a later step. It shows first the way that does the most damage to the group. A ring under each step, on the green line: a click on one repeats the combo from that step. The step from which it repeats has a thick ring when the page chose it, a full one when you did: a click on the full one gives the choice back to the page.</li>
 <li><b>On</b> as the first step: a special that stays on is turned on once. In the second turn its button would turn it off, so the combo repeats from step 2, and the time of a turn leaves out the step that turned it on. A special that one swing uses up is turned on again in each turn, and that step counts.</li>
@@ -641,12 +644,20 @@ function apply(data, mark, s, move, enemy, group) {
 }
 
 // What a group has taken. `staggers`: how many of the enemies hit got none, light, medium, heavy as their strongest stagger.
-// `staggered`: each enemy that each hit staggers, light or stronger, so one enemy staggered by two hits counts twice. `kinds`: the same, by the game's name of each stagger
+// `staggered`: each enemy that each hit staggers, light or stronger, so one enemy staggered by two hits counts twice. `kinds`: the same, by the game's name of each stagger.
+// `strongest`: the enemies hit, counted by the game's name of their strongest stagger: [{kind, rank, held, n}], the strongest rank first, then the most,
+// and the enemies without a stagger last, with `kind` null
 function taken(group) {
-  const hit = group.filter(e => e.hits), none = {rank: 0, held: false}, kinds = {};
+  const hit = group.filter(e => e.hits), none = {rank: 0, held: false}, kinds = {}, strongest = new Map();
   for (const e of group) for (const k in e.kinds) kinds[k] = (kinds[k] || 0) + e.kinds[k];
+  for (const e of hit) {
+    const kind = e.stagger.rank ? e.stagger.kind : null, x = strongest.get(kind) || {kind, rank: e.stagger.rank, held: e.stagger.held, n: 0};
+    x.n++;
+    strongest.set(kind, x);
+  }
   return {first: group.length ? group[0].damage : 0, group: sum(group.map(e => e.damage)), enemies: hit.length, staggered: sum(group.map(e => e.staggered)), kinds,
-    stagger: group.length ? group[0].stagger : none, staggers: [0, 1, 2, 3].map(r => hit.filter(e => e.stagger.rank === r).length)};
+    stagger: group.length ? group[0].stagger : none, staggers: [0, 1, 2, 3].map(r => hit.filter(e => e.stagger.rank === r).length),
+    strongest: [...strongest.values()].sort((a, b) => b.rank - a.rank || b.n - a.n || (a.kind < b.kind ? -1 : 1))};
 }
 
 // Plays `ids` from a state on a fresh group. Stops at the first step that cannot follow.
@@ -690,7 +701,8 @@ function stamina(data, mark, pushes, time) {
 
 // The combo again and again, from its step `from`: the time of one turn, what it does, and the three measures of the page (`first_s`, `group_s`,
 // `stagger_s`), each one divided by that time, or null when it cannot turn. `stagger_kinds`: `stagger_s` cut by the game's name of each stagger, {kind: per second}. `back`: the steps put
-// before the first one to return to it. The turn is the same each time: the second and the third are compared.
+// before the first one to return to it. The turn is the same each time: the second and the third are compared. `block_at` and `next_at`: seconds after the
+// begin of the last step of a turn, the begin of the block put before the next turn (null without one), and the begin of the first step of the next turn
 function loop(data, mark, state, ids, from, enemy, size, back) {
   const turn = [...back, ...ids.slice(from)], turns = [];
   for (let k = 0; k < 3; k++) {
@@ -702,7 +714,8 @@ function loop(data, mark, state, ids, from, enemy, size, back) {
   const at = turns.map(r => r.steps[0].begin), time = at[2] - at[1], [a, b] = [taken(turns[1].group), taken(turns[2].group)];
   if (Math.abs(time - (turns[2].steps.at(-1).start - turns[1].steps.at(-1).start)) > 1e-6 || Math.abs(a.group - b.group) > 1e-6 || a.staggered !== b.staggered) return null;
   const pushes = turns[2].steps.filter(s => s.step === "push").map(s => s.hit[0]);
-  return {from, back, time, stamina: stamina(data, mark, pushes, time), ...b, first_s: b.first / time, group_s: b.group / time, stagger_s: b.staggered / time,
+  const last = turns[1].steps.at(-1).begin, next = turns[2].steps[back.length];
+  return {from, back, time, block_at: back.length ? turns[2].steps[0].begin - last : null, next_at: next.begin - last, stamina: stamina(data, mark, pushes, time), ...b, first_s: b.first / time, group_s: b.group / time, stagger_s: b.staggered / time,
     stagger_kinds: Object.fromEntries(Object.entries(b.kinds).map(([k, v]) => [k, v / time]))};
 }
 
@@ -1133,8 +1146,11 @@ const loops = r => [...r.loops].sort((a, b) => b.group_s - a.group_s);
 const WORD = { sticky:"Held", killshot:"Killshot", explosion:"Knockback" }, word = x => WORD[x.kind] || RANK[x.rank];
 const TOLD = { explosion:"The game code calls it explosion: the strongest stagger, the one of a grenade." }, told1 = k => TOLD[k] ? ` title="${TOLD[k]}"` : "";
 const stag = x => `<b class="st r${x.rank}"${told1(x.kind)}>${x.held ? "Held" : word(x)}</b>`;
-// the staggers per second of a turn, cut by kind, the most first: « light 6.1 · medium 2.0 »
-const kinds = l => Object.entries(l.stagger_kinds).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, v]) => `<span${told1(k)}>${(WORD[k] || k).toLowerCase()} ${v.toFixed(1)}</span>`).join(" · ");
+// the staggers per second of a turn, cut by the word of their kind, the most first: « light 6.1 · medium 2.0 ». The word is the one of `word`, from the
+// game's rank of a kind without a name of its own: two kinds with one word, light and light_ranged, are counted together
+const kinds = l => { const by = {}, first = {};
+  for (const [k, v] of Object.entries(l.stagger_kinds)) { const w = word({ kind:k, rank:Math.min(G.ranks[k], 3) }).toLowerCase(); by[w] = (by[w] || 0) + v; first[w] = first[w] || k; }
+  return Object.entries(by).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([w, v]) => `<span${told1(first[w])}>${w} ${v.toFixed(1)}</span>`).join(" · "); };
 const mark = () => G.marks[weapon(S.w)[0]];
 // the combos to start from are those of MicroVAX's question, on the two Novitiate Blades and Shields: shown only with one of them
 const novitiate = () => D.examples.some(x => x[1] === weapon(S.w)[0]);
@@ -1145,26 +1161,38 @@ const star = id => id.replace(/-on$/, "*"), name = s => star(s.id) + (s.on && s.
 const full = (s, m) => s.step === "block" ? "Block" : act(s, m).on_at !== undefined ? (s.turns ? "Special on" : "Special off") : act(s, m).name;
 const kind = (s, m) => "t-" + (s.to && act(s, m).on_at !== undefined ? "turn" : s.step);
 const many = (k, one, more) => k + " " + (k === 1 ? one : more);
-const spread = x => x[1] + x[2] + x[3] === 0 ? "no stagger" : [3, 2, 1, 0].filter(r => x[r]).map(r => `<span class="st r${r}">${x[r]} ${RANK[r].toLowerCase()}</span>`).join(", ");
+// the enemies hit, by the game's name of their strongest stagger (`strongest` of the calculation), the strongest first: « 1 Knockback, 1 Medium, 22 none ».
+// Two kinds with one name, light and light_ranged, are counted together
+function spread(list) {
+  const by = new Map();
+  for (const x of list) { const w = x.rank ? (x.held ? "Held" : word(x)) : ""; by.set(w, by.has(w) ? { ...by.get(w), n:by.get(w).n + x.n } : x); }
+  const all = [...by.values()].sort((a, b) => b.rank - a.rank || b.n - a.n);
+  return all.every(x => !x.rank) ? "no stagger" : all.map(x => x.rank ? `${x.n} ${stag(x)}` : `<span class="st r0">${x.n} none</span>`).join(", ");
+}
 const limitless = k => S.n === "endless" && k >= C.ENDLESS;
 
 const end = s => Math.max(s.hit ? s.hit[1] + s.stuck : 0, s.end || 0, s.start);
 // the line of steps: each one as long as it lasts, its hit in gold. `ghost`: the step under the mouse, not chosen yet
 function track(r, ghost) {
   const steps = r.steps;
-  const total = Math.max(...steps.map(end)), width = $("track").clientWidth || 360;
-  const px = Math.max(width < 600 ? 84 : 96, Math.min(230, (width - 8) / Math.ceil(total + .8)));
   const real = ghost ? steps.slice(0, -1) : steps, loop = ghost ? null : loops(r)[0];
+  // the block that the repeat goes through (`block_at`, `next_at` of the calculation: after the begin of the last step), drawn after the last step
+  const last = steps.at(-1), block = loop && loop.back.length ? [last.begin + loop.block_at, last.begin + loop.next_at] : null;
+  const total = Math.max(...steps.map(end), block ? block[1] : 0), width = $("track").clientWidth || 360;
+  const px = Math.max(width < 600 ? 84 : 96, Math.min(230, (width - 8) / Math.ceil(total + .8)));
   const seg = (s, i) => {
-    const from = s.begin, to = i + 1 < steps.length ? steps[i + 1].begin : end(s), w = Math.max((to - from) * px - 2, 28), at = t => ((t - from) * px).toFixed(1);
+    const from = s.begin, to = i + 1 < steps.length ? steps[i + 1].begin : block ? block[0] : end(s), w = Math.max((to - from) * px - 2, 28), at = t => ((t - from) * px).toFixed(1);
     const title = `${full(s)}: starts at ${s2(from)} s` + (s.hit ? `, hits from ${s2(s.hit[0])} to ${s2(s.hit[1])} s` : "") + (ghost && i === steps.length - 1 ? "" : ". Click: the combo goes back to this step.");
     return `<button type="button" class="seg ${kind(s)}${ghost && i === steps.length - 1 ? " ghost" : i === real.length - 1 ? " last" : ""}" data-cut="${i + 1}" data-f="seg-${i}" style="left:${(from * px).toFixed(1)}px;width:${w.toFixed(1)}px" title="${esc(title)}" aria-label="Step ${i + 1}, ${esc(title)}"><b${name(s).length > 3 ? ' class="long"' : ""}>${esc(name(s))}</b>`
       + (s.hit ? `<i class="hit" style="left:${at(s.hit[0])}px;width:${((s.hit[1] - s.hit[0]) * px).toFixed(1)}px"></i>` : "")
       + (s.stuck ? `<i class="stay" style="left:${at(s.hit[1])}px;width:${(s.stuck * px).toFixed(1)}px"></i>` : "") + "</button>";
   };
+  const back = block ? `The repeat goes through this block: ${name(steps[loop.from])} cannot follow ${name(last)} straight on. It is not a step of the combo. Its times are those of the repeated turn, which can differ a little from the first one`
+    : "";
+  const implied = block ? `<span class="imp t-block" role="img" style="left:${(block[0] * px).toFixed(1)}px;width:${Math.max((block[1] - block[0]) * px - 2, 28).toFixed(1)}px" title="${esc(back)}." aria-label="${esc(back)}."><b aria-hidden="true">B</b></span>` : "";
   const labels = steps.map(s => `<span class="at" style="left:${(s.begin * px + 2).toFixed(1)}px">${s2(s.begin)}</span>`).join("");
   const turn = loop ? `<i class="loop" style="left:${(steps[loop.from].begin * px).toFixed(1)}px;width:${((total - steps[loop.from].begin) * px).toFixed(1)}px" title="The part that repeats"></i>` : "";
-  return `<div class="rail" style="--px:${px}px;width:${Math.ceil(total * px + 46)}px">${steps.map(seg).join("")}${labels}${turn}${ghost || !r.hits.length ? "" : steps.map((s, i) => pin(s, i, loop, px)).join("")}</div>`;
+  return `<div class="rail" style="--px:${px}px;width:${Math.ceil(total * px + 46)}px">${steps.map(seg).join("")}${implied}${labels}${turn}${ghost || !r.hits.length ? "" : steps.map((s, i) => pin(s, i, loop, px)).join("")}</div>`;
 }
 // The mark under a step, on the line of the part that repeats: at the step from which the combo repeats, a thick ring when the page chose it, full when the player did.
 // A click on an empty one repeats from its step, a click on the full one that the player chose gives the choice back to the page
@@ -1220,7 +1248,7 @@ function sums(r) {
   const box = (label, value, unit, below) => `<div><dt>${label}</dt><dd><b>${value}${unit ? `<small>${unit}</small>` : ""}</b>${below ? `<span>${below}</span>` : ""}</dd></div>`;
   return "<dl>" + box("Time", s2(t.time), "s", t.time ? "to the end of the last hit" : "no hit yet")
     + box("Damage, one enemy", n(t.first), "", !t.enemies ? "no hit" : t.stagger.rank ? `${stag(t.stagger)} stagger` : "no stagger")
-    + box(S.n === "endless" ? "Damage, endless group" : `Damage, group of ${S.n}`, n(t.group), "", t.enemies ? `${many(t.enemies, "enemy", "enemies")} hit: ${spread(t.staggers)}` : "no hit")
+    + box(S.n === "endless" ? "Damage, endless group" : `Damage, group of ${S.n}`, n(t.group), "", t.enemies ? `${many(t.enemies, "enemy", "enemies")} hit: ${spread(t.strongest)}` : "no hit")
     + `</dl><div class="rep"><p>${l ? `Repeated: ${how(l)}${other ? `, or ${how(other)}` : ""}` : `Not repeated${S.f && r.hits.length ? " from step " + S.f : ""}: ${why}`}</p>${l && l.stamina ? `<p>${stamina(l, weapon(S.w))}</p>` : ""}<dl>`
     + MEASURES.map(([k, label]) => box(label, l ? l[k].toFixed(1) : "none", "", other ? `${other[k].toFixed(1)} ${way(other)}` : "")).join("") + "</dl></div>";
 }
