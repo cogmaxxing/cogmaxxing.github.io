@@ -1,0 +1,26 @@
+# Cogmaxxing
+
+> Darktide patch notes, talent bugs, weapons, combos and glossary, checked against the game's code. Every number is computed from the decompiled code of the game, version 1.14.3 (15 December 2026). Read in the code, not tested in game.
+
+The numbers count no talent, no blessing and no perk, and every bar of a weapon at 80 %. Content that is not in the game yet is left out. This site is not made or approved by Fatshark.
+
+The weapons and the combos pages need JavaScript: read their text versions. The data files hold the block of data of their page, as it is: each value that comes back is written once in its first list, and "$12" is the line 12 of that list.
+
+## Text versions
+
+- [Weapons, in text](https://cogmaxxing.github.io/weapons.md): every released weapon in the table that the weapons page shows first: damage against Unarmoured on a body hit, attacks per second, cleave, dodges; for a ranged weapon its shots, rate, magazine and reload
+- [Combos, in text](https://cogmaxxing.github.io/combos.md): what the combo maker computes and leaves out, and how to write the link that opens a combo: the weapons, the enemies, the sizes of a group and the steps
+
+## Pages
+
+- [Home](https://cogmaxxing.github.io/index.html): one card for each page
+- [Patch notes 1.14](https://cogmaxxing.github.io/1.14.html): each line of the notes of 1.14 and its hotfixes beside what changed in the code, and the changes that the notes leave out
+- [Talent bugs](https://cogmaxxing.github.io/bugs.html): by class, the talents that do something else than what the game says
+- [Weapons](https://cogmaxxing.github.io/weapons.html): every released weapon side by side, the detail of each one, a comparison of two to four (needs JavaScript)
+- [Combo maker](https://cogmaxxing.github.io/combos.html): melee combos built attack by attack, against one enemy or a group, and compared (needs JavaScript)
+- [Glossary](https://cogmaxxing.github.io/glossary.html): what hit mass, cleave, stagger and the other words are in the code, with the numbers of Auric and Havoc
+
+## Data
+
+- [Weapons data](https://cogmaxxing.github.io/weapons-data.json): the block of data of weapons.html, as it is
+- [Combos data](https://cogmaxxing.github.io/combos-data.json): the block of data of combos.html, as it is
