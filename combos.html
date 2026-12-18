@@ -192,7 +192,7 @@ main{max-width:84rem}
 .acts button{padding:.15rem .6rem;font-size:.875rem;background:var(--card)}
 .acts button:disabled{opacity:.4;cursor:default;border-color:var(--line)}
 .track{overflow-x:auto;scrollbar-width:thin}
-.rail{position:relative;height:4.6rem;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--px));min-width:100%}
+.rail{position:relative;height:5.5rem;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--px));min-width:100%}
 .seg{all:unset;box-sizing:border-box;position:absolute;top:0;height:2.9rem;cursor:pointer;border:1px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 20%,var(--card));color:var(--c);font-weight:700;overflow:hidden;animation:in .18s ease-out}
 .seg b{position:absolute;left:.35rem;top:.1rem;font-size:1.0625rem;white-space:nowrap}
 .seg .long{font-size:.8125rem;line-height:1.7}
@@ -203,6 +203,16 @@ main{max-width:84rem}
 .seg.ghost{border-style:dashed;opacity:.75;pointer-events:none;animation:none}
 .rail .at{position:absolute;top:3rem;font-size:.75rem;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rail .loop{position:absolute;top:4.15rem;height:.4rem;border:2px solid var(--ok);border-top:0;border-radius:0 0 6px 6px}
+/* the mark under each step, on the line of the part that repeats: a ring. At the step from which the combo repeats, a thick green ring when the page chose
+   it, a full green one when the player did (Johann 18.12.2026 15:06: a phone has no hover to tell them apart), dashed when it does not repeat from there */
+.pin{all:unset;box-sizing:border-box;position:absolute;top:3.95rem;width:1.5rem;height:1.5rem;cursor:pointer;display:grid;place-items:center}
+.pin::before{content:"";box-sizing:border-box;width:.85rem;height:.85rem;border-radius:50%;border:2px solid var(--soft);background:var(--bg)}
+.pin:hover::before{border-color:var(--ink)}
+.pin.full::before{border-color:var(--ok)}
+.pin.page::before{border-width:3px}
+.pin.mine::before{background:var(--ok)}
+.pin.not::before{border-style:dashed;border-color:var(--ink);background:var(--bg)}
+.pin:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:4px}
 .none{border:1px dashed var(--line);border-radius:6px;padding:.9rem 1rem;color:var(--soft);margin:0;max-width:none;min-height:4.6rem}
 .sums{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr);gap:.5rem;margin:.6rem 0 0}
 .sums dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0}
@@ -221,7 +231,7 @@ main{max-width:84rem}
 .acts button.add{background:color-mix(in srgb,var(--acc) 18%,var(--card));border-color:var(--acc);color:var(--acc);font-weight:600}
 .acts #told{color:var(--nink);font-size:.875rem}.acts #told:empty{position:absolute}
 #app{scroll-margin-top:1rem}
-#versus,#ranked{scroll-margin-top:17rem}
+#versus,#ranked{scroll-margin-top:18rem}
 #versus:focus,#title:focus,#ranked:focus{outline:0}
 .versus{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem;margin:2.5rem 0 .5rem}
 .versus h2{margin:0}
@@ -401,12 +411,12 @@ details.searched .plain{margin:.3rem 0 0}
 <li><b>The comparison</b>: the same enemy and the same number of enemies for every combo. Each strip starts with the weapon at rest and repeats its combo, all on the same scale. On a green background: the highest of its column. One combo can win a column and lose the two others.</li>
 <li><b>Stagger</b>: light, medium or heavy, the strongest one that the attack gives. <b>Held</b>: the enemy is held by a blade that stays in it. In the totals it counts as a heavy one. « Never »: no attack of this kind can give that stagger to this enemy.</li>
 <li><b>Endless</b>: as many enemies as each swing can hit. An attack without a limit counts 24 enemies.</li>
-<li><b>Repeated</b>: the time of a turn is the time to come back to the first attack. The pale green line shows the part that repeats. When the first attack cannot follow the last one, the page tries through a block, and from a later step. It shows first the way that does the most damage to the group.</li>
+<li><b>Repeated</b>: the time of a turn is the time to come back to the first attack. The pale green line shows the part that repeats. When the first attack cannot follow the last one, the page tries through a block, and from a later step. It shows first the way that does the most damage to the group. A ring under each step, on the green line: a click on one repeats the combo from that step. The step from which it repeats has a thick ring when the page chose it, a full one when you did: a click on the full one gives the choice back to the page.</li>
 <li>Each step comes at the first moment when the game accepts it. The game looks at the buttons 52 times per second, and the times here count these looks: they are the ones of a player who presses at the right moment. A button pressed a little early is kept by the game, so this does not ask for a perfect hand.</li>
 <li><b>Stamina</b>: each push uses some, even into the air. The full bar is the one of the class and of the weapon together, and it starts to come back a moment after the last push. When several classes can carry the weapon, the line under « Repeated » gives the class with the fewest turns, and the table under the totals every class. With too little left a push is weaker, and with none it does not go.</li>
 <li><b>The map of the attacks</b>: every attack of the weapon, always at its place. Lights on the first row, heavies on the second, the push and what follows it on the third, the attacks of the special button on the last. The white frame is where your combo is now: its arrows have their colour, and a click on the box where one ends adds that attack. The boxes already played are lighter, with their steps. Push, block and the special that turns on or off can follow almost every attack: they are buttons above the map. A weapon whose special turns on and off has one map for each state, and the button leads to the other one. The colour on the left of a box is its type, with its first letter in the corner: <b>V</b> Vanguard, <b>S</b> Strikedown, <b>R</b> Relentless, <b>A</b> Assassin. Two types, from the weapon card and from the code, have two colours. The mouse on a box, or a tap on it, gives its whole name, its type and where each type comes from, and lights its arrows.</li>
 <li>With the keyboard: the numbers choose the next attack, Backspace removes the last step.</li>
-<li>The address keeps the weapon, the enemy, the combo and the comparison: copy it to share.</li>
+<li>The address keeps the weapon, the enemy, the combo, the step from which it repeats and the comparison: copy it to share.</li>
 <li>The words: <a href="glossary.html#hit-mass">hit mass</a>, <a href="glossary.html#cleave">cleave</a>, <a href="glossary.html#stagger">stagger</a>. Every number of one weapon: <a href="weapons.html">Weapons</a>.</li></ul>
 <h2>What is not counted</h2>
 <ul class="plain"><li>Talents, blessings, perks and bonuses of attack speed. Every bar of the weapon is at 80 %.</li><li>Weakspots and critical hits. Every hit is on the body.</li><li>The lower hit mass of an enemy that is already staggered, and what a second stagger changes. Each stagger is the one of an enemy at rest.</li><li>Death: an enemy keeps taking hits and keeps its hit mass, whatever it has taken.</li><li>Explosions, electric arcs, burning and bleeding. What a blade does while it stays in the enemy is counted.</li><li>The cost of a special: charges, heat, Peril and recharge time. The combo always has enough.</li><li>What else moves the stamina: a hit that a block stops uses some, a sprint too. Talents and curios change the bar, its cost and how fast it comes back.</li><li>What the Blessed Blade and the Blessed Shield give once they are blessed. Their time is counted.</li><li>Your movement and the distance. All the enemies are the same and within reach, and the first one is in the center of a push.</li></ul>
@@ -424,7 +434,9 @@ const C = (() => {
 // The calculation of a combo, written once: the page patches/combos.html holds this file, its tests run it, and a list of the best
 // combos can import it. It reads builds/combos.json (tools/combos.py) and nothing else. No part of it knows the page.
 //
-//   run(data, weapon, ["H1", "B", "L1"], enemy, size)  -> {steps, state, group, hits, totals, loops, done, valid}: one call, one combo, everything
+//   run(data, weapon, ["H1", "B", "L1"], enemy, size)  -> {steps, state, group, hits, totals, loops, refused, done, valid}: one call, one combo, everything
+//   run(the same, from)                                -> the same, repeated from the step `from` (counted from 0) chosen by the player
+//   ways(data, mark, state, ids, enemy, size)          -> the ways in which `run` repeats a combo when no step is chosen
 //   next(data, weapon, run(...), enemy)                -> what each possible next step would add
 //   choices(mark, state)                               -> the moves possible now, each with its short name
 //   strike(data, act, on, enemy, group)                -> what one attack does to a group, each enemy apart
@@ -684,20 +696,50 @@ function loop(data, mark, state, ids, from, enemy, size, back) {
   return {from, back, time, stamina: stamina(data, mark, pushes, time), ...b, first_s: b.first / time, group_s: b.group / time, stagger_s: b.staggered / time};
 }
 
+// The ways in which a combo repeats when the player chooses no step, in this order: the whole combo, straight on when its first step can follow its
+// last one, else through a block; then, when it does not repeat straight on, from the first later step whose turn does damage. `state`: after the combo.
+// The one copy of this rule: `run` and the search of the best combos (combo_search.mjs of the project that holds this repository) call it
+function ways(data, mark, state, ids, enemy, size) {
+  const whole = loop(data, mark, state, ids, 0, enemy, size, []) || loop(data, mark, state, ids, 0, enemy, size, ["B"]), loops = whole ? [whole] : [];
+  if (!whole || whole.back.length) for (let from = 1; from < ids.length; from++) {
+    const part = loop(data, mark, state, ids, from, enemy, size, []);
+    if (part && part.group) { loops.push(part); break; }
+  }
+  return loops;
+}
+
+// Why a combo does not repeat from its step `from`: its turn is played once more after the combo, straight on, else through a block when its first step
+// cannot follow the last step of the combo. {from, back, at, played, offers}. `at`: the place in the turn of the step that cannot follow, or null when
+// every step follows and the turns are not alike. `played`: the steps of the turn played before it, the block left out. `offers`: the short names of
+// the moves that the game offers instead, after the last step played
+function refusal(data, mark, state, ids, from, enemy, size) {
+  const turn = ids.slice(from);
+  let back = [], r = play(data, mark, state, turn, enemy, size);
+  if (!r.steps.length) {
+    back = ["B"];
+    const b = play(data, mark, state, back.concat(turn), enemy, size);
+    r = {...b, steps: b.steps.slice(1)};
+  }
+  const at = r.steps.length < turn.length ? r.steps.length : null;
+  return {from, back, at, played: r.steps, offers: at === null ? [] : choices(mark, at ? r.state : state).map(m => m.id)};
+}
+
 // Everything about one combo, in one call. `size`: a number of enemies, or "endless": as many as each swing can hit.
-function run(data, weapon, ids, enemy_code, size) {
+// `from`: the step from which the player repeats it, counted from 0. Then `loops` holds that loop alone, straight on else through a block, whether it does
+// damage or not, and never another one. Without it, `loops` holds the `ways`. When nothing repeats, `refused` says why (`refusal`), and with `from`, it
+// adds `starts`: the steps from which the combo does repeat, each as {from, back}. A combo that stops before its step `from` has neither.
+function run(data, weapon, ids, enemy_code, size, from = null) {
+  if (from !== null && !(Number.isInteger(from) && from >= 0 && from < ids.length)) throw new RangeError(`no step ${from} in a combo of ${ids.length} steps`);
   const mark = data.marks[weapon], enemy = data.enemies[enemy_code], r = play(data, mark, REST, ids, enemy, size);
   const done = ids.slice(0, r.steps.length), hits = r.steps.flatMap((s, step) => s.hits.map(h => ({...h, step}))).sort((a, b) => a.t - b.t);
   const time = Math.max(0, ...r.steps.filter(s => s.hit).map(s => s.hit[1] + s.stuck));
   const out = {...r, done, hits, totals: {...taken(r.group), time}, loops: []};
-  if (!hits.length) return out;
-  // the whole combo: straight on when its first step can follow its last one, else through a block
-  const whole = loop(data, mark, r.state, done, 0, enemy, size, []) || loop(data, mark, r.state, done, 0, enemy, size, ["B"]);
-  if (whole) out.loops.push(whole);
-  if (!whole || whole.back.length) for (let from = 1; from < done.length; from++) {
-    const part = loop(data, mark, r.state, done, from, enemy, size, []);
-    if (part && part.group) { out.loops.push(part); break; }
-  }
+  if (!hits.length || from !== null && from >= done.length) return out;
+  const turning = k => loop(data, mark, r.state, done, k, enemy, size, []) || loop(data, mark, r.state, done, k, enemy, size, ["B"]);
+  const chosen = from === null ? null : turning(from);
+  out.loops = from === null ? ways(data, mark, r.state, done, enemy, size) : chosen ? [chosen] : [];
+  if (!out.loops.length) out.refused = refusal(data, mark, r.state, done, from || 0, enemy, size);
+  if (from !== null && !chosen) out.refused.starts = done.map((_, k) => k !== from && turning(k)).filter(Boolean).map(l => ({from: l.from, back: l.back}));
   return out;
 }
 
@@ -710,7 +752,7 @@ function next(data, weapon, played, enemy_code) {
   });
 }
 
-return {RANKS, ENDLESS, REST, isOn, choices, gather, strike, land, stagger, needs, stamina, apply, play, loop, run, next, taken};
+return {RANKS, ENDLESS, REST, isOn, choices, gather, strike, land, stagger, needs, stamina, apply, play, loop, ways, refusal, run, next, taken};
 })();
 </script>
 <script>
@@ -971,11 +1013,7 @@ function* searching(C, data, weapon, enemy, size, length) {
     out.played++;
     if (!steps.some(s => s.hits.length)) { out.empty++; return; }
     // the ways of `run`, in its order
-    const whole = C.loop(data, mark, state, ids, 0, foe, size, []) || C.loop(data, mark, state, ids, 0, foe, size, ["B"]), loops = whole ? [whole] : [];
-    if (!whole || whole.back.length) for (let from = 1; from < ids.length; from++) {
-      const part = C.loop(data, mark, state, ids, from, foe, size, []);
-      if (part && part.group) { loops.push(part); break; }
-    }
+    const loops = C.ways(data, mark, state, ids, foe, size);
     if (!loops.length) { out.alone++; return; }
     out.repeats++;
     out.ways += loops.length;
@@ -1028,7 +1066,8 @@ const D = (() => {   // the data writes each repeated value once, in T: "$12" is
 })(), G = D.data, $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const weapon = key => D.weapons.find(w => w[1] === key || w[0] === key), foe = key => D.enemies.find(e => e[1] === key || e[0] === key);
-const [, W0, C0, E0] = D.examples[0], BASE = { w:weapon(W0)[1], e:foe(E0)[1], n:"endless", c:C0, cmp:"" }, MOST = 4;
+// `f`: the step from which the player repeats the combo, as the page counts it from 1; empty, the page chooses
+const [, W0, C0, E0] = D.examples[0], BASE = { w:weapon(W0)[1], e:foe(E0)[1], n:"endless", c:C0, f:"", cmp:"" }, MOST = 4;
 // `said`: the message above the steps; `told`: the one beside the button of the comparison
 let S = { ...BASE }, R = null, said = "", told = "", open = false;
 
@@ -1039,29 +1078,36 @@ function read() {
   for (const [k, known, what] of [["w", weapon(S.w), "weapon"], ["e", foe(S.e), "enemy"], ["n", D.sizes.includes(S.n), "size of group"]])
     if (!known) { said = `The address names an unknown ${what}: another one is shown.`; S[k] = BASE[k]; }
   if (p.has("w") && !p.has("c")) S.c = "H1";
+  if (S.f && !fromOf(S.f, ids().length)) { said = `${said} ${lost(S.f)}`.trim(); S.f = ""; }
   const known = [...new Set(chosen().map(sound).filter(Boolean))].slice(0, MOST).join("_");
   if (known !== S.cmp) { said = `${said} Part of the comparison in the address does not work: the rest is shown.`.trim(); S.cmp = known; }
 }
-// the comparison in the address: « weapon~steps » for each combo, with « _ » between them. No address of a weapon and no short name of a step has one of these signs
-const chosen = () => S.cmp ? S.cmp.split("_") : [], combo = (w, list) => weapon(w)[1] + "~" + list.join(".");
+// the step from which a combo of `k` steps repeats, written in an address: its number, or 0 when it is not one of its steps. One reading for `f` and `cmp`
+const fromOf = (v, k) => /^[1-9]\d*$/.test(v) && +v <= k ? +v : 0, lost = f => `The combo has no step ${f} to repeat from: the page chooses where it repeats.`;
+// the comparison in the address: « weapon~steps » for each combo, with « _ » between them, and « ~3 » after the steps when it repeats from step 3. No address
+// of a weapon and no short name of a step has one of these signs
+const chosen = () => S.cmp ? S.cmp.split("_") : [], combo = (w, list, f = "") => weapon(w)[1] + "~" + list.join(".") + (f ? "~" + f : "");
 // a combo of the address as it can be played, or "". What follows a swing that stuns depends on the enemy: a combo is kept whole when one enemy allows it
 function sound(key) {
-  const [w, c = ""] = key.split("~"), list = c.split("."), here = weapon(w) && play(list, { ...S, w });
+  const [w, c = "", f = ""] = key.split("~"), list = c.split("."), here = weapon(w) && play(list, { ...S, w, f:"" });
   if (!here || !here.hits.length) return "";
-  const whole = here.valid || D.enemies.some(e => ["1", "endless"].some(n => play(list, { w, e:e[1], n }).valid));
-  return combo(w, whole ? list : here.done);
+  const whole = here.valid || D.enemies.some(e => ["1", "endless"].some(n => play(list, { w, e:e[1], n }).valid)), kept = whole ? list : here.done;
+  return combo(w, kept, fromOf(f, kept.length) || "");
 }
 const ids = () => S.c ? S.c.split(".") : [];
-const play = (list, s = S) => C.run(G, weapon(s.w)[0], list, foe(s.e)[0], s.n === "endless" ? "endless" : +s.n);
+const play = (list, s = S) => C.run(G, weapon(s.w)[0], list, foe(s.e)[0], s.n === "endless" ? "endless" : +s.n, s.f ? s.f - 1 : null);
 function address(change) {
   const next = { ...S, ...change };
-  return "#" + Object.keys(BASE).filter(k => k !== "cmp" || next.cmp).map(k => k + "=" + encodeURIComponent(next[k])).join("&");
+  return "#" + Object.keys(BASE).filter(k => !["f", "cmp"].includes(k) || next[k]).map(k => k + "=" + encodeURIComponent(next[k])).join("&");
 }
-// a change of weapon, enemy or size keeps the steps that still follow one another, and says which ones went
+// a change of weapon, enemy or size keeps the steps that still follow one another, and says which ones went. A combo cut before the step from which it
+// repeats loses that step, and the page says it
 function go(change) {
-  const next = { ...S, ...change }, list = next.c ? next.c.split(".") : [], played = play(list, next), kept = played.done;
+  const next = { ...S, ...change }, list = next.c ? next.c.split(".") : [], played = play(list, { ...next, f:"" }), kept = played.done;
   said = kept.length < list.length ? (kept.length ? `${list.slice(kept.length).map(star).join(", ")} cannot follow ${name(played.steps.at(-1))} here: the combo stops there.` : `This weapon has no ${star(list[0])} at the start: choose a first attack.`) : "";
-  const to = address({ ...change, c:kept.join(".") });
+  const f = fromOf(next.f, kept.length) ? next.f : "";
+  if (next.f && !f && kept.length) said = `${said} ${lost(next.f)}`.trim();
+  const to = address({ ...change, c:kept.join("."), f });
   if (to === location.hash) render(); else location.hash = to;
 }
 
@@ -1101,12 +1147,19 @@ function track(r, ghost) {
   };
   const labels = steps.map(s => `<span class="at" style="left:${(s.begin * px + 2).toFixed(1)}px">${s2(s.begin)}</span>`).join("");
   const turn = loop ? `<i class="loop" style="left:${(steps[loop.from].begin * px).toFixed(1)}px;width:${((total - steps[loop.from].begin) * px).toFixed(1)}px" title="The part that repeats"></i>` : "";
-  return `<div class="rail" style="--px:${px}px;width:${Math.ceil(total * px + 46)}px">${steps.map(seg).join("")}${labels}${turn}</div>`;
+  return `<div class="rail" style="--px:${px}px;width:${Math.ceil(total * px + 46)}px">${steps.map(seg).join("")}${labels}${turn}${ghost || !r.hits.length ? "" : steps.map((s, i) => pin(s, i, loop, px)).join("")}</div>`;
+}
+// The mark under a step, on the line of the part that repeats: at the step from which the combo repeats, a thick ring when the page chose it, full when the player did.
+// A click on an empty one repeats from its step, a click on the full one that the player chose gives the choice back to the page
+function pin(s, i, loop, px) {
+  const mine = S.f === String(i + 1), full = loop ? loop.from === i : mine;
+  const title = !full ? "Repeat from here" : !mine ? "The page repeats from here. Click another step to repeat from it" : loop ? "Repeated from here. Click: the page chooses again" : "Does not repeat from here. Click: the page chooses again";
+  return `<button type="button" class="pin${full ? " full" + (mine ? " mine" : " page") : ""}${full && !loop ? " not" : ""}" data-repeat="${i + 1}" data-f="pin-${i}" aria-pressed="${full}" style="left:${(s.begin * px).toFixed(1)}px" title="${title}" aria-label="Step ${i + 1}: ${title}"></button>`;
 }
 
 // the three measures, with the same words in the totals and in the comparison: [field of a loop, words]
 const MEASURES = [["first_s", "Damage / s, one enemy"], ["group_s", "Damage / s, group"], ["stagger_s", "Staggers / s"]];
-const way = l => (l.from ? `from step ${l.from + 1}` : "") + (l.back.length ? "through a block" : ""), how = l => `${way(l) ? way(l) + ", " : ""}${s2(l.time)} s a turn`;
+const way = l => [l.from ? `from step ${l.from + 1}` : "", l.back.length ? "through a block" : ""].filter(Boolean).join(", "), how = l => `${way(l) ? way(l) + ", " : ""}${s2(l.time)} s a turn`;
 // what the pushes of one turn do to the stamina, or "" without a push. The bar is the one of the class with the weapon: the class with the fewest turns
 // is said, and every class is in the table of `classes`
 function stamina(l, w) {
@@ -1131,21 +1184,27 @@ function classes(w, turns) {
     + `<div class="scroll"><table class="grid"><thead><tr><th class="w">Class</th><th>Class stamina</th><th>Full bar</th><th>Comes back / s</th><th>Delay, s</th>${turns ? "<th>Turns of a full bar</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div>`
     + `<div class="small">${UNDER}</div>`;
 }
-// why a combo does not repeat: the step that cannot follow when it starts again, straight on, then through a block
-function stops(r, s = S) {
-  const again = back => C.play(G, G.marks[weapon(s.w)[0]], r.state, [...back, ...r.done], G.enemies[foe(s.e)[0]], s.n === "endless" ? "endless" : +s.n).steps;
-  const a = again([]), b = a.length ? a : again(["B"]).slice(1);
-  return b.length < r.done.length ? `${b.length ? star(r.done[b.length]) : name(r.steps[0])} cannot follow ${b.length ? name(b.at(-1)) + " the second time" : name(r.steps.at(-1)) + ", even through a block"}` : "its turns are not alike";
+// why a combo does not repeat, in the words of `refused` of the calculation: the step that cannot follow when the turn starts again, straight on, then
+// through a block. With a step chosen by the player, what the game offers instead and the steps from which the combo repeats
+function stops(r) {
+  const x = r.refused, turn = r.done.slice(x.from);
+  return x.at === null ? "its turns are not alike" : x.at ? `${star(turn[x.at])} cannot follow ${name(x.played[x.at - 1])} the second time`
+    : `${name(r.steps[x.from])} cannot follow ${name(r.steps.at(-1))}, even through a block`;
+}
+function refused(r) {
+  const x = r.refused, after = x.at ? x.played[x.at - 1] : r.steps.at(-1), starts = x.starts.map(l => `step ${l.from + 1}${l.back.length ? " through a block" : ""}`);
+  return `${stops(r)}.` + (x.at === null ? "" : ` After ${name(after)} the game offers ${x.offers.map(star).join(", ")}.`)
+    + (starts.length ? ` It repeats from ${starts.length > 1 ? starts.slice(0, -1).join(", ") + " or " + starts.at(-1) : starts[0]}.` : " It repeats from no other step.");
 }
 
 function sums(r) {
   const t = r.totals, [l, other] = loops(r);
-  const why = !r.steps.length ? "no step yet" : !r.hits.length ? "no attack yet" : esc(stops(r));
+  const why = !r.steps.length ? "no step yet" : !r.hits.length ? "no attack yet" : l ? "" : esc(S.f ? refused(r) : stops(r));
   const box = (label, value, unit, below) => `<div><dt>${label}</dt><dd><b>${value}${unit ? `<small>${unit}</small>` : ""}</b>${below ? `<span>${below}</span>` : ""}</dd></div>`;
   return "<dl>" + box("Time", s2(t.time), "s", t.time ? "to the end of the last hit" : "no hit yet")
     + box("Damage, one enemy", n(t.first), "", !t.enemies ? "no hit" : t.stagger.rank ? `${stag(t.stagger)} stagger` : "no stagger")
     + box(S.n === "endless" ? "Damage, endless group" : `Damage, group of ${S.n}`, n(t.group), "", t.enemies ? `${many(t.enemies, "enemy", "enemies")} hit: ${spread(t.staggers)}` : "no hit")
-    + `</dl><div class="rep"><p>${l ? `Repeated: ${how(l)}${other ? `, or ${how(other)}` : ""}` : `Not repeated: ${why}`}</p>${l && l.stamina ? `<p>${stamina(l, weapon(S.w))}</p>` : ""}<dl>`
+    + `</dl><div class="rep"><p>${l ? `Repeated: ${how(l)}${other ? `, or ${how(other)}` : ""}` : `Not repeated${S.f && r.hits.length ? " from step " + S.f : ""}: ${why}`}</p>${l && l.stamina ? `<p>${stamina(l, weapon(S.w))}</p>` : ""}<dl>`
     + MEASURES.map(([k, label]) => box(label, l ? l[k].toFixed(1) : "none", "", other ? `${other[k].toFixed(1)} ${way(other)}` : "")).join("") + "</dl></div>";
 }
 
@@ -1173,8 +1232,8 @@ function strips(list) {
 
 function compare() {
   const list = chosen().map(key => {
-    const [slug, c] = key.split("~"), w = weapon(slug), steps = c.split("."), r = play(steps, { ...S, w:slug });
-    return { key, w, steps, r, mark:G.marks[w[0]], loop:r.valid ? loops(r)[0] : null };
+    const [slug, c, f = ""] = key.split("~"), w = weapon(slug), steps = c.split("."), r = play(steps, { ...S, w:slug, f });
+    return { key, w, steps, f, r, mark:G.marks[w[0]], loop:r.valid ? loops(r)[0] : null };
   });
   $("against").hidden = !list.length;
   const start = !novitiate() ? "" : `<p class="start"><span class="small">Or start from this one, with the Novitiate Blade and Shield:</span><a href="${address({ cmp:D.compared.map(([w, c]) => combo(w, c.split("."))).join("_") })}" data-f="compared">${esc(D.comparedName)}</a></p>`;
@@ -1185,23 +1244,23 @@ function compare() {
     const l = x.loop, r = x.r, parts = l ? r.steps.slice(l.from) : r.steps, t = r.totals, all = [...r.steps.map(name), ...x.steps.slice(r.steps.length).map(star)], who = `${x.w[2]}, ${all.join(" ")}`;
     const notes = [
       r.valid ? "" : `${esc(star(x.steps[r.steps.length]))} cannot follow ${esc(name(r.steps.at(-1)))} against this enemy or this group.`,
-      r.valid && !l ? `${esc(stops(r, { ...S, w:x.w[1] }))}. Once: ${n(t.first)} damage to one enemy, ${n(t.group)} to the group, ${many(t.staggered, "stagger", "staggers")}.` : "",
+      r.valid && !l ? `${esc(x.f ? `From step ${x.f}: ${refused(r)}` : stops(r) + ".")} Once: ${n(t.first)} damage to one enemy, ${n(t.group)} to the group, ${many(t.staggered, "stagger", "staggers")}.` : "",
       stamina(l, x.w),
       parts.some(s => limitless(s.enemies)) ? `An attack has no limit of enemies: ${C.ENDLESS} are counted.` : "",
     ].filter(Boolean).map(s => `<p class="small">${s}</p>`).join("") + (l && l.stamina ? `<details class="stam"><summary>Each class</summary>${classes(x.w, l.stamina.turns)}</details>` : "");
     return `<tr><th class="who" scope="row" title="${esc(x.mark.name)}"><b>${esc(x.w[2])}</b>${one ? "" : `<small>${esc(x.w[3])}</small>`}<small class="steps">${esc(all.join(" "))}</small>${l ? `<small>${how(l)}</small>` : ""}</th>`
       + `<td class="strip"><div class="beat">${x.strip}</div>${notes}</td>`
       + (l ? MEASURES.map(([k, label], j) => { const v = l[k].toFixed(1); return `<td class="num${v === best[j] ? " best" : ""}" data-h="${label}"${v === best[j] ? ' title="The highest"' : ""}><b>${v}</b></td>`; }).join("") : `<td class="num none3" colspan="3"><span class="not">${r.valid ? "Does not repeat" : "Not played to its end"}</span></td>`)
-      + `<td class="go"><a href="${address({ w:x.w[1], c:x.steps.join(".") })}" data-open data-f="open-${i}" aria-label="Open in the maker: ${esc(who)}">Open</a><button type="button" data-drop="${i}" data-f="drop-${i}" aria-label="Remove from the comparison: ${esc(who)}">Remove</button></td></tr>`;
+      + `<td class="go"><a href="${address({ w:x.w[1], c:x.steps.join("."), f:x.f })}" data-open data-f="open-${i}" aria-label="Open in the maker: ${esc(who)}">Open</a><button type="button" data-drop="${i}" data-f="drop-${i}" aria-label="Remove from the comparison: ${esc(who)}">Remove</button></td></tr>`;
   };
   const axis = `<div class="beat"><div class="axis" style="--t:${T}">${Array.from({ length:T }, (_, k) => `<span style="left:${(100 * k / T).toFixed(3)}%">${k}${k ? "" : " s"}</span>`).join("")}</div></div>`;
   $("compare").innerHTML = (list.length < 2 ? `<p class="msg">Add a second combo to compare: build it above, with this weapon or another one.</p>` : "")
     + `<table class="lines2"><thead><tr><th>${one ? esc(list[0].w[3]) : "Weapon and combo"}</th><th class="strip">${axis}</th>${MEASURES.map(([, label]) => `<th class="num">${label.replace(", ", ", <br>")}</th>`).join("")}<th></th></tr></thead><tbody>${list.map(row).join("")}</tbody></table>`
     + `<p class="small">Each combo repeated for ${T} s. A green line under the steps: one turn.${list.length > 1 ? " On a green background: the highest." : ""}</p>` + (list.length < 2 ? start : "");
 }
-// the combo of the maker goes in the comparison, once, and never as a fifth one
+// the combo of the maker goes in the comparison, once with each step it repeats from, and never as a fifth one
 function keep() {
-  const list = chosen(), key = combo(S.w, ids());
+  const list = chosen(), key = combo(S.w, ids(), S.f);
   told = list.includes(key) ? "This combo is already in the comparison." : list.length >= MOST ? "Four combos at most: remove one first." : list.length ? "Added below." : "Added below. Build a second one.";
   if (list.includes(key) || list.length >= MOST) render(); else go({ cmp:[...list, key].join("_") });
 }
@@ -1394,7 +1453,7 @@ function ranks() {
     const who = y.names.map(star).join(" ");
     return `<tr><th class="who" scope="row"><small class="steps">${esc(who)}</small><small>${how(y)}</small>${part ? `<small>${esc(part(y))}</small>` : ""}</th>`
       + by.map(([k, words], j) => { const v = shownValue(y, k); return `<td class="num${!part && v === best[j] ? " best" : ""}${k === BY ? " by" : ""}" data-h="${esc(words)}"${!part && v === best[j] ? ' title="The highest"' : ""}><b>${v}</b></td>`; }).join("")
-      + `<td class="go"><a href="${address({ c:y.ids.join(".") })}" data-open data-f="${part ? "out" : "rank"}-${i}" aria-label="Open in the maker: ${esc(who)}">Open</a></td></tr>`;
+      + `<td class="go"><a href="${address({ c:y.ids.join("."), f:"" })}" data-open data-f="${part ? "out" : "rank"}-${i}" aria-label="Open in the maker: ${esc(who)}">Open</a></td></tr>`;
   };
   const head = `<thead><tr><th>Combo</th>${by.map(([k, words]) => `<th class="num${k === BY ? " by" : ""}">${esc(words).replace(", ", ", <br>")}</th>`).join("")}<th></th></tr></thead>`;
   // a push whose stamina does not come back for every class: out of the list, and a line says for which classes it holds (Keet, 17.12.2026 23:59)
@@ -1418,11 +1477,13 @@ function ranks() {
 }
 
 function render() {
-  const before = location.hash.length > 1 && new URLSearchParams(location.hash.slice(1)).get("cmp") || "";
+  const asked = new URLSearchParams(location.hash.slice(1)), before = asked.get("cmp") || "";
   read();
-  const r = R = play(ids()), w = weapon(S.w), e = G.enemies[foe(S.e)[0]], f = document.activeElement && document.activeElement.dataset.f;
+  let r = R = play(ids());
+  const w = weapon(S.w), e = G.enemies[foe(S.e)[0]], f = document.activeElement && document.activeElement.dataset.f;
   if (!r.valid) { said = `${star(ids()[r.done.length])} cannot follow ${r.steps.length ? name(r.steps.at(-1)) : "a weapon at rest"}: the combo of the address stops there.`; history.replaceState(null, "", address({ c:r.done.join(".") })); S.c = r.done.join("."); }
-  if (before && before !== S.cmp) history.replaceState(null, "", address({}));
+  if (S.f && !fromOf(S.f, r.done.length)) { said = `${said} ${lost(S.f)}`.trim(); S.f = ""; history.replaceState(null, "", address({})); r = R = play(ids()); }
+  if (before && before !== S.cmp || (asked.get("f") || "") !== S.f) history.replaceState(null, "", address({}));
   if (!open) $("w").value = G.marks[w[0]].name;
   $("e").value = $("e2").value = $("e3").value = foe(S.e)[0]; $("n2").value = $("n3").value = S.n;
   document.querySelectorAll("[data-size]").forEach(b => b.setAttribute("aria-pressed", b.dataset.size === S.n));
@@ -1430,7 +1491,7 @@ function render() {
   $("weaponfacts").innerHTML = `<span class="cls">${w[4].map(c => `<i style="--c:${D.classes[c][2]}" title="${D.classes[c][0]}">${D.classes[c][1]}</i>`).join("")}</span> ${esc(mark().button)} <a href="weapons.html#w=${w[1]}" data-f="weaponpage">Every number of this weapon</a>`;
   $("enemyfacts").innerHTML = `${esc(e.type)}, ${esc(D.armours[e.armour])}. Hit mass <b>${e.mass}</b>.`;
   $("starts").hidden = !novitiate();
-  document.querySelectorAll("[data-example]").forEach(a => { const x = D.examples[+a.dataset.example]; a.href = address({ w:weapon(x[1])[1], e:S.e, n:S.n, c:x[2] }); const on = a.hash === address({}); on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+  document.querySelectorAll("[data-example]").forEach(a => { const x = D.examples[+a.dataset.example]; a.href = address({ w:weapon(x[1])[1], e:S.e, n:S.n, c:x[2], f:"" }); const on = a.hash === address({}); on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
   $("msg").hidden = !said; $("msg").textContent = said; said = "";
   const some = r.steps.length;
   $("title").textContent = some ? many(some, "step", "steps") : "Your combo";
@@ -1504,6 +1565,7 @@ document.addEventListener("click", ev => {
   if (b.dataset.add) add(b.dataset.add);
   else if (b.dataset.go) add(b.dataset.go);
   else if (b.dataset.cut) go({ c:ids().slice(0, +b.dataset.cut).join(".") });
+  else if (b.dataset.repeat) { if (S.f || b.getAttribute("aria-pressed") !== "true") go({ f:S.f === b.dataset.repeat ? "" : b.dataset.repeat }); }
   else if (b.dataset.size) go({ n:b.dataset.size });
   else if (b.dataset.by) { BY = b.dataset.by; SHOWN = 10; render(); }
   else if (b.dataset.more) { SHOWN = +b.dataset.more > 0 ? SHOWN + 50 : 10; render(); }
