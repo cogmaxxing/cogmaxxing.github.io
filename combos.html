@@ -193,7 +193,7 @@ main{max-width:84rem}
 .acts button:disabled{opacity:.4;cursor:default;border-color:var(--line)}
 .track{overflow-x:auto;scrollbar-width:thin}
 .rail{position:relative;height:5.5rem;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--px));min-width:100%}
-.seg{all:unset;box-sizing:border-box;position:absolute;top:0;height:2.9rem;cursor:pointer;border:1px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 20%,var(--card));color:var(--c);font-weight:700;overflow:hidden;animation:in .18s ease-out}
+.seg{all:unset;box-sizing:border-box;position:absolute;top:0;height:2.9rem;cursor:pointer;border:1px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 20%,var(--card));color:color-mix(in srgb,var(--c) 70%,#fff);font-weight:700;overflow:hidden;animation:in .18s ease-out}
 .seg b{position:absolute;left:.35rem;top:.1rem;font-size:1.0625rem;white-space:nowrap}
 .seg .long{font-size:.8125rem;line-height:1.7}
 .seg:hover,.seg.last{background:color-mix(in srgb,var(--c) 32%,var(--card))}
@@ -246,6 +246,8 @@ main{max-width:84rem}
 .lines2 td.num{font-size:1.125rem}
 .lines2 td.num b{font-weight:600}
 .lines2 td.num .kinds{display:block;font-size:.75rem;white-space:normal;color:var(--soft)}
+/* issue 280: a screen reader says the highest, that the green box shows */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lines2 td.best b{color:#14110a;background:var(--ok);border-radius:4px;padding:0 .35rem;margin-right:-.35rem}
 .lines2 .who{white-space:nowrap;font-weight:400}
 .lines2 .who b{display:block}
@@ -259,7 +261,7 @@ main{max-width:84rem}
 .beat{overflow-x:auto;scrollbar-width:thin}.beat:has(.axis){scrollbar-width:none}
 .beat>div{position:relative;overflow:hidden;height:2.75rem;min-width:calc(var(--t)*3.5rem);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--t)))}
 .beat i{position:absolute;font-style:normal}
-.beat .step{top:0;height:2.1rem;box-sizing:border-box;border:1px solid var(--c);border-radius:5px;background:color-mix(in srgb,var(--c) 24%,var(--card));color:var(--c);font-weight:700;font-size:.875rem;line-height:1.5;padding-left:.2rem;overflow:hidden;white-space:nowrap}
+.beat .step{top:0;height:2.1rem;box-sizing:border-box;border:1px solid var(--c);border-radius:5px;background:color-mix(in srgb,var(--c) 24%,var(--card));color:color-mix(in srgb,var(--c) 70%,#fff);font-weight:700;font-size:.875rem;line-height:1.5;padding-left:.2rem;overflow:hidden;white-space:nowrap}
 .beat .hit{bottom:0;height:.4rem;min-width:3px;background:var(--acc);border-radius:2px 2px 0 0}
 .beat .stay{bottom:0;height:.4rem;background:repeating-linear-gradient(135deg,var(--acc) 0 3px,transparent 3px 6px)}
 .beat .loop{top:2.25rem;height:.35rem;box-sizing:border-box;border:2px solid var(--ok);border-top:0;border-radius:0 0 5px 5px}
@@ -328,6 +330,8 @@ main{max-width:84rem}
 .map .mb .nm.then{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding-right:0;font-size:.6875rem;line-height:1.15}
 .map .mb .ty{position:absolute;right:.35rem;bottom:.2rem;display:flex;gap:.2rem;font-size:.6875rem;font-weight:700}
 .map .mb .ty i,.keys .mark{font-style:normal;color:var(--c);border:1px solid var(--c);border-radius:3px;padding:0 .2rem;line-height:1.3}
+/* issue 280: a letter on a box of its own colour keeps a contrast of 4.5, 30 % lighter than its colour; the border keeps the colour */
+.map .mb .ty i{color:color-mix(in srgb,var(--c) 70%,#fff)}
 .keys li[class^=ty-]{color:var(--c)}
 .map text{font-size:12px;font-weight:600;fill:var(--c);stroke:var(--bg);stroke-width:4px;paint-order:stroke}
 .map .grey .look path{stroke:var(--c)}.map .grey .look path.tip{fill:var(--c)}
@@ -1070,6 +1074,7 @@ const D = (() => {   // the data writes each repeated value once, in T: "$12" is
   for (const l of lines) T.push(full(l));
   return full(data);
 })(), G = D.data, $ = id => document.getElementById(id);
+const HIGHEST = '<span class="vh"> (the highest)</span>';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const weapon = key => D.weapons.find(w => w[1] === key || w[0] === key), foe = key => D.enemies.find(e => e[1] === key || e[0] === key);
 // `f`: the step from which the player repeats the combo, as the page counts it from 1; empty, the page chooses
@@ -1262,7 +1267,7 @@ function compare() {
     ].filter(Boolean).map(s => `<p class="small">${s}</p>`).join("") + (l && l.stamina ? `<details class="stam"><summary>Each class</summary>${classes(x.w, l.stamina.turns)}</details>` : "");
     return `<tr><th class="who" scope="row" title="${esc(x.mark.name)}"><b>${esc(x.w[2])}</b>${one ? "" : `<small>${esc(x.w[3])}</small>`}<small class="steps">${esc(all.join(" "))}</small>${l ? `<small>${how(l)}</small>` : ""}</th>`
       + `<td class="strip"><div class="beat">${x.strip}</div>${notes}</td>`
-      + (l ? MEASURES.map(([k, label], j) => { const v = l[k].toFixed(1); return `<td class="num${v === best[j] ? " best" : ""}" data-h="${label}"${v === best[j] ? ' title="The highest"' : ""}><b>${v}</b>${k === "stagger_s" && l[k] ? `<small class="kinds">${kinds(l)}</small>` : ""}</td>`; }).join("") : `<td class="num none3" colspan="3"><span class="not">${r.valid ? "Does not repeat" : "Not played to its end"}</span></td>`)
+      + (l ? MEASURES.map(([k, label], j) => { const v = l[k].toFixed(1); return `<td class="num${v === best[j] ? " best" : ""}" data-h="${label}"${v === best[j] ? ' title="The highest"' : ""}><b>${v}</b>${v === best[j] ? HIGHEST : ""}${k === "stagger_s" && l[k] ? `<small class="kinds">${kinds(l)}</small>` : ""}</td>`; }).join("") : `<td class="num none3" colspan="3"><span class="not">${r.valid ? "Does not repeat" : "Not played to its end"}</span></td>`)
       + `<td class="go"><a href="${address({ w:x.w[1], c:x.steps.join("."), f:x.f })}" data-open data-f="open-${i}" aria-label="Open in the maker: ${esc(who)}">Open</a><button type="button" data-drop="${i}" data-f="drop-${i}" aria-label="Remove from the comparison: ${esc(who)}">Remove</button></td></tr>`;
   };
   const axis = `<div class="beat"><div class="axis" style="--t:${T}">${Array.from({ length:T }, (_, k) => `<span style="left:${(100 * k / T).toFixed(3)}%">${k}${k ? "" : " s"}</span>`).join("")}</div></div>`;
@@ -1464,7 +1469,7 @@ function ranks() {
   const row = (y, i, part) => {
     const who = y.names.map(star).join(" ");
     return `<tr><th class="who" scope="row"><small class="steps">${esc(who)}</small><small>${how(y)}</small>${part ? `<small>${esc(part(y))}</small>` : ""}</th>`
-      + by.map(([k, words], j) => { const v = shownValue(y, k); return `<td class="num${!part && v === best[j] ? " best" : ""}${k === BY ? " by" : ""}" data-h="${esc(words)}"${!part && v === best[j] ? ' title="The highest"' : ""}><b>${v}</b></td>`; }).join("")
+      + by.map(([k, words], j) => { const v = shownValue(y, k); return `<td class="num${!part && v === best[j] ? " best" : ""}${k === BY ? " by" : ""}" data-h="${esc(words)}"${!part && v === best[j] ? ' title="The highest"' : ""}><b>${v}</b>${!part && v === best[j] ? HIGHEST : ""}</td>`; }).join("")
       + `<td class="go"><a href="${address({ c:y.ids.join("."), f:"" })}" data-open data-f="${part ? "out" : "rank"}-${i}" aria-label="Open in the maker: ${esc(who)}">Open</a></td></tr>`;
   };
   const head = `<thead><tr><th>Combo</th>${by.map(([k, words]) => `<th class="num${k === BY ? " by" : ""}">${esc(words).replace(", ", ", <br>")}</th>`).join("")}<th></th></tr></thead>`;
