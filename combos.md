@@ -8,6 +8,8 @@ Game version 1.14.3. Read in the code, not tested in game, except the time of on
 
 For one combo, repeated again and again: the time of one turn, the damage to the nearest enemy (« Damage, one enemy ») and to all the enemies hit, added (« Damage, group »), the damage per second, and the staggers per second (each enemy that each hit staggers, light or stronger). Each step comes at the first moment when the game accepts it. For each attack that can follow, what it adds. Under it, the combos of the weapon in the order of one measure, and « Every weapon »: the best combo of each weapon on one measure, 20 weapons.
 
+Under « Damage, group », the page says how many of the enemies within reach take damage, as « 1 of 3 damaged », and the damage of each, nearest first. A swing stops on the first enemy in Carapace armour (Crusher, Scab Rager): the enemies behind it take nothing from that swing. A push or a shout still reaches them. Read in the game’s code, not tested in game.
+
 ## What is not counted
 
 - Talents, blessings, perks and bonuses of attack speed. Every bar of the weapon is at 80 %.
