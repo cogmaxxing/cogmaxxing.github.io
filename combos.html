@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cogmaxxing: Combo maker</title>
-<meta name="description" content="Build melee combos in Darktide step by step and compare up to four of them: time, damage, enemies hit and stagger, computed from the game’s code.">
+<meta name="description" content="Build melee combos in Darktide step by step and compare up to 8 of them: time, damage, enemies hit and stagger, computed from the game’s code.">
 <style>
 :root{--bg:#0f1318;--card:#181e26;--ink:#e4e8ee;--soft:#98a4b3;--line:#2f3945;--acc:#d9b25f;--link:#8fe6ff;--diff:#ff8d7a;--diffbg:#3a2320;--ok:#9bbf9a;--okbg:#1d2c26;--nbg:#26313d;--nink:#c3ccd8;--said:#8fb8ff;--code:#7fdcc6;--c:var(--acc);color-scheme:dark}
 .s-different{--c:#ff8d7a}.s-extra{--c:#ffb454}.s-not_found{--c:#b9a5f5}.s-agree{--c:#86d19a}.s-name_only{--c:#eba4c8}.s-already{--c:#c3ccd8}.s-other{--c:#98a4b3}
@@ -245,6 +245,7 @@ main{max-width:84rem}
 .lines2 .num{text-align:right;white-space:nowrap}
 .lines2 td.num{font-size:1.125rem}
 .lines2 td.num b{font-weight:600}
+.lines2 td.num .kinds{display:block;font-size:.75rem;white-space:normal;color:var(--soft)}
 .lines2 td.best b{color:#14110a;background:var(--ok);border-radius:4px;padding:0 .35rem;margin-right:-.35rem}
 .lines2 .who{white-space:nowrap;font-weight:400}
 .lines2 .who b{display:block}
@@ -372,7 +373,7 @@ details.searched .plain{margin:.3rem 0 0}
 <p class="site"><b><a href="index.html">Cogmaxxing</a></b> Darktide patch notes, talent bugs, weapons, combos and glossary, checked against the game’s code</p>
 <nav class="pages" aria-label="Pages"><a href="1.14.html">Patch notes</a><a href="bugs.html">Talent bugs</a><a href="weapons.html">Weapons</a><a href="combos.html" aria-current=page>Combos</a><a href="glossary.html">Glossary</a></nav>
 <h1>Combo maker</h1>
-<p class="lead">Build a combo attack by attack, then compare it with up to three others.</p>
+<p class="lead">Build a combo attack by attack, then compare it with up to 7 others.</p>
 <p class="status">Read in the code, not tested in game.</p>
 <noscript><p class="msg">This page needs JavaScript.</p></noscript>
 <div id="app" hidden>
@@ -407,11 +408,12 @@ details.searched .plain{margin:.3rem 0 0}
 <li>An attack outside the numbers has the movement of the blade: <b>H-stab</b> is Heavy stab, <b>L-over</b> Light overhead, and so on with <b>horiz</b> (horizontal), <b>diag</b> (diagonal) and <b>diagup</b> (diagonal up). In the address, <b>-on</b> stands for the star.</li>
 <li><b>Vanguard</b>, <b>Strikedown</b>, <b>Relentless</b>, <b>Assassin</b>: the type of an attack, above its numbers. A type alone is the one of the weapon card of the game. « (code) »: the word in the name of its damage profile. « (card) » and « (code) » together: the two differ. <a href="weapons.html#two-types">Every attack with two types</a>.</li>
 <li><b>Damage, one enemy</b>: the damage to the nearest one, that each attack hits first. <b>Damage, group</b>: the damage to all the enemies, added.</li>
-<li><b>Damage / s</b> and <b>Staggers / s</b>: the combo again and again, what one turn does divided by its time. <b>Staggers</b>: each enemy that each hit staggers, light or stronger. An enemy staggered by two hits counts twice.</li>
+<li><b>Damage / s</b> and <b>Staggers / s</b>: the combo again and again, what one turn does divided by its time. <b>Staggers</b>: each enemy that each hit staggers, light or stronger. An enemy staggered by two hits counts twice. In the comparison, under <b>Staggers / s</b>: the same number cut by the kind of stagger that the game gives.</li>
 <li><b>The comparison</b>: the same enemy and the same number of enemies for every combo. Each strip starts with the weapon at rest and repeats its combo, all on the same scale. On a green background: the highest of its column. One combo can win a column and lose the two others.</li>
-<li><b>Stagger</b>: light, medium or heavy, the strongest one that the attack gives. <b>Held</b>: the enemy is held by a blade that stays in it. In the totals it counts as a heavy one. « Never »: no attack of this kind can give that stagger to this enemy.</li>
+<li><b>Stagger</b>: the strongest one that the attack gives, with the name the game gives it: light, medium, heavy, killshot. <b>Knockback</b>: the one that the game code calls explosion, the strongest, the one of a grenade; a few special attacks give it too, such as the uppercut of the Latrine Shovel. <b>Held</b>: the enemy is held by a blade that stays in it. In the totals it counts as a heavy one, a killshot as a light one and a knockback as a heavy one. « Never »: no attack of this kind can give that stagger to this enemy.</li>
 <li><b>Endless</b>: as many enemies as each swing can hit. An attack without a limit counts 24 enemies.</li>
 <li><b>Repeated</b>: the time of a turn is the time to come back to the first attack. The pale green line shows the part that repeats. When the first attack cannot follow the last one, the page tries through a block, and from a later step. It shows first the way that does the most damage to the group. A ring under each step, on the green line: a click on one repeats the combo from that step. The step from which it repeats has a thick ring when the page chose it, a full one when you did: a click on the full one gives the choice back to the page.</li>
+<li><b>On</b> as the first step: a special that stays on is turned on once. In the second turn its button would turn it off, so the combo repeats from step 2, and the time of a turn leaves out the step that turned it on. A special that one swing uses up is turned on again in each turn, and that step counts.</li>
 <li>Each step comes at the first moment when the game accepts it. The game looks at the buttons 52 times per second, and the times here count these looks: they are the ones of a player who presses at the right moment. A button pressed a little early is kept by the game, so this does not ask for a perfect hand.</li>
 <li><b>Stamina</b>: each push uses some, even into the air. The full bar is the one of the class and of the weapon together, and it starts to come back a moment after the last push. When several classes can carry the weapon, the line under « Repeated » gives the class with the fewest turns, and the table under the totals every class. With too little left a push is weaker, and with none it does not go.</li>
 <li><b>The map of the attacks</b>: every attack of the weapon, always at its place. Lights on the first row, heavies on the second, the push and what follows it on the third, the attacks of the special button on the last. The white frame is where your combo is now: its arrows have their colour, and a click on the box where one ends adds that attack. The boxes already played are lighter, with their steps. Push, block and the special that turns on or off can follow almost every attack: they are buttons above the map. A weapon whose special turns on and off has one map for each state, and the button leads to the other one. The colour on the left of a box is its type, with its first letter in the corner: <b>V</b> Vanguard, <b>S</b> Strikedown, <b>R</b> Relentless, <b>A</b> Assassin. Two types, from the weapon card and from the code, have two colours. The mouse on a box, or a tap on it, gives its whole name, its type and where each type comes from, and lights its arrows.</li>
@@ -496,9 +498,9 @@ function choices(mark, s) {
   return list.filter(m => !blessed(m)).map(m => ({...m, id: shortOf(mark, s, m)}));
 }
 
-// The stagger of an enemy at rest: {rank: 0 to 3, held, strength}
+// The stagger of an enemy at rest: {rank: 0 to 3, held, strength, kind}. `kind`: the game's name of the stagger (light, killshot, explosion...), null without one
 function stagger(data, st, line, enemy, ranged) {
-  const k = Math.min(line, st.strength.length - 1), strength = st.strength[k][enemy.whole], none = {rank: 0, held: false, strength};
+  const k = Math.min(line, st.strength.length - 1), strength = st.strength[k][enemy.whole], none = {rank: 0, held: false, strength, kind: null};
   let cut = st.no_reduction ? 0 : (ranged && enemy.reduction_ranged !== undefined ? enemy.reduction_ranged : enemy.reduction) || 0;
   if (st.push) cut *= .5;
   let kind = null, best = 0;
@@ -507,7 +509,7 @@ function stagger(data, st, line, enemy, ranged) {
     if (enemy.thresholds[name] >= 0 && best < threshold && threshold < strength - .5 * cut) { kind = name; best = threshold; }
   }
   if (kind && st.becomes) kind = st.becomes;
-  return kind ? {rank: Math.min(data.ranks[kind], 3), held: kind === "sticky", strength} : none;
+  return kind ? {rank: Math.min(data.ranks[kind], 3), held: kind === "sticky", strength, kind} : none;
 }
 
 // The strength that each stagger needs on an enemy at rest: [[rank, strength]]. A stagger that needs no more than a weaker one never comes: left out
@@ -518,9 +520,9 @@ function needs(data, st, enemy, ranged) {
     .map(name => [Math.min(data.ranks[name], 3), enemy.thresholds[name] * enemy.resistance * (st.resistance || 1) + .5 * cut]);
 }
 
-// The enemies, each one apart: the damage taken so far, the strongest stagger so far, and how many hits staggered it. `gone`: no hit and no hit mass any more. Nothing sets it yet
+// The enemies, each one apart: the damage taken so far, the strongest stagger so far, how many hits staggered it, and how many of each kind (`kinds`). `gone`: no hit and no hit mass any more. Nothing sets it yet
 function gather(size) {
-  return Array.from({length: size === "endless" ? ENDLESS : size}, () => ({damage: 0, hits: 0, staggered: 0, stagger: {rank: 0, held: false}, gone: false}));
+  return Array.from({length: size === "endless" ? ENDLESS : size}, () => ({damage: 0, hits: 0, staggered: 0, kinds: {}, stagger: {rank: 0, held: false}, gone: false}));
 }
 
 // What one attack does to the enemies still there, the nearest first: {hits: [{who, damage, stagger, late}], needs, stopped, stuck, locks}
@@ -562,8 +564,8 @@ function land(group, hits) {
     e.damage += h.damage;
     if (h.stagger) {
       e.hits++;
-      if (h.stagger.rank) e.staggered++;
-      if (h.stagger.rank > e.stagger.rank || h.stagger.rank === e.stagger.rank && h.stagger.held) e.stagger = {rank: h.stagger.rank, held: h.stagger.held};
+      if (h.stagger.rank) { e.staggered++; e.kinds[h.stagger.kind] = (e.kinds[h.stagger.kind] || 0) + 1; }
+      if (h.stagger.rank > e.stagger.rank || h.stagger.rank === e.stagger.rank && h.stagger.held) e.stagger = {rank: h.stagger.rank, held: h.stagger.held, kind: h.stagger.kind};
     }
   }
 }
@@ -633,10 +635,11 @@ function apply(data, mark, s, move, enemy, group) {
 }
 
 // What a group has taken. `staggers`: how many of the enemies hit got none, light, medium, heavy as their strongest stagger.
-// `staggered`: each enemy that each hit staggers, light or stronger, so one enemy staggered by two hits counts twice
+// `staggered`: each enemy that each hit staggers, light or stronger, so one enemy staggered by two hits counts twice. `kinds`: the same, by the game's name of each stagger
 function taken(group) {
-  const hit = group.filter(e => e.hits), none = {rank: 0, held: false};
-  return {first: group.length ? group[0].damage : 0, group: sum(group.map(e => e.damage)), enemies: hit.length, staggered: sum(group.map(e => e.staggered)),
+  const hit = group.filter(e => e.hits), none = {rank: 0, held: false}, kinds = {};
+  for (const e of group) for (const k in e.kinds) kinds[k] = (kinds[k] || 0) + e.kinds[k];
+  return {first: group.length ? group[0].damage : 0, group: sum(group.map(e => e.damage)), enemies: hit.length, staggered: sum(group.map(e => e.staggered)), kinds,
     stagger: group.length ? group[0].stagger : none, staggers: [0, 1, 2, 3].map(r => hit.filter(e => e.stagger.rank === r).length)};
 }
 
@@ -680,7 +683,7 @@ function stamina(data, mark, pushes, time) {
 }
 
 // The combo again and again, from its step `from`: the time of one turn, what it does, and the three measures of the page (`first_s`, `group_s`,
-// `stagger_s`), each one divided by that time, or null when it cannot turn. `back`: the steps put
+// `stagger_s`), each one divided by that time, or null when it cannot turn. `stagger_kinds`: `stagger_s` cut by the game's name of each stagger, {kind: per second}. `back`: the steps put
 // before the first one to return to it. The turn is the same each time: the second and the third are compared.
 function loop(data, mark, state, ids, from, enemy, size, back) {
   const turn = [...back, ...ids.slice(from)], turns = [];
@@ -693,7 +696,8 @@ function loop(data, mark, state, ids, from, enemy, size, back) {
   const at = turns.map(r => r.steps[0].begin), time = at[2] - at[1], [a, b] = [taken(turns[1].group), taken(turns[2].group)];
   if (Math.abs(time - (turns[2].steps.at(-1).start - turns[1].steps.at(-1).start)) > 1e-6 || Math.abs(a.group - b.group) > 1e-6 || a.staggered !== b.staggered) return null;
   const pushes = turns[2].steps.filter(s => s.step === "push").map(s => s.hit[0]);
-  return {from, back, time, stamina: stamina(data, mark, pushes, time), ...b, first_s: b.first / time, group_s: b.group / time, stagger_s: b.staggered / time};
+  return {from, back, time, stamina: stamina(data, mark, pushes, time), ...b, first_s: b.first / time, group_s: b.group / time, stagger_s: b.staggered / time,
+    stagger_kinds: Object.fromEntries(Object.entries(b.kinds).map(([k, v]) => [k, v / time]))};
 }
 
 // The ways in which a combo repeats when the player chooses no step, in this order: the whole combo, straight on when its first step can follow its
@@ -1067,7 +1071,7 @@ const D = (() => {   // the data writes each repeated value once, in T: "$12" is
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const weapon = key => D.weapons.find(w => w[1] === key || w[0] === key), foe = key => D.enemies.find(e => e[1] === key || e[0] === key);
 // `f`: the step from which the player repeats the combo, as the page counts it from 1; empty, the page chooses
-const [, W0, C0, E0] = D.examples[0], BASE = { w:weapon(W0)[1], e:foe(E0)[1], n:"endless", c:C0, f:"", cmp:"" }, MOST = 4;
+const [, W0, C0, E0] = D.examples[0], BASE = { w:weapon(W0)[1], e:foe(E0)[1], n:"endless", c:C0, f:"", cmp:"" }, MOST = 8;
 // `said`: the message above the steps; `told`: the one beside the button of the comparison
 let S = { ...BASE }, R = null, said = "", told = "", open = false;
 
@@ -1117,7 +1121,13 @@ const s2 = v => v.toFixed(2);
 const RANK = ["None", "Light", "Medium", "Heavy"];
 // a combo can repeat whole, through a block, or only its end: the one that does the most to the group comes first
 const loops = r => [...r.loops].sort((a, b) => b.group_s - a.group_s);
-const stag = x => `<b class="st r${x.rank}">${x.held ? "Held" : RANK[x.rank]}</b>`;
+// a stagger has the game's name of its kind, and the colour of its rank (Keet, 18.12.2026 15:04: the kinds of the game, never our ranks). « Held » for sticky;
+// « Knockback » for explosion, which the game never shows and which a shovel gives without exploding (Keet, 18.12.2026 15:46), with the code's name in its bubble
+const WORD = { sticky:"Held", killshot:"Killshot", explosion:"Knockback" }, word = x => WORD[x.kind] || RANK[x.rank];
+const TOLD = { explosion:"The game code calls it explosion: the strongest stagger, the one of a grenade." }, told1 = k => TOLD[k] ? ` title="${TOLD[k]}"` : "";
+const stag = x => `<b class="st r${x.rank}"${told1(x.kind)}>${x.held ? "Held" : word(x)}</b>`;
+// the staggers per second of a turn, cut by kind, the most first: « light 6.1 · medium 2.0 »
+const kinds = l => Object.entries(l.stagger_kinds).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, v]) => `<span${told1(k)}>${(WORD[k] || k).toLowerCase()} ${v.toFixed(1)}</span>`).join(" · ");
 const mark = () => G.marks[weapon(S.w)[0]];
 // the combos to start from are those of MicroVAX's question, on the two Novitiate Blades and Shields: shown only with one of them
 const novitiate = () => D.examples.some(x => x[1] === weapon(S.w)[0]);
@@ -1237,7 +1247,7 @@ function compare() {
   });
   $("against").hidden = !list.length;
   const start = !novitiate() ? "" : `<p class="start"><span class="small">Or start from this one, with the Novitiate Blade and Shield:</span><a href="${address({ cmp:D.compared.map(([w, c]) => combo(w, c.split("."))).join("_") })}" data-f="compared">${esc(D.comparedName)}</a></p>`;
-  if (!list.length) { $("compare").innerHTML = `<p class="none">The button « Add to the comparison » keeps your combo here. Add two to four: the page shows them one under the other, against the same enemy.</p>` + start; return; }
+  if (!list.length) { $("compare").innerHTML = `<p class="none">The button « Add to the comparison » keeps your combo here. Add 2 to ${MOST}: the page shows them one under the other, against the same enemy.</p>` + start; return; }
   const T = strips(list), one = list.every(x => x.w[3] === list[0].w[3]);
   const best = MEASURES.map(([k]) => { const v = list.filter(x => x.loop).map(x => x.loop[k].toFixed(1)); return new Set(v).size > 1 ? Math.max(...v).toFixed(1) : null; });
   const row = (x, i) => {
@@ -1250,7 +1260,7 @@ function compare() {
     ].filter(Boolean).map(s => `<p class="small">${s}</p>`).join("") + (l && l.stamina ? `<details class="stam"><summary>Each class</summary>${classes(x.w, l.stamina.turns)}</details>` : "");
     return `<tr><th class="who" scope="row" title="${esc(x.mark.name)}"><b>${esc(x.w[2])}</b>${one ? "" : `<small>${esc(x.w[3])}</small>`}<small class="steps">${esc(all.join(" "))}</small>${l ? `<small>${how(l)}</small>` : ""}</th>`
       + `<td class="strip"><div class="beat">${x.strip}</div>${notes}</td>`
-      + (l ? MEASURES.map(([k, label], j) => { const v = l[k].toFixed(1); return `<td class="num${v === best[j] ? " best" : ""}" data-h="${label}"${v === best[j] ? ' title="The highest"' : ""}><b>${v}</b></td>`; }).join("") : `<td class="num none3" colspan="3"><span class="not">${r.valid ? "Does not repeat" : "Not played to its end"}</span></td>`)
+      + (l ? MEASURES.map(([k, label], j) => { const v = l[k].toFixed(1); return `<td class="num${v === best[j] ? " best" : ""}" data-h="${label}"${v === best[j] ? ' title="The highest"' : ""}><b>${v}</b>${k === "stagger_s" && l[k] ? `<small class="kinds">${kinds(l)}</small>` : ""}</td>`; }).join("") : `<td class="num none3" colspan="3"><span class="not">${r.valid ? "Does not repeat" : "Not played to its end"}</span></td>`)
       + `<td class="go"><a href="${address({ w:x.w[1], c:x.steps.join("."), f:x.f })}" data-open data-f="open-${i}" aria-label="Open in the maker: ${esc(who)}">Open</a><button type="button" data-drop="${i}" data-f="drop-${i}" aria-label="Remove from the comparison: ${esc(who)}">Remove</button></td></tr>`;
   };
   const axis = `<div class="beat"><div class="axis" style="--t:${T}">${Array.from({ length:T }, (_, k) => `<span style="left:${(100 * k / T).toFixed(3)}%">${k}${k ? "" : " s"}</span>`).join("")}</div></div>`;
@@ -1258,10 +1268,10 @@ function compare() {
     + `<table class="lines2"><thead><tr><th>${one ? esc(list[0].w[3]) : "Weapon and combo"}</th><th class="strip">${axis}</th>${MEASURES.map(([, label]) => `<th class="num">${label.replace(", ", ", <br>")}</th>`).join("")}<th></th></tr></thead><tbody>${list.map(row).join("")}</tbody></table>`
     + `<p class="small">Each combo repeated for ${T} s. A green line under the steps: one turn.${list.length > 1 ? " On a green background: the highest." : ""}</p>` + (list.length < 2 ? start : "");
 }
-// the combo of the maker goes in the comparison, once with each step it repeats from, and never as a fifth one
+// the combo of the maker goes in the comparison, once with each step it repeats from, and never past MOST
 function keep() {
   const list = chosen(), key = combo(S.w, ids(), S.f);
-  told = list.includes(key) ? "This combo is already in the comparison." : list.length >= MOST ? "Four combos at most: remove one first." : list.length ? "Added below." : "Added below. Build a second one.";
+  told = list.includes(key) ? "This combo is already in the comparison." : list.length >= MOST ? `At most ${MOST} combos: remove one first.` : list.length ? "Added below." : "Added below. Build a second one.";
   if (list.includes(key) || list.length >= MOST) render(); else go({ cmp:[...list, key].join("_") });
 }
 
