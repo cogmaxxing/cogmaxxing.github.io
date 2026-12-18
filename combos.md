@@ -28,12 +28,13 @@ For one combo, repeated again and again: the time of one turn, the damage to the
 
 - `w`: the address of a weapon, in the list below.
 - `e`: the address of an enemy, in the list below.
-- `n`: the enemies within reach: 1, 2, 3, 5, 8, 12, endless. « endless »: as many as each swing can hit.
+- `n`: the enemies within reach: 1, 2, 3, 5, 8, 12. Without it, 3.
 - `c`: the steps, with « . » between them, from the steps of the weapon below. L1 is Light 1, H1 Heavy 1, P the push, PF the push follow-up, S the special attack, B the block, On and Off turn the weapon special on and off. « -on » at the end: the attack with the special active. An attack without a number has the movement of the blade: H-stab is Heavy stab. A step that cannot follow the one before ends the combo there, and the page says so.
 - `f`, optional: the step from which the combo repeats, its number from 1. Without it the page chooses.
 - `cmp`, optional: up to 8 combos to compare against the same `e` and `n`, each « weapon~steps », with « _ » between them, and « ~3 » after the steps to repeat from step 3.
+- `o`, optional: the order of the lists, `group_s` (Damage / s, group) or `stagger_s` (Staggers / s). Without it, Damage / s, one enemy.
 
-Example, Mk IIb, Heavy 1 and block, against a group: https://cogmaxxing.github.io/combos.html#w=hallowed-mkiib-novitiate-blade-and-shield&e=dreg-rager&n=endless&c=H1.B
+Example, Mk IIb, Heavy 1 and block, against a group: https://cogmaxxing.github.io/combos.html#w=hallowed-mkiib-novitiate-blade-and-shield&e=dreg-rager&n=3&c=H1.B
 
 « Every weapon » has no address of its own: open the link of a weapon, an enemy and a size, then choose « Every weapon » and a measure above the combos in order.
 
