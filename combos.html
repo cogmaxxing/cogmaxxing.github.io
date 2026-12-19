@@ -313,6 +313,7 @@ main{max-width:84rem}
 .atlas .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;margin:0 0 .4rem}
 .atlas h2{margin:0;font-size:1.15rem}
 .atlas .state{font-weight:600;color:var(--nink)}
+.mapother{margin:0 0 .4rem}.mapother button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--link);padding:0 .45rem}
 .mapacts{display:flex;flex-wrap:wrap;gap:.4rem;align-items:baseline}
 .mapacts button{font:inherit;font-size:.875rem;cursor:pointer;border:1px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);padding:.15rem .6rem}
 .mapacts button:hover{background:color-mix(in srgb,var(--c) 28%,var(--card))}
@@ -394,8 +395,8 @@ details.searched .plain{margin:.3rem 0 0}
 @media (hover:none){.next kbd{display:none}}
 @media (max-width:640px){/* the table of the classes fits a phone: its heads on two lines */.stam .grid th,.stam .grid td{padding:.3rem .35rem}.stam .grid thead th{white-space:normal;max-width:4.8rem}.stam .grid tbody th.w{white-space:normal;max-width:6rem}#compare .stam th,#compare .stam td{padding:.25rem .3rem;white-space:normal}#compare .stam thead th{max-width:4.6rem}#compare .stam tbody th.w{max-width:5.5rem}.atlas .wide{display:none}.narrow{display:block}.setup{grid-template-columns:minmax(0,1fr);padding:.6rem .7rem}.sizes button{padding:.35rem .6rem}/* only the line of steps stays at the top: the totals with it took a third of the screen */.now{display:contents}.track{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}.bar h2{font-size:1rem}.sums{grid-template-columns:minmax(0,1fr);gap:.3rem;margin-bottom:1rem}.sums dl{gap:.3rem}.sums .rep dl{align-items:end}.sums>dl>div,.sums>.rep{padding:.2rem .4rem}.sums dd>b{font-size:1.15rem}.sums dt,.sums dd>span{font-size:.75rem;line-height:1.3}.sums dd>b small{font-size:.75rem}.next{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.next button{padding:.4rem .55rem .5rem}.next .nm{flex-wrap:wrap;gap:0 .4rem}.next .nm span,.next p{font-size:.875rem}.next dl{font-size:.8125rem;gap:.05rem .3rem}#versus,#ranked{scroll-margin-top:6rem}.lines2.ranked tbody tr+tr td.num[data-h]::before{content:none}.lines2,.lines2 tbody{display:block}.lines2 tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding:.5rem 0}.lines2 thead{display:block}.lines2 thead tr{padding:0;border:0}.lines2 th,.lines2 td{display:block;border:0;padding:0}.lines2 thead th:not(.strip){display:none}.rankby .byphone{display:flex}.lines2 .who{grid-column:1/3;white-space:normal}.lines2 .who small:last-child{display:inline}.lines2 .go a,.lines2 .go button{display:inline}.lines2 .go a{margin-right:.6rem}.lines2 .go{grid-area:1/3}.lines2.ranked .go a,.lines2.ranked .go button{display:block;margin-right:0}.lines2 .strip{grid-column:1/-1;max-width:none;min-width:0;margin:.3rem 0}.lines2 .num.none3{grid-column:1/-1}.lines2 td.num[data-h]::before{content:attr(data-h);display:block;color:var(--soft);font-size:.6875rem;white-space:normal;line-height:1.3}.next kbd,.grid .name{display:none}.grid th,.grid td{padding:.3rem .45rem;font-size:.875rem}}
 .js .nojs{display:none}</style></head><body><main>
-<p class="site"><b><a href="index.html">Cogmaxxing</a></b> Darktide patch notes, talent bugs, weapons, combos and glossary, checked against the game’s code</p>
-<nav class="pages" aria-label="Pages"><a href="1.14.html">Patch notes</a><a href="bugs.html">Talent bugs</a><a href="weapons.html">Weapons</a><a href="combos.html" aria-current=page>Combos</a><a href="glossary.html">Glossary</a></nav>
+<p class="site"><b><a href="index.html">Cogmaxxing</a></b> Darktide patch notes, bugs, weapons, combos and glossary, checked against the game’s code</p>
+<nav class="pages" aria-label="Pages"><a href="1.14.html">Patch notes</a><a href="bugs.html">Bugs</a><a href="weapons.html">Weapons</a><a href="combos.html" aria-current=page>Combos</a><a href="glossary.html">Glossary</a></nav>
 <h1>Combo maker</h1>
 <p class="lead">Build a combo attack by attack, then compare it with up to 7 others.</p>
 <p class="status">Read in the code, not tested in game.</p>
@@ -412,7 +413,7 @@ details.searched .plain{margin:.3rem 0 0}
 <div class="sums" id="sums"></div></div>
 <div class="stam" id="stamina" hidden></div>
 <p class="hid" id="say" aria-live="polite"></p>
-<section class="atlas" aria-labelledby="atlas"><div class="head"><h2 id="atlas">Map of the attacks</h2><span class="state" id="mapstate"></span><div class="mapacts wide" id="mapacts"></div></div>
+<section class="atlas" aria-labelledby="atlas"><div class="head"><h2 id="atlas">Map of the attacks</h2><span class="state" id="mapstate"></span><div class="mapacts wide" id="mapacts"></div></div><p class="small mapother wide" id="mapother" hidden></p>
 <p class="small narrow">On a narrow screen the map is left out: the cards below give every attack that can follow, with what it adds.</p>
 <div class="wide"><ul class="keys" id="keys"></ul><div class="map" id="map"></div></div></section>
 <h2 id="ask"></h2>
@@ -1300,15 +1301,23 @@ function refused(r) {
     + (starts.length ? ` It repeats from ${starts.length > 1 ? starts.slice(0, -1).join(", ") + " or " + starts.at(-1) : starts[0]}.` : " It repeats from no other step.");
 }
 
+// With a step chosen that does not repeat (issue 337): the loop that the page would choose by itself, played again without the step, or null.
+// What each rate box says then: « not from step N », with the page's value under it; « no repeat » when no step repeats
+function own(r) {
+  if (!S.f || r.loops.length || !r.hits.length) return null;
+  const [l] = loops(play(ids(), { ...S, f:"" }));
+  return l || (r.refused && r.refused.starts && r.refused.starts.length ? false : null);
+}
+const ownWord = mine => mine === null ? "no repeat" : `not from step ${S.f}`, ownWay = l => `from step ${l.from + 1}${l.back.length ? ", through a block" : ""}`;
 function sums(r) {
-  const t = r.totals, [l, other] = loops(r);
+  const t = r.totals, [l, other] = loops(r), mine = S.f && !l && r.hits.length ? own(r) : undefined;
   const why = !r.steps.length ? "no step yet" : !r.hits.length ? "no attack yet" : l ? "" : esc(S.f ? refused(r) : stops(r));
   const box = (label, value, unit, below) => `<div><dt>${label}</dt><dd><b>${value}${unit ? `<small>${unit}</small>` : ""}</b>${below ? `<span>${below}</span>` : ""}</dd></div>`;
   return "<dl>" + box("Time", s2(t.time), "s", t.time ? "to the end of the last hit" : "no hit yet")
     + box("Damage, one enemy", n(t.first), "", !t.enemies ? "no hit" : t.stagger.rank ? `${stag(t.stagger)} stagger` : "no stagger")
     + box(`Damage, group of ${S.n}`, n(t.group), "", t.enemies ? damaged(t.each) + `<span class="hit">${many(t.enemies, "enemy", "enemies")} hit: ${spread(t.strongest)}</span>` : "no hit")
     + `</dl><div class="rep"><p>${l ? `Repeated: ${how(l)}${other ? `, or ${how(other)}` : ""}` : `Not repeated${S.f && r.hits.length ? " from step " + S.f : ""}: ${why}`}</p>${l && l.stamina ? `<p>${stamina(l, weapon(S.w))}</p>` : ""}<dl>`
-    + MEASURES.map(([k, label]) => box(label, l ? l[k].toFixed(1) : "none", "", (other ? `${other[k].toFixed(1)} ${way(other)}` : "") + (l && k === "group_s" ? damaged(l.each_s, true) : ""))).join("") + "</dl></div>";
+    + MEASURES.map(([k, label]) => box(label, l ? l[k].toFixed(1) : mine !== undefined ? ownWord(mine) : "none", "", (other ? `${other[k].toFixed(1)} ${way(other)}` : "") + (mine ? `${mine[k].toFixed(1)} ${ownWay(mine)}` : "") + (l && k === "group_s" ? damaged(l.each_s, true) : ""))).join("") + "</dl></div>";
 }
 
 // the end of a last step in a strip: 0.3 s at least, because nothing follows it and some pushes hit as they start
@@ -1457,19 +1466,38 @@ function words(points, text) {
 }
 const KIND_OF = { light:"t-light", heavy:"t-heavy", follow:"t-follow", special:"t-special", tap:"t-special" };
 const BUTTON = { push:"t-push", block:"t-block", turn:"t-turn", bless:"t-bless" };
-let NOTES = {};
+// How the special ends, on the box that turns it on, when the weapon cannot turn it off (no `turn` among the moves with the special on, issue 338).
+// From the data only: a special that explodes on impact ends on the first hit, a timed one after its seconds. Else the data says no more
+function ends(m) {
+  if ([m.start, ...Object.values(m.acts).map(a => a.moves)].some(x => (x.on || []).some(v => v.step === "turn"))) return "";
+  const sp = m.special || {}, how = [sp.explodes ? "on the first hit" : "", sp.lasts && (sp.explodes || sp.life === "timed") ? `after ${sp.lasts} s` : ""].filter(Boolean);
+  return "Cannot be turned off" + (how.length ? ": ends " + how.join(", or ") : "") + ".";
+}
+// the state of the special in which each step was played: a step that turns the special is on the map of the state it leads to, an attack on the
+// map of the state when it hits, a block or a blessing on the map of the step before it
+function halves(m, steps) {
+  let last = "off";
+  return steps.map(x => last = !x.to ? last : m.acts[x.to].on_at !== undefined ? (x.turns ? "on" : "off") : x.on === undefined ? last : x.on ? "on" : "off");
+}
+let NOTES = {}, PEEK = null;       // PEEK: {at, half}, the other map, asked for the combo at the address `at`
 function drawMap(r) {
-  const code = weapon(S.w)[0], m = G.marks[code], s = r.state, half = halfOf(m, s), L = layoutOf(code, half), now = s.at || "";
-  const list = C.choices(m, s), next = new Map(list.filter(x => MAP.DRAWN.includes(x.step)).map(x => [x.to, x]));
-  // the path: the steps played, each in its box, and the arrow between two of them when it is on this map
-  const played = {}, went = new Set();
-  r.steps.forEach((x, i) => { if (x.to) (played[x.to] ||= []).push(i + 1);
-    const before = i ? (r.steps[i - 1].step === "block" || r.steps[i - 1].stun ? "" : r.steps[i - 1].to) : "";
+  const code = weapon(S.w)[0], m = G.marks[code], s = r.state, two = MAP.states(m).length > 1, mine = halfOf(m, s);
+  const peek = two && PEEK && PEEK.at === location.hash ? PEEK.half : null, half = peek || mine, L = layoutOf(code, half), now = peek ? null : s.at || "";
+  const list = C.choices(m, s), next = new Map(peek ? [] : list.filter(x => MAP.DRAWN.includes(x.step)).map(x => [x.to, x]));
+  // the path: the steps played on this map, each in its box, and the arrow between two of them. The map is the one of the state after the combo; the
+  // steps played in the other state are said under the head of the map, with a button to that map
+  const played = {}, went = new Set(), at = two ? halves(m, r.steps) : r.steps.map(() => half);
+  r.steps.forEach((x, i) => { if (at[i] !== half) return; if (x.to) (played[x.to] ||= []).push(i + 1);
+    const before = i && at[i - 1] === half ? (r.steps[i - 1].step === "block" || r.steps[i - 1].stun ? "" : r.steps[i - 1].to) : "";
     went.add([before, x.to, x.step].join("|")); });
-  const two = MAP.states(m).length > 1, other = half === "on" ? "Special off" : "Special on";
+  const away = r.steps.map((_, i) => i + 1).filter(i => at[i - 1] !== mine), there = mine === "on" ? "off" : "on", steps = k => `${k.length > 1 ? "Steps" : "Step"} ${k.join(", ")}`;
+  $("mapother").hidden = !two || !away.length && !peek;
+  $("mapother").innerHTML = $("mapother").hidden ? "" : peek ? `This is the map with the special ${peek}: ${steps(away).toLowerCase()} ${away.length > 1 ? "were" : "was"} played on it. Your combo is now on the map with the special ${mine}. <button type="button" data-peek="">Back to that map</button>`
+    : `${steps(away)} ${away.length > 1 ? "were" : "was"} played on the map with the special ${there}. <button type="button" data-peek="${there}">Show that map</button>`;
+  const other = half === "on" ? "Special off" : "Special on";
   $("mapstate").textContent = two ? (half === "on" ? "Special on" : "Special off") : "";
   $("mapstate").title = two ? `One map for each state of the special. « ${other} » leads to the other one.` : "";
-  $("mapacts").innerHTML = list.filter(x => !MAP.DRAWN.includes(x.step)).map(x => `<button type="button" class="${x.step === "turn" ? "t-turn" : BUTTON[x.step]}" data-go="${esc(x.id)}" data-f="go-${esc(x.id)}"${x.step === "turn" ? ` title="The map of the attacks with the ${half === "on" ? "special off" : "special on"}."` : ""}>${x.step === "block" ? "Block" : x.step === "push" ? "Push" : x.step === "bless" ? esc(m.acts[x.to].name) : other}</button>`).join("");
+  $("mapacts").innerHTML = peek ? "" : list.filter(x => !MAP.DRAWN.includes(x.step)).map(x => `<button type="button" class="${x.step === "turn" ? "t-turn" : BUTTON[x.step]}" data-go="${esc(x.id)}" data-f="go-${esc(x.id)}"${x.step === "turn" ? ` title="The map of the attacks with the ${half === "on" ? "special off" : "special on"}."` : ""}>${x.step === "block" ? "Block" : x.step === "push" ? "Push" : x.step === "bless" ? esc(m.acts[x.to].name) : other}</button>`).join("");
   // the legend: only what this map draws
   const kinds = new Set(L.arrows.map(x => x.kind)), types = new Set(L.boxes.flatMap(b => boxWords(m, b.act, half, L).kinds));
   $("keys").innerHTML = KEYS.filter(([k]) => kinds.has(k)).map(([k, c, words]) => `<li class="${c}"><svg width="34" height="10" aria-hidden="true"><path class="k-${k}" d="M2 5L32 5"/></svg>${words}</li>`).join("")
@@ -1486,10 +1514,10 @@ function drawMap(r) {
     // what a look at the box gives: its whole name, its type and the source of each one, what it comes after, what a click does
     NOTES[b.act] = [`<b>${esc(short ? short + " " : "")}${esc(w.name)}</b>`, w.type ? esc(w.type).replace(TYPE, k => `<i class="ty-${k}">${k}</i>`) + (w.type.includes("(card), ") ? ". The weapon card and the name of its damage profile in the code differ." : "") : "",
       w.line ? `Turns the special ${half === "on" ? "on" : "off"}: this map is the one with the special ${half === "on" ? "on" : "off"}. Then: ${esc(w.then || "push or block")}.` : "",
-      w.line ? `Pressed after ${esc(w.after.join(", ") || "itself")} on the map with the special ${half === "on" ? "off" : "on"}.` : "", move ? "A click adds it to the combo." : b.act === now ? "Your combo is here." : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("");
+      w.line ? `Pressed after ${esc(w.after.join(", ") || "itself")} on the map with the special ${half === "on" ? "off" : "on"}.` : "", w.line && half === "on" ? esc(ends(m)) : "", move ? "A click adds it to the combo." : b.act === now ? "Your combo is here." : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("");
     const hue = w.kinds.length > 1 ? `linear-gradient(var(--${w.kinds[0]}) 50%, var(--${w.kinds[1]}) 50%)` : w.kinds.length ? `var(--${w.kinds[0]})` : "";
     // a box that can follow now is a button; the others are only drawn, and a tap on them shows their words
-    return `<${move ? `button type="button" data-go="${esc(id)}"` : 'div tabindex="-1"'} class="${cls}" data-box="${esc(b.act)}" data-f="box-${esc(b.act)}" data-type="${esc(w.type)}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px${hue ? `;--hue:${hue}` : ""}" aria-label="${esc([short, w.name, w.line, w.type].filter(Boolean).join(", "))}">`
+    return `<${move ? `button type="button" data-go="${esc(id)}"` : 'div tabindex="-1"'} class="${cls}" data-box="${esc(b.act)}" data-f="box-${esc(b.act)}" data-type="${esc(w.type)}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px${hue ? `;--hue:${hue}` : ""}" aria-label="${esc([short, w.name, w.line, w.line && half === "on" ? ends(m) : "", w.type].filter(Boolean).join(", "))}">`
       + (short ? `<b>${esc(short)}</b><span class="nm">${esc(w.name)}</span>` : `<b>${esc(w.name)}</b>` + (w.line ? `<span class="nm then">${esc(w.line)}</span>` : ""))
       + (w.kinds.length ? `<span class="ty" aria-hidden="true">${w.kinds.map(k => `<i class="ty-${k}">${k[0]}</i>`).join("")}</span>` : "")
       + (played[b.act] ? `<span class="step">${played[b.act].length > 3 ? played[b.act].slice(0, 3).join(" ") + " …" : played[b.act].join(" ")}</span>` : "") + (move ? "</button>" : "</div>");
@@ -1695,9 +1723,9 @@ function render() {
 // The combo shown, as a table with a tab between its cells (Keet, 18.12.2026 17:56 and 17:57): it pastes into the cells of a sheet, and an assistant reads it
 // as it is. The words and the numbers are those of the page, the steps those of « Step by step ». Every line has as many cells
 function text() {
-  const r = R, [l] = loops(r), head = ["Step", "Attack", "Starts, s", "Damage, one enemy", "Damage, group"];
+  const r = R, [l] = loops(r), mine = S.f && !l && r.hits.length ? own(r) : undefined, head = ["Step", "Attack", "Starts, s", "Damage, one enemy", "Damage, group"];
   const lines = [["Weapon", mark().name], ["Enemy", G.enemies[foe(S.e)[0]].name], ["Enemies within reach", S.n[0].toUpperCase() + S.n.slice(1)], ["Game version", $("app").dataset.version],
-    ["Link", location.href.split("#")[0] + address({})], ["Repeated", l ? how(l) : "Not repeated"], ...MEASURES.map(([k, label]) => [label, l ? l[k].toFixed(1) : "none"]), [], head,
+    ["Link", location.href.split("#")[0] + address({})], ["Repeated", l ? how(l) : "Not repeated"], ...MEASURES.map(([k, label]) => [label, l ? l[k].toFixed(1) : mine !== undefined ? ownWord(mine) + (mine ? `, ${mine[k].toFixed(1)} ${ownWay(mine)}` : "") : "none"]), [], head,
     ...r.steps.map(s => [name(s), full(s), s2(s.begin), ...(s.hit && s.hits.length ? [s.group ? s.first.toFixed(1) : "none", s.group ? s.group.toFixed(1) : "none"] : [])])];
   return lines.map(x => head.map((_, i) => x[i] ?? "").join("\t")).join("\n");
 }
@@ -1756,6 +1784,7 @@ document.addEventListener("click", ev => {
   if (b.dataset.add) add(b.dataset.add);
   else if (b.dataset.go) add(b.dataset.go);
   else if (b.dataset.cut) go({ c:ids().slice(0, +b.dataset.cut).join(".") });
+  else if (b.dataset.peek !== undefined) { PEEK = b.dataset.peek ? { at:location.hash, half:b.dataset.peek } : null; drawMap(R); $("mapother").querySelector("button")?.focus(); }
   else if (b.dataset.repeat) { if (S.f || b.getAttribute("aria-pressed") !== "true") go({ f:S.f === b.dataset.repeat ? "" : b.dataset.repeat }); }
   else if (b.dataset.size) go({ n:b.dataset.size });
   else if (b.dataset.by) { BY = b.dataset.by; SHOWN = 10; if (measured(BY)) go({ o:BY === MEASURES[0][0] ? "" : BY }); else render(); }
