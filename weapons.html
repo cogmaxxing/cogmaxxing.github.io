@@ -265,6 +265,8 @@ h1 b,.grid tbody th b{font-weight:inherit}
 .names b{font-weight:600}
 .dmg td b{font-weight:inherit}
 .vs td.best b{color:#14110a;background:var(--ok);border-radius:4px;padding:0 .3rem;margin-right:-.3rem;font-weight:600}
+/* issue 315: a screen reader says the best number, that the green box shows. The words are of the style: the text of the cell stays its number */
+td.best b{position:relative}td.best b::after{content:" (the best)";position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .dmg td.zero{color:var(--soft)}
 .dmg .on{background:color-mix(in srgb,var(--c) 16%,var(--card));font-weight:700}
 .dmg th,.dmg td{padding-left:.35rem}
@@ -326,7 +328,7 @@ h1 b,.grid tbody th b{font-weight:inherit}
 @media (max-width:640px){.find{float:none;width:auto;margin-right:0}.find>summary,.find .list label,.find .acts button{min-height:2.75rem;box-sizing:border-box}.find>summary{padding-top:.7rem;padding-bottom:.7rem}.find .list{max-height:min(60vh,26rem)}.grid th,.grid td{padding:.3rem .45rem}.grid th:first-child{min-width:8.2rem;max-width:8.6rem;font-size:.875rem}.pick>span{min-width:100%}.dmg th,.dmg td{padding-right:.2rem;padding-left:.15rem}.dmg{font-size:.8125rem}.dmg th:first-child{min-width:3rem;max-width:4.6rem}.dmg thead th{font-size:.6875rem}.dmg thead .arm{min-width:2.6rem;width:2.6rem;padding-right:.15rem;padding-left:.1rem}#top h1{font-size:1.4rem}.names{gap:.15rem 2.5rem}.bars{grid-template-columns:minmax(0,1fr)}.dmg tr.next th{padding-left:.5rem}.vs thead th:nth-child(2),.vs .who{padding-right:.2rem;font-size:.75rem;max-width:4.5rem}.vs .who em{margin:0;font-size:.6875rem;white-space:normal;display:block}.vs td.best b{padding:0 .15rem;margin-right:-.15rem}.wide{display:none}.narrow{display:inline}.bare .vs tbody th[rowspan],.bare .vs thead th:first-child{display:none}.vs .above{display:table-row}.vs .above th{max-width:none;font-weight:600;color:var(--ink);border-bottom:0;padding-top:.45rem}.grid td.many small{min-width:7rem}.box{padding:.2rem .7rem .7rem}.vs .pad{display:none}.vs thead th:nth-child(n+3),.vs td:not(.who){border-left:0}.duel th,.duel td{padding:.3rem .35rem}.duel thead th+th,.duel td{min-width:5.2rem}.duel thead th{white-space:normal}.duel thead th:first-child{min-width:0}.duel tbody th:first-child:not(.turn){min-width:6rem;max-width:6.8rem}.duel small{min-width:0}.duel thead th:first-child{min-width:0}}
 </style></head><body><main>
 <p class="site"><b><a href="index.html">Cogmaxxing</a></b> Darktide patch notes, bugs, weapons, combos and glossary, checked against the game’s code</p>
-<nav class="pages" aria-label="Pages"><a href="1.14.html">Patch notes</a><a href="bugs.html">Bugs</a><a href="weapons.html" aria-current=page>Weapons</a><a href="combos.html">Combos</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a></nav>
+<nav class="pages" aria-label="Pages"><a href="1.14.html">Patch notes</a><a href="bugs.html">Bugs</a><a href="weapons.html" aria-current=page>Weapons</a><a href="combos.html">Combos</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><script>new ResizeObserver(([{ target:n }]) => { const cut = n.querySelector("[aria-current]").getBoundingClientRect().right - n.getBoundingClientRect().right; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".pages"));</script></nav>
 <h1 data-only="table">Darktide weapons</h1>
 <p class="lead" data-only="table">Every weapon of version 1.14.3 side by side: <span data-for="melee">74 melee weapons here, and <a href="#k=ranged" data-to="ranged">66 ranged</a></span><span data-for="ranged" hidden>66 ranged weapons here, and <a href="#k=melee" data-to="melee">74 melee</a></span>. Filter by class, sort by a number, open a weapon, compare up to four.</p>
 <p data-only="table" class="status">Read in the code, not tested in game<span data-for="melee">, except one turn of the light chain of the Rashad Mk III Combat Axe</span>.</p>
@@ -548,12 +550,31 @@ const gains = (m, loop, i, crit, strength, more) => m.bs.map(b => {
   }
   return [x, y];
 });
+const share = ([x, y]) => 100 * (y / x - 1) || 0;   // the gain, in %
+// a gain that is written +0.0%: the first other choice that gives something, [loop, 1 for the weakspot, its gain], or null. The other part of the body first, then the other attacks, then both
+const elsewhere = (m, k, loop, spot, a, crit, strength, more) => {
+  const other = loop === "light" ? "heavy" : "light";
+  for (const [l, s] of [[loop, 1 - spot], [other, spot], [other, 1 - spot]]) {
+    const gain = share(gains(m, l, 4 * a + s, crit, strength, more)[k]);
+    if (gain >= .05) return [l, s, gain];
+  }
+  return null;
+};
 /*END*/
 const carrier = m => D.classes.find(c => c[3] === S.c && m.c.includes(c[0])) || D.classes.find(c => m.c.includes(c[0]));   // the class chosen, or the first one that can carry the weapon
 const word = name => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 function added(m) {   // the blessings that add damage, the strongest first
-  return gains(m, S.l, ai() * 4 + hi() % 2, carrier(m)[5], S.str / 100, S.crit / 100).map(([x, y], k) => ({ ...m.bs[k], x, y, gain:100 * (y / x - 1) || 0 })).sort((a, b) => b.gain - a.gain);
+  const build = [carrier(m)[5], S.str / 100, S.crit / 100], a = ai(), spot = hi() % 2;
+  return gains(m, S.l, a * 4 + spot, ...build).map(([x, y], k) => ({ ...m.bs[k], x, y, gain:share([x, y]), at:share([x, y]) < .05 && elsewhere(m, k, S.l, spot, a, ...build) })).sort((a, b) => b.gain - a.gain);
 }
+// a blessing that adds nothing with the choices of the page: which choice is why, then the one that gives something. Its name is a link that makes this choice (Keet, 26.12.2026)
+const SPOTS = ["body", "weakspot"];
+const why = ({ at }) => !at ? "with these choices" : [at[0] !== S.l && `with ${S.l} attacks`, at[1] !== hi() % 2 && `on the ${SPOTS[hi() % 2]}`].filter(Boolean).join(" ");
+const instead = ({ at }) => {
+  if (!at) return "No other hit or attack changes this.";
+  const attacks = at[0] !== S.l ? `${at[0]} attacks` : "", spot = at[1] !== hi() % 2 ? `on the ${SPOTS[at[1]]}` : "", name = [attacks, spot].filter(Boolean).join(" ");
+  return `<a href="${address({ l:at[0], h:spot ? D.hits[hi() ^ 1][1] : S.h })}">${name[0].toUpperCase() + name.slice(1)}</a>: <span class="sp">${percent(at[2])}</span>`;
+};
 // those that a sentence can compare: held through the loop, and on the same attacks
 const fair = list => list.filter(b => !b.few && !b.base);
 function pair(list) {   // the two chosen, or the two strongest
@@ -564,23 +585,24 @@ const f1 = v => v.toFixed(1), percent = v => (v < 0 ? "−" : "+") + f1(Math.abs
 function versus(a, b) {
   if (b.gain > a.gain) [a, b] = [b, a];
   const full = x => esc(x.n) + (x.st > 1 ? ` at ${x.st} stacks` : " at full"), gold = t => `<b class="sp">${t}</b>`;
-  if (a.gain < .05) return "<p>With these attacks on this target, neither of them adds damage.</p>";
+  const nothing = x => `${esc(x.n)} adds nothing ${why(x)}. ${instead(x)}${x.at ? "." : ""}`;
+  if (a.gain < .05) return `<p>${nothing(a)}</p><p>${nothing(b)}</p>`;
   if (percent(a.gain) === percent(b.gain)) return `<p>On this target, ${full(a)} and ${full(b)} are worth the same: ${gold(percent(a.gain))}.</p>`;
-  if (b.gain < .05) return `<p>On this target, ${full(a)} gives ${gold(percent(a.gain))}, and ${esc(b.n)} adds no damage.</p>`;
+  if (b.gain < .05) return `<p>On this target, ${full(a)} gives ${gold(percent(a.gain))}. ${nothing(b)}</p>`;
   return `<p>On this target, ${full(a)} is worth ${gold(f1(a.gain / b.gain) + " times")} ${full(b)}: ${percent(a.gain)} against ${percent(b.gain)}.</p>` +
     `<p>${esc(a.n)} gives more as soon as the hits you land with it at full are more than ${gold(Math.ceil(100 * b.gain / a.gain - 1e-9) + "%")} of the hits you would land with ${full(b)}.</p>`;
 }
 function blessings(m) {
   const list = added(m), cls = carrier(m), a = D.armour[ai()], heads = ["Damage at full", "When it works", "What this line does not count"];
   // a gain of a few attacks stands alone: the damage of a whole turn with the bonus on each attack never happens
-  const row = b => `<tr><th scope="row">${esc(b.n)}<small>${esc(b.say)}</small></th><td data-h="${heads[0]}"><span class="sp">${percent(b.gain)}</span>${b.few ? "" : `<br>${f1(b.x)} → <b>${f1(b.y)}</b>`}</td><td class="say" data-h="${heads[1]}">${esc(b.when)}</td>` +
+  const row = b => `<tr><th scope="row">${esc(b.n)}<small>${esc(b.say)}</small></th><td data-h="${heads[0]}"><span class="sp">${percent(b.gain)}</span>${b.gain < .05 ? ` ${why(b)}<br>${instead(b)}` : b.few ? "" : `<br>${f1(b.x)} → <b>${f1(b.y)}</b>`}</td><td class="say" data-h="${heads[1]}">${esc(b.when)}</td>` +
     `<td class="say" data-h="${heads[2]}">` + [b.no && esc(b.no), b.base && "Both numbers are those of the attacks with the special active.", b.gap && esc(b.gap)].filter(Boolean).join("<br>") + (b.gap ? `<small>The game: “${esc(b.game)}”</small>` : "") + "</td></tr>";
   const few = list.filter(b => b.few), turn = m.lp[S.l].map(t => esc(t[0])).join(", then "), first = list.find(b => !b.base) || list[0], can = fair(list);
   let out = `<div class="box" id="adds"><h3>Blessings: ${m.bl.length}</h3><p>How much each blessing, at rank IV, adds to the average damage of the attacks you repeat on one enemy. The weapon has all its bars at 80%. No other bonus is counted, except the ones you set here.</p>` +
     `<p class="facts">${turn}, against <b style="color:${a[2]}">${a[0]}</b>, ${D.hits[hi() % 2][0].toLowerCase()} hit: <b>${f1(first.x)}</b> damage on average for one turn without a blessing. Critical hits are in the average: the chance of the ${cls[1]} is <b>${+(100 * cls[5]).toFixed(1)}%</b>.</p>` +
     `<div class="scroll"><table class="grid adds"><thead><tr><th>Blessing</th><th>${heads[0]}</th><th class="many">${heads[1]}</th><th class="many">${heads[2]}</th></tr></thead><tbody>` + list.filter(b => !b.few).map(row).join("") +
     (few.length ? '<tr><th class="few" colspan="4">For a few attacks only: the gain is the one of these attacks, not of the loop you repeat</th></tr>' + few.map(row).join("") : "") + "</tbody></table></div>" +
-    '<p class="note">“At full”: every hit is made with all the stacks. No fight gives that all the time: read the condition beside. A blessing that gives more damage does not always kill in fewer hits.</p>';
+    '<p class="note">“At full”: every hit is made with all the stacks. No fight gives that all the time: read the condition beside. A blessing that gives more damage does not always kill in fewer hits. Weakspot Damage, Critical Hit Damage and Finesse raise only the damage that a weakspot or a critical hit adds, not the whole hit: +15% Weakspot Damage gives less than +15% damage.</p>';
   if (can.length > 1) {
     const two = pair(list), alone = list.filter(b => b.base && !b.few);
     out += '<h4>Compare two of them</h4><div class="pick">' + two.map((x, k) => `<select data-two="${k}" data-f="two-${k}" aria-label="${k ? "Second" : "First"} blessing">${can.map(b => `<option value="${word(b.n)}"${b === x ? " selected" : ""}>${esc(b.n)}</option>`).join("")}</select>`).join(" and ") + "</div>" + versus(...two) +
