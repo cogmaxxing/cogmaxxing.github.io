@@ -6,22 +6,25 @@ Game version 1.14.3. Read in the code, not tested in game, except the time of on
 
 ## What the page computes
 
-For one combo, repeated again and again: the time of one turn, the damage to the nearest enemy (« Damage, one enemy ») and to all the enemies hit, added (« Damage, group »), the damage per second, and the staggers per second (each enemy that each hit staggers, light or stronger). Each step comes at the first moment when the game accepts it. For each attack that can follow, what it adds. Under it, the combos of the weapon in the order of one measure, and « Every weapon »: the best combo of each weapon on one measure, 20 weapons.
+For one combo, repeated again and again: the time of one turn, the damage to the nearest enemy (“Damage, one enemy”) and to all the enemies hit, added (“Damage, group”), the damage per second, and the staggers per second (each enemy that each hit staggers, light or stronger). Each step comes at the first moment when the game accepts it. The special of some weapons uses charges: a combo starts with all of them, and repeats only when each turn gets back, by its hits and by time, at least what it takes. Some charges strengthen the swings while they are held: 5% for each one on the Branx Mk VI Mechanicus Power Sword, so 30% with its 6 charges. The damage and the stagger count the charges held just before the hit, the cleave those held just before the swing starts. A special has already taken its own by then. The numbers per second are those of a turn that repeats, with the charges it has left. Read in the code, not tested in game. For each attack that can follow, what it adds. Under it, the combos of the weapon in the order of one measure, and “Every weapon”: the best combo of each weapon on one measure, 20 weapons.
 
-Under « Damage, group », the page says how many of the enemies within reach take damage, as « 1 of 3 damaged », and the damage of each, nearest first. A swing stops on the first enemy in Carapace armour (Crusher, Scab Rager): the enemies behind it take nothing from that swing. A push or a shout still reaches them. Read in the game’s code, not tested in game.
+Under “Damage, group”, the page says how many of the enemies within reach take damage, as “1 of 3 damaged”, and the damage of each, nearest first. A swing stops on the first Carapace Armoured enemy (Crusher, Scab Rager): the enemies behind it take nothing from that swing. A push or a shout still reaches them. Read in the game’s code, not tested in game.
+
+Under the comparison, “A group that dies”: when each enemy of the group dies, for each combo of the comparison. The nearest enemy is always hit first.
 
 ## What is not counted
 
-- Talents, blessings, perks and bonuses of attack speed. Every bar of the weapon is at 80 %.
+- Talents, blessings, perks and bonuses of attack speed. Every bar of the weapon is at 80%.
 - Weakspots and critical hits. Every hit is on the body.
 - The lower hit mass of an enemy that is already staggered, and what a second stagger changes. Each stagger is the one of an enemy at rest.
-- Death: an enemy keeps taking hits and keeps its hit mass, whatever it has taken.
-- Explosions, electric arcs, burning and bleeding. What a blade does while it stays in the enemy is counted.
-- The cost of a special: charges, heat, Peril and recharge time. The combo always has enough.
+- Death, outside “A group that dies”: an enemy keeps taking hits and keeps its hit mass, whatever it has taken.
+- Explosions, electric arcs, burning and bleeding. What a weapon does while it stays in the enemy is counted.
+- The heat and the Peril of a special. The combo always has enough.
+- The charges that only kills give back: those of the Shivs and of the Blaze Force Greatswords. The combo always has enough. On the other weapons, what gives charges besides hits and time: a hit stopped by a Suppression Shield, blessings, talents and ammunition.
 - What else moves the stamina: a hit that a block stops uses some, a sprint too. Talents and curios change the bar, its cost and how fast it comes back.
 - What the Blessed Blade and the Blessed Shield give once they are blessed. Their time is counted.
 - Your movement and the distance. All the enemies are the same and within reach, and the first one is in the center of a push.
-- Hit mass is that of Auric. At Havoc 40 the enemies of the horde have more, so a swing hits fewer of them.
+- Hit mass and health are those of Auric. At Havoc 40 the enemies of the horde have more hit mass, so a swing hits fewer of them.
 - Melee weapons only. Content that is not in the game yet is left out.
 
 ## The link of a combo
@@ -31,14 +34,14 @@ Under « Damage, group », the page says how many of the enemies within reach ta
 - `w`: the address of a weapon, in the list below.
 - `e`: the address of an enemy, in the list below.
 - `n`: the enemies within reach: 1, 2, 3, 5, 8, 12. Without it, 3.
-- `c`: the steps, with « . » between them, from the steps of the weapon below. L1 is Light 1, H1 Heavy 1, P the push, PF the push follow-up, S the special attack, B the block, On and Off turn the weapon special on and off. « -on » at the end: the attack with the special active. An attack without a number has the movement of the blade: H-stab is Heavy stab. A step that cannot follow the one before ends the combo there, and the page says so.
+- `c`: the steps, with “.” between them, from the steps of the weapon below. L1 is Light 1, H1 Heavy 1, P the push, PF the push follow-up, S the special attack, B the block, On and Off turn the weapon special on and off. “-on” at the end: the attack with the special active. An attack without a number takes its name from the movement of the swing: H-stab is Heavy stab. A step that cannot follow the one before, or that lacks charges, ends the combo there, and the page says so.
 - `f`, optional: the step from which the combo repeats, its number from 1. Without it the page chooses.
-- `cmp`, optional: up to 8 combos to compare against the same `e` and `n`, each « weapon~steps », with « _ » between them, and « ~3 » after the steps to repeat from step 3.
+- `cmp`, optional: up to 8 combos to compare against the same `e` and `n`, each “weapon~steps”, with “_” between them, and “~3” after the steps to repeat from step 3.
 - `o`, optional: the order of the lists, `group_s` (Damage / s, group) or `stagger_s` (Staggers / s). Without it, Damage / s, one enemy.
 
 Example, Mk IIb, Heavy 1 and block, against a group: https://cogmaxxing.github.io/combos.html#w=hallowed-mkiib-novitiate-blade-and-shield&e=dreg-rager&n=3&c=H1.B
 
-« Every weapon » has no address of its own: open the link of a weapon, an enemy and a size, then choose « Every weapon » and a measure above the combos in order.
+“Every weapon” has no address of its own: open the link of a weapon, an enemy and a size, then choose “Every weapon” and a measure above the combos in order.
 
 ## Weapons
 

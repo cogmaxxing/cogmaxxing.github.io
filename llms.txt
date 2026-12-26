@@ -8,7 +8,7 @@ The weapons and the combos pages need JavaScript: read their text versions. The 
 
 ## Text versions
 
-- [Weapons, in text](https://cogmaxxing.github.io/weapons.md): every released weapon in the table that the weapons page shows first: damage against Unarmoured on a body hit, attacks per second, cleave, dodges; for a ranged weapon its shots, rate, magazine and reload
+- [Weapons, in text](https://cogmaxxing.github.io/weapons.md): every released weapon in the table that the weapons page shows first: damage against Unarmoured on a body hit, attacks per second, cleave, dodges. For a ranged weapon: its shots, rate, magazine and reload
 - [Combos, in text](https://cogmaxxing.github.io/combos.md): what the combo maker computes and leaves out, and how to write the link that opens a combo: the weapons, the enemies, the sizes of a group and the steps
 
 ## Pages
