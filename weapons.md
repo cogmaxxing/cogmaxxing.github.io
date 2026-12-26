@@ -2,16 +2,16 @@
 
 Every released weapon of game version 1.14.3, in the table that https://cogmaxxing.github.io/weapons.html shows first: against Unarmoured, body hit, by name. The page itself needs JavaScript for its filters, its sorting, the detail of each weapon and the comparison.
 
-Read in the code, not tested in game, except one turn of the light chain of the Rashad Mk III Combat Axe. Every bar of the weapon at 80 %. No talent, no blessing, no perk.
+Read in the code, not tested in game, except one turn of the light chain of the Rashad Mk III Combat Axe. Every bar of the weapon at 80%. No talent, no blessing, no perk.
 
-Several numbers in a cell: the attacks of the chain, in order. In brackets: other numbers of the same shot, each with its word. « – »: an attack without this number. « ∞ »: a cleave without limit. The detail of one weapon: https://cogmaxxing.github.io/weapons.html#w= then its address.
+Several numbers in a cell: the attacks of the chain, in order. In brackets: other numbers of the same shot, each with its word. “–”: an attack without this number. “∞”: a cleave without limit. The detail of one weapon: https://cogmaxxing.github.io/weapons.html#w= then its address.
 
 ## Melee
 
 The columns:
 
-- Light: Damage of each light attack on one enemy, weapon special not active: one number for each attack, in the order of the chain. The page of the weapon gives the type and the direction of each attack. « Then stuck »: in an enemy that stops the swing, the weapon stays in it and hurts again. The page of the weapon gives this damage.
-- Heavy: Damage of each heavy attack on one enemy, weapon special not active: one number for each attack, in the order of the chain. The page of the weapon gives the type and the direction of each attack. « Then stuck »: in an enemy that stops the swing, the weapon stays in it and hurts again. The page of the weapon gives this damage.
+- Light: Damage of each light attack on one enemy, weapon special not active: one number for each attack, in the order of the chain. The page of the weapon gives the type and the direction of each attack. “Then stuck”: in an enemy that stops the swing, the weapon stays in it and hurts again. The page of the weapon gives this damage.
+- Heavy: Damage of each heavy attack on one enemy, weapon special not active: one number for each attack, in the order of the chain. The page of the weapon gives the type and the direction of each attack. “Then stuck”: in an enemy that stops the swing, the weapon stays in it and hurts again. The page of the weapon gives this damage.
 - Light / s: Light attacks per second, over the chain that repeats. The page of the weapon says from which attack it repeats.
 - Heavy / s: Heavy attacks per second, over the chain that repeats. The page of the weapon says from which attack it repeats.
 - Light cleave: Hit mass that each light attack goes through with damage. 0: the swing stops at the first enemy, which is still hit. One number for each attack, in the order of the chain.

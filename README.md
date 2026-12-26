@@ -1,6 +1,6 @@
 # Cogmaxxing
 
-Darktide patch notes, talent bugs, weapons, combos and glossary, checked against the game's code.
+Darktide patch notes, bugs, weapons, combos and glossary, checked against the game's code.
 
 **Read the site: https://cogmaxxing.github.io/**
 
@@ -9,10 +9,11 @@ Darktide patch notes, talent bugs, weapons, combos and glossary, checked against
 ## Pages
 
 - [Patch notes: 1.14](https://cogmaxxing.github.io/1.14.html): each sentence of the notes of 1.14.0 to 1.14.3 beside what changed in the code, and the changes that the notes leave out.
-- [Talent bugs](https://cogmaxxing.github.io/bugs.html): talents that do something else than what the game announces, by class, in version 1.14.3.
-- [Weapons](https://cogmaxxing.github.io/weapons.html): the 140 weapons of version 1.14.3 in one table: damage, type and direction of each attack, speed, cleave, ammunition, reload and mobility. Filter by class, sort, compare up to four, attack by attack, by type or by direction. For one weapon against one enemy, with talents and blessings, use the calculator of [Atoman Ledger](https://atomanledger.com/).
+- [Bugs](https://cogmaxxing.github.io/bugs.html): talents that do something else than what the game announces, by class, and bugs of weapons and of the game, in version 1.14.3. Each one says whether it was tested in game.
+- [Weapons](https://cogmaxxing.github.io/weapons.html): the 140 weapons of version 1.14.3 in one table: damage, type and direction of each attack, speed, cleave, ammunition, reload and mobility. Filter by class, sort, compare up to four, attack by attack, by type or by direction. The page of a melee weapon says how much each of its blessings adds. For one weapon against one enemy, with talents and blessings, use the calculator of [Atoman Ledger](https://atomanledger.com/).
 - [Combos](https://cogmaxxing.github.io/combos.html): melee combos of version 1.14.3, built attack by attack against one enemy or a group: time of a turn, damage and staggers per second, the stamina of a push for each class, the combos of a weapon in order, up to four side by side.
 - [Glossary](https://cogmaxxing.github.io/glossary.html): hit mass, cleave, weakspot, critical and Finesse, Rending and Brittleness, Impact and Strength, stagger, suppression, toughness, coherency: what they are in the code, with the numbers of Auric and Havoc 40.
+- [Methodology](https://cogmaxxing.github.io/methodology.html): how each number is proven, from a line read in the code to a value replayed by the game's own code, and what is not.
 
 ## What to know
 
