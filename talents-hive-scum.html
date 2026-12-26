@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cogmaxxing: Darktide Hive Scum talents</title>
+<meta name="description" content="What each talent of the Darktide Hive Scum does in the game’s code, and which talents work together.">
+<link rel="alternate" type="text/markdown" href="talents-hive-scum.md"><link rel="describedby" href="llms.txt">
+<style>
+:root{--bg:#0f1318;--card:#181e26;--ink:#e4e8ee;--soft:#98a4b3;--line:#2f3945;--acc:#d9b25f;--link:#8fe6ff;--diff:#ff8d7a;--diffbg:#3a2320;--ok:#9bbf9a;--okbg:#1d2c26;--nbg:#26313d;--nink:#c3ccd8;--said:#8fb8ff;--code:#7fdcc6;--c:var(--acc);color-scheme:dark}
+.s-different{--c:#ff8d7a}.s-extra{--c:#ffb454}.s-not_found{--c:#b9a5f5}.s-agree{--c:#86d19a}.s-name_only{--c:#eba4c8}.s-already{--c:#c3ccd8}.s-other{--c:#98a4b3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:72rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:0 0 .75rem;text-wrap:balance}
+h2{font-size:1.35rem;line-height:1.25;margin:2.5rem 0 .5rem}
+section>h2{font-size:1.7rem}
+h3{font-size:1.15rem;line-height:1.3;margin:2.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+h4{font-size:1rem;margin:.35rem 0}
+p{margin:0 0 .6rem;max-width:44rem}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+code{font:.8125rem/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#0a0d11;color:var(--code);border:1px solid #26313d;border-radius:4px;padding:.05rem .3rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a code{color:inherit}
+[hidden]{display:none!important}
+sup{font-size:.75rem;font-weight:600;line-height:1;color:var(--code);margin-left:.15em}
+.lead{font-size:1.1rem}
+.site{max-width:none;color:var(--soft);margin:0 0 .5rem}
+.pages{display:flex;gap:.25rem;border-bottom:1px solid var(--line)}
+.pages a{color:var(--soft);text-decoration:none;padding:.45rem .9rem;border-bottom:3px solid transparent;margin-bottom:-1px}
+.pages a:hover{color:var(--ink)}
+.pages a[aria-current]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.status{color:var(--soft);font-size:.9375rem}
+.site b{color:var(--acc);font-size:1.25rem;margin-right:.6rem}
+.pages+h1{margin-top:1.5rem}
+.site b a{color:inherit;text-decoration:none}.site b a:hover{text-decoration:underline}
+.credits{margin:2.5rem 0 0;padding-top:.75rem;border-top:1px solid var(--line)}
+.n{color:var(--acc);font-weight:600}
+h3,.fold>summary{color:var(--c)}
+section>h2{color:var(--c)}
+ul{list-style:none;margin:0;padding:0}
+.menu{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem;background:var(--bg);padding:.75rem 0;margin:0 0 1.5rem;border-bottom:1px solid var(--line)}
+.menu a{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.25rem .6rem;text-decoration:none;font-size:.9375rem}
+.menu a:hover{border-color:var(--acc)}
+.menu a[style]{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.menu a[aria-current],.menu a[style][aria-current]{background:var(--c);border-color:var(--c);color:#14110a;font-weight:600}
+[data-view]{scroll-margin-top:20rem}
+[data-view][hidden]{display:none}
+.row,section>div,section>details{scroll-margin-top:6rem}
+.parts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;max-width:none}
+td .parts{margin:0}
+.parts a{border:1px solid var(--c);border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c);padding:.1rem .7rem;text-decoration:none;font-size:.9375rem}
+.parts a:hover{background:color-mix(in srgb,var(--c) 28%,var(--bg))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:.75rem;margin:1rem 0}
+.cards a{display:block;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 9%,var(--card));color:var(--ink);padding:.7rem .9rem;text-decoration:none}
+.cards a:hover{border-color:var(--c)}
+.cards b.n{display:inline;font-size:inherit;margin:0}
+.cards b{display:block;color:var(--c);font-size:1.1rem;margin-bottom:.25rem}
+.cards span{display:block;font-size:.9375rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;margin:.75rem 0;overflow:hidden}
+.row>div{padding:.9rem 1rem}
+.row>div:only-of-type{grid-column:1/-1}
+.row>div:only-of-type,.row>div+div{background:color-mix(in srgb,var(--c) 11%,var(--card))}
+.row>div+div{border-left:1px solid var(--line)}
+.row h4{color:var(--c)}
+.row>h4{grid-column:1/-1;margin:0;padding:.6rem 1rem;border-bottom:1px solid var(--line);font-size:1.1rem}
+.row h4,.row p,.row ol,.row blockquote,.row table{margin:0;max-width:none}
+.row table{display:block;overflow-x:auto;font-size:.9375rem}
+.row th{color:var(--soft);font-weight:600}
+.row th+th,.row td+td{text-align:right;vertical-align:bottom}.row td+td{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+.row>div>*+*,.row details>*+*,.row>footer>*+*{margin-top:.65rem}
+.row>footer{grid-column:1/-1;padding:.6rem 1rem;border-top:1px solid var(--line);background:var(--bg)}
+.seen{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.seen p{border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:6px;padding:.5rem .7rem;background:var(--card)}
+.seen p:first-child{border-left-color:var(--diff)}
+.seen b{display:block}
+.row .side+*,.row .under+*{margin-top:.25rem}
+.row ol{padding-left:1.4rem}
+.row ol li+li{margin-top:.3rem}
+.row summary{color:var(--link)}
+.row details[open]>summary{margin-bottom:.65rem}
+.lines{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:baseline}
+.lines span{white-space:nowrap}
+.lines code{white-space:normal}
+.lines sup{margin:0 .1em 0 0}
+.row>h4{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center}
+.row>h4 .st:first-of-type{margin-left:auto}
+.st.bug{background:var(--diff);color:#1c0b08}
+.row blockquote{border-left:3px solid var(--said);padding-left:.75rem}
+.bad{color:var(--diff)}.good{color:var(--ok)}
+.side{color:var(--said);font-size:.8125rem;font-weight:600}
+div+div>.side{color:var(--code)}
+.under{color:var(--soft);font-size:.875rem}
+blockquote{margin:0}
+a.s-different::before,span.s-different::before,dt.s-different::before,i.s-different::before{content:"≠"}
+a.s-extra::before,span.s-extra::before,dt.s-extra::before,i.s-extra::before{content:"+"}
+a.s-not_found::before,span.s-not_found::before,dt.s-not_found::before,i.s-not_found::before{content:"?"}
+a.s-agree::before,span.s-agree::before,dt.s-agree::before,i.s-agree::before{content:"✓"}
+a.s-name_only::before,span.s-name_only::before,dt.s-name_only::before,i.s-name_only::before{content:"≈"}
+a.s-already::before,span.s-already::before,dt.s-already::before,i.s-already::before{content:"="}
+a.s-other::before,span.s-other::before,dt.s-other::before,i.s-other::before{content:"○"}
+.parts a::before,.chip::before,.legend dt::before{margin-right:.35em;font-weight:700}
+.parts a[aria-current]{background:var(--c);color:#14110a;font-weight:600}
+.parts .all{--c:var(--soft);border-style:dashed}
+.thing{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:1rem 0;padding:0 1rem .9rem;scroll-margin-top:6rem}
+.thing:target{border-color:var(--acc)}
+.thing>h4{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:1.25rem;margin:0 -1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+.chip{border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));color:var(--c);border-radius:999px;font-size:.8125rem;font-weight:600;padding:.05rem .6rem}
+.chip:first-of-type{margin-left:auto}
+h5{font-size:1rem;margin:1.1rem 0 .3rem}
+.marks{display:flex;flex-wrap:wrap;gap:.3rem;font-size:.875rem;color:var(--soft);max-width:none;margin:0 0 .4rem}
+.marks span{background:var(--nbg);border-radius:4px;padding:.05rem .5rem}
+.marks b{color:var(--ink);font-weight:600;margin-right:.25rem}
+.thing .scroll{overflow-x:auto;margin:.2rem 0 1.1rem}
+.thing table{width:fit-content;margin:0;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.thing th{font-size:.75rem;font-weight:600;color:var(--soft);padding:.1rem 1.25rem .1rem 0;vertical-align:bottom}
+.thing td{padding:.2rem 1.25rem .2rem 0}
+.thing .num{text-align:right;white-space:nowrap;min-width:5rem}
+.thing .list .num{min-width:5.75rem}
+.thing th:last-child,.thing td:last-child{padding-right:0}.thing .num:last-child{min-width:3.75rem}.thing .list .num:last-child{min-width:4.5rem}
+.thing .at{min-width:6.5rem;max-width:20rem}.thing .what{min-width:9rem;max-width:26rem}.thing .words td{max-width:21rem}
+.thing td.at,.thing td.what span,.thing td.side{color:var(--soft)}
+.thing td.to{color:var(--acc);font-weight:600}
+.thing .part th{padding:.8rem 0 .25rem;font-size:.875rem;border-bottom:1px solid var(--line)}
+.thing h5{margin:0;color:var(--ink)}
+.thing .marks{width:0;min-width:100%;margin:.3rem 0 0;font-weight:400}
+h5 small{color:var(--c);font-weight:400;font-size:.875rem}h5 small:not(:first-child){margin-left:.35rem}
+.thing .said td{color:var(--c);font-size:.875rem;padding-top:0}
+.thing tr:has(+.said) td{border-bottom:0}
+.thing tr:last-child td{border-bottom:0}
+.thing .row{border-width:0 0 0 3px;border-radius:0;background:none;margin:.9rem 0 0}
+.thing .row>div{padding:.1rem 1rem .1rem .9rem;background:none}
+.thing .row>div+div{border-left:1px solid var(--line)}
+.thing .row .side{color:var(--soft)}
+@media (min-width:641px){.thing .row+.row>div:not(:only-of-type)>.side{display:none}}
+.thing .row h4{font-size:1.05rem}
+.thing .fold>summary{font-size:.875rem;font-weight:400;color:var(--link);margin-top:.9rem}
+.index{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.25rem;margin:1.25rem 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--card);scroll-margin-top:6rem}
+.index dt a{color:var(--soft);font-weight:600;text-decoration:none}
+.index dd{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.15rem 1rem}
+.index dd a{color:var(--ink);text-decoration:none}
+.index a:hover{text-decoration:underline}
+.index i{font-style:normal;font-weight:700;color:var(--c);margin-left:.4em}
+.group{scroll-margin-top:6rem}
+.group>h3{color:var(--ink);font-size:1.3rem}
+.group>summary{font-size:1.3rem;font-weight:700;color:var(--ink);margin:2.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.up{position:sticky;bottom:.75rem;display:block;width:fit-content;margin:1rem 0 0 auto;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.25rem .7rem;text-decoration:none;font-size:.9375rem;box-shadow:0 0 0 4px var(--bg)}
+.up:hover{border-color:var(--acc)}
+.versions li{display:grid;grid-template-columns:6rem 1fr;gap:.1rem 1rem;align-items:baseline;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:.8rem 1rem;margin:.75rem 0}
+.versions li>a{font-size:1.3rem;font-weight:700;color:var(--acc)}
+.versions li>span{color:var(--soft)}
+.versions li>p{grid-column:2;margin:.2rem 0 0;max-width:46rem}
+.versions li>p:last-child{color:var(--soft);font-size:.9375rem;margin-top:.5rem}
+.legend{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;max-width:52rem;margin:.75rem 0}
+.legend dt{color:var(--c);font-weight:600}.legend dd{margin:0}
+.st{width:fit-content;font-size:.8125rem;font-weight:600;border-radius:4px;padding:.1rem .5rem;background:var(--nbg);color:var(--nink)}
+.st.tested{background:var(--okbg);color:var(--ok)}
+summary{cursor:pointer;color:var(--soft);font-size:.875rem}
+.places li{margin:.5rem 0;font-size:.875rem}
+.fold>summary{font-size:1.1rem;font-weight:700;margin-top:1.75rem}
+section h2{margin-top:0}
+table{border-collapse:collapse;margin:1rem 0}
+td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.row:target{border-color:var(--c)}
+.plain{list-style:disc;max-width:46rem;padding:.8rem 1rem .8rem 2.2rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.plain li+li{margin-top:.35rem}
+.plain summary{font-size:inherit;color:var(--link)}.plain ul{list-style:disc;padding:.4rem 0 0 1.2rem}
+@media (max-width:760px){/* seven tabs on one line */.pages{gap:0;overflow:auto hidden;scrollbar-width:none;margin:0 -1rem;padding:0 1rem}.pages a{flex:none;padding:.45rem .4rem;margin-bottom:0;font-size:.875rem;white-space:nowrap}}
+@media (max-width:640px){.index,.legend,.versions li{grid-template-columns:minmax(0,1fr)}.versions li>p{grid-column:1}.legend dd{margin-bottom:.4rem}.index dd{grid-template-columns:minmax(0,1fr)}.thing th,.thing td{padding-right:.6rem}.thing .num,.thing .num:last-child{min-width:3.2rem}.thing .list th,.thing .list td{padding-right:.45rem}.thing .list .num,.thing .list .num:last-child{min-width:2.5rem}.thing th.num{white-space:normal}.thing .at{min-width:4.3rem}.thing .what{min-width:5rem}.thing h5 small{display:block;margin:0}.chip:first-of-type{margin-left:0}.thing .row>div+div{border-left:0;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.5rem}#overview tr,#overview td{display:block}#overview th{display:none}#overview td{border:0;padding:0}#overview tr{border-bottom:1px solid var(--line);padding:.5rem 0}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px solid var(--line)}.seen{grid-template-columns:minmax(0,1fr)}.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.25rem;padding:.6rem 1rem}.menu a{flex:none}}
+.ask{border:1px solid var(--line);border-left:4px solid var(--link);border-radius:6px;background:var(--card);padding:.9rem 1rem;margin:1.25rem 0}
+.ask h2{font-size:1.1rem;margin:0 0 .35rem;color:var(--ink)}
+.ask pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 .7rem;padding:.7rem .8rem;background:#0a0d11;border:1px solid var(--line);border-radius:6px;font:.875rem/1.5 ui-monospace,Consolas,monospace}
+.ask button{font:inherit;font-weight:600;color:#14110a;background:var(--link);border:0;border-radius:6px;padding:.35rem .9rem;cursor:pointer}
+.ask button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{color:var(--c)}
+h2[id],h3[id]{scroll-margin-top:4rem}
+.syn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;margin:.75rem 0;padding:.8rem 1rem;scroll-margin-top:4rem}
+.syn h3{margin:0 0 .25rem;padding:0;border:0}
+.syn p{max-width:none}.syn .doubt{color:var(--soft)}
+.syn .sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.25rem 1.5rem}
+.syn h4{color:var(--soft);font-size:.875rem;margin:.25rem 0}
+.syn li{margin:.3rem 0;line-height:1.4}
+.syn li span{color:var(--soft)}
+.only{color:var(--soft);padding-left:1.1rem}
+.mark{font-style:normal;font-size:.8125rem;color:var(--nink);background:var(--nbg);border-radius:4px;padding:.05rem .4rem;white-space:nowrap}
+.tal{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:.1rem 1.25rem;border-bottom:1px solid var(--line);padding:.65rem 0;scroll-margin-top:4rem}
+.tal h4{margin:0;color:var(--c)}
+.tal small{display:block;color:var(--soft);font-size:.8125rem;font-weight:400;line-height:1.35}
+.tal p{margin:0 0 .2rem;max-width:46rem}
+.tal.upgrade{margin-left:1.25rem;grid-template-columns:13.75rem minmax(0,1fr)}
+.tal.upgrade h4{color:var(--ink)}
+.tal:target,.syn:target{background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.wrong{display:inline-block;font-size:.8125rem;font-weight:600;border:1px solid var(--diff);color:var(--diff);border-radius:999px;padding:.05rem .6rem;margin:.15rem 0 .1rem;text-decoration:none}
+.wrong:hover{text-decoration:underline}
+.tested{display:inline-block;font-size:.8125rem;font-weight:600;border:1px solid var(--soft);color:var(--ink);border-radius:999px;padding:.05rem .6rem;margin:.15rem .4rem .1rem 0}
+@media (max-width:640px){.syn .sides,.tal,.tal.upgrade{grid-template-columns:minmax(0,1fr)}.tal.upgrade{margin-left:.9rem}.menu{flex-wrap:nowrap;overflow-x:auto}.menu a{white-space:nowrap}}
+</style></head><body><main>
+<p class="site"><b><a href="index.html">Cogmaxxing</a></b> Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game’s code</p>
+<nav class="pages" aria-label="Pages"><a href="1.14.html">Patch notes</a><a href="talents.html" aria-current=page>Talents</a><a href="bugs.html">Bugs</a><a href="weapons.html">Weapons</a><a href="combos.html">Combos</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><script>new ResizeObserver(([{ target:n }]) => { const cut = n.querySelector("[aria-current]").getBoundingClientRect().right - n.getBoundingClientRect().right; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".pages"));</script></nav>
+<nav class="menu" aria-label="Classes"><a href="talents-veteran.html" style="--c:#a9cf6b">Veteran</a><a href="talents-zealot.html" style="--c:#ffa04d">Zealot</a><a href="talents-psyker.html" style="--c:#b7a2ff">Psyker</a><a href="talents-ogryn.html" style="--c:#e0a98a">Ogryn</a><a href="talents-arbitrator.html" style="--c:#6fb4ff">Arbitrator</a><a href="talents-hive-scum.html" style="--c:#e3d95b" aria-current=page>Hive Scum</a><a href="talents-skitarius.html" style="--c:#ff8273">Skitarius</a><a href="talents-sister-novitiate.html" style="--c:#f5a3cb">Sister Novitiate</a><script>new ResizeObserver(([{ target:n }]) => { const cut = n.querySelector("[aria-current]").getBoundingClientRect().right - n.getBoundingClientRect().right; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".menu"));</script></nav>
+<div style="--c:#e3d95b">
+<h1>Hive Scum: talents and synergies</h1>
+<p class="lead">What each talent does in the code of version 1.14.3, and which ones work together.</p>
+<p class="status">Read in the code, not tested in game.</p>
+<div class="ask"><h2>Ask your AI assistant about this class</h2><p>Copy this text into ChatGPT, Gemini, Claude or another one, and add your question.</p><pre>Read https://cogmaxxing.github.io/talents-hive-scum.md and answer my questions about the Hive Scum in Darktide. For anything else, https://cogmaxxing.github.io/llms.txt says which file to read. Use only these files, and name the one that each answer comes from. If they do not have the answer, say so. Say when something was not tested in game.
+
+My question: </pre><button type="button" hidden>Copy</button> <span role="status"></span></div>
+<nav class="parts" aria-label="On this page"><a href="#synergies">What works together</a><a href="#part-combat-abilities">Combat abilities</a><a href="#part-blitz">Blitz</a><a href="#part-auras">Auras</a><a href="#part-keystones">Keystones</a><a href="#part-talents">Talents</a><a href="#part-cartel-special">Cartel Special</a></nav>
+<h2 id="synergies">What works together</h2>
+<p>Under “Gives”, the talents that bring something. Under “Uses”, those that profit from it.</p>
+<p class="status">“Yours without a point”: the class has it from the start. It is not in the tree, so not in the list of the talents.</p>
+<div class="syn" id="synergy-melee-hits"><h3>Melee hits</h3><p><b class="n">12</b> talents use your melee hits. Hyper-Critical adds its own.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#hyper-critical">Hyper-Critical</a> <span>gives a melee hit, when a critical hit leaves an enemy weak enough to finish off</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#precision-violence">Precision Violence</a> <span>uses your melee hits</span></li><li><a href="#ramping-backstabs">Ramping Backstabs</a> <span>uses your melee hits, in the back</span></li><li><a href="#adrenaline-frenzy">Adrenaline Frenzy</a> <span>uses your melee hits</span></li><li><a href="#rampage">Rampage!</a> <span>uses your melee hits, to last longer</span></li><li><a href="#coated-weaponry">Coated Weaponry</a> <span>uses your melee hits, when they are critical hits</span></li><li><a href="#hyper-critical">Hyper-Critical</a> <span>uses your melee hits, when a critical hit leaves an enemy weak enough to finish off</span></li><li><a href="#adrenaline-assassin">Adrenaline Assassin</a> <span>uses your melee hits, on a weakspot or critical</span></li><li><a href="#stoked-rage">Stoked Rage</a> <span>uses your melee hits, to start Adrenaline Frenzy</span></li><li><a href="#adrenaline-unbound">Adrenaline Unbound</a> <span>uses your melee hits, to start Adrenaline Frenzy</span></li><li><a href="#uncontrolled-aggression">Uncontrolled Aggression</a> <span>uses your melee hits, and keeps your Adrenaline longer between two</span></li><li><a href="#boiling-blood">Boiling Blood</a> <span>uses your melee hits, on an Elite, Specialist, Monstrosity or Captain during Rampage!</span></li><li><a href="#battering-momentum">Battering Momentum</a> <span>uses your melee hits, when one attack hits 3 enemies or more</span></li></ul></div></div></div>
+<div class="syn" id="synergy-staggered-enemies"><h3>Staggered enemies</h3><p>Blackout, Boom Bringer, Chem Grenade and <b class="n">5</b> more stagger enemies, except those that resist. Cheap Shots uses them.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#blackout">Blackout</a> <span>staggers enemies, after using your blitz</span></li><li><a href="#boom-bringer">Boom Bringer</a> <span>staggers enemies, after using your blitz</span></li><li><a href="#chem-grenade">Chem Grenade</a> <span>staggers enemies, after using your blitz</span></li><li><a href="#street-tough">Street Tough</a> <span>staggers enemies, around you, when a melee attack hits you, even blocked</span></li><li><a href="#vulture-s-push">Vulture&#x27;s Push</a> <span>staggers enemies, around you, after killing an Elite or Specialist at range</span></li><li><a href="#forge-s-bellow">Forge&#x27;s Bellow</a> <span>staggers enemies, when Rampage! starts and ends</span></li><li><a href="#booby-trap">Booby Trap</a> <span>staggers enemies, when Stimm Supply ends</span></li><li><b>Blinder</b> <span>staggers enemies, after using your blitz</span> <i class="mark">yours without a point</i></li></ul></div><div><h4>Uses</h4><ul><li><a href="#cheap-shots">Cheap Shots</a> <span>uses staggered enemies</span></li></ul></div></div></div>
+<div class="syn" id="synergy-reload"><h3>Reload</h3><p>Unload, Calling for a Time Out, Enhanced Desperado and the starting Desperado act on a reload. Both Desperados also reload your weapon at once.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#enhanced-desperado">Enhanced Desperado</a> <span>reloads your weapon at once, after using the ability</span></li><li><b>Desperado</b> <span>reloads your weapon at once, after using the ability</span> <i class="mark">yours without a point</i></li></ul></div><div><h4>Uses</h4><ul><li><a href="#unload">Unload</a> <span>acts on a reload</span></li><li><a href="#enhanced-desperado">Enhanced Desperado</a> <span>acts on a reload, which then takes no ammo from your reserve, after using the ability</span></li><li><a href="#calling-for-a-time-out">Calling for a Time Out</a> <span>acts on a reload, while it lasts and for 4 s after, but not on the instant one of Desperado</span></li><li><b>Desperado</b> <span>acts on a reload, which then takes no ammo from your reserve, after using the ability</span> <i class="mark">yours without a point</i></li></ul></div></div></div>
+<div class="syn" id="synergy-cooldown-given-back"><h3>Cooldown given back</h3><p>Focused Resolve and Practiced Deployment give cooldown back to your combat ability: you can use it more often. Chemical Dependency, Hypex, Klay and Kalma make it regenerate faster instead.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#focused-resolve">Focused Resolve</a> <span>gives cooldown back, for each kill that makes Enhanced Desperado last longer</span></li><li><a href="#practiced-deployment">Practiced Deployment</a> <span>gives cooldown back, when you get a stimm, for Stimm Supply only</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#enhanced-desperado">Enhanced Desperado</a> <span>comes back sooner</span></li><li><a href="#stimm-supply">Stimm Supply</a> <span>comes back sooner</span></li></ul></div></div></div>
+<div class="syn" id="synergy-melee-kills"><h3>Melee kills</h3><p>Battering Strikes, Splash Damage, Adrenaline Smiter, Pickpocket and Hypex use your melee kills. Hyper-Critical finishes off weakened enemies.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#hyper-critical">Hyper-Critical</a> <span>finishes off a weakened enemy, if it is human-sized, after landing a critical hit in melee</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#battering-strikes">Battering Strikes</a> <span>uses your melee kills</span></li><li><a href="#splash-damage">Splash Damage</a> <span>uses your melee kills, on an Elite</span></li><li><a href="#adrenaline-smiter">Adrenaline Smiter</a> <span>uses your melee kills</span></li><li><a href="#pickpocket">Pickpocket</a> <span>uses your melee kills, on an Elite or Specialist, when your ammo reserve is below 20%</span></li><li><a href="#hypex">Hypex</a> <span>uses your melee kills, while the stimm of your Cartel Special acts</span></li></ul></div></div></div>
+<div class="syn" id="synergy-dodged-attacks"><h3>Dodged attacks</h3><p>Quick and Deadly, Float Like a Butterfly and Regained Posture act when you dodge an attack. Slippery Customer, Vulture&#x27;s Dodge, Enhanced Desperado and the starting Desperado make you count as dodging.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#slippery-customer">Slippery Customer</a> <span>makes you count as dodging melee attacks, while you slide</span></li><li><a href="#enhanced-desperado">Enhanced Desperado</a> <span>makes you count as dodging ranged attacks, after using the ability</span></li><li><a href="#vulture-s-dodge">Vulture&#x27;s Dodge</a> <span>makes you count as dodging, against melee and ranged attacks, after landing a critical hit at range</span></li><li><b>Desperado</b> <span>makes you count as dodging ranged attacks, after using the ability</span> <i class="mark">yours without a point</i></li></ul></div><div><h4>Uses</h4><ul><li><a href="#quick-and-deadly">Quick and Deadly</a> <span>acts when you dodge an attack</span></li><li><a href="#float-like-a-butterfly">Float Like a Butterfly</a> <span>acts when you dodge an attack</span></li><li><a href="#regained-posture">Regained Posture</a> <span>acts when you dodge an attack</span></li></ul></div></div></div>
+<div class="syn" id="synergy-chem-toxin"><h3>Chem Toxin</h3><p>Chem Grenade, Splash Damage, Coated Weaponry and <b class="n">2</b> more put Chem Toxin on enemies. Sample Collector, Potent Tox, Virulent Strain and <b class="n">3</b> more use it.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#chem-grenade">Chem Grenade</a> <span>puts Chem Toxin on enemies, after using your blitz</span></li><li><a href="#splash-damage">Splash Damage</a> <span>puts Chem Toxin on enemies, after killing an Elite in melee</span></li><li><a href="#coated-weaponry">Coated Weaponry</a> <span>puts Chem Toxin on enemies, after landing a critical hit in melee</span></li><li><a href="#pocket-toxin">Pocket Toxin</a> <span>puts Chem Toxin on enemies, after using your blitz</span></li><li><a href="#booby-trap">Booby Trap</a> <span>puts Chem Toxin on enemies, when Stimm Supply ends</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#sample-collector">Sample Collector</a> <span>uses it, for a bigger refund on the Cartel Special</span></li><li><a href="#potent-tox">Potent Tox</a> <span>makes it stronger</span></li><li><a href="#virulent-strain">Virulent Strain</a> <span>uses it</span></li><li><a href="#toxin-mania">Toxin Mania</a> <span>uses it</span></li><li><a href="#targeted-toxin">Targeted Toxin</a> <span>uses it</span></li><li><a href="#toxic-renewal">Toxic Renewal</a> <span>uses it, at intervals</span></li></ul></div></div></div>
+<div class="syn" id="synergy-stimms"><h3>Stimms</h3><p><b class="n">5</b> talents act on the stimms you use. Practiced Deployment readies Stimm Supply again when you get one.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#practiced-deployment">Practiced Deployment</a> <span>readies Stimm Supply again, when you get a stimm</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#stimm-supply">Stimm Supply</a> <span>gives the effects of your stimm to everyone inside</span></li><li><a href="#chemical-dependency">Chemical Dependency</a> <span>gives Dependency, after using a stimm</span></li><li><a href="#chem-fortified">Chem Fortified</a> <span>restores your Toughness, after using a stimm</span></li><li><a href="#long-lasting">Long Lasting</a> <span>makes your stimms last longer</span></li><li><a href="#blessed-stimms">Blessed Stimms</a> <span>makes your kills remove Corruption, while a stimm acts on you</span></li></ul></div></div></div>
+<div class="syn" id="synergy-toughness-replenished"><h3>Toughness replenished</h3><p><b class="n">15</b> talents restore your Toughness, and so does the starting Desperado. Tank and Barrage I to IV make your gains bigger.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#precision-violence">Precision Violence</a> <span>restores your Toughness, after hitting in melee</span></li><li><a href="#voice-of-tertium">Voice of Tertium</a> <span>restores your Toughness, after killing at range within 12.5 m</span></li><li><a href="#burst-of-energy">Burst of Energy</a> <span>restores your Toughness, when it breaks</span></li><li><a href="#tis-but-a-scratch">Tis but a Scratch</a> <span>restores your Toughness, when you or a teammate takes ranged damage</span></li><li><a href="#enhanced-desperado">Enhanced Desperado</a> <span>restores your Toughness, after using the ability</span></li><li><a href="#vulture-s-mark">Vulture&#x27;s Mark</a> <span>restores your Toughness, after killing an Elite or Specialist at range with 3 stacks</span></li><li><a href="#rampage">Rampage!</a> <span>restores your Toughness, after using the ability</span></li><li><a href="#toxic-renewal">Toxic Renewal</a> <span>restores your Toughness, for each enemy near you with Chem Toxin</span></li><li><a href="#chem-fortified">Chem Fortified</a> <span>restores your Toughness, after using a stimm</span></li><li><a href="#adrenaline-unbound">Adrenaline Unbound</a> <span>restores your Toughness, during Adrenaline Frenzy</span></li><li><a href="#barrage-i">Barrage I</a> <span>restores your Toughness and makes your gains bigger, with the stimm of your Cartel Special</span></li><li><a href="#barrage-ii">Barrage II</a> <span>restores your Toughness and makes your gains bigger, with the stimm of your Cartel Special</span></li><li><a href="#barrage-iii">Barrage III</a> <span>restores your Toughness and makes your gains bigger, with the stimm of your Cartel Special</span></li><li><a href="#barrage-iv">Barrage IV</a> <span>restores your Toughness and makes your gains bigger, with the stimm of your Cartel Special</span></li><li><a href="#regain">Regain</a> <span>restores your Toughness, with the stimm of your Cartel Special</span></li><li><b>Desperado</b> <span>restores your Toughness, after using the ability</span> <i class="mark">yours without a point</i></li></ul></div><div><h4>Uses</h4><ul><li><a href="#tank">Tank</a> <span>makes your Toughness gains bigger, with the stimm of your Cartel Special</span></li></ul></div></div></div>
+<div class="syn" id="synergy-coherency"><h3>Coherency</h3><p><b class="n">5</b> talents reach your allies in coherency.</p><div class="sides"><div><h4>Uses</h4><ul><li><a href="#gunslinger-improved">Gunslinger Improved</a> <span>acts on what your allies in coherency do too</span></li><li><a href="#ruffian">Ruffian</a> <span>reaches your allies in coherency too</span></li><li><a href="#anarchist">Anarchist</a> <span>reaches your allies in coherency too</span></li><li><a href="#vulture-s-mark">Vulture&#x27;s Mark</a> <span>reaches your allies in coherency too</span></li><li><b>Gunslinger</b> <span>acts on what your allies in coherency do too</span> <i class="mark">yours without a point</i></li></ul></div></div></div>
+<h2>Every talent</h2>
+<p>“Not what the game says” leads to the <a href="bugs.html#hive-scum">Bugs</a> page: the sentence of the game, and what the code does.</p>
+<p class="status">“Monstrosities”: it includes Pack Masters.</p>
+<ul class="only"><li>You can take only one of Nimble and Alley Rat.</li><li>You can take only one of Wildfire IV, Fury I and Vultoprene I.</li><li>You can take only one of Fury II, Wildfire V and Vultoprene II.</li><li>You can take only one of Kalma V, Hypex and Klay.</li><li>You can take only one of Tank and Regain.</li><li>You can take only one of Fervor, Spur V and Reflex.</li></ul>
+<h3 id="part-combat-abilities">Combat abilities</h3>
+<div class="tal" id="enhanced-desperado"><h4>Enhanced Desperado</h4><div><p>Restores all your toughness, draws your ranged weapon and fills its clip.</p><p>For <b class="n">10 s</b>, you count as dodging against ranged attacks, cannot be suppressed, sprint <b class="n">20%</b> faster at no stamina cost, and shoot without spending reserve ammo.</p><p>It highlights enemies within <b class="n">12.5 m</b>, and each ranged kill within that distance adds <b class="n">1 s</b>, up to <b class="n">10 s</b> left.</p><p>Once it has lasted <b class="n">20 s</b>, a kill adds only <b class="n">0.2 s</b>, and five times less again every <b class="n">20 s</b>.</p><p>Chem Toxin kills within <b class="n">12.5 m</b> count too, on enemies you hit with the Needle Pistol during it.</p><p><b class="n">45 s</b> cooldown, which starts when it ends.</p></div></div>
+<div class="tal upgrade" id="focused-resolve"><h4>Focused Resolve<small>upgrade of Enhanced Desperado</small></h4><div><p>Each kill that extends Enhanced Desperado takes <b class="n">0.5 s</b> off its cooldown, or <b class="n">1 s</b> for an elite or specialist.</p><p>At most <b class="n">5 s</b> per use.</p><p>Curio bonuses to ability cooldown do not change it.</p></div></div>
+<div class="tal upgrade" id="pick-your-targets"><h4>Pick Your Targets<small>upgrade of Enhanced Desperado</small></h4><div><p><b class="n">+15%</b> ranged Rending during Enhanced Desperado.</p><p>Each kill that extends it also gives <b class="n">+3%</b> ranged damage, stacking <b class="n">5</b> times.</p><p>The stacks hold for <b class="n">3 s</b>, refreshed by each new kill, then drop one every <b class="n">3 s</b>.</p><p>They all end with Enhanced Desperado.</p></div></div>
+<div class="tal" id="rampage"><h4>Rampage!</h4><div><p>Restores all your toughness and draws your melee weapon.</p><p>For <b class="n">10 s</b>: <b class="n">+35%</b> melee Strength, <b class="n">+20%</b> melee attack speed, <b class="n">+25%</b> damage reduction, and immunity to stun and slowdown, not to suppression.</p><p>Each enemy hit in melee adds <b class="n">0.3 s</b>, up to <b class="n">10 s</b> left.</p><p>Once it has lasted <b class="n">20 s</b>, a hit adds half as much, and half again every <b class="n">20 s</b>.</p><p>Pushes do not extend it.</p><p><b class="n">30 s</b> cooldown, which starts when it ends.</p><a class="wrong" href="bugs.html#hive-scum-rampage">Not what the game says</a></div></div>
+<div class="tal upgrade" id="boiling-blood"><h4>Boiling Blood<small>upgrade of Rampage!</small></h4><div><p>During Rampage!, hitting an elite, specialist, Monstrosity or Captain in melee adds <b class="n">1 s</b> instead of <b class="n">0.3 s</b>.</p><p>These hits add half as much once Rampage! has lasted <b class="n">30 s</b>. Your other hits still add half as much after <b class="n">20 s</b>.</p><a class="wrong" href="bugs.html#hive-scum-boiling-blood">Not what the game says</a></div></div>
+<div class="tal upgrade" id="channelled-aggression"><h4>Channelled Aggression<small>upgrade of Rampage!</small></h4><div><p><b class="n">+25%</b> Rending on heavy melee attacks during Rampage!.</p></div></div>
+<div class="tal upgrade" id="forge-s-bellow"><h4>Forge&#x27;s Bellow<small>upgrade of Rampage!</small></h4><div><p>Rampage! starts with a shout that staggers enemies within <b class="n">4.5 m</b>, and ends with another if you are alive.</p><p>For <b class="n">5 s</b>, enemies reached by a shout take twice as long over each melee attack, but the hit itself lands at the usual moment.</p><p>An enemy that resists the shout takes a heavy stagger for <b class="n">2.5 s</b> instead.</p><p>A sleeping Daemonhost is spared if it has no line of sight to you.</p><p>A Captain with the void shield up is not staggered, but still attacks slower.</p><a class="wrong" href="bugs.html#hive-scum-forge-s-bellow">Not what the game says</a></div></div>
+<div class="tal upgrade" id="pulverising-strikes"><h4>Pulverising Strikes<small>upgrade of Rampage!</small></h4><div><p><b class="n">+50%</b> Cleave during Rampage!, melee and ranged.</p><p><b class="n">+2.5%</b> melee Strength for each full second of Rampage!, up to <b class="n">10</b> times.</p><p>The tenth only comes if your hits make Rampage! last more than <b class="n">10 s</b>.</p><p>The bonus ends with Rampage!.</p></div></div>
+<div class="tal" id="stimm-supply"><h4>Stimm Supply</h4><div><p>Places a Stimm Supply for <b class="n">20 s</b>, which helps you and allies within <b class="n">3 m</b>.</p><p>It removes <b class="n">2</b> Corruption per second, up to <b class="n">40</b>, and blocks new Corruption. Lost health segments do not come back.</p><p>It uses up the stimm you carry, or the Cartel Special&#x27;s charge, and gives its effects to everyone inside.</p><p>Without a stimm or a ready Cartel Special, it only acts on Corruption.</p><p>With a Cartel Special that is not charged, entering it still counts as using a stimm.</p><p><b class="n">60 s</b> cooldown, which starts when it ends.</p></div></div>
+<div class="tal upgrade" id="booby-trap"><h4>Booby Trap<small>upgrade of Stimm Supply</small></h4><div><p>When Stimm Supply ends, it explodes, damages enemies within <b class="n">3 m</b> and applies <b class="n">7</b> Chem Toxin to them.</p></div></div>
+<div class="tal upgrade" id="fast-acting-stimms"><h4>Fast Acting Stimms<small>upgrade of Stimm Supply</small></h4><div><p>Stimm Supply lasts <b class="n">5 s</b> instead of <b class="n">20 s</b>.</p><p>Its effects stay on you and your allies for <b class="n">15 s</b> after leaving it, or after it ends.</p></div></div>
+<div class="tal upgrade" id="practiced-deployment"><h4>Practiced Deployment<small>upgrade of Stimm Supply</small></h4><div><p>Stimm Supply is ready again at once when you get a stimm in an empty slot, picked up or given by an ally, even while one is deployed.</p><p>With the Cartel Special, it is ready again when the Cartel Special&#x27;s cooldown ends.</p><p>Swapping one stimm for another does not count.</p></div></div>
+<h3 id="part-blitz">Blitz</h3>
+<div class="tal" id="blackout"><h4>Blackout</h4><div><p>A quick grenade that staggers enemies within <b class="n">3.5 m</b>, most strongly within <b class="n">2.25 m</b>. You carry <b class="n">5</b>.</p><p>The explosion deals no damage, and does not stagger Mutants, Monstrosities, or Captains while their void shield is up.</p><p>Gives back <b class="n">1</b> grenade every <b class="n">20</b> kills within <b class="n">12.5 m</b>, with any attack.</p><p>Kills made while you carry all your grenades do not count.</p><p>Chem Toxin kills only count on enemies you hit with the Needle Pistol.</p><p>Blinder, the blitz of the class without a point, is the same grenade, but you carry <b class="n">3</b>.</p></div></div>
+<div class="tal" id="boom-bringer"><h4>Boom Bringer</h4><div><p>Replaces Blinder. You carry <b class="n">2</b> missiles, and kills do not give them back.</p><p>The missile explodes on impact, or after <b class="n">1.5 s</b> of flight.</p><p>The explosion reaches <b class="n">7 m</b>, and deals more than twice as much damage within <b class="n">4 m</b>.</p><p>The missile&#x27;s direct hit ignores shields, and cannot be critical.</p><p>Firing also hits enemies within <b class="n">6 m</b> behind you, pushes them back and applies <b class="n">1</b> Burn.</p></div></div>
+<div class="tal" id="chem-grenade"><h4>Chem Grenade</h4><div><p>Replaces Blinder. You carry <b class="n">2</b>, and kills do not give them back.</p><p>It explodes <b class="n">1.5 s</b> after its first impact, then leaves a toxic cloud for <b class="n">15 s</b>.</p><p>Each enemy in the cloud gains <b class="n">1</b> Chem Toxin every <b class="n">0.35 s</b>, up to <b class="n">6</b>, and loses half its hit mass against melee attacks.</p><p>An enemy that dies in the cloud, or within <b class="n">12 s</b> of leaving it, explodes and hits others within <b class="n">2.5 m</b>.</p></div></div>
+<h3 id="part-auras">Auras</h3>
+<div class="tal" id="anarchist"><h4>Anarchist</h4><div><p><b class="n">+5%</b> critical hit chance for you and allies in coherency.</p><p>The same aura from two Hive Scum counts once.</p></div></div>
+<div class="tal" id="gunslinger-improved"><h4>Gunslinger Improved</h4><div><p>When you or an ally in coherency picks up ammo, all of you gain <b class="n">10%</b> of what that pickup gives.</p><p>Each share is counted on the receiver&#x27;s own maximum ammo, and rounded up.</p><p>The same aura from two Hive Scum counts once.</p></div></div>
+<div class="tal" id="ruffian"><h4>Ruffian</h4><div><p><b class="n">+10%</b> melee damage for you and allies in coherency.</p><p>The same aura from two Hive Scum counts once.</p></div></div>
+<h3 id="part-keystones">Keystones</h3>
+<div class="tal" id="adrenaline-frenzy"><h4>Adrenaline Frenzy</h4><div><p>Each enemy you hit in melee gives <b class="n">1</b> Adrenaline, or <b class="n">2</b> with a critical hit.</p><p>After <b class="n">2 s</b> without a new one, you lose <b class="n">1</b> stack every <b class="n">2 s</b>.</p><p>At <b class="n">30</b> stacks, all are spent and Adrenaline Frenzy starts: <b class="n">+25%</b> melee damage and <b class="n">+10%</b> melee attack speed for <b class="n">10 s</b>.</p><p>Reaching <b class="n">30</b> stacks again during it restarts the <b class="n">10 s</b>.</p><p>The sawing of a chain weapon or a Bone Saw gives nothing, and neither does a push.</p></div></div>
+<div class="tal upgrade" id="adrenaline-assassin"><h4>Adrenaline Assassin<small>upgrade of Adrenaline Frenzy</small></h4><div><p>Each enemy you hit on a weakspot in melee gives <b class="n">3</b> Adrenaline instead of <b class="n">1</b>, or <b class="n">4</b> with a critical hit.</p><p>Any other melee hit gives none, or <b class="n">1</b> if it is critical.</p></div></div>
+<div class="tal upgrade" id="adrenaline-smiter"><h4>Adrenaline Smiter<small>upgrade of Adrenaline Frenzy</small></h4><div><p>Only melee kills give Adrenaline now: <b class="n">5</b> stacks, or <b class="n">6</b> with a critical hit.</p><p>An elite gives <b class="n">10</b> more, a specialist does not.</p></div></div>
+<div class="tal upgrade" id="adrenaline-unbound"><h4>Adrenaline Unbound<small>upgrade of Adrenaline Frenzy</small></h4><div><p>Restores <b class="n">5%</b> toughness at the start of Adrenaline Frenzy, then every second until it ends.</p></div></div>
+<div class="tal upgrade" id="stoked-rage"><h4>Stoked Rage<small>upgrade of Adrenaline Frenzy</small></h4><div><p>Adrenaline Frenzy lasts <b class="n">20 s</b> instead of <b class="n">10 s</b>.</p></div></div>
+<div class="tal upgrade" id="uncontrolled-aggression"><h4>Uncontrolled Aggression<small>upgrade of Adrenaline Frenzy</small></h4><div><p>You lose an Adrenaline stack after <b class="n">4 s</b> without a new one, instead of <b class="n">2 s</b>.</p></div></div>
+<div class="tal" id="chemical-dependency"><h4>Chemical Dependency</h4><div><p>Using any stimm gives <b class="n">1</b> Dependency for <b class="n">90 s</b>, up to <b class="n">3</b>, refreshed by each new stimm.</p><p>Each stack gives <b class="n">+10%</b> cooldown regeneration for your combat ability.</p><p>When the <b class="n">90 s</b> run out, only one stack drops, and the next one starts its own <b class="n">90 s</b>.</p><p>Injecting an ally counts, and so does entering a Stimm Supply that holds a stimm.</p><p>A stimm injected by an ally does not count.</p></div></div>
+<div class="tal upgrade" id="chem-enhanced"><h4>Chem Enhanced<small>upgrade of Chemical Dependency</small></h4><div><p>Each Dependency also gives <b class="n">+5%</b> critical hit chance, melee and ranged.</p></div></div>
+<div class="tal upgrade" id="chem-fortified"><h4>Chem Fortified<small>upgrade of Chemical Dependency</small></h4><div><p>Using a stimm restores <b class="n">50%</b> toughness.</p><p>Each Dependency also gives <b class="n">+5%</b> toughness damage reduction, and the stacks multiply: <b class="n">14.3%</b> at <b class="n">3</b>, <b class="n">18.5%</b> at <b class="n">4</b>.</p><p>The stimms that give Dependency are the ones that count.</p></div></div>
+<div class="tal upgrade" id="maxed-out-chems"><h4>Maxed Out Chems<small>upgrade of Chemical Dependency</small></h4><div><p>You can hold <b class="n">4</b> Dependency instead of <b class="n">3</b>.</p><p>Each one lasts <b class="n">60 s</b> instead of <b class="n">90 s</b>.</p></div></div>
+<div class="tal" id="vulture-s-mark"><h4>Vulture&#x27;s Mark</h4><div><p>Each ranged elite or specialist kill gives <b class="n">1</b> Vulture&#x27;s Mark for <b class="n">8 s</b>, up to <b class="n">3</b>, refreshed by each new one.</p><p>Each stack gives <b class="n">+5%</b> ranged damage, <b class="n">+5%</b> ranged critical hit chance and <b class="n">+5%</b> movement speed.</p><p>All stacks drop together after <b class="n">8 s</b> without a new one.</p><p>At <b class="n">3</b> stacks, each such kill restores <b class="n">15%</b> toughness to you and allies in coherency, including the kill that gives the third.</p><p>Chem Toxin kills within <b class="n">12.5 m</b> give a stack too, but no toughness, on enemies you hit with the Needle Pistol.</p></div></div>
+<div class="tal upgrade" id="patient-hunter"><h4>Patient Hunter<small>upgrade of Vulture&#x27;s Mark</small></h4><div><p>Vulture&#x27;s Mark lasts <b class="n">12 s</b> instead of <b class="n">8 s</b>.</p></div></div>
+<div class="tal upgrade" id="vulture-s-dodge"><h4>Vulture&#x27;s Dodge<small>upgrade of Vulture&#x27;s Mark</small></h4><div><p>Each ranged critical hit makes you count as dodging for <b class="n">1 s</b>, refreshed by each new one.</p><p>It works against melee attacks, grabs and shots, not against nets or a Pox Hound&#x27;s leap.</p><p>A melee attack avoided this way counts as a successful dodge.</p><a class="wrong" href="bugs.html#hive-scum-vulture-s-dodge">Not what the game says</a></div></div>
+<div class="tal upgrade" id="vulture-s-push"><h4>Vulture&#x27;s Push<small>upgrade of Vulture&#x27;s Mark</small></h4><div><p>Each ranged elite or specialist kill staggers enemies within <b class="n">3 m</b> of you, not around the one you killed.</p><p>It works at any distance and without Vulture&#x27;s Mark stacks.</p><p>It is too weak to stagger the toughest enemies.</p><p>Kills by explosions or Chem Toxin do not count.</p></div></div>
+<h3 id="part-talents">Talents</h3>
+<div class="tal" id="a-tertium-welcome"><h4>A Tertium Welcome</h4><div><p><b class="n">+15%</b> melee damage to the first enemy hit by each attack.</p><p>Each tick of a melee weapon stuck in an enemy counts too.</p><p>With the Brutal Momentum blessing, up to <b class="n">4</b> enemies per swing can get it.</p></div></div>
+<div class="tal" id="alley-rat"><h4>Alley Rat</h4><div><p><b class="n">+50%</b> dodge distance.</p></div></div>
+<div class="tal" id="ammo-jack"><h4>Ammo Jack</h4><div><p><b class="n">+15%</b> clip size, rounded up.</p></div></div>
+<div class="tal" id="battering-momentum"><h4>Battering Momentum</h4><div><p>Hitting <b class="n">3</b> enemies or more with one melee attack gives <b class="n">+50%</b> Cleave to your next attack, melee or ranged.</p><p>The bonus has no time limit, and goes with your next hit.</p><p>A push or a tick of your Chem Toxin can use it up.</p></div></div>
+<div class="tal" id="battering-strikes"><h4>Battering Strikes</h4><div><p><b class="n">+10%</b> melee Cleave for <b class="n">5 s</b> per melee kill, stacking <b class="n">5</b> times, refreshed by each new kill.</p><p>The kills of a swing help the next one.</p></div></div>
+<div class="tal" id="blessed-stimms"><h4>Blessed Stimms</h4><div><p>After you use a stimm, each of your kills removes <b class="n">1%</b> Corruption while a stimm acts on you.</p><p>Each stimm used removes up to <b class="n">50%</b>, and never restores a lost health segment.</p><p>Entering a Stimm Supply that holds a stimm counts as using one, but the effect ends when the Stimm Supply no longer acts on you.</p><p>A stimm injected by an ally does not count.</p></div></div>
+<div class="tal" id="burst-of-energy"><h4>Burst of Energy</h4><div><p>When your toughness breaks, restores <b class="n">50%</b> of it and makes you immune to stun for <b class="n">6 s</b>.</p><p>The <b class="n">10 s</b> cooldown starts after those <b class="n">6 s</b>, so it works once every <b class="n">16 s</b> at most.</p></div></div>
+<div class="tal" id="calling-for-a-time-out"><h4>Calling for a Time Out</h4><div><p><b class="n">+25%</b> toughness damage reduction while reloading and for <b class="n">4 s</b> after, even if the reload is interrupted.</p></div></div>
+<div class="tal" id="channelled-devastation"><h4>Channelled Devastation</h4><div><p><b class="n">+0.5%</b> melee damage for each full <b class="n">1%</b> of critical hit chance you have, up to <b class="n">+15%</b> at <b class="n">30%</b>.</p><p>The chance is the one of the weapon in hand, and every source counts: talents, stimms, perks and blessings.</p></div></div>
+<div class="tal" id="cheap-shots"><h4>Cheap Shots</h4><div><p><b class="n">+10%</b> damage against enemies in a light stagger, <b class="n">+15%</b> from a medium stagger up.</p><p>Electrocution by a grenade or a shock maul counts as a heavy stagger.</p><p>The hit that staggers does not get the bonus.</p></div></div>
+<div class="tal" id="coated-weaponry"><h4>Coated Weaponry</h4><div><p>Critical melee hits apply <b class="n">1</b> Chem Toxin to each enemy hit, even through a shield, up to <b class="n">30</b> counting other sources.</p><p>Chem Toxin holds for <b class="n">2.6 s</b>, refreshed by each new stack, then drops <b class="n">1</b> stack every <b class="n">0.35 s</b>.</p></div></div>
+<div class="tal" id="critical-chance-boost"><h4>Critical Chance Boost</h4><div><p><b class="n">+5%</b> Critical Hit Chance.</p></div></div>
+<div class="tal" id="extra-pouches"><h4>Extra Pouches</h4><div><p><b class="n">+1</b> maximum charge for your blitz.</p></div></div>
+<div class="tal" id="float-like-a-butterfly"><h4>Float Like a Butterfly</h4><div><p><b class="n">+20%</b> critical hit chance for <b class="n">3 s</b> after a successful dodge or a perfect block, refreshed by each new one.</p><p>Dodging a net, a Pox Hound or a Mutant counts.</p><p>Dodging shots from Gunners, Reapers or Snipers does not.</p></div></div>
+<div class="tal" id="hive-city-brawler"><h4>Hive City Brawler</h4><div><p>Up to <b class="n">+20%</b> damage reduction, in proportion to the stamina you have left.</p><p>Up to <b class="n">+20%</b> melee damage, in proportion to the stamina you have spent.</p></div></div>
+<div class="tal" id="hyper-critical"><h4>Hyper-Critical</h4><div><p>A critical melee hit kills a human-sized enemy at once if the health it has left is lower than the damage of that hit.</p><p>It never works on Ogryns, Monstrosities, Scab Captains, Rodin Karnak or Rinda Karnak.</p><p>This kill counts as a second critical melee hit. With Adrenaline Frenzy, it gives <b class="n">2</b> more Adrenaline.</p><a class="wrong" href="bugs.html#hive-scum-hyper-critical">Not what the game says</a></div></div>
+<div class="tal" id="hyper-violence"><h4>Hyper-Violence</h4><div><p>For <b class="n">1 s</b> after a kill, your melee hits deal extra damage equal to <b class="n">25%</b> of the damage beyond what the kill needed.</p><p>Kills by shots, explosions and your Chem Toxin count too.</p><p>The bonus is not used up by a hit.</p><p>It does not stack: another kill only replaces it with a larger bonus.</p><p>The instant kills of Hyper-Critical give nothing.</p></div></div>
+<div class="tal" id="in-your-face"><h4>In Your Face</h4><div><p>With your ranged weapon in hand, <b class="n">+25%</b> damage up to <b class="n">12.5 m</b>, falling to <b class="n">+10%</b> at <b class="n">30 m</b> and beyond.</p><p>It also applies to your explosions and your Chem Toxin.</p></div></div>
+<div class="tal" id="jittery"><h4>Jittery</h4><div><p>Your dodges recover in <b class="n">40%</b> less time if you have at least <b class="n">75%</b> stamina when the dodge ends.</p><p>Sliding before they have recovered cancels this.</p></div></div>
+<div class="tal" id="long-lasting"><h4>Long Lasting</h4><div><p>The Cartel Special and the Celerity, Combat and Concentration Stimms last <b class="n">20 s</b> on you instead of <b class="n">15 s</b>.</p><p>It does not change Stimm Supply, the Med Stimm or the stimms you give to an ally.</p><p>The Cartel Special&#x27;s cooldown waits for its end, so it starts <b class="n">5 s</b> later.</p></div></div>
+<div class="tal" id="melee-damage-boost"><h4>Melee Damage Boost</h4><div><p><b class="n">+10%</b> melee damage.</p></div></div>
+<div class="tal" id="moving-target"><h4>Moving Target</h4><div><p><b class="n">+1</b> effective dodge while your ranged weapon is in hand, whatever attack you dodge.</p></div></div>
+<div class="tal" id="nimble"><h4>Nimble</h4><div><p><b class="n">+25%</b> dodge speed.</p><p>You also count as dodging for <b class="n">0.15 s</b> longer at the end of each dodge.</p></div></div>
+<div class="tal" id="pickpocket"><h4>Pickpocket</h4><div><p>Killing an elite or specialist with melee while your ammo reserve is below <b class="n">20%</b> refills it to <b class="n">20%</b>.</p><p>The clip does not count, and there is no cooldown.</p></div></div>
+<div class="tal" id="pocket-toxin"><h4>Pocket Toxin</h4><div><p>Your blitz&#x27;s explosion applies Chem Toxin to each enemy it hits: <b class="n">3</b> stacks with Blackout or Blinder, <b class="n">6</b> with Boom Bringer, <b class="n">10</b> with Chem Grenade.</p><p>Up to <b class="n">30</b> stacks counting other sources; a direct hit of the projectile applies nothing.</p><p>Chem Toxin holds for <b class="n">2.6 s</b>, refreshed by each new stack, then drops <b class="n">1</b> stack every <b class="n">0.35 s</b>.</p></div></div>
+<div class="tal" id="potent-tox"><h4>Potent Tox</h4><div><p><b class="n">+10%</b> Chem Toxin Strength.</p></div></div>
+<div class="tal" id="precision-violence"><h4>Precision Violence</h4><div><p>A melee attack restores <b class="n">4%</b> toughness, <b class="n">8%</b> if it is critical or hits a weakspot, <b class="n">12%</b> if it does both.</p><p>The other enemies hit by the same attack add nothing, unless one is worth more: a body then a weakspot restore <b class="n">4%</b> + <b class="n">8%</b>.</p><p>Each tick of the Crowbar held in an enemy counts as a new attack, the sawing of other weapons does not. A push does not count.</p></div></div>
+<div class="tal" id="punching-above-one-s-weight"><h4>Punching Above One&#x27;s Weight</h4><div><p><b class="n">+15%</b> damage against elites and Monstrosities.</p></div></div>
+<div class="tal" id="quick-and-deadly"><h4>Quick and Deadly</h4><div><p><b class="n">+15%</b> close range damage for <b class="n">3 s</b> after a successful dodge, refreshed by each new one.</p><p>The bonus is full up to <b class="n">12.5 m</b>, then falls to nothing at <b class="n">30 m</b>.</p><p>It applies to all your attacks, melee and ranged.</p><p>Dodging shots from Gunners, Reapers or Snipers does not count.</p></div></div>
+<div class="tal" id="ramping-backstabs"><h4>Ramping Backstabs</h4><div><p>Each enemy you hit in the back in melee gives <b class="n">+10%</b> melee Strength, stacking <b class="n">5</b> times.</p><p>The stacks have no time limit, and help all your melee attacks.</p><p>They all drop at the first melee hit that is not in the back, even in the same swing.</p></div></div>
+<div class="tal" id="regained-posture"><h4>Regained Posture</h4><div><p>Restores <b class="n">10%</b> of your maximum stamina on each successful dodge.</p><p>Dodging shots from Gunners, Reapers or Snipers does not count.</p></div></div>
+<div class="tal" id="sample-collector"><h4>Sample Collector</h4><div><p>Each kill takes <b class="n">0.5 s</b> off the Cartel Special&#x27;s cooldown, or <b class="n">1 s</b> if the enemy carried Chem Toxin.</p><p>Any attack counts, and so do kills by your Chem Toxin.</p><p>Nothing while the Cartel Special acts on you.</p></div></div>
+<div class="tal" id="slippery-customer"><h4>Slippery Customer</h4><div><p>While you slide, you also count as dodging against melee attacks.</p><p>A melee attack avoided this way counts as a successful dodge.</p><p>Any slide already dodges shots, grabs, nets and a Pox Hound&#x27;s leap, without this talent.</p></div></div>
+<div class="tal" id="speedloader"><h4>Speedloader</h4><div><p><b class="n">+30%</b> reload speed for <b class="n">8 s</b> after a ranged kill within <b class="n">12.5 m</b>, refreshed by each new one.</p><p>A reload already started keeps its speed.</p><p>Chem Toxin kills within <b class="n">12.5 m</b> count too, on enemies you hit with the Needle Pistol, but not kills by its toxic explosion.</p></div></div>
+<div class="tal" id="splash-damage"><h4>Splash Damage</h4><div><p>Killing an elite in melee applies <b class="n">2</b> Chem Toxin to up to <b class="n">10</b> enemies within <b class="n">4 m</b> of it.</p><p>An enemy that already has <b class="n">2</b> stacks or more gains none, but its Chem Toxin is refreshed.</p><p>The elite does not need to carry Chem Toxin, and specialists do not count.</p></div></div>
+<div class="tal" id="sticky-hands"><h4>Sticky Hands</h4><div><p><b class="n">+40%</b> swap speed, whatever you take in hand.</p><p><b class="n">-10%</b> recoil and <b class="n">-30%</b> spread while you fire from the hip or braced.</p></div></div>
+<div class="tal" id="street-tough"><h4>Street Tough</h4><div><p>When a melee attack hits you, even blocked, it staggers enemies within <b class="n">3 m</b> and gives you <b class="n">+10%</b> movement speed for <b class="n">3 s</b>.</p><p>Once every <b class="n">8 s</b>.</p><p>Attacks from Pox Hounds, Mutants and Trappers do not trigger it.</p><p>It is too weak to stagger Monstrosities, Crushers, Bulwarks, or Captains while their void shield is up.</p></div></div>
+<div class="tal" id="swift-endurance"><h4>Swift Endurance</h4><div><p><b class="n">+2%</b> melee attack speed for each full point of stamina you have left, up to <b class="n">30</b> points.</p></div></div>
+<div class="tal" id="targeted-toxin"><h4>Targeted Toxin</h4><div><p>Enemies you infect with Chem Toxin deal <b class="n">15%</b> less damage, or <b class="n">30%</b> less for Monstrosities and Captains.</p><p>It lasts as long as the enemy carries Chem Toxin, whoever applied it.</p><p>Adding stacks to an ally&#x27;s Chem Toxin does not trigger it.</p><p>Two Hive Scum do not add up on the same enemy.</p></div></div>
+<div class="tal" id="the-sweet-spot"><h4>The Sweet Spot</h4><div><p><b class="n">+25%</b> weakspot damage, melee and ranged.</p></div></div>
+<div class="tal" id="tis-but-a-scratch"><h4>Tis but a Scratch</h4><div><p>Restores <b class="n">30%</b> toughness over <b class="n">3 s</b> when you or any teammate takes ranged damage, refreshed by each new hit.</p><p>You must have some toughness left after the hit.</p><p>It stops at once when your toughness or a teammate&#x27;s breaks.</p><a class="wrong" href="bugs.html#hive-scum-tis-but-a-scratch">Not what the game says</a></div></div>
+<div class="tal" id="toughness-boost"><h4>Toughness Boost</h4><div><p><b class="n">+25</b> toughness.</p></div></div>
+<div class="tal" id="toxic-renewal"><h4>Toxic Renewal</h4><div><p>Restores <b class="n">1%</b> toughness every second for each enemy with Chem Toxin within <b class="n">15 m</b>, up to <b class="n">10</b> enemies.</p><p>Chem Toxin applied by allies counts.</p></div></div>
+<div class="tal" id="toxin-mania"><h4>Toxin Mania</h4><div><p><b class="n">+5%</b> damage for each enemy with Chem Toxin within <b class="n">12.5 m</b>, up to <b class="n">+15%</b>.</p><p>Chem Toxin applied by allies counts.</p></div></div>
+<div class="tal" id="unload"><h4>Unload</h4><div><p><b class="n">+2%</b> ranged damage for <b class="n">7 s</b> after a reload.</p><p><b class="n">+2%</b> more for each <b class="n">10%</b> of the clip you spend during those <b class="n">7 s</b>.</p><p>Each reload restarts the <b class="n">7 s</b> and the count, and so does each shell of a weapon loaded shell by shell.</p><p>Using Desperado counts as a reload.</p></div></div>
+<div class="tal" id="virulent-strain"><h4>Virulent Strain</h4><div><p>Applying Chem Toxin to an enemy makes it take <b class="n">10%</b> more damage from everyone for <b class="n">5 s</b>, refreshed by each new stack.</p><p>It ends sooner if the enemy has no Chem Toxin left.</p><p>Adding stacks to an ally&#x27;s Chem Toxin does not count, nor does a stack above the cap.</p><p>Two Hive Scum do not add up on the same enemy.</p></div></div>
+<div class="tal" id="voice-of-tertium"><h4>Voice of Tertium</h4><div><p>Restores <b class="n">8%</b> toughness on each ranged kill within <b class="n">12.5 m</b>, or <b class="n">15%</b> for an elite or specialist.</p><p>Kills by Chem Toxin or an explosion do not count.</p><a class="wrong" href="bugs.html#hive-scum-voice-of-tertium">Not what the game says</a></div></div>
+<h3 id="part-cartel-special">Cartel Special</h3>
+<p>The second tree of the class. It has its own 30 points.</p>
+<div class="tal" id="barrage-i"><h4>Barrage I</h4><div><p>Restores <b class="n">6.25%</b> toughness when the stimm starts.</p><p><b class="n">+5%</b> toughness replenishment and <b class="n">+4%</b> damage reduction.</p></div></div>
+<div class="tal" id="barrage-ii"><h4>Barrage II</h4><div><p>Restores <b class="n">6.25%</b> toughness when the stimm starts.</p><p><b class="n">+5%</b> toughness replenishment and <b class="n">+4%</b> damage reduction.</p></div></div>
+<div class="tal" id="barrage-iii"><h4>Barrage III</h4><div><p>Restores <b class="n">6.25%</b> toughness when the stimm starts.</p><p><b class="n">+5%</b> toughness replenishment and <b class="n">+4%</b> damage reduction.</p></div></div>
+<div class="tal" id="barrage-iv"><h4>Barrage IV</h4><div><p>Restores <b class="n">6.25%</b> toughness when the stimm starts.</p><p><b class="n">+5%</b> toughness replenishment and <b class="n">+4%</b> damage reduction.</p></div></div>
+<div class="tal" id="fervor"><h4>Fervor</h4><div><p><b class="n">+10%</b> movement speed, dodge distance and dodge speed.</p><p>Your dodge count resets <b class="n">10%</b> sooner, unless you slide before it does.</p></div></div>
+<div class="tal" id="fury-i"><h4>Fury I</h4><div><p><b class="n">+4%</b> Strength and <b class="n">+5%</b> Rending.</p></div></div>
+<div class="tal" id="fury-ii"><h4>Fury II</h4><div><p><b class="n">+4%</b> Strength and <b class="n">+10%</b> Rending.</p></div></div>
+<div class="tal" id="hypex"><h4>Hypex</h4><div><p><b class="n">+56.25%</b> cooldown regeneration for your combat ability for <b class="n">1 s</b> after a melee kill, refreshed by each new kill.</p><a class="wrong" href="bugs.html#hive-scum-hypex">Not what the game says</a></div></div>
+<div class="tal" id="kalma-i"><h4>Kalma I</h4><div><p><b class="n">+6.25%</b> cooldown regeneration for your combat ability.</p></div></div>
+<div class="tal" id="kalma-ii"><h4>Kalma II</h4><div><p><b class="n">+6.25%</b> cooldown regeneration for your combat ability.</p></div></div>
+<div class="tal" id="kalma-iii"><h4>Kalma III</h4><div><p><b class="n">+6.25%</b> cooldown regeneration for your combat ability.</p></div></div>
+<div class="tal" id="kalma-iv"><h4>Kalma IV</h4><div><p><b class="n">+6.25%</b> cooldown regeneration for your combat ability.</p></div></div>
+<div class="tal" id="kalma-v"><h4>Kalma V</h4><div><p><b class="n">+25%</b> cooldown regeneration for your combat ability.</p></div></div>
+<div class="tal" id="klay"><h4>Klay</h4><div><p><b class="n">+56.25%</b> cooldown regeneration for your combat ability for <b class="n">1 s</b> after a ranged kill, refreshed by each new kill.</p><p>Kills by Chem Toxin or an explosion do not count.</p><a class="wrong" href="bugs.html#hive-scum-klay">Not what the game says</a></div></div>
+<div class="tal" id="reflex"><h4>Reflex</h4><div><p><b class="n">+30%</b> reload speed and <b class="n">-50%</b> recoil.</p></div></div>
+<div class="tal" id="regain"><h4>Regain</h4><div><p>Restores <b class="n">5%</b> toughness every second while the stimm acts.</p></div></div>
+<div class="tal" id="spur-i"><h4>Spur I</h4><div><p><b class="n">+4%</b> attack speed and <b class="n">+25%</b> weapon swap speed.</p></div></div>
+<div class="tal" id="spur-ii"><h4>Spur II</h4><div><p><b class="n">+4%</b> attack speed, <b class="n">+25%</b> weapon swap speed and <b class="n">-15%</b> stamina cost.</p></div></div>
+<div class="tal" id="spur-iii"><h4>Spur III</h4><div><p><b class="n">+4%</b> attack speed and <b class="n">-15%</b> stamina cost.</p></div></div>
+<div class="tal" id="spur-iv"><h4>Spur IV</h4><div><p><b class="n">+4%</b> attack speed and <b class="n">-20%</b> stamina cost.</p></div></div>
+<div class="tal" id="spur-v"><h4>Spur V</h4><div><p><b class="n">+4%</b> attack speed.</p><p>Immunity to stuns, and to the slowdowns caused by enemy hits.</p></div></div>
+<div class="tal" id="tank"><h4>Tank</h4><div><p><b class="n">+30%</b> toughness replenishment.</p><p>It raises what melee kills, talents and Regain restore, not coherency regeneration or Tis but a Scratch.</p></div></div>
+<div class="tal" id="vultoprene-i"><h4>Vultoprene I</h4><div><p><b class="n">+4%</b> Strength and <b class="n">+5%</b> critical hit chance.</p></div></div>
+<div class="tal" id="vultoprene-ii"><h4>Vultoprene II</h4><div><p><b class="n">+4%</b> Strength and <b class="n">+10%</b> critical hit chance.</p></div></div>
+<div class="tal" id="wildfire-i"><h4>Wildfire I</h4><div><p><b class="n">+4%</b> Strength.</p></div></div>
+<div class="tal" id="wildfire-ii"><h4>Wildfire II</h4><div><p><b class="n">+4%</b> Strength.</p></div></div>
+<div class="tal" id="wildfire-iii"><h4>Wildfire III</h4><div><p><b class="n">+4%</b> Strength.</p></div></div>
+<div class="tal" id="wildfire-iv"><h4>Wildfire IV</h4><div><p><b class="n">+4%</b> Strength and <b class="n">+10%</b> finesse damage.</p><p>Finesse is the extra damage of critical and weakspot hits.</p></div></div>
+<div class="tal" id="wildfire-v"><h4>Wildfire V</h4><div><p><b class="n">+4%</b> Strength and <b class="n">+25%</b> finesse damage.</p><p>Finesse is the extra damage of critical and weakspot hits.</p></div></div>
+</div>
+<footer class="site credits">This page is not made or approved by Fatshark.<br>How each number is proven, and what is not: <a href="methodology.html">Methodology</a>.<br>Site: Keet (<a href="https://github.com/keetseel-arch">keetseel-arch</a>). Decompiled code of the game: <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon</a>. Warhammer 40,000: Darktide, its texts and its patch notes: <a href="https://www.fatshark.se/">Fatshark</a>.<br>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.<br>Text version of this page, without JavaScript: <a href="talents-hive-scum.md">talents-hive-scum.md</a>. For an AI assistant: <a href="llms.txt">llms.txt</a>.</footer>
+</main>
+<script>
+document.querySelectorAll(".ask").forEach(box => {
+  const text = box.querySelector("pre"), button = box.querySelector("button"), said = box.querySelector("[role=status]");
+  button.hidden = false;
+  button.onclick = async () => {
+    try { await navigator.clipboard.writeText(text.textContent); said.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren(text); said.textContent = "The text is selected: copy it"; }
+  };
+});
+</script></body></html>

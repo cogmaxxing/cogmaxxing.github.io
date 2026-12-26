@@ -1,6 +1,6 @@
 # Cogmaxxing
 
-Darktide patch notes, bugs, weapons, combos and glossary, checked against the game's code.
+Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game's code.
 
 **Read the site: https://cogmaxxing.github.io/**
 
@@ -9,11 +9,16 @@ Darktide patch notes, bugs, weapons, combos and glossary, checked against the ga
 ## Pages
 
 - [Patch notes: 1.14](https://cogmaxxing.github.io/1.14.html): each sentence of the notes of 1.14.0 to 1.14.3 beside what changed in the code, and the changes that the notes leave out.
+- [Talents](https://cogmaxxing.github.io/talents.html): every talent of the eight classes in version 1.14.3: what it does in the code, whether the game says the same, and which talents work together. One page for each class.
 - [Bugs](https://cogmaxxing.github.io/bugs.html): talents that do something else than what the game announces, by class, and bugs of weapons and of the game, in version 1.14.3. Each one says whether it was tested in game.
-- [Weapons](https://cogmaxxing.github.io/weapons.html): the 140 weapons of version 1.14.3 in one table: damage, type and direction of each attack, speed, cleave, ammunition, reload and mobility. Filter by class, sort, compare up to four, attack by attack, by type or by direction. The page of a melee weapon says how much each of its blessings adds. For one weapon against one enemy, with talents and blessings, use the calculator of [Atoman Ledger](https://atomanledger.com/).
+- [Weapons](https://cogmaxxing.github.io/weapons.html): the 140 weapons of version 1.14.3 in one table: damage, type and direction of each attack, speed, cleave, ammunition, reload and mobility. Filter by class, sort, compare up to four, attack by attack, by type or by direction. The page of a melee weapon says how much each of its blessings adds. For one weapon against one enemy, with talents and blessings, use the calculator of [Atoman Ledger](https://atomanledger.com/) or [FR34K's Darktide Build Calculator](https://therealfr34k.github.io/darktide-build-calculator/).
 - [Combos](https://cogmaxxing.github.io/combos.html): melee combos of version 1.14.3, built attack by attack against one enemy or a group: time of a turn, damage and staggers per second, the stamina of a push for each class, the combos of a weapon in order, up to eight side by side.
 - [Glossary](https://cogmaxxing.github.io/glossary.html): hit mass, cleave, weakspot, critical and Finesse, Rending and Brittleness, Impact and Strength, stagger, suppression, toughness, coherency: what they are in the code, with the numbers of Auric and Havoc 40, and the melee blessings that use them.
 - [Methodology](https://cogmaxxing.github.io/methodology.html): how each number is proven, from a line read in the code to a value replayed by the game's own code, and what is not.
+
+## For an AI assistant
+
+Give your assistant https://cogmaxxing.github.io/llms.txt and your question: this file says which other one has the answer. Each class has a text file of its talents, for example [talents-veteran.md](https://cogmaxxing.github.io/talents-veteran.md).
 
 ## What to know
 
@@ -27,6 +32,7 @@ Darktide patch notes, bugs, weapons, combos and glossary, checked against the ga
 - Site: Keet ([keetseel-arch](https://github.com/keetseel-arch)).
 - Decompiled code of the game: [Aussiemon](https://github.com/Aussiemon/Darktide-Source-Code).
 - Ideas: [bath.rawr](https://steamcommunity.com/sharedfiles/filedetails/?id=3367063781) (a lighter weapons table, the damage on each enemy of an attack), MicroVAX (comparing attacks by type, the explosions, remarks on the calculation of the combos).
+- Errors found: [FR34K](https://github.com/TheRealFR34K/darktide-build-calculator), whose calculator was compared with these pages, and who checked the list of bugs against the code of the game (Arc Grenades).
 - The colours of the types of attack, and the drawings that the map of the combos follows: Agayek.
 - Warhammer 40,000: Darktide, its texts and its patch notes: [Fatshark](https://www.fatshark.se/).
 - In doubt, always check [kuli's guides](https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides) first.

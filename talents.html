@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cogmaxxing: Darktide talents</title>
+<meta name="description" content="What each Darktide talent does in the game’s code, class by class, and which talents work together.">
+<link rel="describedby" href="llms.txt">
+<style>
+:root{--bg:#0f1318;--card:#181e26;--ink:#e4e8ee;--soft:#98a4b3;--line:#2f3945;--acc:#d9b25f;--link:#8fe6ff;--diff:#ff8d7a;--diffbg:#3a2320;--ok:#9bbf9a;--okbg:#1d2c26;--nbg:#26313d;--nink:#c3ccd8;--said:#8fb8ff;--code:#7fdcc6;--c:var(--acc);color-scheme:dark}
+.s-different{--c:#ff8d7a}.s-extra{--c:#ffb454}.s-not_found{--c:#b9a5f5}.s-agree{--c:#86d19a}.s-name_only{--c:#eba4c8}.s-already{--c:#c3ccd8}.s-other{--c:#98a4b3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:72rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:0 0 .75rem;text-wrap:balance}
+h2{font-size:1.35rem;line-height:1.25;margin:2.5rem 0 .5rem}
+section>h2{font-size:1.7rem}
+h3{font-size:1.15rem;line-height:1.3;margin:2.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+h4{font-size:1rem;margin:.35rem 0}
+p{margin:0 0 .6rem;max-width:44rem}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+code{font:.8125rem/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#0a0d11;color:var(--code);border:1px solid #26313d;border-radius:4px;padding:.05rem .3rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a code{color:inherit}
+[hidden]{display:none!important}
+sup{font-size:.75rem;font-weight:600;line-height:1;color:var(--code);margin-left:.15em}
+.lead{font-size:1.1rem}
+.site{max-width:none;color:var(--soft);margin:0 0 .5rem}
+.pages{display:flex;gap:.25rem;border-bottom:1px solid var(--line)}
+.pages a{color:var(--soft);text-decoration:none;padding:.45rem .9rem;border-bottom:3px solid transparent;margin-bottom:-1px}
+.pages a:hover{color:var(--ink)}
+.pages a[aria-current]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.status{color:var(--soft);font-size:.9375rem}
+.site b{color:var(--acc);font-size:1.25rem;margin-right:.6rem}
+.pages+h1{margin-top:1.5rem}
+.site b a{color:inherit;text-decoration:none}.site b a:hover{text-decoration:underline}
+.credits{margin:2.5rem 0 0;padding-top:.75rem;border-top:1px solid var(--line)}
+.n{color:var(--acc);font-weight:600}
+h3,.fold>summary{color:var(--c)}
+section>h2{color:var(--c)}
+ul{list-style:none;margin:0;padding:0}
+.menu{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem;background:var(--bg);padding:.75rem 0;margin:0 0 1.5rem;border-bottom:1px solid var(--line)}
+.menu a{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.25rem .6rem;text-decoration:none;font-size:.9375rem}
+.menu a:hover{border-color:var(--acc)}
+.menu a[style]{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.menu a[aria-current],.menu a[style][aria-current]{background:var(--c);border-color:var(--c);color:#14110a;font-weight:600}
+[data-view]{scroll-margin-top:20rem}
+[data-view][hidden]{display:none}
+.row,section>div,section>details{scroll-margin-top:6rem}
+.parts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;max-width:none}
+td .parts{margin:0}
+.parts a{border:1px solid var(--c);border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c);padding:.1rem .7rem;text-decoration:none;font-size:.9375rem}
+.parts a:hover{background:color-mix(in srgb,var(--c) 28%,var(--bg))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:.75rem;margin:1rem 0}
+.cards a{display:block;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 9%,var(--card));color:var(--ink);padding:.7rem .9rem;text-decoration:none}
+.cards a:hover{border-color:var(--c)}
+.cards b.n{display:inline;font-size:inherit;margin:0}
+.cards b{display:block;color:var(--c);font-size:1.1rem;margin-bottom:.25rem}
+.cards span{display:block;font-size:.9375rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;margin:.75rem 0;overflow:hidden}
+.row>div{padding:.9rem 1rem}
+.row>div:only-of-type{grid-column:1/-1}
+.row>div:only-of-type,.row>div+div{background:color-mix(in srgb,var(--c) 11%,var(--card))}
+.row>div+div{border-left:1px solid var(--line)}
+.row h4{color:var(--c)}
+.row>h4{grid-column:1/-1;margin:0;padding:.6rem 1rem;border-bottom:1px solid var(--line);font-size:1.1rem}
+.row h4,.row p,.row ol,.row blockquote,.row table{margin:0;max-width:none}
+.row table{display:block;overflow-x:auto;font-size:.9375rem}
+.row th{color:var(--soft);font-weight:600}
+.row th+th,.row td+td{text-align:right;vertical-align:bottom}.row td+td{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+.row>div>*+*,.row details>*+*,.row>footer>*+*{margin-top:.65rem}
+.row>footer{grid-column:1/-1;padding:.6rem 1rem;border-top:1px solid var(--line);background:var(--bg)}
+.seen{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.seen p{border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:6px;padding:.5rem .7rem;background:var(--card)}
+.seen p:first-child{border-left-color:var(--diff)}
+.seen b{display:block}
+.row .side+*,.row .under+*{margin-top:.25rem}
+.row ol{padding-left:1.4rem}
+.row ol li+li{margin-top:.3rem}
+.row summary{color:var(--link)}
+.row details[open]>summary{margin-bottom:.65rem}
+.lines{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:baseline}
+.lines span{white-space:nowrap}
+.lines code{white-space:normal}
+.lines sup{margin:0 .1em 0 0}
+.row>h4{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center}
+.row>h4 .st:first-of-type{margin-left:auto}
+.st.bug{background:var(--diff);color:#1c0b08}
+.row blockquote{border-left:3px solid var(--said);padding-left:.75rem}
+.bad{color:var(--diff)}.good{color:var(--ok)}
+.side{color:var(--said);font-size:.8125rem;font-weight:600}
+div+div>.side{color:var(--code)}
+.under{color:var(--soft);font-size:.875rem}
+blockquote{margin:0}
+a.s-different::before,span.s-different::before,dt.s-different::before,i.s-different::before{content:"≠"}
+a.s-extra::before,span.s-extra::before,dt.s-extra::before,i.s-extra::before{content:"+"}
+a.s-not_found::before,span.s-not_found::before,dt.s-not_found::before,i.s-not_found::before{content:"?"}
+a.s-agree::before,span.s-agree::before,dt.s-agree::before,i.s-agree::before{content:"✓"}
+a.s-name_only::before,span.s-name_only::before,dt.s-name_only::before,i.s-name_only::before{content:"≈"}
+a.s-already::before,span.s-already::before,dt.s-already::before,i.s-already::before{content:"="}
+a.s-other::before,span.s-other::before,dt.s-other::before,i.s-other::before{content:"○"}
+.parts a::before,.chip::before,.legend dt::before{margin-right:.35em;font-weight:700}
+.parts a[aria-current]{background:var(--c);color:#14110a;font-weight:600}
+.parts .all{--c:var(--soft);border-style:dashed}
+.thing{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:1rem 0;padding:0 1rem .9rem;scroll-margin-top:6rem}
+.thing:target{border-color:var(--acc)}
+.thing>h4{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:1.25rem;margin:0 -1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+.chip{border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));color:var(--c);border-radius:999px;font-size:.8125rem;font-weight:600;padding:.05rem .6rem}
+.chip:first-of-type{margin-left:auto}
+h5{font-size:1rem;margin:1.1rem 0 .3rem}
+.marks{display:flex;flex-wrap:wrap;gap:.3rem;font-size:.875rem;color:var(--soft);max-width:none;margin:0 0 .4rem}
+.marks span{background:var(--nbg);border-radius:4px;padding:.05rem .5rem}
+.marks b{color:var(--ink);font-weight:600;margin-right:.25rem}
+.thing .scroll{overflow-x:auto;margin:.2rem 0 1.1rem}
+.thing table{width:fit-content;margin:0;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.thing th{font-size:.75rem;font-weight:600;color:var(--soft);padding:.1rem 1.25rem .1rem 0;vertical-align:bottom}
+.thing td{padding:.2rem 1.25rem .2rem 0}
+.thing .num{text-align:right;white-space:nowrap;min-width:5rem}
+.thing .list .num{min-width:5.75rem}
+.thing th:last-child,.thing td:last-child{padding-right:0}.thing .num:last-child{min-width:3.75rem}.thing .list .num:last-child{min-width:4.5rem}
+.thing .at{min-width:6.5rem;max-width:20rem}.thing .what{min-width:9rem;max-width:26rem}.thing .words td{max-width:21rem}
+.thing td.at,.thing td.what span,.thing td.side{color:var(--soft)}
+.thing td.to{color:var(--acc);font-weight:600}
+.thing .part th{padding:.8rem 0 .25rem;font-size:.875rem;border-bottom:1px solid var(--line)}
+.thing h5{margin:0;color:var(--ink)}
+.thing .marks{width:0;min-width:100%;margin:.3rem 0 0;font-weight:400}
+h5 small{color:var(--c);font-weight:400;font-size:.875rem}h5 small:not(:first-child){margin-left:.35rem}
+.thing .said td{color:var(--c);font-size:.875rem;padding-top:0}
+.thing tr:has(+.said) td{border-bottom:0}
+.thing tr:last-child td{border-bottom:0}
+.thing .row{border-width:0 0 0 3px;border-radius:0;background:none;margin:.9rem 0 0}
+.thing .row>div{padding:.1rem 1rem .1rem .9rem;background:none}
+.thing .row>div+div{border-left:1px solid var(--line)}
+.thing .row .side{color:var(--soft)}
+@media (min-width:641px){.thing .row+.row>div:not(:only-of-type)>.side{display:none}}
+.thing .row h4{font-size:1.05rem}
+.thing .fold>summary{font-size:.875rem;font-weight:400;color:var(--link);margin-top:.9rem}
+.index{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.25rem;margin:1.25rem 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--card);scroll-margin-top:6rem}
+.index dt a{color:var(--soft);font-weight:600;text-decoration:none}
+.index dd{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.15rem 1rem}
+.index dd a{color:var(--ink);text-decoration:none}
+.index a:hover{text-decoration:underline}
+.index i{font-style:normal;font-weight:700;color:var(--c);margin-left:.4em}
+.group{scroll-margin-top:6rem}
+.group>h3{color:var(--ink);font-size:1.3rem}
+.group>summary{font-size:1.3rem;font-weight:700;color:var(--ink);margin:2.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.up{position:sticky;bottom:.75rem;display:block;width:fit-content;margin:1rem 0 0 auto;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.25rem .7rem;text-decoration:none;font-size:.9375rem;box-shadow:0 0 0 4px var(--bg)}
+.up:hover{border-color:var(--acc)}
+.versions li{display:grid;grid-template-columns:6rem 1fr;gap:.1rem 1rem;align-items:baseline;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:.8rem 1rem;margin:.75rem 0}
+.versions li>a{font-size:1.3rem;font-weight:700;color:var(--acc)}
+.versions li>span{color:var(--soft)}
+.versions li>p{grid-column:2;margin:.2rem 0 0;max-width:46rem}
+.versions li>p:last-child{color:var(--soft);font-size:.9375rem;margin-top:.5rem}
+.legend{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;max-width:52rem;margin:.75rem 0}
+.legend dt{color:var(--c);font-weight:600}.legend dd{margin:0}
+.st{width:fit-content;font-size:.8125rem;font-weight:600;border-radius:4px;padding:.1rem .5rem;background:var(--nbg);color:var(--nink)}
+.st.tested{background:var(--okbg);color:var(--ok)}
+summary{cursor:pointer;color:var(--soft);font-size:.875rem}
+.places li{margin:.5rem 0;font-size:.875rem}
+.fold>summary{font-size:1.1rem;font-weight:700;margin-top:1.75rem}
+section h2{margin-top:0}
+table{border-collapse:collapse;margin:1rem 0}
+td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.row:target{border-color:var(--c)}
+.plain{list-style:disc;max-width:46rem;padding:.8rem 1rem .8rem 2.2rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.plain li+li{margin-top:.35rem}
+.plain summary{font-size:inherit;color:var(--link)}.plain ul{list-style:disc;padding:.4rem 0 0 1.2rem}
+@media (max-width:760px){/* seven tabs on one line */.pages{gap:0;overflow:auto hidden;scrollbar-width:none;margin:0 -1rem;padding:0 1rem}.pages a{flex:none;padding:.45rem .4rem;margin-bottom:0;font-size:.875rem;white-space:nowrap}}
+@media (max-width:640px){.index,.legend,.versions li{grid-template-columns:minmax(0,1fr)}.versions li>p{grid-column:1}.legend dd{margin-bottom:.4rem}.index dd{grid-template-columns:minmax(0,1fr)}.thing th,.thing td{padding-right:.6rem}.thing .num,.thing .num:last-child{min-width:3.2rem}.thing .list th,.thing .list td{padding-right:.45rem}.thing .list .num,.thing .list .num:last-child{min-width:2.5rem}.thing th.num{white-space:normal}.thing .at{min-width:4.3rem}.thing .what{min-width:5rem}.thing h5 small{display:block;margin:0}.chip:first-of-type{margin-left:0}.thing .row>div+div{border-left:0;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.5rem}#overview tr,#overview td{display:block}#overview th{display:none}#overview td{border:0;padding:0}#overview tr{border-bottom:1px solid var(--line);padding:.5rem 0}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px solid var(--line)}.seen{grid-template-columns:minmax(0,1fr)}.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.25rem;padding:.6rem 1rem}.menu a{flex:none}}
+.ask{border:1px solid var(--line);border-left:4px solid var(--link);border-radius:6px;background:var(--card);padding:.9rem 1rem;margin:1.25rem 0}
+.ask h2{font-size:1.1rem;margin:0 0 .35rem;color:var(--ink)}
+.ask pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 .7rem;padding:.7rem .8rem;background:#0a0d11;border:1px solid var(--line);border-radius:6px;font:.875rem/1.5 ui-monospace,Consolas,monospace}
+.ask button{font:inherit;font-weight:600;color:#14110a;background:var(--link);border:0;border-radius:6px;padding:.35rem .9rem;cursor:pointer}
+.ask button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{color:var(--c)}
+h2[id],h3[id]{scroll-margin-top:4rem}
+.syn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;margin:.75rem 0;padding:.8rem 1rem;scroll-margin-top:4rem}
+.syn h3{margin:0 0 .25rem;padding:0;border:0}
+.syn p{max-width:none}.syn .doubt{color:var(--soft)}
+.syn .sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.25rem 1.5rem}
+.syn h4{color:var(--soft);font-size:.875rem;margin:.25rem 0}
+.syn li{margin:.3rem 0;line-height:1.4}
+.syn li span{color:var(--soft)}
+.only{color:var(--soft);padding-left:1.1rem}
+.mark{font-style:normal;font-size:.8125rem;color:var(--nink);background:var(--nbg);border-radius:4px;padding:.05rem .4rem;white-space:nowrap}
+.tal{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:.1rem 1.25rem;border-bottom:1px solid var(--line);padding:.65rem 0;scroll-margin-top:4rem}
+.tal h4{margin:0;color:var(--c)}
+.tal small{display:block;color:var(--soft);font-size:.8125rem;font-weight:400;line-height:1.35}
+.tal p{margin:0 0 .2rem;max-width:46rem}
+.tal.upgrade{margin-left:1.25rem;grid-template-columns:13.75rem minmax(0,1fr)}
+.tal.upgrade h4{color:var(--ink)}
+.tal:target,.syn:target{background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.wrong{display:inline-block;font-size:.8125rem;font-weight:600;border:1px solid var(--diff);color:var(--diff);border-radius:999px;padding:.05rem .6rem;margin:.15rem 0 .1rem;text-decoration:none}
+.wrong:hover{text-decoration:underline}
+.tested{display:inline-block;font-size:.8125rem;font-weight:600;border:1px solid var(--soft);color:var(--ink);border-radius:999px;padding:.05rem .6rem;margin:.15rem .4rem .1rem 0}
+@media (max-width:640px){.syn .sides,.tal,.tal.upgrade{grid-template-columns:minmax(0,1fr)}.tal.upgrade{margin-left:.9rem}.menu{flex-wrap:nowrap;overflow-x:auto}.menu a{white-space:nowrap}}
+</style></head><body><main>
+<p class="site"><b><a href="index.html">Cogmaxxing</a></b> Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game’s code</p>
+<nav class="pages" aria-label="Pages"><a href="1.14.html">Patch notes</a><a href="talents.html" aria-current=page>Talents</a><a href="bugs.html">Bugs</a><a href="weapons.html">Weapons</a><a href="combos.html">Combos</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><script>new ResizeObserver(([{ target:n }]) => { const cut = n.querySelector("[aria-current]").getBoundingClientRect().right - n.getBoundingClientRect().right; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".pages"));</script></nav>
+<h1>Talents</h1>
+<p class="lead">What each talent does in the code of version 1.14.3, and which ones work together.</p>
+<p class="status">Read in the code, not tested in game, except one point of the 6 talents marked “Tested in game”.</p>
+<nav class="cards" aria-label="Classes"><a href="talents-veteran.html" style="--c:#a9cf6b"><b>Veteran</b><span><b class="n">76</b> talents</span><span><b class="n">5</b> synergies</span></a><a href="talents-zealot.html" style="--c:#ffa04d"><b>Zealot</b><span><b class="n">82</b> talents</span><span><b class="n">12</b> synergies</span></a><a href="talents-psyker.html" style="--c:#b7a2ff"><b>Psyker</b><span><b class="n">81</b> talents</span><span><b class="n">9</b> synergies</span></a><a href="talents-ogryn.html" style="--c:#e0a98a"><b>Ogryn</b><span><b class="n">86</b> talents</span><span><b class="n">11</b> synergies</span></a><a href="talents-arbitrator.html" style="--c:#6fb4ff"><b>Arbitrator</b><span><b class="n">86</b> talents</span><span><b class="n">8</b> synergies</span></a><a href="talents-hive-scum.html" style="--c:#e3d95b"><b>Hive Scum</b><span><b class="n">108</b> talents</span><span><b class="n">10</b> synergies</span></a><a href="talents-skitarius.html" style="--c:#ff8273"><b>Skitarius</b><span><b class="n">97</b> talents</span><span><b class="n">7</b> synergies</span></a><a href="talents-sister-novitiate.html" style="--c:#f5a3cb"><b>Sister Novitiate</b><span><b class="n">101</b> talents</span><span><b class="n">11</b> synergies</span></a></nav>
+<h2>Limits</h2>
+<ul class="plain"><li>The synergies link the talents of one class. They count neither the weapons, the blessings nor the other players, and they are not a build.</li>
+<li>A synergy is a list of what goes together, not a ranking.</li>
+<li>What a class has without a point is not in the lists of talents.</li>
+<li>Each class page has a text to copy into an AI assistant. The assistant can still be wrong: the page is there to check it.</li>
+<li>The code is the decompiled one that <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon publishes on GitHub</a>.</li></ul>
+<footer class="site credits">This page is not made or approved by Fatshark.<br>How each number is proven, and what is not: <a href="methodology.html">Methodology</a>.<br>Site: Keet (<a href="https://github.com/keetseel-arch">keetseel-arch</a>). Decompiled code of the game: <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon</a>. Warhammer 40,000: Darktide, its texts and its patch notes: <a href="https://www.fatshark.se/">Fatshark</a>.<br>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.<br>For an AI assistant, this site in text: <a href="llms.txt">llms.txt</a>.</footer>
+</main>
+</body></html>

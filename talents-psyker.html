@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cogmaxxing: Darktide Psyker talents</title>
+<meta name="description" content="What each talent of the Darktide Psyker does in the game’s code, and which talents work together.">
+<link rel="alternate" type="text/markdown" href="talents-psyker.md"><link rel="describedby" href="llms.txt">
+<style>
+:root{--bg:#0f1318;--card:#181e26;--ink:#e4e8ee;--soft:#98a4b3;--line:#2f3945;--acc:#d9b25f;--link:#8fe6ff;--diff:#ff8d7a;--diffbg:#3a2320;--ok:#9bbf9a;--okbg:#1d2c26;--nbg:#26313d;--nink:#c3ccd8;--said:#8fb8ff;--code:#7fdcc6;--c:var(--acc);color-scheme:dark}
+.s-different{--c:#ff8d7a}.s-extra{--c:#ffb454}.s-not_found{--c:#b9a5f5}.s-agree{--c:#86d19a}.s-name_only{--c:#eba4c8}.s-already{--c:#c3ccd8}.s-other{--c:#98a4b3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:72rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:0 0 .75rem;text-wrap:balance}
+h2{font-size:1.35rem;line-height:1.25;margin:2.5rem 0 .5rem}
+section>h2{font-size:1.7rem}
+h3{font-size:1.15rem;line-height:1.3;margin:2.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+h4{font-size:1rem;margin:.35rem 0}
+p{margin:0 0 .6rem;max-width:44rem}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+code{font:.8125rem/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#0a0d11;color:var(--code);border:1px solid #26313d;border-radius:4px;padding:.05rem .3rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a code{color:inherit}
+[hidden]{display:none!important}
+sup{font-size:.75rem;font-weight:600;line-height:1;color:var(--code);margin-left:.15em}
+.lead{font-size:1.1rem}
+.site{max-width:none;color:var(--soft);margin:0 0 .5rem}
+.pages{display:flex;gap:.25rem;border-bottom:1px solid var(--line)}
+.pages a{color:var(--soft);text-decoration:none;padding:.45rem .9rem;border-bottom:3px solid transparent;margin-bottom:-1px}
+.pages a:hover{color:var(--ink)}
+.pages a[aria-current]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.status{color:var(--soft);font-size:.9375rem}
+.site b{color:var(--acc);font-size:1.25rem;margin-right:.6rem}
+.pages+h1{margin-top:1.5rem}
+.site b a{color:inherit;text-decoration:none}.site b a:hover{text-decoration:underline}
+.credits{margin:2.5rem 0 0;padding-top:.75rem;border-top:1px solid var(--line)}
+.n{color:var(--acc);font-weight:600}
+h3,.fold>summary{color:var(--c)}
+section>h2{color:var(--c)}
+ul{list-style:none;margin:0;padding:0}
+.menu{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem;background:var(--bg);padding:.75rem 0;margin:0 0 1.5rem;border-bottom:1px solid var(--line)}
+.menu a{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.25rem .6rem;text-decoration:none;font-size:.9375rem}
+.menu a:hover{border-color:var(--acc)}
+.menu a[style]{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.menu a[aria-current],.menu a[style][aria-current]{background:var(--c);border-color:var(--c);color:#14110a;font-weight:600}
+[data-view]{scroll-margin-top:20rem}
+[data-view][hidden]{display:none}
+.row,section>div,section>details{scroll-margin-top:6rem}
+.parts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;max-width:none}
+td .parts{margin:0}
+.parts a{border:1px solid var(--c);border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c);padding:.1rem .7rem;text-decoration:none;font-size:.9375rem}
+.parts a:hover{background:color-mix(in srgb,var(--c) 28%,var(--bg))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:.75rem;margin:1rem 0}
+.cards a{display:block;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 9%,var(--card));color:var(--ink);padding:.7rem .9rem;text-decoration:none}
+.cards a:hover{border-color:var(--c)}
+.cards b.n{display:inline;font-size:inherit;margin:0}
+.cards b{display:block;color:var(--c);font-size:1.1rem;margin-bottom:.25rem}
+.cards span{display:block;font-size:.9375rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;margin:.75rem 0;overflow:hidden}
+.row>div{padding:.9rem 1rem}
+.row>div:only-of-type{grid-column:1/-1}
+.row>div:only-of-type,.row>div+div{background:color-mix(in srgb,var(--c) 11%,var(--card))}
+.row>div+div{border-left:1px solid var(--line)}
+.row h4{color:var(--c)}
+.row>h4{grid-column:1/-1;margin:0;padding:.6rem 1rem;border-bottom:1px solid var(--line);font-size:1.1rem}
+.row h4,.row p,.row ol,.row blockquote,.row table{margin:0;max-width:none}
+.row table{display:block;overflow-x:auto;font-size:.9375rem}
+.row th{color:var(--soft);font-weight:600}
+.row th+th,.row td+td{text-align:right;vertical-align:bottom}.row td+td{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+.row>div>*+*,.row details>*+*,.row>footer>*+*{margin-top:.65rem}
+.row>footer{grid-column:1/-1;padding:.6rem 1rem;border-top:1px solid var(--line);background:var(--bg)}
+.seen{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.seen p{border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:6px;padding:.5rem .7rem;background:var(--card)}
+.seen p:first-child{border-left-color:var(--diff)}
+.seen b{display:block}
+.row .side+*,.row .under+*{margin-top:.25rem}
+.row ol{padding-left:1.4rem}
+.row ol li+li{margin-top:.3rem}
+.row summary{color:var(--link)}
+.row details[open]>summary{margin-bottom:.65rem}
+.lines{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:baseline}
+.lines span{white-space:nowrap}
+.lines code{white-space:normal}
+.lines sup{margin:0 .1em 0 0}
+.row>h4{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center}
+.row>h4 .st:first-of-type{margin-left:auto}
+.st.bug{background:var(--diff);color:#1c0b08}
+.row blockquote{border-left:3px solid var(--said);padding-left:.75rem}
+.bad{color:var(--diff)}.good{color:var(--ok)}
+.side{color:var(--said);font-size:.8125rem;font-weight:600}
+div+div>.side{color:var(--code)}
+.under{color:var(--soft);font-size:.875rem}
+blockquote{margin:0}
+a.s-different::before,span.s-different::before,dt.s-different::before,i.s-different::before{content:"≠"}
+a.s-extra::before,span.s-extra::before,dt.s-extra::before,i.s-extra::before{content:"+"}
+a.s-not_found::before,span.s-not_found::before,dt.s-not_found::before,i.s-not_found::before{content:"?"}
+a.s-agree::before,span.s-agree::before,dt.s-agree::before,i.s-agree::before{content:"✓"}
+a.s-name_only::before,span.s-name_only::before,dt.s-name_only::before,i.s-name_only::before{content:"≈"}
+a.s-already::before,span.s-already::before,dt.s-already::before,i.s-already::before{content:"="}
+a.s-other::before,span.s-other::before,dt.s-other::before,i.s-other::before{content:"○"}
+.parts a::before,.chip::before,.legend dt::before{margin-right:.35em;font-weight:700}
+.parts a[aria-current]{background:var(--c);color:#14110a;font-weight:600}
+.parts .all{--c:var(--soft);border-style:dashed}
+.thing{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:1rem 0;padding:0 1rem .9rem;scroll-margin-top:6rem}
+.thing:target{border-color:var(--acc)}
+.thing>h4{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:1.25rem;margin:0 -1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+.chip{border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));color:var(--c);border-radius:999px;font-size:.8125rem;font-weight:600;padding:.05rem .6rem}
+.chip:first-of-type{margin-left:auto}
+h5{font-size:1rem;margin:1.1rem 0 .3rem}
+.marks{display:flex;flex-wrap:wrap;gap:.3rem;font-size:.875rem;color:var(--soft);max-width:none;margin:0 0 .4rem}
+.marks span{background:var(--nbg);border-radius:4px;padding:.05rem .5rem}
+.marks b{color:var(--ink);font-weight:600;margin-right:.25rem}
+.thing .scroll{overflow-x:auto;margin:.2rem 0 1.1rem}
+.thing table{width:fit-content;margin:0;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.thing th{font-size:.75rem;font-weight:600;color:var(--soft);padding:.1rem 1.25rem .1rem 0;vertical-align:bottom}
+.thing td{padding:.2rem 1.25rem .2rem 0}
+.thing .num{text-align:right;white-space:nowrap;min-width:5rem}
+.thing .list .num{min-width:5.75rem}
+.thing th:last-child,.thing td:last-child{padding-right:0}.thing .num:last-child{min-width:3.75rem}.thing .list .num:last-child{min-width:4.5rem}
+.thing .at{min-width:6.5rem;max-width:20rem}.thing .what{min-width:9rem;max-width:26rem}.thing .words td{max-width:21rem}
+.thing td.at,.thing td.what span,.thing td.side{color:var(--soft)}
+.thing td.to{color:var(--acc);font-weight:600}
+.thing .part th{padding:.8rem 0 .25rem;font-size:.875rem;border-bottom:1px solid var(--line)}
+.thing h5{margin:0;color:var(--ink)}
+.thing .marks{width:0;min-width:100%;margin:.3rem 0 0;font-weight:400}
+h5 small{color:var(--c);font-weight:400;font-size:.875rem}h5 small:not(:first-child){margin-left:.35rem}
+.thing .said td{color:var(--c);font-size:.875rem;padding-top:0}
+.thing tr:has(+.said) td{border-bottom:0}
+.thing tr:last-child td{border-bottom:0}
+.thing .row{border-width:0 0 0 3px;border-radius:0;background:none;margin:.9rem 0 0}
+.thing .row>div{padding:.1rem 1rem .1rem .9rem;background:none}
+.thing .row>div+div{border-left:1px solid var(--line)}
+.thing .row .side{color:var(--soft)}
+@media (min-width:641px){.thing .row+.row>div:not(:only-of-type)>.side{display:none}}
+.thing .row h4{font-size:1.05rem}
+.thing .fold>summary{font-size:.875rem;font-weight:400;color:var(--link);margin-top:.9rem}
+.index{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.25rem;margin:1.25rem 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--card);scroll-margin-top:6rem}
+.index dt a{color:var(--soft);font-weight:600;text-decoration:none}
+.index dd{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.15rem 1rem}
+.index dd a{color:var(--ink);text-decoration:none}
+.index a:hover{text-decoration:underline}
+.index i{font-style:normal;font-weight:700;color:var(--c);margin-left:.4em}
+.group{scroll-margin-top:6rem}
+.group>h3{color:var(--ink);font-size:1.3rem}
+.group>summary{font-size:1.3rem;font-weight:700;color:var(--ink);margin:2.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.up{position:sticky;bottom:.75rem;display:block;width:fit-content;margin:1rem 0 0 auto;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.25rem .7rem;text-decoration:none;font-size:.9375rem;box-shadow:0 0 0 4px var(--bg)}
+.up:hover{border-color:var(--acc)}
+.versions li{display:grid;grid-template-columns:6rem 1fr;gap:.1rem 1rem;align-items:baseline;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:.8rem 1rem;margin:.75rem 0}
+.versions li>a{font-size:1.3rem;font-weight:700;color:var(--acc)}
+.versions li>span{color:var(--soft)}
+.versions li>p{grid-column:2;margin:.2rem 0 0;max-width:46rem}
+.versions li>p:last-child{color:var(--soft);font-size:.9375rem;margin-top:.5rem}
+.legend{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;max-width:52rem;margin:.75rem 0}
+.legend dt{color:var(--c);font-weight:600}.legend dd{margin:0}
+.st{width:fit-content;font-size:.8125rem;font-weight:600;border-radius:4px;padding:.1rem .5rem;background:var(--nbg);color:var(--nink)}
+.st.tested{background:var(--okbg);color:var(--ok)}
+summary{cursor:pointer;color:var(--soft);font-size:.875rem}
+.places li{margin:.5rem 0;font-size:.875rem}
+.fold>summary{font-size:1.1rem;font-weight:700;margin-top:1.75rem}
+section h2{margin-top:0}
+table{border-collapse:collapse;margin:1rem 0}
+td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.row:target{border-color:var(--c)}
+.plain{list-style:disc;max-width:46rem;padding:.8rem 1rem .8rem 2.2rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.plain li+li{margin-top:.35rem}
+.plain summary{font-size:inherit;color:var(--link)}.plain ul{list-style:disc;padding:.4rem 0 0 1.2rem}
+@media (max-width:760px){/* seven tabs on one line */.pages{gap:0;overflow:auto hidden;scrollbar-width:none;margin:0 -1rem;padding:0 1rem}.pages a{flex:none;padding:.45rem .4rem;margin-bottom:0;font-size:.875rem;white-space:nowrap}}
+@media (max-width:640px){.index,.legend,.versions li{grid-template-columns:minmax(0,1fr)}.versions li>p{grid-column:1}.legend dd{margin-bottom:.4rem}.index dd{grid-template-columns:minmax(0,1fr)}.thing th,.thing td{padding-right:.6rem}.thing .num,.thing .num:last-child{min-width:3.2rem}.thing .list th,.thing .list td{padding-right:.45rem}.thing .list .num,.thing .list .num:last-child{min-width:2.5rem}.thing th.num{white-space:normal}.thing .at{min-width:4.3rem}.thing .what{min-width:5rem}.thing h5 small{display:block;margin:0}.chip:first-of-type{margin-left:0}.thing .row>div+div{border-left:0;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.5rem}#overview tr,#overview td{display:block}#overview th{display:none}#overview td{border:0;padding:0}#overview tr{border-bottom:1px solid var(--line);padding:.5rem 0}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px solid var(--line)}.seen{grid-template-columns:minmax(0,1fr)}.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.25rem;padding:.6rem 1rem}.menu a{flex:none}}
+.ask{border:1px solid var(--line);border-left:4px solid var(--link);border-radius:6px;background:var(--card);padding:.9rem 1rem;margin:1.25rem 0}
+.ask h2{font-size:1.1rem;margin:0 0 .35rem;color:var(--ink)}
+.ask pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 .7rem;padding:.7rem .8rem;background:#0a0d11;border:1px solid var(--line);border-radius:6px;font:.875rem/1.5 ui-monospace,Consolas,monospace}
+.ask button{font:inherit;font-weight:600;color:#14110a;background:var(--link);border:0;border-radius:6px;padding:.35rem .9rem;cursor:pointer}
+.ask button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{color:var(--c)}
+h2[id],h3[id]{scroll-margin-top:4rem}
+.syn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;margin:.75rem 0;padding:.8rem 1rem;scroll-margin-top:4rem}
+.syn h3{margin:0 0 .25rem;padding:0;border:0}
+.syn p{max-width:none}.syn .doubt{color:var(--soft)}
+.syn .sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.25rem 1.5rem}
+.syn h4{color:var(--soft);font-size:.875rem;margin:.25rem 0}
+.syn li{margin:.3rem 0;line-height:1.4}
+.syn li span{color:var(--soft)}
+.only{color:var(--soft);padding-left:1.1rem}
+.mark{font-style:normal;font-size:.8125rem;color:var(--nink);background:var(--nbg);border-radius:4px;padding:.05rem .4rem;white-space:nowrap}
+.tal{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:.1rem 1.25rem;border-bottom:1px solid var(--line);padding:.65rem 0;scroll-margin-top:4rem}
+.tal h4{margin:0;color:var(--c)}
+.tal small{display:block;color:var(--soft);font-size:.8125rem;font-weight:400;line-height:1.35}
+.tal p{margin:0 0 .2rem;max-width:46rem}
+.tal.upgrade{margin-left:1.25rem;grid-template-columns:13.75rem minmax(0,1fr)}
+.tal.upgrade h4{color:var(--ink)}
+.tal:target,.syn:target{background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.wrong{display:inline-block;font-size:.8125rem;font-weight:600;border:1px solid var(--diff);color:var(--diff);border-radius:999px;padding:.05rem .6rem;margin:.15rem 0 .1rem;text-decoration:none}
+.wrong:hover{text-decoration:underline}
+.tested{display:inline-block;font-size:.8125rem;font-weight:600;border:1px solid var(--soft);color:var(--ink);border-radius:999px;padding:.05rem .6rem;margin:.15rem .4rem .1rem 0}
+@media (max-width:640px){.syn .sides,.tal,.tal.upgrade{grid-template-columns:minmax(0,1fr)}.tal.upgrade{margin-left:.9rem}.menu{flex-wrap:nowrap;overflow-x:auto}.menu a{white-space:nowrap}}
+</style></head><body><main>
+<p class="site"><b><a href="index.html">Cogmaxxing</a></b> Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game’s code</p>
+<nav class="pages" aria-label="Pages"><a href="1.14.html">Patch notes</a><a href="talents.html" aria-current=page>Talents</a><a href="bugs.html">Bugs</a><a href="weapons.html">Weapons</a><a href="combos.html">Combos</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><script>new ResizeObserver(([{ target:n }]) => { const cut = n.querySelector("[aria-current]").getBoundingClientRect().right - n.getBoundingClientRect().right; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".pages"));</script></nav>
+<nav class="menu" aria-label="Classes"><a href="talents-veteran.html" style="--c:#a9cf6b">Veteran</a><a href="talents-zealot.html" style="--c:#ffa04d">Zealot</a><a href="talents-psyker.html" style="--c:#b7a2ff" aria-current=page>Psyker</a><a href="talents-ogryn.html" style="--c:#e0a98a">Ogryn</a><a href="talents-arbitrator.html" style="--c:#6fb4ff">Arbitrator</a><a href="talents-hive-scum.html" style="--c:#e3d95b">Hive Scum</a><a href="talents-skitarius.html" style="--c:#ff8273">Skitarius</a><a href="talents-sister-novitiate.html" style="--c:#f5a3cb">Sister Novitiate</a><script>new ResizeObserver(([{ target:n }]) => { const cut = n.querySelector("[aria-current]").getBoundingClientRect().right - n.getBoundingClientRect().right; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".menu"));</script></nav>
+<div style="--c:#b7a2ff">
+<h1>Psyker: talents and synergies</h1>
+<p class="lead">What each talent does in the code of version 1.14.3, and which ones work together.</p>
+<p class="status">Read in the code, not tested in game.</p>
+<div class="ask"><h2>Ask your AI assistant about this class</h2><p>Copy this text into ChatGPT, Gemini, Claude or another one, and add your question.</p><pre>Read https://cogmaxxing.github.io/talents-psyker.md and answer my questions about the Psyker in Darktide. For anything else, https://cogmaxxing.github.io/llms.txt says which file to read. Use only these files, and name the one that each answer comes from. If they do not have the answer, say so. Say when something was not tested in game.
+
+My question: </pre><button type="button" hidden>Copy</button> <span role="status"></span></div>
+<nav class="parts" aria-label="On this page"><a href="#synergies">What works together</a><a href="#part-combat-abilities">Combat abilities</a><a href="#part-blitz">Blitz</a><a href="#part-auras">Auras</a><a href="#part-keystones">Keystones</a><a href="#part-talents">Talents</a></nav>
+<h2 id="synergies">What works together</h2>
+<p>Under “Gives”, the talents that bring something. Under “Uses”, those that profit from it.</p>
+<p class="status">“Read in part”: this talent may do more than what is said here.</p>
+<p class="status">“Yours without a point”: the class has it from the start. It is not in the tree, so not in the list of the talents.</p>
+<div class="syn" id="synergy-combat-ability-used"><h3>Combat ability used</h3><p>Kinetic Resonance, Warp Siphon and Warp Battery react to your combat ability, whichever it is.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#venting-shriek">Venting Shriek</a> <span>is a combat ability</span></li><li><a href="#scrier-s-gaze">Scrier&#x27;s Gaze</a> <span>is a combat ability</span> <i class="mark">read in part</i></li><li><a href="#telekine-shield">Telekine Shield</a> <span>is a combat ability</span></li><li><b>Psykinetic&#x27;s Wrath</b> <span>is a combat ability</span> <i class="mark">yours without a point</i></li></ul></div><div><h4>Uses</h4><ul><li><a href="#kinetic-resonance">Kinetic Resonance</a> <span>reacts to your combat ability: Brain Rupture charges faster for 10 s</span></li><li><a href="#warp-siphon">Warp Siphon</a> <span>reacts to your combat ability, which spends your Warp Charges</span> <i class="mark">read in part</i></li><li><a href="#warp-battery">Warp Battery</a> <span>reacts to your combat ability, which can spend 2 more Warp Charges</span></li></ul></div></div></div>
+<div class="syn" id="synergy-critical-hits"><h3>Critical hits</h3><p>Mettle, Perfect Timing, Precognition and <b class="n">2</b> more use critical hits. True Aim makes an attack critical. Scrier&#x27;s Gaze, Prescience and Souldrinker raise your chance.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#true-aim">True Aim</a> <span>gives a critical hit, at range, after 5 weakspot hits</span></li><li><a href="#scrier-s-gaze">Scrier&#x27;s Gaze</a> <span>raises your critical chance, during the stance</span> <i class="mark">read in part</i></li><li><a href="#souldrinker">Souldrinker</a> <span>raises your critical chance, after an enemy dies with Soulblaze</span></li><li><a href="#prescience">Prescience</a> <span>raises your critical chance, and that of your allies in coherency</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#mettle">Mettle</a> <span>uses critical hits</span></li><li><a href="#perfect-timing">Perfect Timing</a> <span>uses critical hits</span></li><li><a href="#precognition">Precognition</a> <span>raises the damage of your critical hits, with each stack of Scrier&#x27;s Gaze</span></li><li><a href="#empathic-evasion">Empathic Evasion</a> <span>uses critical hits</span></li><li><a href="#disrupt-destiny">Disrupt Destiny</a> <span>raises the damage of your critical hits, with each Precision</span></li></ul></div></div></div>
+<div class="syn" id="synergy-soulblaze"><h3>Soulblaze</h3><p>Perilous Combustion, Creeping Flames and Wildfire put Soulblaze on enemies. The others act when an enemy dies with it or of it, or make it hit harder.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#perilous-combustion">Perilous Combustion</a> <span>puts Soulblaze on enemies, after killing an Elite or Specialist</span></li><li><a href="#creeping-flames">Creeping Flames</a> <span>puts Soulblaze on enemies, after using Venting Shriek</span></li><li><a href="#wildfire">Wildfire</a> <span>puts Soulblaze on enemies, by spreading it from an enemy that dies with it</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#soulstealer">Soulstealer</a> <span>uses it, when your Soulblaze kills</span></li><li><a href="#wildfire">Wildfire</a> <span>uses it, when an enemy dies with at least 2 of your stacks</span></li><li><a href="#malefic-momentum">Malefic Momentum</a> <span>uses it, when your Soulblaze kills</span></li><li><a href="#in-fire-reborn">In Fire Reborn</a> <span>uses it, when an enemy dies with it</span></li><li><a href="#souldrinker">Souldrinker</a> <span>uses it, when an enemy dies with it</span></li><li><a href="#focused-warp">Focused Warp</a> <span>makes it hit harder</span></li><li><a href="#empyric-shock">Empyric Shock</a> <span>makes it hit harder, on an enemy hit by a force staff&#x27;s primary attack</span></li><li><a href="#penetration-of-the-soul">Penetration of the Soul</a> <span>makes it hit harder against armor, more with more Peril</span></li></ul></div></div></div>
+<div class="syn" id="synergy-peril-gained"><h3>Peril gained</h3><p>Your blitzes and <b class="n">5</b> talents raise your Peril. Quietude acts each time it rises, whatever raises it.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#brain-rupture">Brain Rupture</a> <span>raises your Peril, while charging and when it strikes</span></li><li><a href="#assail">Assail</a> <span>raises your Peril, with each throw</span></li><li><a href="#smite">Smite</a> <span>raises your Peril, for as long as you hold it</span></li><li><a href="#scrier-s-gaze">Scrier&#x27;s Gaze</a> <span>raises your Peril, while the stance lasts</span> <i class="mark">read in part</i></li><li><a href="#kinetic-deflection">Kinetic Deflection</a> <span>raises your Peril, after blocking an attack</span></li><li><a href="#peril-equilibrium">Peril Equilibrium</a> <span>raises your Peril, after a melee or ranged hit that deals damage and is not a warp attack, up to 75% Peril</span></li><li><a href="#surety-of-arms">Surety of Arms</a> <span>raises your Peril, after reloading at 80% Peril or less</span></li><li><a href="#just-a-dream">Just a Dream</a> <span>raises your Peril, after taking damage, up to 97% Peril</span></li><li><b>Brain Burst</b> <span>raises your Peril, while charging and when it strikes</span> <i class="mark">yours without a point</i></li></ul></div><div><h4>Uses</h4><ul><li><a href="#quietude">Quietude</a> <span>acts when your Peril rises, and when it falls</span></li></ul></div></div></div>
+<div class="syn" id="synergy-cooldown-given-back"><h3>Cooldown given back</h3><p>Psykinetic&#x27;s Aura, Warp Siphon and Warp Battery give cooldown back to your combat ability: you can use it more often.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#psykinetic-s-aura">Psykinetic&#x27;s Aura</a> <span>gives cooldown back, after killing an Elite or Specialist</span></li><li><a href="#warp-siphon">Warp Siphon</a> <span>gives cooldown back, for each Warp Charge that your ability spends</span> <i class="mark">read in part</i></li><li><a href="#warp-battery">Warp Battery</a> <span>gives cooldown back, for the 5th and 6th Warp Charge that your ability spends</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#venting-shriek">Venting Shriek</a> <span>comes back sooner</span></li><li><a href="#scrier-s-gaze">Scrier&#x27;s Gaze</a> <span>comes back sooner</span> <i class="mark">read in part</i></li><li><a href="#telekine-shield">Telekine Shield</a> <span>comes back sooner</span></li><li><b>Psykinetic&#x27;s Wrath</b> <span>comes back sooner</span> <i class="mark">yours without a point</i></li></ul></div></div></div>
+<div class="syn" id="synergy-current-peril"><h3>Current Peril</h3><p><b class="n">7</b> talents are stronger, or act, when your Peril is high. “Peril gained” lists what raises it.</p><div class="sides"><div><h4>Uses</h4><ul><li><a href="#venting-shriek">Venting Shriek</a> <span>staggers more with the Peril you held before the shout</span></li><li><a href="#creeping-flames">Creeping Flames</a> <span>puts more Soulblaze on enemies with the Peril you held before the shout</span></li><li><a href="#one-with-the-warp">One with the Warp</a> <span>stronger with more Peril</span></li><li><a href="#warp-rider">Warp Rider</a> <span>stronger with more Peril</span></li><li><a href="#warp-splitting">Warp Splitting</a> <span>stronger with more Peril</span></li><li><a href="#immaterial-focus">Immaterial Focus</a> <span>makes you immune to stuns, from 97% Peril</span></li><li><a href="#penetration-of-the-soul">Penetration of the Soul</a> <span>stronger with more Peril</span></li></ul></div></div></div>
+<div class="syn" id="synergy-coherency"><h3>Coherency</h3><p><b class="n">5</b> talents reach your allies in coherency. Psychic Vampire acts on their kills too. Puppet Master widens the radius.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#puppet-master">Puppet Master</a> <span>widens the coherency radius from 8 m to 14 m</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#kinetic-presence">Kinetic Presence</a> <span>reaches your allies in coherency too</span></li><li><a href="#seer-s-presence">Seer&#x27;s Presence</a> <span>reaches your allies in coherency too</span></li><li><a href="#prescience">Prescience</a> <span>reaches your allies in coherency too</span></li><li><a href="#psychic-leeching">Psychic Leeching</a> <span>reaches your allies in coherency too</span></li><li><a href="#psychic-vampire">Psychic Vampire</a> <span>acts on what your allies in coherency do too</span></li><li><b>The Quickening</b> <span>reaches your allies in coherency too</span> <i class="mark">yours without a point</i></li></ul></div></div></div>
+<div class="syn" id="synergy-weakspot-hits"><h3>Weakspot hits</h3><p>Brain Rupture always hits a weakspot. True Aim counts weakspot hits. By Crack of Bone, Warp Expenditure, Precognition and Cruel Fortune act on a weakspot kill. Scrier&#x27;s Gaze, Precognition and Disrupt Destiny raise your weakspot damage.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#brain-rupture">Brain Rupture</a> <span>always hits a weakspot, the head on almost every enemy</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#warp-expenditure">Warp Expenditure</a> <span>restores Toughness, after killing in melee with a weakspot hit</span></li><li><a href="#scrier-s-gaze">Scrier&#x27;s Gaze</a> <span>raises your weakspot damage, during the stance</span> <i class="mark">read in part</i></li><li><a href="#precognition">Precognition</a> <span>gives a stack of Scrier&#x27;s Gaze, after killing with a weakspot hit; each stack raises your weakspot damage</span></li><li><a href="#true-aim">True Aim</a> <span>makes your next ranged attack critical, after 5 weakspot hits</span></li><li><a href="#disrupt-destiny">Disrupt Destiny</a> <span>raises your weakspot damage, with each Precision</span></li><li><a href="#cruel-fortune">Cruel Fortune</a> <span>gives more Precision, after killing the marked enemy with a weakspot hit</span></li><li><a href="#by-crack-of-bone">By Crack of Bone</a> <span>removes Peril, after killing in melee with a weakspot hit</span></li></ul></div></div></div>
+<div class="syn" id="synergy-toughness-replenished"><h3>Toughness replenished</h3><p><b class="n">10</b> talents restore your Toughness. Warp Ghost makes your gains bigger, Empyric Resolve makes them smaller.</p><div class="sides"><div><h4>Gives</h4><ul><li><a href="#soulstealer">Soulstealer</a> <span>restores your Toughness, after a kill with a warp attack</span></li><li><a href="#quietude">Quietude</a> <span>restores your Toughness, when your Peril rises or falls</span></li><li><a href="#warp-expenditure">Warp Expenditure</a> <span>restores your Toughness, after hitting in melee</span></li><li><a href="#mettle">Mettle</a> <span>restores your Toughness, after landing a critical hit</span></li><li><a href="#scrier-s-gaze">Scrier&#x27;s Gaze</a> <span>restores your Toughness, during the stance</span> <i class="mark">read in part</i></li><li><a href="#sanctuary">Sanctuary</a> <span>restores your Toughness, inside Telekine Dome</span></li><li><a href="#disrupt-destiny">Disrupt Destiny</a> <span>restores your Toughness, after killing the marked enemy</span></li><li><a href="#essence-harvest">Essence Harvest</a> <span>restores your Toughness, for each Warp Charge gained</span></li><li><a href="#psychic-leeching">Psychic Leeching</a> <span>restores your Toughness, after a blitz empowered by Empowered Psionics</span></li><li><a href="#souldrinker">Souldrinker</a> <span>restores your Toughness, when an enemy dies with Soulblaze</span></li></ul></div><div><h4>Uses</h4><ul><li><a href="#empyric-resolve">Empyric Resolve</a> <span>makes your Toughness gains smaller</span></li><li><a href="#warp-ghost">Warp Ghost</a> <span>makes your Toughness gains bigger</span></li></ul></div></div></div>
+<h2>Every talent</h2>
+<p>“Not what the game says” leads to the <a href="bugs.html#psyker">Bugs</a> page: the sentence of the game, and what the code does.</p>
+<p class="status">“Monstrosities”: it includes Pack Masters.</p>
+<ul class="only"><li>You can take only one of Warp Rupture and Creeping Flames.</li><li>You can take only one of Precognition and Reality Anchor.</li><li>You can take only one of Bolstered Shield and Telekine Dome.</li><li>You can take only one of Inner Tranquility and Essence Harvest.</li><li>You can take only one of Bio-Lodestone and Overpowering Souls.</li><li>You can take only one of Perfectionism and Lingering Influence.</li><li>You can take only one of In Fire Reborn and Psychic Vampire.</li></ul>
+<h3 id="part-combat-abilities">Combat abilities</h3>
+<div class="tal" id="scrier-s-gaze"><h4>Scrier&#x27;s Gaze</h4><div><p>Removes <b class="n">50</b> points of Peril, then raises your Peril faster and faster until the stance ends at <b class="n">100%</b>. Each kill slows the rise for a moment.</p><p>During the stance: <b class="n">+20%</b> critical hit chance, <b class="n">+10%</b> damage, <b class="n">+10%</b> weakspot damage, <b class="n">+20%</b> toughness damage reduction and suppression immunity.</p><p>Each second in the stance restores <b class="n">2.5%</b> toughness and gives <b class="n">+1%</b> damage, stacking <b class="n">30</b> times.</p><p>The stacks stay for <b class="n">10 s</b> after the stance, then drop together.</p><p>Peril at <b class="n">100%</b> does not make you explode during the stance and for <b class="n">1.5 s</b> after it.</p><p>Cooldown <b class="n">25 s</b>, paused during the stance.</p></div></div>
+<div class="tal upgrade" id="precognition"><h4>Precognition<small>upgrade of Scrier&#x27;s Gaze</small></h4><div><p>Each stack of Scrier&#x27;s Gaze also gives <b class="n">+1%</b> finesse damage, during the stance and for the <b class="n">10 s</b> after it.</p><p>Finesse is the extra damage of critical and weakspot hits.</p><p>Each weakspot kill during the stance gives <b class="n">1</b> extra stack, within the same limit of <b class="n">30</b>.</p></div></div>
+<div class="tal upgrade" id="reality-anchor"><h4>Reality Anchor<small>upgrade of Scrier&#x27;s Gaze</small></h4><div><p>During Scrier&#x27;s Gaze, <b class="n">20%</b> less Peril generation, and you quell Peril in <b class="n">30%</b> less time.</p><p>The Peril added by the stance is reduced too, so the stance lasts longer.</p></div></div>
+<div class="tal upgrade" id="warp-speed"><h4>Warp Speed<small>upgrade of Scrier&#x27;s Gaze</small></h4><div><p><b class="n">+20%</b> movement speed during Scrier&#x27;s Gaze.</p></div></div>
+<div class="tal upgrade" id="warp-unbound"><h4>Warp Unbound<small>upgrade of Scrier&#x27;s Gaze</small></h4><div><p>Peril at <b class="n">100%</b> does not make you explode for <b class="n">11.5 s</b> after Scrier&#x27;s Gaze ends, instead of <b class="n">1.5 s</b>.</p></div></div>
+<div class="tal" id="telekine-shield"><h4>Telekine Shield</h4><div><p>Places a wall that blocks enemy ranged attacks for <b class="n">17.5 s</b>.</p><p>It can stop nets and the vomit of a Poxwalker Spewer, but not ground fire, gas or the explosion of a Poxburster.</p><p>You and allies can shoot through it.</p><p>It breaks after <b class="n">20</b> hits, counted at most once every <b class="n">0.33 s</b>.</p><p>Cooldown <b class="n">40 s</b>.</p></div></div>
+<div class="tal upgrade" id="bolstered-shield"><h4>Bolstered Shield<small>upgrade of Telekine Shield</small></h4><div><p><b class="n">+1</b> charge of Telekine Shield.</p><p>The charges recharge one after the other.</p></div></div>
+<div class="tal upgrade" id="enervating-threshold"><h4>Enervating Threshold<small>upgrade of Telekine Shield</small></h4><div><p>An enemy that enters Telekine Shield has a <b class="n">20%</b> chance to be staggered and electrocuted for <b class="n">3 s</b>.</p><p>The chance is <b class="n">100%</b> for specialists and Monstrosities, but most Monstrosities are not staggered by the entry.</p><p>The electrocution damages the enemy every <b class="n">0.3</b> to <b class="n">0.8 s</b>. A new entry does not restart it.</p><p>Each specialist that enters counts as <b class="n">1</b> of the <b class="n">20</b> hits that break the shield.</p><a class="wrong" href="bugs.html#psyker-enervating-threshold">Not what the game says</a></div></div>
+<div class="tal upgrade" id="sanctuary"><h4>Sanctuary<small>upgrade of Telekine Shield</small></h4><div><p>Players inside Telekine Dome restore <b class="n">10%</b> toughness per second.</p><p>When the dome ends or breaks, the players still inside get <b class="n">+50%</b> toughness damage reduction for <b class="n">5 s</b>.</p><p>Several domes add up.</p></div></div>
+<div class="tal upgrade" id="telekine-dome"><h4>Telekine Dome<small>upgrade of Telekine Shield</small></h4><div><p>Places a dome of <b class="n">6 m</b> radius around you, instead of a wall, that blocks enemy ranged attacks for <b class="n">25 s</b>.</p><p>It also stops nets and the vomit of a Poxwalker Spewer. You and allies can shoot through it.</p><p>It breaks after <b class="n">20</b> hits, counted at most once every <b class="n">0.33 s</b>.</p><p>Cooldown <b class="n">60 s</b>.</p></div></div>
+<div class="tal" id="venting-shriek"><h4>Venting Shriek</h4><div><p>Combat ability: staggers enemies in a cone in front of you, up to <b class="n">30 m</b>, and removes <b class="n">50</b> points of Peril.</p><p>The cone is <b class="n">52</b> degrees wide and goes through walls. Within <b class="n">3 m</b>, it also hits enemies in front of you but outside the cone.</p><p>The stagger is stronger with the Peril you held before the shout, and weaker beyond <b class="n">4.5 m</b>.</p><p>It never staggers Mutants, Monstrosities, or Captains while their void shield is up.</p><p>Up to <b class="n">4.5 m</b>, a Crusher or a Reaper needs <b class="n">18</b> points of Peril, a Bulwark <b class="n">77</b>, a Captain without the void shield <b class="n">34</b> at most.</p><p>You can use it while you are exploding, which stops the explosion. Cooldown <b class="n">30 s</b>.</p></div></div>
+<div class="tal upgrade" id="becalming-eruption"><h4>Becalming Eruption<small>upgrade of Venting Shriek</small></h4><div><p><b class="n">1%</b> less Peril generation for <b class="n">5 s</b> per enemy hit by Venting Shriek, stacking <b class="n">25</b> times.</p><p>The stacks multiply: <b class="n">22%</b> less at <b class="n">25</b>.</p></div></div>
+<div class="tal upgrade" id="creeping-flames"><h4>Creeping Flames<small>upgrade of Venting Shriek</small></h4><div><p>Venting Shriek applies <b class="n">1</b> to <b class="n">6</b> Soulblaze to each enemy hit: <b class="n">1</b> near <b class="n">0%</b> Peril, <b class="n">6</b> from <b class="n">84%</b>.</p><p>The Peril you held before the shout counts.</p><p>Soulblaze holds for <b class="n">8 s</b>, refreshed by each new stack, then drops <b class="n">1</b> stack every <b class="n">0.75 s</b>. It stacks <b class="n">31</b> times.</p><p>A sleeping Daemonhost gets none.</p></div></div>
+<div class="tal upgrade" id="warp-rupture"><h4>Warp Rupture<small>upgrade of Venting Shriek</small></h4><div><p>Enemies hit by Venting Shriek deal <b class="n">10%</b> less damage and take <b class="n">10%</b> more from everyone for <b class="n">8 s</b>.</p><p>It does not add up with the Warp Rupture of another Psyker.</p></div></div>
+<h3 id="part-blitz">Blitz</h3>
+<div class="tal" id="assail"><h4>Assail</h4><div><p>Throws psychic shards that home in on enemies.</p><p>A quick throw raises your Peril by <b class="n">10</b> points, an aimed throw by <b class="n">25</b>.</p><p>Each throw spends <b class="n">1</b> of <b class="n">10</b> charges, and you regain <b class="n">1</b> every <b class="n">3 s</b>.</p><p>Each shard hits up to <b class="n">2</b> enemies and can land critical hits.</p><p>They deal almost no damage to Carapace.</p></div></div>
+<div class="tal upgrade" id="ethereal-shards"><h4>Ethereal Shards<small>upgrade of Assail</small></h4><div><p><b class="n">+50%</b> cleave for the shards of Assail, for damage and stagger.</p></div></div>
+<div class="tal upgrade" id="quick-shards"><h4>Quick Shards<small>upgrade of Assail</small></h4><div><p>Assail regains its charges <b class="n">30%</b> faster: <b class="n">1</b> every <b class="n">2.3 s</b> instead of <b class="n">3 s</b>.</p></div></div>
+<div class="tal" id="brain-rupture"><h4>Brain Rupture</h4><div><p>Replaces Brain Burst and raises its base damage by <b class="n">50%</b>, from <b class="n">900</b> to <b class="n">1,350</b>, against a single enemy up to <b class="n">100 m</b> away.</p><p>Hold left click to lock the target: it strikes by itself after <b class="n">2 s</b>. Releasing cancels it. A held right click charges in <b class="n">3 s</b>, then a left click strikes.</p><p>The strike costs <b class="n">25</b> points of Peril. The charge adds <b class="n">10</b> points per second with a left click, about <b class="n">7</b> with a right click.</p><p>It deals <b class="n">50%</b> more damage to Maniac enemies and <b class="n">25%</b> more to Unyielding ones.</p><p>It goes through shields and hits a weakspot, almost always the head, without a weakspot bonus. It is never critical.</p><p>It staggers every enemy but Mutants, Monstrosities, and Captains while their void shield is up.</p></div></div>
+<div class="tal upgrade" id="kinetic-flayer"><h4>Kinetic Flayer<small>upgrade of Brain Rupture</small></h4><div><p>Damaging an elite, specialist or Monstrosity without killing it also hits it with Brain Rupture.</p><p>This hit costs no Peril and does not spend Empowered Psionics.</p><p>Any attack counts, damage over time included.</p><p>It also works above <b class="n">97%</b> Peril.</p><p>Cooldown <b class="n">12 s</b>. Poxbursters, Captains and hits stopped by a Bulwark shield do not trigger it.</p><a class="wrong" href="bugs.html#psyker-kinetic-flayer">Not what the game says</a></div></div>
+<div class="tal upgrade" id="kinetic-resonance"><h4>Kinetic Resonance<small>upgrade of Brain Rupture</small></h4><div><p>Using your combat ability gives Brain Rupture <b class="n">+75%</b> charge speed for <b class="n">10 s</b>: <b class="n">1.1 s</b> with a left click, <b class="n">1.7 s</b> with a right click.</p><p>During these <b class="n">10 s</b>, the strike of Brain Rupture costs <b class="n">12.5</b> points of Peril instead of <b class="n">25</b>.</p><p>The Peril gained per second of charge stays the same.</p><p>A second use within the <b class="n">10 s</b> adds up: <b class="n">+150%</b> charge speed, and a quarter of the Peril of the strike.</p><p>The speed also adds up with Empowered Psionics: <b class="n">0.9 s</b> and <b class="n">1.3 s</b>.</p><a class="wrong" href="bugs.html#psyker-kinetic-resonance">Not what the game says</a></div></div>
+<div class="tal" id="smite"><h4>Smite</h4><div><p>Chain lightning that damages and electrocutes enemies for as long as you hold it, while your Peril rises by <b class="n">22.5</b> points per second.</p><p>It strikes up to <b class="n">3</b> enemies in front of you, within <b class="n">16 m</b>, and cannot land critical hits.</p><p>From each, it jumps to other enemies within <b class="n">6 m</b>, up to <b class="n">4</b> in a row.</p><p>Its damage on an enemy grows to its maximum over <b class="n">5 s</b>.</p><p>The charged attack spreads faster and reaches that maximum in <b class="n">2 s</b>.</p><p>At <b class="n">100%</b> Peril you do not explode: you are forced to quell.</p></div></div>
+<div class="tal upgrade" id="charged-strike"><h4>Charged Strike<small>upgrade of Smite</small></h4><div><p>Heavy melee hits electrocute the enemy for <b class="n">2 s</b>, which damages it.</p><p>Another heavy hit does not restart the <b class="n">2 s</b>.</p></div></div>
+<div class="tal upgrade" id="enfeeble"><h4>Enfeeble<small>upgrade of Smite</small></h4><div><p>Enemies electrocuted by Smite or Charged Strike take <b class="n">10%</b> more damage from everyone.</p><p>The electrocution of Charged Strike also reaches its maximum damage in <b class="n">2 s</b> instead of <b class="n">5 s</b>.</p><a class="wrong" href="bugs.html#psyker-enfeeble">Not what the game says</a></div></div>
+<h3 id="part-auras">Auras</h3>
+<div class="tal" id="kinetic-presence"><h4>Kinetic Presence</h4><div><p><b class="n">+10%</b> damage against elites for you and allies in coherency.</p><p>The same aura from another Psyker does not add up.</p></div></div>
+<div class="tal" id="prescience"><h4>Prescience</h4><div><p><b class="n">+5%</b> critical hit chance for you and allies in coherency.</p><p>The same aura from another Psyker does not add up.</p></div></div>
+<div class="tal" id="seer-s-presence"><h4>Seer&#x27;s Presence</h4><div><p><b class="n">-10%</b> combat ability cooldown for you and allies in coherency.</p><p>The same aura from another Psyker does not add up, but The Quickening, the starting aura, does.</p></div></div>
+<h3 id="part-keystones">Keystones</h3>
+<div class="tal" id="disrupt-destiny"><h4>Disrupt Destiny</h4><div><p>Marks one enemy at a time, within <b class="n">40 m</b>, in front of you and in line of sight.</p><p>Only Bruisers, Stalkers, Vanguards, Shooters, Shotgunners, Gunners, Plasma Gunners, Radio Operators, Ragers, Maulers, Ritualists and Poxwalker Spewers can be marked.</p><p>Killing it gives <b class="n">1</b> Precision, restores <b class="n">25%</b> toughness over <b class="n">2.5 s</b> and gives <b class="n">+20%</b> movement speed for <b class="n">2.5 s</b>.</p><p>Each Precision gives <b class="n">+1%</b> damage, <b class="n">+2%</b> critical hit damage and <b class="n">+2.5%</b> weakspot damage, stacking <b class="n">15</b> times.</p><p>After <b class="n">5 s</b> without a new Precision you lose <b class="n">1</b>, then <b class="n">1</b> more every <b class="n">5 s</b>.</p><p>Any hit on the marked enemy, a Monstrosity or a Captain also restarts the <b class="n">5 s</b>.</p><a class="wrong" href="bugs.html#psyker-disrupt-destiny">Not what the game says</a></div></div>
+<div class="tal upgrade" id="cruel-fortune"><h4>Cruel Fortune<small>upgrade of Disrupt Destiny</small></h4><div><p>Killing the marked enemy with a weakspot hit gives <b class="n">3</b> Precision instead of <b class="n">1</b>.</p><p>A kill with Brain Rupture counts.</p></div></div>
+<div class="tal upgrade" id="lingering-influence"><h4>Lingering Influence<small>upgrade of Disrupt Destiny</small></h4><div><p>Precision lasts <b class="n">10 s</b> instead of <b class="n">5 s</b>, and you then lose <b class="n">1</b> stack every <b class="n">10 s</b>.</p></div></div>
+<div class="tal upgrade" id="perfectionism"><h4>Perfectionism<small>upgrade of Disrupt Destiny</small></h4><div><p>Precision stacks <b class="n">25</b> times instead of <b class="n">15</b>.</p></div></div>
+<div class="tal upgrade" id="purloin-providence"><h4>Purloin Providence<small>upgrade of Disrupt Destiny</small></h4><div><p>Killing the marked enemy removes <b class="n">5</b> points of Peril.</p></div></div>
+<div class="tal" id="empowered-psionics"><h4>Empowered Psionics</h4><div><p>Each kill has a <b class="n">10%</b> chance to give a charge that empowers your next blitz. You hold <b class="n">1</b>.</p><p>Brain Rupture costs no Peril, deals <b class="n">+50%</b> damage and charges <b class="n">50%</b> faster: <b class="n">1.3 s</b> with a left click, <b class="n">2 s</b> with a right click.</p><p>Smite deals <b class="n">+200%</b> damage, but does not spread faster.</p><p>Assail costs no Peril and none of its own charges, and each shard hits up to <b class="n">4</b> enemies instead of <b class="n">2</b>.</p><p>The first enemy an Assail shard hits takes <b class="n">350</b> base damage instead of <b class="n">225</b>, or <b class="n">500</b> instead of <b class="n">380</b> on an aimed throw.</p><p>The charge is spent when Brain Rupture strikes, when Smite ends, or on each Assail throw.</p><a class="wrong" href="bugs.html#psyker-empowered-psionics">Not what the game says</a></div></div>
+<div class="tal upgrade" id="bio-lodestone"><h4>Bio-Lodestone<small>upgrade of Empowered Psionics</small></h4><div><p>Does nothing: the chance of Empowered Psionics on a kill stays at <b class="n">10%</b>.</p><a class="wrong" href="bugs.html#psyker-bio-lodestone">Not what the game says</a></div></div>
+<div class="tal upgrade" id="charged-up"><h4>Charged Up<small>upgrade of Empowered Psionics</small></h4><div><p>You hold up to <b class="n">3</b> charges of Empowered Psionics instead of <b class="n">1</b>.</p><p>Each empowered blitz spends <b class="n">1</b>, and its bonus does not grow with the charges held.</p></div></div>
+<div class="tal upgrade" id="overpowering-souls"><h4>Overpowering Souls<small>upgrade of Empowered Psionics</small></h4><div><p>Each elite kill gives <b class="n">1</b> charge of Empowered Psionics.</p><p>Specialist kills keep the usual <b class="n">10%</b> chance.</p></div></div>
+<div class="tal upgrade" id="psychic-leeching"><h4>Psychic Leeching<small>upgrade of Empowered Psionics</small></h4><div><p>Using a blitz empowered by Empowered Psionics restores <b class="n">20%</b> toughness to you and allies in coherency.</p><p>Smite restores it when it starts, Brain Rupture when it hits, Assail at each shard thrown.</p><p>The hit of Kinetic Flayer does not count.</p></div></div>
+<div class="tal" id="warp-siphon"><h4>Warp Siphon</h4><div><p>Killing an elite or specialist gives <b class="n">1</b> Warp Charge, stacking <b class="n">4</b> times.</p><p>Each Warp Charge gives <b class="n">+4%</b> damage.</p><p>Using your combat ability spends them all and cuts its cooldown by <b class="n">7.5%</b> per Warp Charge.</p><p>After <b class="n">25 s</b> without a new Warp Charge you lose <b class="n">1</b>, then <b class="n">1</b> more every <b class="n">25 s</b>.</p></div></div>
+<div class="tal upgrade" id="essence-harvest"><h4>Essence Harvest<small>upgrade of Warp Siphon</small></h4><div><p>Each Warp Charge gained restores <b class="n">30%</b> toughness over <b class="n">5 s</b>, even when you already hold the maximum.</p><p>A new one restarts the <b class="n">5 s</b> and does not add up.</p></div></div>
+<div class="tal upgrade" id="in-fire-reborn"><h4>In Fire Reborn<small>upgrade of Warp Siphon</small></h4><div><p>Each enemy that dies with Soulblaze on it has a <b class="n">10%</b> chance to give you <b class="n">1</b> Warp Charge.</p><p>Whoever applied the Soulblaze or killed the enemy, at any distance.</p><a class="wrong" href="bugs.html#psyker-in-fire-reborn">Not what the game says</a></div></div>
+<div class="tal upgrade" id="inner-tranquility"><h4>Inner Tranquility<small>upgrade of Warp Siphon</small></h4><div><p><b class="n">8%</b> less Peril generation per Warp Charge you hold: <b class="n">32%</b> less at <b class="n">4</b>, <b class="n">48%</b> less at <b class="n">6</b> with Warp Battery.</p></div></div>
+<div class="tal upgrade" id="psychic-vampire"><h4>Psychic Vampire<small>upgrade of Warp Siphon</small></h4><div><p>Each kill by you or an ally in coherency has a <b class="n">4%</b> chance to give you <b class="n">1</b> Warp Charge.</p></div></div>
+<div class="tal upgrade" id="warp-battery"><h4>Warp Battery<small>upgrade of Warp Siphon</small></h4><div><p>You hold up to <b class="n">6</b> Warp Charges instead of <b class="n">4</b>.</p></div></div>
+<h3 id="part-talents">Talents</h3>
+<div class="tal" id="anticipation"><h4>Anticipation</h4><div><p><b class="n">+1</b> dodge before your dodges lose distance.</p><p>Melee and grab attacks still miss you for <b class="n">0.3 s</b> after a dodge, instead of <b class="n">0.2 s</b>.</p></div></div>
+<div class="tal" id="battle-meditation"><h4>Battle Meditation</h4><div><p><b class="n">10%</b> less Peril generation.</p><p>Each kill has a <b class="n">10%</b> chance to remove <b class="n">10</b> points of Peril.</p><p>Kills at the same instant remove it only once.</p><p>It can stop an explosion that has already started.</p></div></div>
+<div class="tal" id="by-crack-of-bone"><h4>By Crack of Bone</h4><div><p>Each melee weakspot kill removes <b class="n">10</b> points of Peril.</p><p>It also gives <b class="n">20%</b> less Peril generation for <b class="n">4 s</b>, refreshed by each new melee weakspot kill.</p><p>Kills at the same instant remove Peril only once.</p></div></div>
+<div class="tal" id="channeled-force"><h4>Channeled Force</h4><div><p>A fully charged secondary attack of a force staff gives <b class="n">+20%</b> damage to its primary attacks for <b class="n">5 s</b>, refreshed by each new one.</p><p>A primary attack gives <b class="n">+10%</b> damage to its secondary attacks for <b class="n">5 s</b>, refreshed by each new one.</p><p>A charge you release or quell without attacking gives nothing.</p><p>With the Inferno Staff, only the direct flame gets these bonuses, not Soulblaze.</p></div></div>
+<div class="tal" id="crystalline-will"><h4>Crystalline Will</h4><div><p>Exploding at <b class="n">100%</b> Peril no longer knocks you down, but costs you <b class="n">1</b> Wound.</p><p>It costs nothing if the explosion kills an elite.</p><p>With a single Wound left, you are knocked down.</p><p>The explosion deals <b class="n">+100%</b> damage in a <b class="n">25%</b> larger radius, <b class="n">12.5 m</b>.</p></div></div>
+<div class="tal" id="empathic-evasion"><h4>Empathic Evasion</h4><div><p>For <b class="n">1 s</b> after a critical hit you count as dodging against ranged attacks, refreshed by each new critical hit.</p></div></div>
+<div class="tal" id="empyric-resolve"><h4>Empyric Resolve</h4><div><p><b class="n">40%</b> less Peril generation.</p><p>In return, kills and talents restore <b class="n">30%</b> less toughness.</p><p>Toughness regeneration in coherency does not change.</p></div></div>
+<div class="tal" id="empyric-shock"><h4>Empyric Shock</h4><div><p>An enemy hit by a force staff&#x27;s primary attack takes <b class="n">6%</b> more warp damage for <b class="n">10 s</b>, stacking <b class="n">5</b> times, refreshed by each new hit.</p><p>The stacks multiply: <b class="n">+33.8%</b> at <b class="n">5</b>.</p><p>The warp damage of your allies benefits too.</p><p>A hit on a shield counts.</p></div></div>
+<div class="tal" id="focused-warp"><h4>Focused Warp</h4><div><p><b class="n">+15%</b> damage with warp attacks: blitzes, Soulblaze, force staves and the special attacks of force swords.</p></div></div>
+<div class="tal" id="immaterial-focus"><h4>Immaterial Focus</h4><div><p>You take <b class="n">10%</b> less damage.</p><p>You are immune to stuns at <b class="n">97%</b> Peril or more, and for <b class="n">4 s</b> after your Peril falls below.</p></div></div>
+<div class="tal" id="just-a-dream"><h4>Just a Dream</h4><div><p>You take <b class="n">25%</b> less damage while your Peril is under <b class="n">97%</b>.</p><p>In return, every <b class="n">4</b> damage you take, on toughness or health, raises your Peril by <b class="n">1</b> point, up to <b class="n">97%</b>.</p></div></div>
+<div class="tal" id="kinetic-deflection"><h4>Kinetic Deflection</h4><div><p>Under <b class="n">97%</b> Peril, blocking raises your Peril instead of costing stamina.</p><p>A block that would cost <b class="n">10%</b> of your stamina raises it by <b class="n">2.5</b> points.</p><p>What would go beyond <b class="n">97%</b> Peril is paid in stamina.</p><p>Bonuses that reduce the Peril you generate apply.</p></div></div>
+<div class="tal" id="lightning-speed"><h4>Lightning Speed</h4><div><p><b class="n">+10%</b> melee attack speed.</p></div></div>
+<div class="tal" id="malefic-momentum"><h4>Malefic Momentum</h4><div><p>Each kill with a warp attack gives <b class="n">+5%</b> damage to your other attacks for <b class="n">10 s</b>, stacking <b class="n">5</b> times, refreshed by each new stack.</p><p>Each kill with any other attack gives <b class="n">+5%</b> damage to your warp attacks, under the same rules.</p><p>Both bonuses can be active together.</p></div></div>
+<div class="tal" id="mettle"><h4>Mettle</h4><div><p>Each critical hit gives <b class="n">+5%</b> movement speed for <b class="n">4 s</b>, stacking <b class="n">3</b> times, refreshed by each new critical hit.</p><p>It also restores <b class="n">10%</b> toughness over the <b class="n">4 s</b>, at the same rate with <b class="n">1</b> or <b class="n">3</b> stacks.</p><p>One attack gives <b class="n">1</b> stack per enemy it critically hits.</p></div></div>
+<div class="tal" id="mind-in-motion"><h4>Mind in Motion</h4><div><p><b class="n">+5%</b> movement speed.</p><p>Quelling and reloading no longer slow you down, the special loading of shotguns included.</p></div></div>
+<div class="tal" id="one-with-the-warp"><h4>One with the Warp</h4><div><p><b class="n">+10%</b> toughness damage reduction, rising with your Peril to <b class="n">33%</b> at <b class="n">100%</b>.</p></div></div>
+<div class="tal" id="penetration-of-the-soul"><h4>Penetration of the Soul</h4><div><p>Up to <b class="n">+20%</b> Rending for warp attacks, in proportion to your Peril.</p></div></div>
+<div class="tal" id="perfect-timing"><h4>Perfect Timing</h4><div><p>Each critical attack that hits gives <b class="n">+3%</b> damage for <b class="n">10 s</b>, stacking <b class="n">5</b> times, refreshed by each new stack.</p><p>One attack gives <b class="n">1</b> stack, whatever the number of enemies hit.</p></div></div>
+<div class="tal" id="peril-equilibrium"><h4>Peril Equilibrium</h4><div><p>Under <b class="n">75%</b> Peril, each melee or ranged hit that deals damage and is not a warp attack raises your Peril by <b class="n">2</b> points, up to <b class="n">75%</b>.</p><p>Bonuses that reduce the Peril you generate do not change it.</p><p>It never lowers your Peril.</p></div></div>
+<div class="tal" id="perilous-combustion"><h4>Perilous Combustion</h4><div><p>Killing an elite or specialist applies <b class="n">2</b> Soulblaze to each enemy within <b class="n">4 m</b> of it.</p><p>Any kill of yours counts, damage over time included.</p><p>Soulblaze holds for <b class="n">8 s</b>, refreshed by each new stack, then drops <b class="n">1</b> stack every <b class="n">0.75 s</b>. It stacks <b class="n">31</b> times.</p><p>A sleeping Daemonhost gets none.</p></div></div>
+<div class="tal" id="psykinetic-grip"><h4>Psykinetic Grip</h4><div><p><b class="n">+20%</b> damage for Brain Rupture, Smite and Assail.</p><p>The electrocution of Enervating Threshold gets it too.</p></div></div>
+<div class="tal" id="psykinetic-s-aura"><h4>Psykinetic&#x27;s Aura</h4><div><p>Killing an elite or specialist takes <b class="n">1.5 s</b> off your combat ability cooldown over <b class="n">3 s</b>.</p><p>Another such kill within the <b class="n">3 s</b> restarts them and does not add up.</p><p>Only your own kills count, and allies get nothing.</p></div></div>
+<div class="tal" id="puppet-master"><h4>Puppet Master</h4><div><p><b class="n">+75%</b> coherency radius, from <b class="n">8 m</b> to <b class="n">14 m</b>.</p></div></div>
+<div class="tal" id="quietude"><h4>Quietude</h4><div><p>Restores <b class="n">4%</b> toughness per <b class="n">10</b> points of Peril gained or lost, quelling included.</p></div></div>
+<div class="tal" id="solidity"><h4>Solidity</h4><div><p>You quell Peril in <b class="n">30%</b> less time.</p><p>Peril that falls by itself is not faster.</p></div></div>
+<div class="tal" id="souldrinker"><h4>Souldrinker</h4><div><p>Each enemy that dies with Soulblaze on it gives you <b class="n">+5%</b> critical hit chance for <b class="n">5 s</b>.</p><p>It also restores <b class="n">15%</b> toughness over the same <b class="n">5 s</b>.</p><p>Another death restarts the <b class="n">5 s</b> and does not add up.</p><p>Whoever applied the Soulblaze or killed the enemy, at any distance.</p><a class="wrong" href="bugs.html#psyker-souldrinker">Not what the game says</a></div></div>
+<div class="tal" id="soulstealer"><h4>Soulstealer</h4><div><p>Restores <b class="n">7.5%</b> toughness on each kill with a warp attack, Soulblaze included.</p></div></div>
+<div class="tal" id="surety-of-arms"><h4>Surety of Arms</h4><div><p><b class="n">+30%</b> reload speed at <b class="n">80%</b> Peril or less.</p><p>Reloading at <b class="n">80%</b> Peril or less raises your Peril by up to <b class="n">15</b> points, in proportion to the share of the magazine refilled.</p><p>Bonuses that reduce the Peril you generate apply.</p><p>This Peril never makes you explode.</p><p>The special loading of a Combat Shotgun raises no Peril.</p></div></div>
+<div class="tal" id="toughness-boost"><h4>Toughness Boost<small>1 of 2 in the tree</small></h4><div><p><b class="n">+25</b> toughness.</p></div></div>
+<div class="tal" id="toughness-boost-2"><h4>Toughness Boost<small>2 of 2 in the tree</small></h4><div><p><b class="n">+25</b> toughness.</p></div></div>
+<div class="tal" id="toughness-damage-reduction"><h4>Toughness Damage Reduction</h4><div><p><b class="n">+10%</b> toughness damage reduction.</p></div></div>
+<div class="tal" id="true-aim"><h4>True Aim</h4><div><p>After <b class="n">5</b> weakspot hits, your next ranged attack is a critical hit.</p><p>Melee, ranged and Brain Rupture hits that deal damage count, once per attack, only on the first enemy hit, or once per projectile.</p><p>The count has no time limit, and hits beyond the 5th are lost.</p><p>The critical attack is spent even if it misses.</p><p>Assail can use it, Brain Rupture and Smite cannot.</p></div></div>
+<div class="tal" id="vulnerable-minds"><h4>Vulnerable Minds</h4><div><p><b class="n">+20%</b> damage against Ogryns and Monstrosities.</p><p>Captains do not count.</p></div></div>
+<div class="tal" id="warp-expenditure"><h4>Warp Expenditure</h4><div><p>A melee hit restores <b class="n">2.5%</b> toughness, once per attack, however many enemies it hits.</p><p>A melee weakspot kill restores <b class="n">15%</b> toughness over <b class="n">3 s</b>. Another one restarts the <b class="n">3 s</b> and does not add up.</p><p>A kill made while a chainsword or chainaxe is stuck in the enemy gives nothing. A stuck force sword does count.</p><p>When the first enemy hit by an attack dies from a weakspot hit, that attack does not restore the <b class="n">2.5%</b>.</p></div></div>
+<div class="tal" id="warp-ghost"><h4>Warp Ghost</h4><div><p><b class="n">+2</b> stamina and <b class="n">+25%</b> toughness replenishment.</p><p>Above <b class="n">30%</b> Peril, your Peril falls <b class="n">80%</b> slower by itself.</p><p>Quelling is not slowed.</p></div></div>
+<div class="tal" id="warp-rider"><h4>Warp Rider</h4><div><p>Up to <b class="n">+20%</b> damage with any attack, in proportion to your Peril.</p></div></div>
+<div class="tal" id="warp-splitting"><h4>Warp Splitting</h4><div><p>Up to <b class="n">+100%</b> cleave for melee and ranged attacks, Assail included, in proportion to your Peril.</p><p>Only damage goes through more enemies, not stagger.</p></div></div>
+<div class="tal" id="wildfire"><h4>Wildfire</h4><div><p>When an enemy dies with at least <b class="n">2</b> of your Soulblaze stacks, the same number, <b class="n">4</b> at most, spreads to enemies within <b class="n">5 m</b>.</p><p>These stacks are shared between the enemies: <b class="n">4</b> stacks near <b class="n">4</b> enemies give <b class="n">1</b> each.</p><p>An enemy that already has as many stacks as the number spread gets none.</p><p>A sleeping Daemonhost gets none, an awake one can.</p><a class="wrong" href="bugs.html#psyker-wildfire">Not what the game says</a></div></div>
+</div>
+<footer class="site credits">This page is not made or approved by Fatshark.<br>How each number is proven, and what is not: <a href="methodology.html">Methodology</a>.<br>Site: Keet (<a href="https://github.com/keetseel-arch">keetseel-arch</a>). Decompiled code of the game: <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon</a>. Warhammer 40,000: Darktide, its texts and its patch notes: <a href="https://www.fatshark.se/">Fatshark</a>.<br>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.<br>Text version of this page, without JavaScript: <a href="talents-psyker.md">talents-psyker.md</a>. For an AI assistant: <a href="llms.txt">llms.txt</a>.</footer>
+</main>
+<script>
+document.querySelectorAll(".ask").forEach(box => {
+  const text = box.querySelector("pre"), button = box.querySelector("button"), said = box.querySelector("[role=status]");
+  button.hidden = false;
+  button.onclick = async () => {
+    try { await navigator.clipboard.writeText(text.textContent); said.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren(text); said.textContent = "The text is selected: copy it"; }
+  };
+});
+</script></body></html>

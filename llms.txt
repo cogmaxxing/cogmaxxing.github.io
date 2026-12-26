@@ -1,27 +1,37 @@
 # Cogmaxxing
 
-> Darktide patch notes, bugs, weapons, combos and glossary, checked against the game's code. Every number is computed from the decompiled code of the game, version 1.14.3 (15 December 2026). Read in the code, not tested in game.
+> Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game's code, version 1.14.3 (15 December 2026). Read in the code, not tested in game, except what a file marks as tested.
 
-The numbers count no talent, no blessing and no perk, and every bar of a weapon at 80%. One part of the weapons page says what each blessing of a melee weapon adds. Content that is not in the game yet is left out. This site is not made or approved by Fatshark.
+## Which file answers what
 
-The weapons and the combos pages need JavaScript: read their text versions. The data files hold the block of data of their page, as it is: each value that comes back is written once in its first list, and "$12" is the line 12 of that list.
+- What a talent of a class does, what works with it, whether the game's text is right:
+  - [Veteran](https://cogmaxxing.github.io/talents-veteran.md)
+  - [Zealot](https://cogmaxxing.github.io/talents-zealot.md)
+  - [Psyker](https://cogmaxxing.github.io/talents-psyker.md)
+  - [Ogryn](https://cogmaxxing.github.io/talents-ogryn.md)
+  - [Arbitrator](https://cogmaxxing.github.io/talents-arbitrator.md)
+  - [Hive Scum](https://cogmaxxing.github.io/talents-hive-scum.md)
+  - [Skitarius](https://cogmaxxing.github.io/talents-skitarius.md)
+  - [Sister Novitiate](https://cogmaxxing.github.io/talents-sister-novitiate.md)
+- The damage, rate, cleave, dodges, magazine or reload of a weapon: [Weapons](https://cogmaxxing.github.io/weapons.md)
+- What the combo maker computes, and how to write the link of a melee combo: [Combos](https://cogmaxxing.github.io/combos.md)
+- Which talents, blessings and weapons do something else than the game says, and the bugs of the game: [Bugs](https://cogmaxxing.github.io/bugs.html)
+- What 1.14 and its hotfixes changed, announced or not: [Patch notes 1.14](https://cogmaxxing.github.io/1.14.html)
+- What hit mass, cleave, stagger, Rending, toughness and other words are, in Auric and Havoc, and which blessings and talents use them: [Glossary](https://cogmaxxing.github.io/glossary.html)
+- How a number is proven, and what is not: [Methodology](https://cogmaxxing.github.io/methodology.html)
+- The pages for a player (weapons and combos need JavaScript):
+  - [Home](https://cogmaxxing.github.io/index.html)
+  - [Talents](https://cogmaxxing.github.io/talents.html)
+  - [Weapons](https://cogmaxxing.github.io/weapons.html)
+  - [Combo maker](https://cogmaxxing.github.io/combos.html)
+- The block of data of the weapons page and of the combo maker, as it is:
+  - [Weapons data](https://cogmaxxing.github.io/weapons-data.json)
+  - [Combos data](https://cogmaxxing.github.io/combos-data.json)
 
-## Text versions
+## What to know
 
-- [Weapons, in text](https://cogmaxxing.github.io/weapons.md): every released weapon in the table that the weapons page shows first: damage against Unarmoured on a body hit, attacks per second, cleave, dodges. For a ranged weapon: its shots, rate, magazine and reload
-- [Combos, in text](https://cogmaxxing.github.io/combos.md): what the combo maker computes and leaves out, and how to write the link that opens a combo: the weapons, the enemies, the sizes of a group and the steps
-
-## Pages
-
-- [Home](https://cogmaxxing.github.io/index.html): one card for each page
-- [Patch notes 1.14](https://cogmaxxing.github.io/1.14.html): each line of the notes of 1.14 and its hotfixes beside what changed in the code, and the changes that the notes leave out
-- [Bugs](https://cogmaxxing.github.io/bugs.html): the talents by class and the blessings that do something else than what the game says, and the bugs of weapons and of the game
-- [Weapons](https://cogmaxxing.github.io/weapons.html): every released weapon side by side, the detail of each one, a comparison of two to four (needs JavaScript)
-- [Combo maker](https://cogmaxxing.github.io/combos.html): melee combos built attack by attack, against one enemy or a group, and compared (needs JavaScript)
-- [Glossary](https://cogmaxxing.github.io/glossary.html): what hit mass, cleave, stagger and the other words are in the code, with the numbers of Auric and Havoc
-- [Methodology](https://cogmaxxing.github.io/methodology.html): how each number of the site is proven: the four kinds of proof, the proof of each page and of each kind of weapon and combo value, the count of the talents of the Sister Novitiate for each proof, what is not derived from the code
-
-## Data
-
-- [Weapons data](https://cogmaxxing.github.io/weapons-data.json): the block of data of weapons.html, as it is
-- [Combos data](https://cogmaxxing.github.io/combos-data.json): the block of data of combos.html, as it is
+- The numbers of the weapons and the combos count no talent, no blessing and no perk, and every bar of a weapon at 80%.
+- One part of the weapons page says what each blessing of a melee weapon adds.
+- A data file writes each value that comes back once, in its first list: "$12" is the line 12 of that list.
+- Content that is not in the game yet is left out.
+- This site is not made or approved by Fatshark.

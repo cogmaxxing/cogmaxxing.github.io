@@ -133,9 +133,9 @@ The columns:
 | Achlys Mk II Heavy Stubber | achlys-mk-ii-heavy-stubber | Ogryn | 671 | 671 (braced) | 2.74 | 20 | 100 | 3.54 | 3 |
 | Gorgonum Mk IIIa Heavy Stubber | gorgonum-mk-iiia-heavy-stubber | Ogryn | 478 | 478 (braced) | 3.47 | 30 | 150 | 3.54 | 3 |
 | Krourk Mk IIa Heavy Stubber | krourk-mk-iia-heavy-stubber | Ogryn | 373 | 373 (braced) | 4.33 | 40 | 200 | 3.54 | 3 |
-| Lucius MK IIIa Helbore Lasgun | lucius-mk-iiia-helbore-lasgun | Veteran | 492 (full charge · lowest charge 146) | 492 (aimed, full charge · lowest charge 146) | 1.16 | 108 (3 a shot) | 636 | 2.50 | 3 |
-| Lucius Mk IV Helbore Lasgun | lucius-mk-iv-helbore-lasgun | Veteran | 590 (full charge · lowest charge 131) | 590 (aimed, full charge · lowest charge 131) | 0.98 | 108 (4 a shot) | 636 | 2.79 | 3 |
-| Lucius MK V Helbore Lasgun | lucius-mk-v-helbore-lasgun | Veteran | 393 (full charge · lowest charge 146) | 393 (aimed, full charge · lowest charge 146) | 1.49 | 108 (2 a shot) | 636 | 2.29 | 3 |
+| Lucius MK IIIa Helbore Lasgun | lucius-mk-iiia-helbore-lasgun | Veteran | 492 (full charge · lowest charge 146) | 492 (aimed, full charge · lowest charge 146) | 1.16 | 108 (2 to 6 a shot) | 636 | 2.50 | 3 |
+| Lucius Mk IV Helbore Lasgun | lucius-mk-iv-helbore-lasgun | Veteran | 590 (full charge · lowest charge 131) | 590 (aimed, full charge · lowest charge 131) | 0.98 | 108 (2 to 9 a shot) | 636 | 2.79 | 3 |
+| Lucius MK V Helbore Lasgun | lucius-mk-v-helbore-lasgun | Veteran | 393 (full charge · lowest charge 146) | 393 (aimed, full charge · lowest charge 146) | 1.49 | 108 (2 to 4 a shot) | 636 | 2.29 | 3 |
 | Accatran Mk III Huntsman's Shotgun | accatran-mk-iii-huntsman-s-shotgun | Veteran, Zealot, Psyker, Hive Scum, Sister Novitiate | 1010 (all pellets) | 1010 (aimed, all pellets) | 1.24 | 6 | 64 | 3.69 (shell by shell) | 4 |
 | Agripinaa Mk I Infantry Autogun | agripinaa-mk-i-infantry-autogun | Veteran, Zealot, Psyker, Arbitrator, Hive Scum, Skitarius, Sister Novitiate | 152 | 152 (aimed) | 7.43 | 37 | 370 | 2.10 | 3 |
 | Columnus Mk VIII Infantry Autogun | columnus-mk-viii-infantry-autogun | Veteran, Zealot, Psyker, Arbitrator, Hive Scum, Skitarius, Sister Novitiate | 109 | 109 (aimed) | 10.40 | 56 | 448 | 2.10 | 3 |

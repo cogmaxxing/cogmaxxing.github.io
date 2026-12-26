@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cogmaxxing: Darktide patch notes, bugs, weapons, combos and glossary</title>
-<meta name="description" content="Darktide patch notes, bugs, weapons, combos and glossary, checked against the game’s code.">
+<title>Cogmaxxing: Darktide patch notes, talents, bugs, weapons, combos and glossary</title>
+<meta name="description" content="Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game’s code.">
 <meta property="og:title" content="Cogmaxxing">
-<meta property="og:description" content="Darktide patch notes, bugs, weapons, combos and glossary, checked against the game’s code.">
+<meta property="og:description" content="Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game’s code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cogmaxxing.github.io/">
 <link rel="describedby" href="llms.txt">
@@ -22,25 +22,34 @@ a{color:var(--link)}
 a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .lead{font-size:1.1rem}
 .cards{display:grid;container-type:inline-size;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;margin:1.5rem 0}
-/* two columns of 16rem, gap .75rem, from 32.75rem to 49.5rem: the fifth card would stand alone on its line, so it takes the whole line (issue 289) */
-@container (32.75rem <= width < 49.5rem){.cards a:last-child:nth-child(odd){grid-column:1/-1}}
+/* two columns of 16rem, gap .75rem, from 32.75rem, three from 49.5rem: the seventh card would stand alone on its line, so it takes the whole line (issue 289) */
+@container (width >= 32.75rem){.cards a:last-child:nth-child(7){grid-column:1/-1}}
 .cards a{display:block;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 9%,var(--card));color:var(--ink);padding:1rem 1.1rem;text-decoration:none}
 .cards a:hover{border-color:var(--c)}
 .cards b{display:block;color:var(--c);font-size:1.25rem;margin-bottom:.25rem}
 ul{margin:0;padding:0 0 0 1.2rem;max-width:44rem}
 li+li{margin-top:.35rem}
+.ask{border:1px solid var(--line);border-left:4px solid var(--link);border-radius:6px;background:var(--card);padding:.9rem 1rem;margin:1.25rem 0}
+.ask h2{font-size:1.1rem;margin:0 0 .35rem;color:var(--ink)}
+.ask pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 .7rem;padding:.7rem .8rem;background:#0a0d11;border:1px solid var(--line);border-radius:6px;font:.875rem/1.5 ui-monospace,Consolas,monospace}
+.ask button{font:inherit;font-weight:600;color:#14110a;background:var(--link);border:0;border-radius:6px;padding:.35rem .9rem;cursor:pointer}
+.ask button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .credits{margin:2.5rem 0 0;padding-top:.75rem;border-top:1px solid var(--line);color:var(--soft)}
 </style></head><body><main>
 <h1>Cogmaxxing</h1>
-<p class="lead">Darktide patch notes, bugs, weapons, combos and glossary, checked against the game’s code.</p>
+<p class="lead">Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game’s code.</p>
 <nav class="cards" aria-label="Pages">
 <a href="1.14.html" style="--c:#8fb8ff"><b>Patch notes: 1.14</b>Each sentence of the notes of 1.14.0 to 1.14.3 beside what changed in the code, and the changes that the notes leave out.</a>
+<a href="talents.html" style="--c:#86d19a"><b>Talents</b>Every talent of the eight classes in version 1.14.3: what it does in the code, whether the game says the same, and which talents work together.</a>
 <a href="bugs.html" style="--c:#ff8d7a"><b>Bugs</b>Talents and blessings that do something else than what the game announces, and bugs of weapons and of the game, in version 1.14.3.</a>
 <a href="weapons.html" style="--c:#ffa04d"><b>Weapons</b>Every weapon of version 1.14.3 side by side: damage by armor type, speed, cleave, ammunition, reload and mobility. Filter by class, sort, compare.</a>
 <a href="combos.html" style="--c:#d9a6ff"><b>Combos</b>Melee combos of version 1.14.3, built attack by attack against one enemy or a group: time of a turn, damage and staggers per second, the combos of a weapon in order, up to eight side by side.</a>
 <a href="glossary.html" style="--c:#7fdcc6"><b>Glossary</b>Ten words of the talents, the blessings and the weapons, from hit mass to coherency: what they are in the code, with the numbers of Auric and Havoc 40.</a>
 <a href="methodology.html" style="--c:#c3ccd8"><b>Methodology</b>How each number is proven, from a line read in the code to a value replayed by the game’s own code, and what is not.</a>
 </nav>
+<div class="ask"><h2>Ask your AI assistant</h2><p>Copy this text into ChatGPT, Gemini, Claude or another one, and add your question.</p><pre>Read https://cogmaxxing.github.io/llms.txt, open the file that it gives for my question, and answer my questions about Darktide. Use only these files, and name the one that each answer comes from. If they do not have the answer, say so. Say when something was not tested in game.
+
+My question: </pre><button type="button" hidden>Copy</button> <span role="status"></span></div>
 <h2>What to know</h2>
 <ul>
 <li>Almost everything here was read in the code and not tested in game. Each page lists its limits. How each number is proven, and what is not: <a href="methodology.html">Methodology</a>.</li>
@@ -53,8 +62,19 @@ li+li{margin-top:.35rem}
 <li>Decompiled code of the game: <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon</a>.</li>
 <li>Warhammer 40,000: Darktide, its texts and its patch notes: <a href="https://www.fatshark.se/">Fatshark</a>.</li>
 <li>Damage calculator, with talents and blessings: <a href="https://atomanledger.com/">Atoman Ledger</a>, by SenorCerveza.</li>
+<li>Build planner and damage calculator, for every class: <a href="https://therealfr34k.github.io/darktide-build-calculator/">FR34K’s Darktide Build Calculator</a>, by FR34K.</li>
 <li>Ideas: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3367063781">bath.rawr</a> (a lighter weapons table, the damage on each enemy of an attack), MicroVAX (comparing attacks by type, the explosions), Agayek (the map of the attacks of the combo page: its places, the colors by type, the dashed short press), Nik (on a phone, tick the weapons to show).</li>
 <li>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.</li>
 </ul>
 <footer class="site credits">This site is not made or approved by Fatshark. The sentences between quotation marks are theirs.<br>For an AI assistant, this site in text: <a href="llms.txt">llms.txt</a>.</footer>
-</main></body></html>
+</main>
+<script>
+document.querySelectorAll(".ask").forEach(box => {
+  const text = box.querySelector("pre"), button = box.querySelector("button"), said = box.querySelector("[role=status]");
+  button.hidden = false;
+  button.onclick = async () => {
+    try { await navigator.clipboard.writeText(text.textContent); said.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren(text); said.textContent = "The text is selected: copy it"; }
+  };
+});
+</script></body></html>
