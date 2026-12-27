@@ -166,6 +166,7 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
+- **Dual Stub Pistols: weakspots on Unarmoured** (tested in game). The Dual Stub Pistols lose a part of their weakspot damage against Unarmoured. The bonus is written twice in the code, 0.75 then 0.5, and the game keeps the last one. With every bar at 80%, near and without talents, a headshot deals 635 instead of 735, and one of the special attack 880 instead of 1,056. A critical hit to the weakspot loses about 10%. Hits to the body lose nothing. https://cogmaxxing.github.io/bugs.html#dual-stub-pistols-weakspots-on-unarmoured
 - **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
 
 ## What 1.14 changed

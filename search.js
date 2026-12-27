@@ -328,6 +328,7 @@
 ["Double-Barrelled Shotgun","Weapon, ranged, 2 marks","weapons.html#k=ranged&only=double-barrelled-shotgun"],
 ["Drive them Back","Talent, Arbitrator","talents-arbitrator.html#drive-them-back"],
 ["Driven by Faith","Talent, Sister Novitiate","talents-sister-novitiate.html#driven-by-faith"],
+["Dual Stub Pistols: weakspots on Unarmoured","Bugs page, weapon","bugs.html#dual-stub-pistols-weakspots-on-unarmoured"],
 ["Duck and Dive","Talent, Veteran","talents-veteran.html#duck-and-dive"],
 ["Duelling Sword","Weapon, melee, 3 marks","weapons.html#only=duelling-sword"],
 ["Duellist","Talent, Zealot","talents-zealot.html#duellist"],

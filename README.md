@@ -22,7 +22,7 @@ One search covers the whole site: the field of the [home page](https://cogmaxxin
 
 ## For an AI assistant
 
-The [AI assistant](https://cogmaxxing.github.io/assistant.html) page has a text to copy, for a class, a weapon or everything, and the list of the files. Or give your assistant https://cogmaxxing.github.io/llms.txt and your question: this file says which other one has the answer. Each class has a text file of its talents, for example [talents-veteran.md](https://cogmaxxing.github.io/talents-veteran.md). Each family of weapons has one too, for example [weapon-power-sword.md](https://cogmaxxing.github.io/weapon-power-sword.md): how its marks differ, its combos, what it staggers and blocks, its blessings and its bugs. [weapons.md](https://cogmaxxing.github.io/weapons.md) leads to each of them. The blessings are in four files, from [blessings-melee-1.md](https://cogmaxxing.github.io/blessings-melee-1.md) to blessings-ranged-2.md.
+The [AI assistant](https://cogmaxxing.github.io/assistant.html) page has a text to copy, for a class, a weapon or everything, and the list of the files. Or give your assistant https://cogmaxxing.github.io/llms.txt and your question: this file says which other one has the answer. Each class has a text file of its talents, for example [talents-veteran.md](https://cogmaxxing.github.io/talents-veteran.md). Each family of weapons has one too, for example [weapon-power-sword.md](https://cogmaxxing.github.io/weapon-power-sword.md): how its marks differ, its combos, what it staggers and blocks, its blessings and its bugs. [weapons.md](https://cogmaxxing.github.io/weapons.md) leads to each of them. The blessings are in four files, from [blessings-melee-1.md](https://cogmaxxing.github.io/blessings-melee-1.md) to blessings-ranged-2.md. The bugs of enemies, missions and the rest of the game are in [bugs.md](https://cogmaxxing.github.io/bugs.md).
 
 ## What to know
 
@@ -36,7 +36,7 @@ The [AI assistant](https://cogmaxxing.github.io/assistant.html) page has a text 
 - Site: Keet ([keetseel-arch](https://github.com/keetseel-arch)).
 - Decompiled code of the game: [Aussiemon](https://github.com/Aussiemon/Darktide-Source-Code).
 - Ideas: [bath.rawr](https://steamcommunity.com/sharedfiles/filedetails/?id=3367063781) (a lighter weapons table, the damage on each enemy of an attack, the critical bonus of the Galvanic Rifle), MicroVAX (comparing attacks by type, the explosions, remarks on the calculation of the combos), Jimidiah (the combos without an attack, those that stagger enough, which combo to use and when).
-- Errors found: [FR34K](https://github.com/TheRealFR34K/darktide-build-calculator), whose calculator was compared with these pages, and who checked the list of bugs against the code of the game (Arc Grenades).
+- Errors found: [FR34K](https://github.com/TheRealFR34K/darktide-build-calculator), whose calculator was compared with these pages, and who checked the list of bugs against the code of the game (Arc Grenades, the Dual Stub Pistols).
 - The colours of the types of attack, and the drawings that the map of the combos follows: Agayek.
 - Warhammer 40,000: Darktide, its texts and its patch notes: [Fatshark](https://www.fatshark.se/).
 - In doubt, always check [kuli's guides](https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides) first.

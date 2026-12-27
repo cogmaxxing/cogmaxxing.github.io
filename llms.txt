@@ -13,11 +13,11 @@
   - [Hive Scum](https://cogmaxxing.github.io/talents-hive-scum.md)
   - [Skitarius](https://cogmaxxing.github.io/talents-skitarius.md)
   - [Sister Novitiate](https://cogmaxxing.github.io/talents-sister-novitiate.md)
-- Which mark, attack or combo of a weapon, what it staggers, what it blocks, what its blessings add and its bugs: one file for each family, https://cogmaxxing.github.io/weapon-FAMILY.md, for example https://cogmaxxing.github.io/weapon-power-sword.md. weapons.md has every address
+- Which mark, attack or combo of a weapon, what it staggers and blocks, what its blessings add, its bugs: one file for each family, https://cogmaxxing.github.io/weapon-FAMILY.md, for example https://cogmaxxing.github.io/weapon-power-sword.md. weapons.md has every address
 - What a blessing gives, when, on which weapons: https://cogmaxxing.github.io/blessings-KIND-N.md, KIND melee or ranged, N 1 (A to L) or 2 (M to Z)
 - The damage, rate, cleave, dodges, magazine or reload of a weapon: [Weapons](https://cogmaxxing.github.io/weapons.md)
 - What the combo maker computes, and how to write the link of a melee combo: [Combos](https://cogmaxxing.github.io/combos.md)
-- Which talents, blessings and weapons do something else than the game says, and the bugs of the game: [Bugs](https://cogmaxxing.github.io/bugs.html)
+- The bugs of enemies, missions and menus, and where those of talents and weapons are: [Bugs](https://cogmaxxing.github.io/bugs.md)
 - What 1.14 and its hotfixes changed, announced or not: [Patch notes 1.14](https://cogmaxxing.github.io/1.14.html)
 - What hit mass, cleave, stagger, Rending, toughness and other words are, in Auric and Havoc, and which blessings and talents use them: [Glossary](https://cogmaxxing.github.io/glossary.html)
 - How a number is proven, and what is not: [Methodology](https://cogmaxxing.github.io/methodology.html)
@@ -25,6 +25,7 @@
   - [Home](https://cogmaxxing.github.io/index.html)
   - [Talents](https://cogmaxxing.github.io/talents.html)
   - [Blessings](https://cogmaxxing.github.io/blessings.html)
+  - [Bugs](https://cogmaxxing.github.io/bugs.html)
   - [Weapons](https://cogmaxxing.github.io/weapons.html)
   - [Combo maker](https://cogmaxxing.github.io/combos.html)
 - The data of the weapons page and the combo maker:
@@ -33,7 +34,7 @@
 
 ## What to know
 
-- The numbers of the weapons and the combos count no talent, no blessing and no perk, and every bar of a weapon at 80%.
-- A data file writes each value that comes back once, in its first list: "$12" is the line 12 of that list.
+- The numbers of weapons and combos count no talent, no blessing and no perk, and every weapon bar at 80%.
+- A data file writes a repeated value once, in its first list: "$12" is line 12 of that list.
 - Content that is not in the game yet is left out.
 - This site is not made or approved by Fatshark.
