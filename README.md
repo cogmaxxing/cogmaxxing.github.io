@@ -18,7 +18,7 @@ Darktide patch notes, talents, bugs, weapons, combos and glossary, checked again
 
 ## For an AI assistant
 
-Give your assistant https://cogmaxxing.github.io/llms.txt and your question: this file says which other one has the answer. Each class has a text file of its talents, for example [talents-veteran.md](https://cogmaxxing.github.io/talents-veteran.md). Each family of weapons has one too, for example [weapon-power-sword.md](https://cogmaxxing.github.io/weapon-power-sword.md): how its marks differ, its combos, what it staggers and blocks, its blessings and its bugs. [weapons.md](https://cogmaxxing.github.io/weapons.md) leads to each of them.
+The [AI assistant](https://cogmaxxing.github.io/assistant.html) page has a text to copy, for a class, a weapon or everything, and the list of the files. Or give your assistant https://cogmaxxing.github.io/llms.txt and your question: this file says which other one has the answer. Each class has a text file of its talents, for example [talents-veteran.md](https://cogmaxxing.github.io/talents-veteran.md). Each family of weapons has one too, for example [weapon-power-sword.md](https://cogmaxxing.github.io/weapon-power-sword.md): how its marks differ, its combos, what it staggers and blocks, its blessings and its bugs. [weapons.md](https://cogmaxxing.github.io/weapons.md) leads to each of them.
 
 ## What to know
 

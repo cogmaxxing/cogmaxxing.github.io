@@ -1,55 +1,90 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cogmaxxing: Darktide patch notes, talents, bugs, weapons, combos and glossary</title>
-<meta name="description" content="Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game’s code.">
+<title>Cogmaxxing: Darktide weapons, combos, talents, bugs, patch notes and glossary</title>
+<meta name="description" content="Darktide weapons, combos, talents, bugs, patch notes and glossary, checked against the game’s code.">
 <meta property="og:title" content="Cogmaxxing">
-<meta property="og:description" content="Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game’s code.">
+<meta property="og:description" content="Darktide weapons, combos, talents, bugs, patch notes and glossary, checked against the game’s code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cogmaxxing.github.io/">
 <link rel="describedby" href="llms.txt">
+<meta name="color-scheme" content="dark light"><script>
+const keptTheme = () => { let t; try { t = localStorage.getItem("theme"); } catch { t = window.name.replace("theme=", ""); } return /^(dark|light)$/.test(t) ? t : ""; };
+document.documentElement.dataset.theme = keptTheme();
+</script>
 <meta property="og:image" content="https://cogmaxxing.github.io/images/patch-notes.png">
 <style>
-:root{--bg:#0f1318;--card:#181e26;--ink:#e4e8ee;--soft:#98a4b3;--line:#2f3945;--acc:#d9b25f;--link:#8fe6ff;color-scheme:dark}
+:root{--fs-note:.8125rem;--fs-small:.9375rem;--fs-text:1rem;--fs-lead:1.125rem;--fs-part:1.375rem;--fs-title:clamp(1.625rem,5vw,2.25rem)}
+:root{--bg:#0f1318;--card:#181e26;--ink:#e4e8ee;--soft:#98a4b3;--line:#2f3945;--nbg:#26313d;--nink:#c3ccd8;--pit:#0a0d11;--lift:#1d242e;--pill:#0f1318;--on:#14110a;--onbug:#1c0b08;--strong:#ffffff;--shade:#000000aa;--faint:#2c333d;--went:#7a8594;--acc:#d9b25f;--link:#8fe6ff;--ok:#9bbf9a;--okbg:#1d2c26;--best:#9bbf9a;--onbest:#14110a;--diff:#ff8d7a;--diffbg:#3a2320;--said:#8fb8ff;--code:#7fdcc6;--extra:#ffb454;--agree:#86d19a;--name-only:#eba4c8;--not-found:#b9a5f5;--veteran:#a9cf6b;--zealot:#ffa04d;--psyker:#b7a2ff;--ogryn:#e0a98a;--arbitrator:#6fb4ff;--hive-scum:#e3d95b;--skitarius:#ff8273;--sister-novitiate:#f5a3cb;--infested:#3fcf7f;--flak:#b9a878;--maniac:#ff5f8f;--unyielding:#e27dff;--carapace:#4fc3dc;--block:#a9b4c1;--Vanguard:#728dff;--Strikedown:#d2849c;--Relentless:#4fff8b;--Assassin:#9ea800;--far:.7;--done:.8;--c:var(--acc);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#e4dfd4;--card:#eeeae1;--ink:#2b2d30;--soft:#565a5f;--line:#c6bfb0;--nbg:#d8d2c4;--nink:#43474c;--pit:#dad4c7;--lift:#f5f1e8;--pill:#eeeae1;--on:#f6f2e8;--onbug:#f6f2e8;--strong:#17181a;--shade:#3d352466;--faint:#c9c3b7;--went:#6a6e72;--acc:#6f4300;--link:#0a5e7c;--ok:#1e4e37;--okbg:#d5e0cf;--best:#b4d0ab;--onbest:#1d2a1c;--diff:#a21a21;--diffbg:#ecd5cd;--said:#2151b4;--code:#0b6152;--extra:#834900;--agree:#226334;--name-only:#93306a;--not-found:#5c3bae;--veteran:#205104;--zealot:#8c4302;--psyker:#6334c4;--ogryn:#693d35;--arbitrator:#0f54a3;--hive-scum:#655700;--skitarius:#af1117;--sister-novitiate:#9f1d76;--infested:#1a6345;--flak:#615645;--maniac:#a80f4d;--unyielding:#8b1eb0;--carapace:#025f79;--block:#4f5865;--Vanguard:#3340d6;--Strikedown:#854350;--Relentless:#0a6605;--Assassin:#4c4500;--far:.84;--done:.9;color-scheme:light;scrollbar-color:var(--went) var(--bg)}}
+:root[data-theme=light]{--bg:#e4dfd4;--card:#eeeae1;--ink:#2b2d30;--soft:#565a5f;--line:#c6bfb0;--nbg:#d8d2c4;--nink:#43474c;--pit:#dad4c7;--lift:#f5f1e8;--pill:#eeeae1;--on:#f6f2e8;--onbug:#f6f2e8;--strong:#17181a;--shade:#3d352466;--faint:#c9c3b7;--went:#6a6e72;--acc:#6f4300;--link:#0a5e7c;--ok:#1e4e37;--okbg:#d5e0cf;--best:#b4d0ab;--onbest:#1d2a1c;--diff:#a21a21;--diffbg:#ecd5cd;--said:#2151b4;--code:#0b6152;--extra:#834900;--agree:#226334;--name-only:#93306a;--not-found:#5c3bae;--veteran:#205104;--zealot:#8c4302;--psyker:#6334c4;--ogryn:#693d35;--arbitrator:#0f54a3;--hive-scum:#655700;--skitarius:#af1117;--sister-novitiate:#9f1d76;--infested:#1a6345;--flak:#615645;--maniac:#a80f4d;--unyielding:#8b1eb0;--carapace:#025f79;--block:#4f5865;--Vanguard:#3340d6;--Strikedown:#854350;--Relentless:#0a6605;--Assassin:#4c4500;--far:.84;--done:.9;color-scheme:light;scrollbar-color:var(--went) var(--bg)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
-main{max-width:56rem;margin:0 auto;padding:2rem 1rem 4rem}
-h1{font-size:clamp(2rem,6vw,2.8rem);line-height:1.15;margin:0 0 .5rem;color:var(--acc)}
-h2{font-size:1.35rem;line-height:1.25;margin:2.5rem 0 .5rem}
-h3{font-size:1.05rem;line-height:1.3;margin:1.25rem 0 .35rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-text)/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:64rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:var(--fs-title);line-height:1.15;margin:0 0 .5rem;color:var(--acc)}
+h2{font-size:var(--fs-part);line-height:1.25;margin:2.5rem 0 .5rem}
+h3{font-size:var(--fs-lead);line-height:1.3;margin:1.25rem 0 .35rem}
 .asof{color:var(--soft)}
 p{margin:0 0 .6rem;max-width:44rem}
 a{color:var(--link)}
 a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.lead{font-size:1.1rem}
-.cards{display:grid;container-type:inline-size;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;margin:1.5rem 0}
-/* two columns of 16rem, gap .75rem, from 32.75rem, three from 49.5rem: the seventh card would stand alone on its line, so it takes the whole line (issue 289) */
-@container (width >= 32.75rem){.cards a:last-child:nth-child(7){grid-column:1/-1}}
-.cards a{display:block;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 9%,var(--card));color:var(--ink);padding:1rem 1.1rem;text-decoration:none}
-.cards a:hover{border-color:var(--c)}
-.cards b{display:block;color:var(--c);font-size:1.25rem;margin-bottom:.25rem}
+.lead{font-size:var(--fs-lead);max-width:none;text-wrap:balance}
+.group{font-size:var(--fs-small);font-weight:600;color:var(--soft);margin:1.75rem 0 .6rem}
+.cards{display:grid;gap:.75rem;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.cards a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:1.1rem 1.2rem 1rem;line-height:1.5;text-decoration:none}
+.cards a:hover{border-color:var(--acc);background:var(--lift)}
+.cards a:hover b{color:var(--acc)}
+.cards b{font-size:var(--fs-part);line-height:1.25;margin-bottom:.35rem}
+.what{color:var(--nink);text-wrap:pretty}
+/* one real example, at the bottom of each card. A colour here is the one that this thing has on its page */
+.eg{margin-top:auto;padding-top:.9rem;font-size:var(--fs-small);line-height:1.6;color:var(--soft)}
+.eg i{font-style:normal;font-weight:600;color:var(--c,var(--ink));white-space:nowrap}
+.eg .set{display:flex;flex-wrap:wrap;gap:.1rem .9rem}
+.eg .one{white-space:nowrap}
+.eg .steps{display:flex;gap:.3rem;margin-bottom:.3rem}
+.eg .steps i{border:1px solid var(--c);border-radius:5px;padding:0 .55rem;background:color-mix(in srgb,var(--c) 24%,var(--card));color:var(--ink)}
+/* where three cards side by side are too narrow: one under the other, the example beside the words, then under them on a phone */
+@media (max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}.cards a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:1.5rem}.cards b{grid-column:1/-1}.eg{margin:0;padding:0}}
+@media (max-width:640px){main{padding-top:1rem}.cards a{display:block;padding:.9rem 1rem}.cards b,.what,.eg{display:block}.eg{margin-top:.6rem}}
 ul{margin:0;padding:0 0 0 1.2rem;max-width:44rem}
 li+li{margin-top:.35rem}
-.ask{border:1px solid var(--line);border-left:4px solid var(--link);border-radius:6px;background:var(--card);padding:.9rem 1rem;margin:1.25rem 0}
-.ask h2{font-size:1.1rem;margin:0 0 .35rem;color:var(--ink)}
-.ask pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 .7rem;padding:.7rem .8rem;background:#0a0d11;border:1px solid var(--line);border-radius:6px;font:.875rem/1.5 ui-monospace,Consolas,monospace}
-.ask button{font:inherit;font-weight:600;color:#14110a;background:var(--link);border:0;border-radius:6px;padding:.35rem .9rem;cursor:pointer}
-.ask button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.theme{position:relative;flex:none;font:inherit;font-size:var(--fs-small);line-height:1.5;white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--nink);padding:.2rem .7rem;margin:0;cursor:pointer}
+.theme:hover{border-color:var(--acc);color:var(--ink)}
+.theme:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media (max-width:640px){.theme{min-height:0}.theme::after{content:"";position:absolute;inset:-.3rem 0}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin:0 0 .5rem}.top h1{margin:0}
 .credits{margin:2.5rem 0 0;padding-top:.75rem;border-top:1px solid var(--line);color:var(--soft)}
 </style></head><body><main>
-<h1>Cogmaxxing</h1>
-<p class="lead">Darktide patch notes, talents, bugs, weapons, combos and glossary, checked against the game’s code.</p>
-<nav class="cards" aria-label="Pages">
-<a href="1.14.html" style="--c:#8fb8ff"><b>Patch notes: 1.14</b>Each sentence of the notes of 1.14.0 to 1.14.3 beside what changed in the code, and the changes that the notes leave out.</a>
-<a href="talents.html" style="--c:#86d19a"><b>Talents</b>Every talent of the eight classes in version 1.14.3: what it does in the code, whether the game says the same, and which talents work together.</a>
-<a href="bugs.html" style="--c:#ff8d7a"><b>Bugs</b>Talents and blessings that do something else than what the game announces, and bugs of weapons and of the game, in version 1.14.3.</a>
-<a href="weapons.html" style="--c:#ffa04d"><b>Weapons</b>Every weapon of version 1.14.3 side by side: damage by armor type, speed, cleave, ammunition, reload and mobility. Filter by class, sort, compare.</a>
-<a href="combos.html" style="--c:#d9a6ff"><b>Combos</b>Melee combos of version 1.14.3, built attack by attack against one enemy or a group: time of a turn, damage and staggers per second, the combos of a weapon in order, up to eight side by side.</a>
-<a href="glossary.html" style="--c:#7fdcc6"><b>Glossary</b>Ten words of the talents, the blessings and the weapons, from hit mass to coherency: what they are in the code, with the numbers of Auric and Havoc 40.</a>
-<a href="methodology.html" style="--c:#c3ccd8"><b>Methodology</b>How each number is proven, from a line read in the code to a value replayed by the game’s own code, and what is not.</a>
+<div class="top"><h1>Cogmaxxing</h1><button type="button" class="theme" hidden>Light mode</button></div>
+<script>
+(() => {
+  const root = document.documentElement, b = document.querySelector(".theme"), device = matchMedia("(prefers-color-scheme:light)");
+  const light = () => root.dataset.theme ? root.dataset.theme === "light" : device.matches, say = () => { b.textContent = light() ? "Dark mode" : "Light mode"; };
+  const again = () => { root.dataset.theme = keptTheme(); say(); };      // another tab, or the page after this one, has changed it
+  b.onclick = () => { const t = root.dataset.theme = light() ? "dark" : "light"; try { localStorage.setItem("theme", t); } catch { window.name = "theme=" + t; } say(); };
+  device.onchange = say; addEventListener("storage", again); addEventListener("pageshow", ev => { if (ev.persisted) again(); });
+  b.hidden = false; say();
+})();
+</script>
+<p class="lead">Darktide weapons, combos, talents, bugs, patch notes and glossary, checked against the game’s code.</p>
+<nav aria-label="Pages">
+<h2 class="group">Look something up</h2>
+<div class="cards" style="--n:3">
+<a href="weapons.html"><b>Weapons</b> <span class="what">Every weapon side by side: damage by armor type, speed, cleave, ammunition, reload, mobility.</span> <span class="eg">Arbites Shock Maul, Branx Mk III, damage of the light attacks:<br><i>251</i> / <i>251</i> / 170 / 220</span></a>
+<a href="combos.html"><b>Combos</b> <span class="what">Build a melee combo attack by attack, or see the highest one of a weapon in each situation.</span> <span class="eg"><span class="steps"><i style="--c:var(--maniac)">H1</i><i style="--c:var(--unyielding)">On</i><i style="--c:var(--block)">B</i></span>Achlys Mk VI Power Sword, one Scab Mauler: <span class="one"><i style="--c:var(--acc)">358.6</i> damage / s</span></span></a>
+<a href="talents.html"><b>Talents</b> <span class="what">What each talent does in the code, and which ones work together.</span> <span class="eg"><span class="set"><i style="--c:var(--veteran)">Veteran</i> <i style="--c:var(--zealot)">Zealot</i> <i style="--c:var(--psyker)">Psyker</i> <i style="--c:var(--ogryn)">Ogryn</i> <i style="--c:var(--arbitrator)">Arbitrator</i> <i style="--c:var(--hive-scum)">Hive Scum</i> <i style="--c:var(--skitarius)">Skitarius</i> <i style="--c:var(--sister-novitiate)">Sister Novitiate</i></span></span></a>
+</div>
+<h2 class="group">Where the game and its texts differ</h2>
+<div class="cards" style="--n:2">
+<a href="bugs.html"><b>Bugs</b> <span class="what">Talents, blessings and weapons that do something else than what the game announces.</span> <span class="eg"><i style="--c:var(--said)">What the game says</i> <span class="one">≠ <i style="--c:var(--code)">What the code does</i></span></span></a>
+<a href="1.14.html"><b>Patch notes: 1.14</b> <span class="what">Each sentence of the notes beside what changed in the code, and the changes that the notes leave out.</span> <span class="eg"><span class="set"><i style="--c:var(--agree)">✓ as announced</i> <i style="--c:var(--diff)">≠ different from the note</i> <i style="--c:var(--extra)">+ not in the note</i></span></span></a>
+</div>
+<h2 class="group">Understand the numbers</h2>
+<div class="cards" style="--n:3">
+<a href="glossary.html"><b>Glossary</b> <span class="what">Ten words of the talents, the blessings and the weapons, with the numbers of Auric and Havoc 40.</span> <span class="eg">Hit mass, Cleave, Rending, Stagger, Toughness…</span></a>
+<a href="methodology.html"><b>Methodology</b> <span class="what">How each number is proven, and what is not.</span> <span class="eg">Read, sealed, replayed by the game’s code, seen in game</span></a>
+<a href="assistant.html"><b>AI assistant</b> <span class="what">Give ChatGPT, Gemini, Claude or another assistant the files of this site.</span> <span class="eg">A text to copy, for a class, a weapon or everything</span></a>
+</div>
 </nav>
-<div class="ask"><h2>Ask your AI assistant</h2><p>Copy this text into ChatGPT, Gemini, Claude or another one, and add your question.</p><pre>Read https://cogmaxxing.github.io/llms.txt, open the file that it gives for my question, and answer my questions about Darktide. Use only these files, and name the one that each answer comes from. If they do not have the answer, say so. Say when something was not tested in game.
-
-My question: </pre><button type="button" hidden>Copy</button> <span role="status"></span></div>
 <h2>What to know</h2>
 <ul>
 <li>Almost everything here was read in the code and not tested in game. Each page lists its limits. How each number is proven, and what is not: <a href="methodology.html">Methodology</a>.</li>
@@ -66,15 +101,6 @@ My question: </pre><button type="button" hidden>Copy</button> <span role="status
 <li>Ideas: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3367063781">bath.rawr</a> (a lighter weapons table, the damage on each enemy of an attack), MicroVAX (comparing attacks by type, the explosions), Agayek (the map of the attacks of the combo page: its places, the colors by type, the dashed short press), Nik (on a phone, tick the weapons to show), Jimidiah (on the combo page: the combos without an attack, those that stagger enough, which combo to use and when).</li>
 <li>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.</li>
 </ul>
-<footer class="site credits">This site is not made or approved by Fatshark. The sentences between quotation marks are theirs.<br>For an AI assistant, this site in text: <a href="llms.txt">llms.txt</a>.</footer>
+<footer class="site credits">This site is not made or approved by Fatshark. The sentences between quotation marks are theirs.<br>For an AI assistant, this site in text: <a href="llms.txt">llms.txt</a>, and <a href="assistant.html">a text to copy</a>.</footer>
 </main>
-<script>
-document.querySelectorAll(".ask").forEach(box => {
-  const text = box.querySelector("pre"), button = box.querySelector("button"), said = box.querySelector("[role=status]");
-  button.hidden = false;
-  button.onclick = async () => {
-    try { await navigator.clipboard.writeText(text.textContent); said.textContent = "Copied"; }
-    catch { getSelection().selectAllChildren(text); said.textContent = "The text is selected: copy it"; }
-  };
-});
-</script></body></html>
+</body></html>

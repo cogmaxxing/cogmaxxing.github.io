@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cogmaxxing: AI assistant</title>
+<meta name="description" content="The text to copy for an AI assistant about Darktide, and the files of this site that it can read.">
+<link rel="describedby" href="llms.txt">
+<meta name="color-scheme" content="dark light"><script>
+const keptTheme = () => { let t; try { t = localStorage.getItem("theme"); } catch { t = window.name.replace("theme=", ""); } return /^(dark|light)$/.test(t) ? t : ""; };
+document.documentElement.dataset.theme = keptTheme();
+</script>
+<style>:root{--fs-note:.8125rem;--fs-small:.9375rem;--fs-text:1rem;--fs-lead:1.125rem;--fs-part:1.375rem;--fs-title:clamp(1.625rem,5vw,2.25rem)}
+:root{--bg:#0f1318;--card:#181e26;--ink:#e4e8ee;--soft:#98a4b3;--line:#2f3945;--nbg:#26313d;--nink:#c3ccd8;--pit:#0a0d11;--lift:#1d242e;--pill:#0f1318;--on:#14110a;--onbug:#1c0b08;--strong:#ffffff;--shade:#000000aa;--faint:#2c333d;--went:#7a8594;--acc:#d9b25f;--link:#8fe6ff;--ok:#9bbf9a;--okbg:#1d2c26;--best:#9bbf9a;--onbest:#14110a;--diff:#ff8d7a;--diffbg:#3a2320;--said:#8fb8ff;--code:#7fdcc6;--extra:#ffb454;--agree:#86d19a;--name-only:#eba4c8;--not-found:#b9a5f5;--veteran:#a9cf6b;--zealot:#ffa04d;--psyker:#b7a2ff;--ogryn:#e0a98a;--arbitrator:#6fb4ff;--hive-scum:#e3d95b;--skitarius:#ff8273;--sister-novitiate:#f5a3cb;--infested:#3fcf7f;--flak:#b9a878;--maniac:#ff5f8f;--unyielding:#e27dff;--carapace:#4fc3dc;--block:#a9b4c1;--Vanguard:#728dff;--Strikedown:#d2849c;--Relentless:#4fff8b;--Assassin:#9ea800;--far:.7;--done:.8;--c:var(--acc);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#e4dfd4;--card:#eeeae1;--ink:#2b2d30;--soft:#565a5f;--line:#c6bfb0;--nbg:#d8d2c4;--nink:#43474c;--pit:#dad4c7;--lift:#f5f1e8;--pill:#eeeae1;--on:#f6f2e8;--onbug:#f6f2e8;--strong:#17181a;--shade:#3d352466;--faint:#c9c3b7;--went:#6a6e72;--acc:#6f4300;--link:#0a5e7c;--ok:#1e4e37;--okbg:#d5e0cf;--best:#b4d0ab;--onbest:#1d2a1c;--diff:#a21a21;--diffbg:#ecd5cd;--said:#2151b4;--code:#0b6152;--extra:#834900;--agree:#226334;--name-only:#93306a;--not-found:#5c3bae;--veteran:#205104;--zealot:#8c4302;--psyker:#6334c4;--ogryn:#693d35;--arbitrator:#0f54a3;--hive-scum:#655700;--skitarius:#af1117;--sister-novitiate:#9f1d76;--infested:#1a6345;--flak:#615645;--maniac:#a80f4d;--unyielding:#8b1eb0;--carapace:#025f79;--block:#4f5865;--Vanguard:#3340d6;--Strikedown:#854350;--Relentless:#0a6605;--Assassin:#4c4500;--far:.84;--done:.9;color-scheme:light;scrollbar-color:var(--went) var(--bg)}}
+:root[data-theme=light]{--bg:#e4dfd4;--card:#eeeae1;--ink:#2b2d30;--soft:#565a5f;--line:#c6bfb0;--nbg:#d8d2c4;--nink:#43474c;--pit:#dad4c7;--lift:#f5f1e8;--pill:#eeeae1;--on:#f6f2e8;--onbug:#f6f2e8;--strong:#17181a;--shade:#3d352466;--faint:#c9c3b7;--went:#6a6e72;--acc:#6f4300;--link:#0a5e7c;--ok:#1e4e37;--okbg:#d5e0cf;--best:#b4d0ab;--onbest:#1d2a1c;--diff:#a21a21;--diffbg:#ecd5cd;--said:#2151b4;--code:#0b6152;--extra:#834900;--agree:#226334;--name-only:#93306a;--not-found:#5c3bae;--veteran:#205104;--zealot:#8c4302;--psyker:#6334c4;--ogryn:#693d35;--arbitrator:#0f54a3;--hive-scum:#655700;--skitarius:#af1117;--sister-novitiate:#9f1d76;--infested:#1a6345;--flak:#615645;--maniac:#a80f4d;--unyielding:#8b1eb0;--carapace:#025f79;--block:#4f5865;--Vanguard:#3340d6;--Strikedown:#854350;--Relentless:#0a6605;--Assassin:#4c4500;--far:.84;--done:.9;color-scheme:light;scrollbar-color:var(--went) var(--bg)}
+.s-different{--c:var(--diff)}.s-extra{--c:var(--extra)}.s-not_found{--c:var(--not-found)}.s-agree{--c:var(--agree)}.s-name_only{--c:var(--name-only)}.s-already{--c:var(--nink)}.s-other{--c:var(--soft)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-text)/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:72rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:var(--fs-title);line-height:1.15;margin:0 0 .75rem;text-wrap:balance}
+h2{font-size:var(--fs-part);line-height:1.25;margin:2.5rem 0 .5rem}
+section>h2{font-size:var(--fs-title)}
+h3{font-size:var(--fs-lead);line-height:1.3;margin:2.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+h4{font-size:var(--fs-text);margin:.35rem 0}
+p{margin:0 0 .6rem;max-width:44rem}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+code{font:var(--fs-note)/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:var(--pit);color:var(--code);border:1px solid var(--nbg);border-radius:4px;padding:.05rem .3rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a code{color:inherit}
+[hidden]{display:none!important}
+sup{font-size:.75em;font-weight:600;line-height:1;color:var(--code);margin-left:.15em}
+.lead{font-size:var(--fs-lead)}
+.site{max-width:none;color:var(--soft);margin:0 0 .5rem}
+p.site{display:flex;align-items:center;gap:.75rem}p.site .theme{margin-left:auto}
+.theme{position:relative;flex:none;font:inherit;font-size:var(--fs-small);line-height:1.5;white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--nink);padding:.2rem .7rem;margin:0;cursor:pointer}
+.theme:hover{border-color:var(--acc);color:var(--ink)}
+.theme:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media (max-width:640px){.theme{min-height:0}.theme::after{content:"";position:absolute;inset:-.3rem 0}}
+.pages{display:flex;gap:.25rem;border-bottom:1px solid var(--line)}
+.pages a{color:var(--soft);text-decoration:none;padding:.45rem .9rem;border-bottom:3px solid transparent;margin-bottom:-1px}
+.pages a:hover{color:var(--ink)}
+.pages a[aria-current]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.status{color:var(--soft);font-size:var(--fs-small)}
+.site b{color:var(--acc);font-size:var(--fs-part);line-height:1.25}
+.pages+h1{margin-top:1.5rem}
+.site b a{color:inherit;text-decoration:none}.site b a:hover{text-decoration:underline}
+.credits{margin:2.5rem 0 0;padding-top:.75rem;border-top:1px solid var(--line)}
+.n{color:var(--acc);font-weight:600}
+/* a title has a colour when its part is about a thing that has one, such as a class */
+[style*="--c:"] :is(h3,.fold>summary),section[style*="--c:"]>h2{color:var(--c)}
+ul{list-style:none;margin:0;padding:0}
+.menu{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem;background:var(--bg);padding:.75rem 0;margin:0 0 1.5rem;border-bottom:1px solid var(--line)}
+.menu a{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.25rem .6rem;text-decoration:none;font-size:var(--fs-small)}
+.menu a:hover{border-color:var(--acc)}
+.menu a[style]{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.menu a[aria-current],.menu a[style][aria-current]{background:var(--c);border-color:var(--c);color:var(--on);font-weight:600}
+[data-view]{scroll-margin-top:20rem}
+[data-view][hidden]{display:none}
+.row,section>div,section>details{scroll-margin-top:6rem}
+.parts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;max-width:none}
+td .parts{margin:0}
+.parts a{border:1px solid var(--c);border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--pill));color:var(--c);padding:.1rem .7rem;text-decoration:none;font-size:var(--fs-small)}
+.parts a:hover{background:color-mix(in srgb,var(--c) 28%,var(--pill));color:color-mix(in srgb,var(--c) 70%,var(--strong))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:.75rem;margin:1rem 0}
+.cards a{display:block;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:.8rem .95rem;text-decoration:none}
+.cards a:hover{border-color:var(--acc)}
+/* a card has a colour when it is about a class, which has one */
+.cards a[style]{border-top:4px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}
+.cards a[style]:hover{border-color:var(--c)}
+.cards b.n{display:inline;font-size:inherit;margin:0}
+.cards a[style] b:not(.n){color:var(--c)}
+.cards b{display:block;font-size:var(--fs-lead);margin-bottom:.25rem}
+.cards span{display:block;font-size:var(--fs-small)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;margin:.75rem 0;overflow:hidden}
+.row>div{padding:.9rem 1rem}
+.row>div:only-of-type{grid-column:1/-1}
+.row>div:only-of-type,.row>div+div{background:color-mix(in srgb,var(--c) 11%,var(--card))}
+.row>div+div{border-left:1px solid var(--line)}
+.row h4{color:var(--c)}
+.row>h4{grid-column:1/-1;margin:0;padding:.6rem 1rem;border-bottom:1px solid var(--line);font-size:var(--fs-lead)}
+.row h4,.row p,.row ol,.row blockquote,.row table{margin:0;max-width:none}
+.row table{display:block;overflow-x:auto;font-size:var(--fs-small)}
+.row th{color:var(--soft);font-weight:600}
+.row th+th,.row td+td{text-align:right;vertical-align:bottom}.row td+td{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+.row>div>*+*,.row details>*+*,.row>footer>*+*{margin-top:.65rem}
+.row>footer{grid-column:1/-1;padding:.6rem 1rem;border-top:1px solid var(--line);background:var(--bg)}
+.seen{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.seen p{border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:6px;padding:.5rem .7rem;background:var(--card)}
+.seen p:first-child{border-left-color:var(--diff)}
+.seen b{display:block}
+.row .side+*,.row .under+*{margin-top:.25rem}
+.row ol{padding-left:1.4rem}
+.row ol li+li{margin-top:.3rem}
+.row summary{color:var(--link)}
+.row details[open]>summary{margin-bottom:.65rem}
+.lines{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:baseline}
+.lines span{white-space:nowrap}
+.lines code{white-space:normal}
+.lines sup{margin:0 .1em 0 0}
+.row>h4{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center}
+.row>h4 .st:first-of-type{margin-left:auto}
+.st.bug{background:var(--diff);color:var(--onbug)}
+.row blockquote{border-left:3px solid var(--said);padding-left:.75rem}
+.bad{color:var(--diff)}.good{color:var(--ok)}
+.side{color:var(--said);font-size:var(--fs-note);font-weight:600}
+div+div>.side{color:var(--code)}
+.under{color:var(--soft);font-size:var(--fs-small)}
+blockquote{margin:0}
+a.s-different::before,span.s-different::before,dt.s-different::before,i.s-different::before{content:"≠"}
+a.s-extra::before,span.s-extra::before,dt.s-extra::before,i.s-extra::before{content:"+"}
+a.s-not_found::before,span.s-not_found::before,dt.s-not_found::before,i.s-not_found::before{content:"?"}
+a.s-agree::before,span.s-agree::before,dt.s-agree::before,i.s-agree::before{content:"✓"}
+a.s-name_only::before,span.s-name_only::before,dt.s-name_only::before,i.s-name_only::before{content:"≈"}
+a.s-already::before,span.s-already::before,dt.s-already::before,i.s-already::before{content:"="}
+a.s-other::before,span.s-other::before,dt.s-other::before,i.s-other::before{content:"○"}
+.parts a::before,.chip::before,.legend dt::before{margin-right:.35em;font-weight:700}
+.parts a[aria-current]{background:var(--c);color:var(--on);font-weight:600}
+.parts .all{--c:var(--soft);border-style:dashed}
+.thing{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:1rem 0;padding:0 1rem .9rem;scroll-margin-top:6rem}
+.thing:target{border-color:var(--acc)}
+.thing>h4{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:var(--fs-lead);margin:0 -1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+.chip{border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));color:var(--c);border-radius:999px;font-size:var(--fs-note);font-weight:600;padding:.05rem .6rem}
+.chip:first-of-type{margin-left:auto}
+h5{font-size:var(--fs-text);margin:1.1rem 0 .3rem}
+.marks{display:flex;flex-wrap:wrap;gap:.3rem;font-size:var(--fs-note);color:var(--soft);max-width:none;margin:0 0 .4rem}
+.marks span{background:var(--nbg);border-radius:4px;padding:.05rem .5rem}
+.marks b{color:var(--ink);font-weight:600;margin-right:.25rem}
+.thing .scroll{overflow-x:auto;margin:.2rem 0 1.1rem}
+.thing table{width:fit-content;margin:0;font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+.thing th{font-size:var(--fs-note);font-weight:600;color:var(--soft);padding:.1rem 1.25rem .1rem 0;vertical-align:bottom}
+.thing td{padding:.2rem 1.25rem .2rem 0}
+.thing .num{text-align:right;white-space:nowrap;min-width:5rem}
+.thing .list .num{min-width:5.75rem}
+.thing th:last-child,.thing td:last-child{padding-right:0}.thing .num:last-child{min-width:3.75rem}.thing .list .num:last-child{min-width:4.5rem}
+.thing .at{min-width:6.5rem;max-width:20rem}.thing .what{min-width:9rem;max-width:26rem}.thing .words td{max-width:21rem}
+.thing td.at,.thing td.what span,.thing td.side{color:var(--soft)}
+.thing td.to{color:var(--acc);font-weight:600}
+.thing .part th{padding:.8rem 0 .25rem;font-size:var(--fs-small);border-bottom:1px solid var(--line)}
+.thing h5{margin:0;color:var(--ink)}
+.thing .marks{width:0;min-width:100%;margin:.3rem 0 0;font-weight:400}
+h5 small{color:var(--c);font-weight:400;font-size:var(--fs-note)}h5 small:not(:first-child){margin-left:.35rem}
+.thing .said td{color:var(--c);font-size:var(--fs-note);padding-top:0}
+.thing tr:has(+.said) td{border-bottom:0}
+.thing tr:last-child td{border-bottom:0}
+.thing .row{border-width:0 0 0 3px;border-radius:0;background:none;margin:.9rem 0 0}
+.thing .row>div{padding:.1rem 1rem .1rem .9rem;background:none}
+.thing .row>div+div{border-left:1px solid var(--line)}
+.thing .row .side{color:var(--soft)}
+@media (min-width:641px){.thing .row+.row>div:not(:only-of-type)>.side{display:none}}
+.thing .row h4{font-size:var(--fs-text)}
+.thing .fold>summary{font-size:var(--fs-small);font-weight:400;color:var(--link);margin-top:.9rem}
+.index{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.25rem;margin:1.25rem 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--card);scroll-margin-top:6rem}
+.index dt a{color:var(--soft);font-weight:600;text-decoration:none}
+.index dd{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.15rem 1rem}
+.index dd a{color:var(--ink);text-decoration:none}
+.index a:hover{text-decoration:underline}
+.index i{font-style:normal;font-weight:700;color:var(--c);margin-left:.4em}
+.group{scroll-margin-top:6rem}
+.group>h3{color:var(--ink);font-size:var(--fs-part)}
+.group>summary{font-size:var(--fs-part);font-weight:700;color:var(--ink);margin:2.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.up{position:sticky;bottom:.75rem;display:block;width:fit-content;margin:1rem 0 0 auto;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.25rem .7rem;text-decoration:none;font-size:var(--fs-small);box-shadow:0 0 0 4px var(--bg)}
+.up:hover{border-color:var(--acc)}
+.versions li{display:grid;grid-template-columns:6rem 1fr;gap:.1rem 1rem;align-items:baseline;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:.8rem 1rem;margin:.75rem 0}
+.versions li>a{font-size:var(--fs-part);font-weight:700}
+.versions li>span{color:var(--soft)}
+.versions li>p{grid-column:2;margin:.2rem 0 0;max-width:46rem}
+.versions li>p:last-child{color:var(--soft);font-size:var(--fs-small);margin-top:.5rem}
+.legend{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;max-width:52rem;margin:.75rem 0}
+.legend dt{color:var(--c);font-weight:600}.legend dd{margin:0}
+.st{width:fit-content;font-size:var(--fs-note);font-weight:600;border-radius:4px;padding:.1rem .5rem;background:var(--nbg);color:var(--nink)}
+.st.tested{background:var(--okbg);color:var(--ok)}
+summary{cursor:pointer;color:var(--soft);font-size:var(--fs-small)}
+.fold>summary{color:var(--ink)}
+.places li{margin:.5rem 0;font-size:var(--fs-small)}
+.fold>summary{font-size:var(--fs-lead);font-weight:700;margin-top:1.75rem}
+section h2{margin-top:0}
+table{border-collapse:collapse;margin:1rem 0}
+td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.row:target{border-color:var(--c)}
+.plain{list-style:disc;max-width:46rem;padding:.8rem 1rem .8rem 2.2rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.plain li+li{margin-top:.35rem}
+.plain summary{font-size:inherit;color:var(--link)}.plain ul{list-style:disc;padding:.4rem 0 0 1.2rem}
+@media (max-width:900px){/* eight tabs on one line */.pages{gap:0;overflow:auto hidden;scrollbar-width:none;margin:0 -1rem;padding:0 1rem}.pages a{flex:none;padding:.45rem .4rem;margin-bottom:0;font-size:var(--fs-small);white-space:nowrap}}
+@media (max-width:640px){main{padding-top:1rem}p.site{display:grid;grid-template-columns:1fr auto;gap:.15rem .75rem;font-size:var(--fs-note)}p.site span{grid-area:2/1/auto/-1;line-height:1.4}.index,.legend,.versions li{grid-template-columns:minmax(0,1fr)}.versions li>p{grid-column:1}.legend dd{margin-bottom:.4rem}.index dd{grid-template-columns:minmax(0,1fr)}.thing th,.thing td{padding-right:.6rem}.thing .num,.thing .num:last-child{min-width:3.2rem}.thing .list th,.thing .list td{padding-right:.45rem}.thing .list .num,.thing .list .num:last-child{min-width:2.5rem}.thing th.num{white-space:normal}.thing .at{min-width:4.3rem}.thing .what{min-width:5rem}.thing h5 small{display:block;margin:0}.chip:first-of-type{margin-left:0}.thing .row>div+div{border-left:0;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.5rem}#overview tr,#overview td{display:block}#overview th{display:none}#overview td{border:0;padding:0}#overview tr{border-bottom:1px solid var(--line);padding:.5rem 0}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px solid var(--line)}.seen{grid-template-columns:minmax(0,1fr)}.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.25rem;padding:.6rem 1rem}.menu a{flex:none}}
+/* under the finger of a player, 40 pixels: the thing itself, or the empty area around it when it stands in a row of its kind */
+@media (max-width:640px){button,select,input:not([type=checkbox]){min-height:2.5rem;box-sizing:border-box}summary{padding-block:max(0px,(2.5rem - 1lh)/2)}
+.places>summary{margin-block:-.35rem}
+.menu a,.parts a{position:relative}.menu a::after,.parts a::after{content:"";position:absolute;inset:-.3rem 0}.parts{row-gap:.5rem}.parts a{padding-block:.2rem}.up{padding-block:.45rem}}
+.give{display:flow-root;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:.9rem 1.1rem 1rem;margin:.75rem 0 0;max-width:52rem;box-sizing:border-box}
+.choose{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:0 0 .8rem;max-width:none}.choose[hidden]{display:none}
+.choose select{font:inherit;font-size:var(--fs-small);max-width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem}
+.choose [role=status]:empty{position:absolute}
+.choose button{font:inherit;font-weight:600;color:var(--on);background:var(--link);border:0;border-radius:6px;padding:.35rem 1.1rem;cursor:pointer}
+.choose :is(button,select):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.give pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:.7rem .8rem;background:var(--pit);border:1px solid var(--line);border-radius:6px;font:var(--fs-note)/1.5 ui-monospace,Consolas,monospace}
+.asked{list-style:none;padding:0;margin:.75rem 0;max-width:52rem}.asked li{padding:.45rem 0;border-bottom:1px solid var(--line)}.asked li:last-child{border:0}
+.asked small,.files small{display:block;color:var(--soft);font-size:var(--fs-small)}
+.files{list-style:none;padding:0;margin:.5rem 0;max-width:52rem}.files li{padding:.35rem 0}
+.short{columns:3 14rem;column-gap:1.5rem}.short li{break-inside:avoid}
+#assistant>h1{margin-top:1.5rem}h3{color:var(--ink);max-width:52rem}
+@media (max-width:640px){.choose select{flex:1 1 8rem;min-width:0;width:8rem}.files a{display:inline-block;padding-block:calc((2.5rem - 1lh)/2)}.files li,.files.short li{padding:0}.short{columns:2 9rem}}
+</style></head><body><main>
+<p class="site"><b><a href="index.html">Cogmaxxing</a></b> <span>Darktide weapons, combos, talents, bugs, patch notes and glossary, checked against the game’s code</span><button type="button" class="theme" hidden>Light mode</button></p>
+<script>
+(() => {
+  const root = document.documentElement, b = document.querySelector(".theme"), device = matchMedia("(prefers-color-scheme:light)");
+  const light = () => root.dataset.theme ? root.dataset.theme === "light" : device.matches, say = () => { b.textContent = light() ? "Dark mode" : "Light mode"; };
+  const again = () => { root.dataset.theme = keptTheme(); say(); };      // another tab, or the page after this one, has changed it
+  b.onclick = () => { const t = root.dataset.theme = light() ? "dark" : "light"; try { localStorage.setItem("theme", t); } catch { window.name = "theme=" + t; } say(); };
+  device.onchange = say; addEventListener("storage", again); addEventListener("pageshow", ev => { if (ev.persisted) again(); });
+  b.hidden = false; say();
+})();
+</script>
+<nav class="pages" aria-label="Pages"><a href="weapons.html">Weapons</a><a href="combos.html">Combos</a><a href="talents.html">Talents</a><a href="bugs.html">Bugs</a><a href="1.14.html">Patch notes</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><a href="assistant.html" aria-current=page>AI assistant</a><script>new ResizeObserver(([{ target:n }]) => { const cut = n.querySelector("[aria-current]").getBoundingClientRect().right - n.getBoundingClientRect().right; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".pages"));</script></nav>
+<div id="assistant" data-view>
+<h1>AI assistant</h1>
+<p class="lead">Copy a text into ChatGPT, Gemini, Claude or another assistant, and it answers from the files of this site.</p>
+<h2>The text to copy</h2>
+<div class="give"><p class="choose" hidden><label for="about">About</label> <select id="about"><option value="">Everything</option><optgroup label="A class"><option value="talents-veteran.md">Veteran</option><option value="talents-zealot.md">Zealot</option><option value="talents-psyker.md">Psyker</option><option value="talents-ogryn.md">Ogryn</option><option value="talents-arbitrator.md">Arbitrator</option><option value="talents-hive-scum.md">Hive Scum</option><option value="talents-skitarius.md">Skitarius</option><option value="talents-sister-novitiate.md">Sister Novitiate</option></optgroup><optgroup label="A weapon family"><option value="weapon-arbites-shock-maul.md">Arbites Shock Maul</option><option value="weapon-arc-maul.md">Arc Maul</option><option value="weapon-arc-rifle.md">Arc Rifle</option><option value="weapon-assault-chainaxe.md">Assault Chainaxe</option><option value="weapon-assault-chainsword.md">Assault Chainsword</option><option value="weapon-battle-maul-slab-shield.md">Battle Maul &amp; Slab Shield</option><option value="weapon-blaze-force-greatsword.md">Blaze Force Greatsword</option><option value="weapon-blaze-force-sword.md">Blaze Force Sword</option><option value="weapon-bolt-pistol.md">Bolt Pistol</option><option value="weapon-bone-saw.md">Bone Saw</option><option value="weapon-braced-autogun.md">Braced Autogun</option><option value="weapon-bully-club.md">Bully Club</option><option value="weapon-cleaver.md">Cleaver</option><option value="weapon-combat-axe.md">Combat Axe</option><option value="weapon-combat-blade.md">Combat Blade</option><option value="weapon-combat-shotgun.md">Combat Shotgun</option><option value="weapon-crowbar.md">Crowbar</option><option value="weapon-cruncher.md">Cruncher</option><option value="weapon-crusher.md">Crusher</option><option value="weapon-delver-s-pickaxe.md">Delver&#x27;s Pickaxe</option><option value="weapon-devil-s-claw-sword.md">Devil&#x27;s Claw Sword</option><option value="weapon-double-barrelled-shotgun.md">Double-Barrelled Shotgun</option><option value="weapon-dual-autopistols.md">Dual Autopistols</option><option value="weapon-dual-stub-pistols.md">Dual Stub Pistols</option><option value="weapon-duelling-sword.md">Duelling Sword</option><option value="weapon-electrokinetic-force-staff.md">Electrokinetic Force Staff</option><option value="weapon-exterminator-shotgun.md">Exterminator Shotgun</option><option value="weapon-galvanic-rifle.md">Galvanic Rifle</option><option value="weapon-grenadier-gauntlet.md">Grenadier Gauntlet</option><option value="weapon-hand-flamer.md">Hand Flamer</option><option value="weapon-heavy-eviscerator.md">Heavy Eviscerator</option><option value="weapon-heavy-laspistol.md">Heavy Laspistol</option><option value="weapon-heavy-stubber.md">Heavy Stubber</option><option value="weapon-heavy-sword.md">Heavy Sword</option><option value="weapon-helbore-lasgun.md">Helbore Lasgun</option><option value="weapon-huntsman-s-shotgun.md">Huntsman&#x27;s Shotgun</option><option value="weapon-infantry-autogun.md">Infantry Autogun</option><option value="weapon-infantry-lasgun.md">Infantry Lasgun</option><option value="weapon-inferno-force-staff.md">Inferno Force Staff</option><option value="weapon-kickback.md">Kickback</option><option value="weapon-latrine-shovel.md">Latrine Shovel</option><option value="weapon-mace-of-the-righteous.md">Mace of the Righteous</option><option value="weapon-mechanicus-power-sword.md">Mechanicus Power Sword</option><option value="weapon-meltagun.md">Meltagun</option><option value="weapon-needle-pistol.md">Needle Pistol</option><option value="weapon-novitiate-blade.md">Novitiate Blade</option><option value="weapon-novitiate-blade-and-shield.md">Novitiate Blade and Shield</option><option value="weapon-paired-transonic-blades.md">Paired Transonic Blades</option><option value="weapon-penitent-eviscerator.md">Penitent Eviscerator</option><option value="weapon-phosphor-blast-pistol.md">Phosphor Blast Pistol</option><option value="weapon-plasma-gun.md">Plasma Gun</option><option value="weapon-power-falchion.md">Power Falchion</option><option value="weapon-power-maul.md">Power Maul</option><option value="weapon-power-sword.md">Power Sword</option><option value="weapon-purgation-flamer.md">Purgation Flamer</option><option value="weapon-quickdraw-stub-revolver.md">Quickdraw Stub Revolver</option><option value="weapon-recon-lasgun.md">Recon Lasgun</option><option value="weapon-relic-blade.md">Relic Blade</option><option value="weapon-ripper-gun.md">Ripper Gun</option><option value="weapon-rumbler.md">Rumbler</option><option value="weapon-sapper-shovel.md">Sapper Shovel</option><option value="weapon-shivs.md">Shivs</option><option value="weapon-shock-maul.md">Shock Maul</option><option value="weapon-shock-maul-and-suppression-shield.md">Shock Maul and Suppression Shield</option><option value="weapon-shredder-autopistol.md">Shredder Autopistol</option><option value="weapon-spearhead-boltgun.md">Spearhead Boltgun</option><option value="weapon-stakethrower.md">Stakethrower</option><option value="weapon-subductor-shotpistol-and-riot-shield.md">Subductor Shotpistol and Riot Shield</option><option value="weapon-tactical-axe.md">Tactical Axe</option><option value="weapon-thugshot.md">Thugshot</option><option value="weapon-thunder-hammer.md">Thunder Hammer</option><option value="weapon-twin-linked-heavy-stubber.md">Twin-Linked Heavy Stubber</option><option value="weapon-vigilant-autogun.md">Vigilant Autogun</option><option value="weapon-voidblast-force-staff.md">Voidblast Force Staff</option><option value="weapon-voidstrike-force-staff.md">Voidstrike Force Staff</option></optgroup></select> <button type="button">Copy</button> <span role="status"></span></p>
+<pre data-one="Read https://cogmaxxing.github.io/{file} and answer my questions about the {name} in Darktide. For anything else, https://cogmaxxing.github.io/llms.txt says which file to read. Use only these files, and name the one that each answer comes from. If they do not have the answer, say so. Say when something was not tested in game.
+
+My question: ">Read https://cogmaxxing.github.io/llms.txt, open the file that it gives for my question, and answer my questions about Darktide. Use only these files, and name the one that each answer comes from. If they do not have the answer, say so. Say when something was not tested in game.
+
+My question: </pre></div>
+<script>
+(() => {
+  const box = document.querySelector(".give"), choice = box.querySelector("select"), text = box.querySelector("pre"), button = box.querySelector("button"), said = box.querySelector("[role=status]"), all = text.textContent;
+  const write = () => { said.textContent = ""; const name = choice.selectedOptions[0].textContent; text.textContent = choice.value ? text.dataset.one.replace("{file}", () => choice.value).replace("{name}", () => name) : all; };
+  choice.onchange = write; addEventListener("pageshow", write);
+  button.onclick = async () => {
+    try { await navigator.clipboard.writeText(text.textContent); said.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren(text); said.textContent = "The text is selected: copy it"; }
+  };
+  box.querySelector(".choose").hidden = false; write();
+})();
+</script>
+<h2>Questions that these files answer</h2>
+<ul class="asked"><li>“Which talents of the Hive Scum use melee hits?”<small>The answer is in <a href="talents-hive-scum.md">talents-hive-scum.md</a></small></li><li>“Which mark of the Power Sword does the most damage to a horde?”<small>The answer is in <a href="weapon-power-sword.md">weapon-power-sword.md</a></small></li><li>“Which melee weapon makes the most light attacks per second?”<small>The answer is in <a href="weapons.md">weapons.md</a></small></li><li>“Does the talent Shield of Aversion do what its text says?”<small>The answer is in <a href="bugs.html">bugs.html</a></small></li><li>“What did version 1.14.3 change for the Duelling Sword?”<small>The answer is in <a href="1.14.html">1.14.html</a></small></li><li>“Give me the link of a combo: Light 1, then Heavy 2, on the Crucis Mk II Thunder Hammer, against one Crusher.”<small>The answer is in <a href="combos.md">combos.md</a></small></li></ul>
+<h2>The files</h2>
+<ul class="files"><li><a href="llms.txt">llms.txt</a><small>The index: which file answers what. The first one to give an assistant.</small></li></ul>
+<h3>The classes</h3>
+<p>One file for each: every talent, and what works together.</p>
+<ul class="files short"><li><a href="talents-veteran.md">Veteran</a></li><li><a href="talents-zealot.md">Zealot</a></li><li><a href="talents-psyker.md">Psyker</a></li><li><a href="talents-ogryn.md">Ogryn</a></li><li><a href="talents-arbitrator.md">Arbitrator</a></li><li><a href="talents-hive-scum.md">Hive Scum</a></li><li><a href="talents-skitarius.md">Skitarius</a></li><li><a href="talents-sister-novitiate.md">Sister Novitiate</a></li></ul>
+<details class="fold"><summary>The weapon families: 75</summary>
+<p>One file for each: its marks compared, their attacks, their combos.</p>
+<ul class="files short"><li><a href="weapon-arbites-shock-maul.md">Arbites Shock Maul</a></li><li><a href="weapon-arc-maul.md">Arc Maul</a></li><li><a href="weapon-arc-rifle.md">Arc Rifle</a></li><li><a href="weapon-assault-chainaxe.md">Assault Chainaxe</a></li><li><a href="weapon-assault-chainsword.md">Assault Chainsword</a></li><li><a href="weapon-battle-maul-slab-shield.md">Battle Maul &amp; Slab Shield</a></li><li><a href="weapon-blaze-force-greatsword.md">Blaze Force Greatsword</a></li><li><a href="weapon-blaze-force-sword.md">Blaze Force Sword</a></li><li><a href="weapon-bolt-pistol.md">Bolt Pistol</a></li><li><a href="weapon-bone-saw.md">Bone Saw</a></li><li><a href="weapon-braced-autogun.md">Braced Autogun</a></li><li><a href="weapon-bully-club.md">Bully Club</a></li><li><a href="weapon-cleaver.md">Cleaver</a></li><li><a href="weapon-combat-axe.md">Combat Axe</a></li><li><a href="weapon-combat-blade.md">Combat Blade</a></li><li><a href="weapon-combat-shotgun.md">Combat Shotgun</a></li><li><a href="weapon-crowbar.md">Crowbar</a></li><li><a href="weapon-cruncher.md">Cruncher</a></li><li><a href="weapon-crusher.md">Crusher</a></li><li><a href="weapon-delver-s-pickaxe.md">Delver&#x27;s Pickaxe</a></li><li><a href="weapon-devil-s-claw-sword.md">Devil&#x27;s Claw Sword</a></li><li><a href="weapon-double-barrelled-shotgun.md">Double-Barrelled Shotgun</a></li><li><a href="weapon-dual-autopistols.md">Dual Autopistols</a></li><li><a href="weapon-dual-stub-pistols.md">Dual Stub Pistols</a></li><li><a href="weapon-duelling-sword.md">Duelling Sword</a></li><li><a href="weapon-electrokinetic-force-staff.md">Electrokinetic Force Staff</a></li><li><a href="weapon-exterminator-shotgun.md">Exterminator Shotgun</a></li><li><a href="weapon-galvanic-rifle.md">Galvanic Rifle</a></li><li><a href="weapon-grenadier-gauntlet.md">Grenadier Gauntlet</a></li><li><a href="weapon-hand-flamer.md">Hand Flamer</a></li><li><a href="weapon-heavy-eviscerator.md">Heavy Eviscerator</a></li><li><a href="weapon-heavy-laspistol.md">Heavy Laspistol</a></li><li><a href="weapon-heavy-stubber.md">Heavy Stubber</a></li><li><a href="weapon-heavy-sword.md">Heavy Sword</a></li><li><a href="weapon-helbore-lasgun.md">Helbore Lasgun</a></li><li><a href="weapon-huntsman-s-shotgun.md">Huntsman&#x27;s Shotgun</a></li><li><a href="weapon-infantry-autogun.md">Infantry Autogun</a></li><li><a href="weapon-infantry-lasgun.md">Infantry Lasgun</a></li><li><a href="weapon-inferno-force-staff.md">Inferno Force Staff</a></li><li><a href="weapon-kickback.md">Kickback</a></li><li><a href="weapon-latrine-shovel.md">Latrine Shovel</a></li><li><a href="weapon-mace-of-the-righteous.md">Mace of the Righteous</a></li><li><a href="weapon-mechanicus-power-sword.md">Mechanicus Power Sword</a></li><li><a href="weapon-meltagun.md">Meltagun</a></li><li><a href="weapon-needle-pistol.md">Needle Pistol</a></li><li><a href="weapon-novitiate-blade.md">Novitiate Blade</a></li><li><a href="weapon-novitiate-blade-and-shield.md">Novitiate Blade and Shield</a></li><li><a href="weapon-paired-transonic-blades.md">Paired Transonic Blades</a></li><li><a href="weapon-penitent-eviscerator.md">Penitent Eviscerator</a></li><li><a href="weapon-phosphor-blast-pistol.md">Phosphor Blast Pistol</a></li><li><a href="weapon-plasma-gun.md">Plasma Gun</a></li><li><a href="weapon-power-falchion.md">Power Falchion</a></li><li><a href="weapon-power-maul.md">Power Maul</a></li><li><a href="weapon-power-sword.md">Power Sword</a></li><li><a href="weapon-purgation-flamer.md">Purgation Flamer</a></li><li><a href="weapon-quickdraw-stub-revolver.md">Quickdraw Stub Revolver</a></li><li><a href="weapon-recon-lasgun.md">Recon Lasgun</a></li><li><a href="weapon-relic-blade.md">Relic Blade</a></li><li><a href="weapon-ripper-gun.md">Ripper Gun</a></li><li><a href="weapon-rumbler.md">Rumbler</a></li><li><a href="weapon-sapper-shovel.md">Sapper Shovel</a></li><li><a href="weapon-shivs.md">Shivs</a></li><li><a href="weapon-shock-maul.md">Shock Maul</a></li><li><a href="weapon-shock-maul-and-suppression-shield.md">Shock Maul and Suppression Shield</a></li><li><a href="weapon-shredder-autopistol.md">Shredder Autopistol</a></li><li><a href="weapon-spearhead-boltgun.md">Spearhead Boltgun</a></li><li><a href="weapon-stakethrower.md">Stakethrower</a></li><li><a href="weapon-subductor-shotpistol-and-riot-shield.md">Subductor Shotpistol and Riot Shield</a></li><li><a href="weapon-tactical-axe.md">Tactical Axe</a></li><li><a href="weapon-thugshot.md">Thugshot</a></li><li><a href="weapon-thunder-hammer.md">Thunder Hammer</a></li><li><a href="weapon-twin-linked-heavy-stubber.md">Twin-Linked Heavy Stubber</a></li><li><a href="weapon-vigilant-autogun.md">Vigilant Autogun</a></li><li><a href="weapon-voidblast-force-staff.md">Voidblast Force Staff</a></li><li><a href="weapon-voidstrike-force-staff.md">Voidstrike Force Staff</a></li></ul></details>
+<h3>The rest</h3>
+<ul class="files"><li><a href="weapons.md">Weapons</a><small>The damage, rate, cleave, dodges, magazine or reload of a weapon</small></li><li><a href="combos.md">Combos</a><small>What the combo maker computes, and how to write the link of a melee combo</small></li><li><a href="bugs.html">Bugs</a><small>Which talents, blessings and weapons do something else than the game says, and the bugs of the game</small></li><li><a href="1.14.html">Patch notes 1.14</a><small>What 1.14 and its hotfixes changed, announced or not</small></li><li><a href="glossary.html">Glossary</a><small>What hit mass, cleave, stagger, Rending, toughness and other words are, in Auric and Havoc, and which blessings and talents use them</small></li><li><a href="methodology.html">Methodology</a><small>How a number is proven, and what is not</small></li><li><a href="weapons-data.json">Weapons data</a><small>The block of data of the weapons page and of the combo maker, as it is</small></li><li><a href="combos-data.json">Combos data</a><small>The block of data of the weapons page and of the combo maker, as it is</small></li></ul>
+<h2>Limits</h2>
+<ul class="plain"><li>What these files say was read in the code and not tested in game, except where a file says so.</li>
+<li>An assistant can be wrong, even with the right file. Open the page that it names, and check.</li>
+<li>The assistant must be able to open a web address. If it cannot, it has none of these files.</li></ul>
+</div>
+<footer class="site credits">This page is not made or approved by Fatshark.<br>How each number is proven, and what is not: <a href="methodology.html">Methodology</a>.<br>Site: Keet (<a href="https://github.com/keetseel-arch">keetseel-arch</a>). Decompiled code of the game: <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon</a>. Warhammer 40,000: Darktide, its texts and its patch notes: <a href="https://www.fatshark.se/">Fatshark</a>.<br>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.<br>For an AI assistant, this site in text: <a href="llms.txt">llms.txt</a>, and <a href="assistant.html">a text to copy</a>.</footer>
+</main>
+<script>
+const views = [...document.querySelectorAll("[data-view]")];
+function show() {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1))), view = target ? target.closest("[data-view]") : views[0];
+  views.forEach(v => { v.hidden = v !== view; });
+  // ?only=STATE keeps the cards that have a line in that state; a link to a card that it hides drops it, and a part that
+  // has no such line shows all its cards
+  let only = new URLSearchParams(location.search).get("only");
+  if (![...view.querySelectorAll(".parts a:not(.all)")].some(a => a.search === "?only=" + only)) only = null;
+  const out = x => !!only && !x.dataset.states.split(" ").includes(only), card = target && target.closest("[data-states]");
+  if (card && out(card)) { only = null; history.replaceState(null, "", location.pathname + location.hash); }
+  document.querySelectorAll("[data-states]").forEach(x => { x.hidden = out(x); });
+  document.querySelectorAll(".group").forEach(g => { g.hidden = !g.querySelector(".thing:not([hidden])"); });
+  document.querySelectorAll(".index dd").forEach(d => { d.hidden = d.previousElementSibling.hidden = !d.querySelector("a:not([hidden])"); });
+  document.querySelectorAll("section .parts a").forEach(a => {
+    if (a.className === "all") a.hidden = !only; else if (a.search === "?only=" + only) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll(".menu a").forEach(a => { if (a.getAttribute("href") === "#" + view.id) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block:"nearest", inline:"center" }); } else a.removeAttribute("aria-current"); });
+  if (!target || target === view) return scrollTo(0, 0);
+  for (let d = target; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+  target.scrollIntoView();
+}
+window.addEventListener("hashchange", show);
+window.addEventListener("popstate", show);
+document.addEventListener("click", ev => {
+  const a = ev.target.closest && ev.target.closest(".parts a");
+  if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  ev.preventDefault();  // a second click on the current choice shows all again
+  history.pushState(null, "", location.pathname + (a.className === "all" || a.hasAttribute("aria-current") ? "" : a.search) + a.hash);
+  show();
+});
+show();
+</script></body></html>
