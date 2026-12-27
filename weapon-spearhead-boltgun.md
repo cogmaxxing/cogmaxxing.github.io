@@ -125,6 +125,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire, Aimed shot: explosion, center (within 1.8 m, when it stops in an enemy that it kills); Hip fire, Aimed shot: explosion, center (within 1.8 m, when it stops in an enemy that survives, or stops in a wall) | Mk III | 99 | 99 | 81 | 90 | 90 | 54 |
 | Hip fire, Aimed shot: explosion, edge (at 5 m, when it stops in an enemy that it kills); Hip fire, Aimed shot: explosion, edge (at 5 m, when it stops in an enemy that survives, or stops in a wall) | Mk III | 25 | 25 | 9.0 | 23 | 23 | 9.0 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same from 40 m
 
 Between the two distances, the damage is in between.

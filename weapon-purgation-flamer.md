@@ -111,6 +111,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Special push: push, center | 24 | 30 | 9.0 | 18 | 15 | 0 |
 | Special push: push, sides | 0 | 10 | 0 | 0 | 0 | 0 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same from 15 m
 
 Between the two distances, the damage is in between.

@@ -128,6 +128,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Aimed shot | Mk VI | 544/1066/936 | 544/936/936 | 530/912/912 | 634/1090/1090 | 586/1009/1009 | 31/103/213 |
 | Hip fire, Aimed shot, Hip fire that cuts the reload | Mk VII | 439/1098/933 | 439/933/933 | 428/910/910 | 473/1006/1006 | 473/1006/1006 | 25/115/212 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same at long distance
 
 | Hit | Mark | Unarmoured | Infested | Flak | Maniac | Unyielding | Carapace |
@@ -205,6 +207,7 @@ When the stacks go: Bleed (16 at most, whatever gives them) 1.5 s after the last
 - **Combat, Huntsman’s and Exterminator Shotguns: Stability and Mobility** (not tested in game). On these shotguns, a shot from the hip does not follow the Spread that the weapon card shows under Stability and Mobility. The gap is small: a few centimeters at 10 m between the lowest and the highest bar. https://cogmaxxing.github.io/bugs.html#combat-huntsman-s-and-exterminator-shotguns-stability-and-mobility
 - **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
 - **No Respite, on every weapon that has it** (not tested in game). The code: It gives +20% Damage at rank IV for each time that the enemy was staggered before it recovered, seven times at most: up to +140%. The text shows the value of one stagger as if it was the maximum. The first hit on an enemy that stands has nothing. https://cogmaxxing.github.io/bugs.html#no-respite-on-every-weapon-that-has-it
+- **Zarona Mk VI Combat Shotgun: the special shell and weakspots** (not tested in game). The special shell of the Zarona Mk VI Combat Shotgun loses a part of its weakspot damage against Unarmoured enemies, on hits that are not critical. The bonus is written in the code, in a place where the game never reads it. With every bar at 80%, near, without talents and with the 13 pellets in the head, the first enemy takes 871 instead of 1,008, the second 517 instead of 598, and the third 345 instead of 399. The fourth enemy and the next ones have the bonus. https://cogmaxxing.github.io/bugs.html#zarona-mk-vi-combat-shotgun-the-special-shell-and-weakspots
 
 ## What 1.14 changed
 

@@ -127,6 +127,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire: only 1 shell left; Aimed shot | Mk IV | 1084/1821/1734 | 870/974/1391 | 848/1356/1356 | 1249/1998/1998 | 1013/1824/1621 | 246/364/393 |
 | Hip fire: 2 shells at once | Mk IV | 2429/4081/3886 | 1948/2182/3118 | 1900/3039/3039 | 2799/4478/4478 | 2270/4086/3632 | 551/815/881 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same at long distance
 
 | Hit | Mark | Unarmoured | Infested | Flak | Maniac | Unyielding | Carapace |

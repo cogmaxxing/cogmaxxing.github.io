@@ -85,6 +85,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire, Braced shot: arc, from the enemy hit | 44/44/58 | 37/37/48 | 52/52/67 | 44/44/58 | 37/37/48 | 30/30/38 |
 | Special light | 44/84/84 | 55/104/104 | 16/31/31 | 33/63/63 | 28/52/52 | 0/5.0/26 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): Unarmoured +15, Infested +15, Flak +15, Maniac +15, Unyielding +15, Carapace +15.
+
 ### The same at long distance
 
 | Hit | Unarmoured | Infested | Flak | Maniac | Unyielding | Carapace |
@@ -132,6 +134,7 @@ What each one adds to the damage was not measured for ranged weapons.
 
 - **No Respite, on every weapon that has it** (not tested in game). The code: It gives +20% Damage at rank IV for each time that the enemy was staggered before it recovered, seven times at most: up to +140%. The text shows the value of one stagger as if it was the maximum. The first hit on an enemy that stands has nothing. https://cogmaxxing.github.io/bugs.html#no-respite-on-every-weapon-that-has-it
 - **Arc Rifle: Overwhelming Fire** (not tested in game). The code: Its own arcs break the count. When a shot arcs to another enemy, the count starts again from zero, even if you always aim at the same one. On a lone enemy, a shot hits twice, once with the shot and once with the arc. The first stack comes at the third shot. https://cogmaxxing.github.io/bugs.html#arc-rifle-overwhelming-fire
+- **Arc Rifle: Charmed Reload** (not tested in game). The code: The sentence is right, but the four ranks do the same thing: each one moves 1 round. What changes with the rank is a reload speed, from 6% at rank I to 15% at rank IV. It is written in the code, and the game never reads it. https://cogmaxxing.github.io/bugs.html#arc-rifle-charmed-reload
 
 ## What 1.14 changed
 

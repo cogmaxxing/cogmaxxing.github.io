@@ -101,6 +101,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire, Shot from behind the shield | 940/1434/1434 | 940/1434/1434 | 684/1043/1043 | 705/1075/1075 | 791/1206/1206 | 118/217/358 |
 | Special heavy | 230/313/313 | 230/313/313 | 184/250/250 | 161/219/219 | 161/219/219 | 115/156/156 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same from 20.5 m
 
 Between the two distances, the damage is in between.

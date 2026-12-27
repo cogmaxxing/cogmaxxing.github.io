@@ -115,6 +115,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Braced shot: cloud, tick, special active | 208/208/271 | 174/174/226 | 139/139/181 | 243/243/316 | 208/208/271 | 52/52/68 |
 | Braced shot, special active: cloud, tick | 195/195/254 | 162/162/211 | 130/130/169 | 228/228/296 | 195/195/254 | 49/49/63 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same at long distance
 
 | Hit | Unarmoured | Infested | Flak | Maniac | Unyielding | Carapace |

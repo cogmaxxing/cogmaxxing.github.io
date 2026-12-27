@@ -87,6 +87,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Special: explosion, edge (at 4.5 m) | 1.5 | 1.5 | 1.7 | 1.5 | 1.7 | 0 |
 | Heavy after Light 1 or Special | 198/228/228 | 198/228/228 | 148/171/171 | 99/114/114 | 198/228/228 | 20/26/57 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same from 20 m
 
 Between the two distances, the damage is in between.

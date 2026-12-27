@@ -110,6 +110,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Special light, stab | M1, M2 | 265/504/504 | 265/504/504 | 212/403/403 | 212/403/403 | 265/504/504 | 0/24/126 |
 | Special heavy, slash | Mk IV | 315/504/504 | 315/504/504 | 252/403/403 | 252/403/403 | 315/504/504 | 0/19/126 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same from 25 m
 
 Between the two distances, the damage is in between.

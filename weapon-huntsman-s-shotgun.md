@@ -99,6 +99,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 |---|---|---|---|---|---|---|
 | Hip fire, Aimed shot, Hip fire that cuts the reload | 1010/1616/1465 | 813/1178/1178 | 880/1275/1275 | 880/1275/1275 | 1089/1579/1579 | 173/256/333 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same from 31.5 m
 
 Between the two distances, the damage is in between.

@@ -92,6 +92,8 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | L-turnon, H2-on, H-turnon | 286/668/567 | 286/668/567 | 376/879/718 | 254/594/514 | 254/594/514 | 231/540/433 | 131, 47, 37, 37, 37, 37, 41 |
 | H1-on | 261/611/518 | 261/611/518 | 344/804/656 | 232/543/470 | 232/543/470 | 211/494/396 | 255, 75, 75, 45, 45, 45, 49 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): Unarmoured +17, Infested +17, Flak +17, Maniac +17, Unyielding +17, Carapace +9.
+
 ### Which enemies each hit staggers
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy.

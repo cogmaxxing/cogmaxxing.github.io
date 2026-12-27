@@ -80,6 +80,8 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | S, S2: stuck in the enemy, tick | 155/192/192 | 155/192/192 | 46/58/115 | 155/192/192 | 140/173/173 | 31/38/77 | – |
 | S, S2: stuck in the enemy, last | 500/680/680 | 500/680/680 | 545/741/945 | 500/680/680 | 625/850/850 | 400/544/680 | – |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): Flak +30, Carapace +20.
+
 ### Which enemies each hit staggers
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy.
@@ -165,6 +167,7 @@ When the stacks go: Bleed (16 at most, whatever gives them) 1.5 s after the last
 
 - **Penitent Eviscerator: Opportunist** (not tested in game). On the Penitent Eviscerator, Opportunist at rank IV gives less rending against staggered enemies than at rank III. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-opportunist
 - **Penitent Eviscerator: Bloodletter** (not tested in game). On the Penitent Eviscerator, a special attack that cleaves through enemies, instead of sticking to one, applies no Bleed from Bloodletter. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-bloodletter
+- **Penitent Eviscerator: a sprint during the special charge** (not tested in game). If you start to sprint while you charge the special attack, it stops gaining Strength. Up to +50% is lost. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-a-sprint-during-the-special-charge
 
 ## What 1.14 changed
 

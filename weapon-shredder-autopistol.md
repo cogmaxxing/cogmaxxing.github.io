@@ -77,6 +77,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 |---|---|---|---|---|---|---|
 | Hip fire, Braced shot | 87/139/139 | 87/139/139 | 58/92/92 | 140/223/223 | 94/150/150 | 1.0/11/32 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same from 25 m
 
 Between the two distances, the damage is in between.

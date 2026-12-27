@@ -86,6 +86,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire, Aimed shot | 482/656/1051 | 375/510/840 | 483/657/1052 | 402/547/893 | 390/530/870 | 199/270/494 |
 | Special, Special 2, Special 2 that cuts the reload, Special that cuts the reload | 14/19/19 | 18/23/23 | 5.4/7.0/7.0 | 11/14/14 | 9.0/12/12 | 0/0.5/5.8 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): Unarmoured +10, Infested +10, Flak +10, Maniac +10, Unyielding +10, Carapace +10.
+
 ### The same from 20 m
 
 Between the two distances, the damage is in between.

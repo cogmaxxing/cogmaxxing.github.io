@@ -113,6 +113,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire, Braced shot | 334/635/609 | 245/466/472 | 293/628/546 | 276/524/519 | 258/490/492 | 39/94/135 |
 | Special shot, left, Special shot, right | 352/880/926 | 258/646/724 | 309/896/833 | 291/727/794 | 272/679/753 | 41/138/199 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): Unarmoured +20 to +24, Infested +20 to +24, Flak +20 to +24, Maniac +20 to +24, Unyielding +20 to +24, Carapace +16.
+
 ### The same from 25 m
 
 Between the two distances, the damage is in between.

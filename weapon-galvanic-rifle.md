@@ -80,6 +80,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire, Aimed shot | 743/1707/1654 | 525/1129/1167 | 647/1486/1440 | 569/1306/1266 | 412/887/917 | 169/411/376 |
 | Special | 46/60/60 | 58/75/75 | 17/22/22 | 34/45/45 | 29/37/37 | 0/1.7/19 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same from 32.5 m
 
 Between the two distances, the damage is in between.
@@ -130,7 +132,7 @@ What each one adds to the damage was not measured for ranged weapons.
 
 - **Galvanic Rifle and Quickdraw Stub Revolver: Trickshooter** (not tested in game). The code: A shot that hits no weakspot does not break the chain. The stacks go only when 3.5 s pass without a weakspot hit, and they go together. https://cogmaxxing.github.io/bugs.html#galvanic-rifle-and-quickdraw-stub-revolver-trickshooter
 - **Hot-Shot, on every weapon that has it** (not tested in game). The game: “Weak Spot Hits gain 50% Cleave.” The code: It gives more than the text says. It does not add 50% to your Cleave: it halves the share of your Cleave that an enemy hit in the weakspot uses. That is worth twice the Cleave. On Heresy and above, a fully charged shot of the Helbore Lasgun can hit two Poxwalkers in a line. In the head, 50% more Cleave would make it three, and the code makes it four. On the Galvanic Rifle, the text says 35%, and it is worth 54%. https://cogmaxxing.github.io/bugs.html#hot-shot-on-every-weapon-that-has-it
-- **Galvanic Rifle: the critical bonus against armor** (not tested in game). The critical shots of the Galvanic Rifle lose their bonus against armor. The bonus is written in the code, in a place where the game never reads it. With it, a critical shot would take 0.1 more of its damage through every armor type except Void Shield, and stagger far more. With every bar at 80%, near, to the body, without talents, a critical shot deals 1,440 to Flak instead of 1,590, 376 to Carapace instead of 526, and 1,653 to Unarmoured instead of 1,804. https://cogmaxxing.github.io/bugs.html#galvanic-rifle-the-critical-bonus-against-armor
+- **Galvanic Rifle: the critical bonus against armor** (tested in game). The critical shots of the Galvanic Rifle lose their bonus against armor. The bonus is written in the code, in a place where the game never reads it. With it, a critical shot would take 0.1 more of its damage through every armor type except Void Shield, and stagger far more. With every bar at 80%, near, to the body, without talents, a critical shot deals 1,440 to Flak instead of 1,590, 376 to Carapace instead of 526, and 1,653 to Unarmoured instead of 1,804. https://cogmaxxing.github.io/bugs.html#galvanic-rifle-the-critical-bonus-against-armor
 
 ## What 1.14 changed
 

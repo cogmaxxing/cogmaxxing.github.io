@@ -122,6 +122,8 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | H-diag-on | Mk VII | 512/665/665 | 512/665/665 | 490/637/836 | 683/888/888 | 409/532/732 | 606/788/988 | 142, 89, 66, 50, 33 |
 | H-diag-on: stuck in the enemy, last | Mk VII | 302/392/392 | 302/392/392 | 289/375/493 | 242/314/314 | 242/314/432 | 220/286/403 | – |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): Flak +30, Unyielding +30, Carapace +30.
+
 ### Which enemies each hit staggers
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy.

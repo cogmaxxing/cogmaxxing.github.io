@@ -72,6 +72,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Special light, stab | 40/52/52 | 50/65/65 | 15/20/20 | 30/39/39 | 25/32/32 | 0/1.5/16 |
 | Special light, swipe | 52/68/68 | 65/84/84 | 20/25/25 | 39/51/51 | 32/42/42 | 0/1.9/21 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): Unarmoured +25, Infested +25, Flak +25, Maniac +25.
+
 ### Which enemies each hit staggers
 
 The game’s own function, one hit in the body of an enemy at rest: – none, L light, M medium, H heavy.

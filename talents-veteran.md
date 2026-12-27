@@ -87,13 +87,13 @@ You can take only one of Counter-Fire and The Bigger they Are ....
 ## Combat abilities
 
 ### Executioner's Stance
-Draws your ranged weapon and starts a 6 s stance, which ends at once if you are netted, pounced or grabbed. During the stance: +25% ranged damage, +25% ranged weakspot damage, +100% ranged Impact, and 10% toughness restored per second. Also 38% less spread, 24% less recoil, 60% less sway, and immunity to stuns, slowdowns and suppression. When the stance starts or restarts, it outlines specialists at any distance and human-sized elites within 50 m. Killing any specialist or human-sized elite restarts the 6 s, outlined or not. 30 s cooldown.
+Draws your ranged weapon and starts a 6 s stance (30 s cooldown), which ends at once if you are netted, pounced or grabbed. During the stance: +25% ranged damage, +25% ranged weakspot damage, +100% ranged Impact, and 10% toughness restored per second. Also 38% less spread, 24% less recoil, 60% less sway, and immunity to stuns, slowdowns and suppression. When the stance starts, it outlines specialists at any distance and human-sized elites within 50 m. Killing any specialist or human-sized elite restarts the 6 s, outlined or not. Known bug: in a mission, a kill restarts the stance but outlines no new enemy.
 
 ### Counter-Fire (upgrade of Executioner's Stance)
 Executioner's Stance also outlines Scab Shooters, Scab Stalkers and Dreg Stalkers within 50 m. Killing one of them restarts the stance.
 
 ### Enhanced Target Priority (upgrade of Executioner's Stance)
-Executioner's Stance also outlines enemies for allies in coherency, for 5 s. The 5 s restart each time a kill restarts your stance. Allies see elites within 50 m and specialists at any distance. They never see Ogryns, Monstrosities, Captains or the enemies added by Counter-Fire. Not what the game says: “Executioner's Stance now outlines Elite & Specialist Enemies for Allies in Coherency for 6s.”
+Executioner's Stance also outlines enemies for allies in coherency, for 5 s. The 5 s restart each time a kill restarts your stance, but no new enemy is outlined then. Allies see elites within 50 m and specialists at any distance. They never see Ogryns, Monstrosities, Captains or the enemies added by Counter-Fire. Not what the game says: “Executioner's Stance now outlines Elite & Specialist Enemies for Allies in Coherency for 6s.”
 
 ### The Bigger they Are ... (upgrade of Executioner's Stance)
 Executioner's Stance lasts 9 s instead of 6 s. It also outlines Ogryns, Monstrosities and Captains within 50 m. Killing one of them restarts the stance.

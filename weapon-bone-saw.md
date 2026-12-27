@@ -87,6 +87,8 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | PF | 111/184/209 | 102/169/193 | 30/51/75 | 102/169/193 | 81/135/160 | 7.6/21/42 | 73, 52, 27 |
 | PF: special active | 102/170/198 | 102/170/198 | 85/142/170 | 80/132/160 | 80/132/160 | 40/66/77 | 67, 43, 22 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): Unarmoured +15, Infested +15, Flak +15, Maniac +15, Unyielding +15, Carapace +6.
+
 ### Which enemies each hit staggers
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy.

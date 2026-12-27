@@ -99,6 +99,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire, Braced shot | Mk VI | 453/861/861 | 453/861/861 | 309/588/588 | 309/588/588 | 309/588/588 | 21/95/196 |
 | Special | all | 300/408/516 | 300/408/516 | 300/516/516 | 150/193/258 | 300/343/516 | 150/172/258 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same at long distance
 
 | Hit | Mark | Unarmoured | Infested | Flak | Maniac | Unyielding | Carapace |

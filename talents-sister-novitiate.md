@@ -175,7 +175,7 @@ You can take only one of Pin-Point Lash and Chastising Neural Whip.
 ## Acts of Faith
 
 ### Auto-Broadcaster
-For 50 Faith, deploys a broadcaster that pulses every 2 s and staggers the enemies in front of it. Each pulse covers a corridor 6 m wide and 12.5 m long. The farther the enemy, the stronger the stagger: 25% of its power next to the broadcaster, 100% at 12.5 m. Mutants and Monstrosities are never staggered. It vanishes after 8 pulses, or after 10 s in total without an enemy in front of it. You can deploy as many as your Faith allows.
+For 50 Faith, deploys a broadcaster that pulses every 2 s and staggers the enemies in front of it. Each pulse covers a corridor 6 m wide and 12.5 m long. The farther the enemy, the stronger the stagger: 25% of its power next to the broadcaster, 100% at 12.5 m. Mutants and Monstrosities are never staggered. It vanishes after 8 pulses, or 10 s in total without an enemy in front. Deploy as many as your Faith allows.
 
 ### Admonishing Sermon (upgrade of Auto-Broadcaster)
 Each pulse of Auto-Broadcaster also suppresses nearby enemies, even behind it. The effect is weaker with distance and ends at 12.5 m.
@@ -199,7 +199,7 @@ Other allies within 5 m of the ally you inject get 25 Gilded Health. Those who a
 Chirurgeon's Tools can target an ally up to 21 m away. Beyond 3 m, you dash to them through enemies. You cannot cancel the dash.
 
 ### Icon of Purity
-Players in line of sight of the icon restore 10 toughness every 1.2 s. At full toughness, they gain 10 bonus toughness instead, up to +100. Out of sight of the icon, the bonus drops by 10 every 1.4 s. Several icons in sight do not add up. The icon lasts 30 s, or until you place another. Costs 100 Faith.
+Players in its line of sight restore 10 toughness every 1.2 s, for 30 s or until you place another. At full toughness, they gain 10 bonus toughness instead, up to +100. The tick that fills it loses its excess. Out of sight, the bonus drops by 10 every 1.4 s. Several icons do not add up. Known bug: on a train or a lift that moves, the icon stays behind. Costs 100 Faith.
 
 ### Fear The God-Emperor (upgrade of Icon of Purity)
 Monstrosities and Captains in line of sight of Icon of Purity take 15% more damage, 30% within 10 m of the icon.
@@ -208,10 +208,10 @@ Monstrosities and Captains in line of sight of Icon of Purity take 15% more dama
 While your Icon of Purity stands, any player taking health damage, you included, gives you +50% Faith regeneration for 12 s. No line of sight to the icon needed. It does not stack: each new wound restarts the 12 s.
 
 ### Pious Rebuke (upgrade of Icon of Purity)
-Placing the icon staggers enemies within 5 m of it, and applies 5 Sanctification to them, up to 20, even through shields. Enemies that resist the stagger are forced into a heavy stagger of 2.5 s, unless they are immune.
+Placing the icon staggers enemies within 5 m of it, and applies 5 Sanctification to them, up to 20, even through shields. Those that resist it get a heavy stagger of 2.5 s, unless immune.
 
 ### Neural Whip
-Cracks a whip that staggers enemies in front of you, up to 6.25 m away. Enemies hit are electrocuted for 2 s. Damage falls off with distance. It cannot crit or hit a weakspot. It never staggers Mutants, or Captains while their void shield is up, and almost never Monstrosities. Each lash costs 20 Faith.
+Staggers enemies in front of you, up to 6.25 m away, and electrocutes them for 2 s. Damage falls off with distance. It cannot crit or hit a weakspot. It never staggers Mutants, or Captains while their void shield is up, and almost never Monstrosities. Each lash costs 20 Faith.
 
 ### Chastising Neural Whip (upgrade of Neural Whip)
 Neural Whip applies 8 Sanctification instead of electrocution, up to 20, even through shields.
@@ -220,13 +220,13 @@ Neural Whip applies 8 Sanctification instead of electrocution, up to 20, even th
 Each lash of Neural Whip restores 5% toughness per enemy hit, up to 25%.
 
 ### Pin-Point Lash (upgrade of Neural Whip)
-Neural Whip deals more damage and has more Impact. It applies 6 Bleed instead of electrocution, up to 16, even through shields. Its cone narrows from 113 to 36 degrees.
+Neural Whip has more damage and Impact. It applies 6 Bleed instead of electrocution, up to 16, even through shields. Its cone narrows from 113 to 36 degrees.
 
 ### Whip Into Frenzy (upgrade of Neural Whip)
 Allies hit by Neural Whip get +5% attack speed and +10% stamina regeneration, stacking 3 times. They also become immune to stuns and suppression. Allies close beside you count as hit too, but not those more than 1 m behind you. One stack drops every 10 s, and a new stack does not restart the 10 s.
 
 ### Sanctification Grenade
-Leaves a 6 m cloud for 15 s that applies 1 Sanctification every 0.5 s to enemies inside, up to 10 stacks. The explosion staggers most enemies within 6 m. It also puts out fire on the ground. Costs 35 Faith.
+Leaves a 6 m cloud for 15 s that applies 1 Sanctification every 0.5 s to enemies inside, up to 10 stacks. Known bug: your damage bonuses do not affect the cloud's Sanctification, nor any you add to it. The explosion staggers most enemies within 6 m. It puts out fire on the ground. Costs 35 Faith.
 
 ### Obscuring Incense (upgrade of Sanctification Grenade)
 In the cloud of Sanctification Grenade, you and allies are concealed: enemies only detect you within 5 m. You stay concealed for 0.5 s after leaving the cloud. Known bug: the cloud blocks the enemies' line of sight even without this talent. Captains, but not the twins Rodin and Rinda Karnak, ignore the cloud and the 5 m limit. Snipers and Rodin ignore only the limit. Not what the game says: “The vapor cloud now blocks line of sight for most enemies and reduces the sight range of enemies inside it.”
@@ -247,12 +247,12 @@ Praying gives you and protected allies +20% movement speed, and immunity to stun
 After praying, your melee and ranged hits and those of protected allies apply 2 Sanctification for 10 s, up to 20, even through shields, refreshed by praying again.
 
 ### Unshakeable Faith (upgrade of Shield of Aversion)
-Each hit you take under Shield of Aversion restores 1% of your maximum Faith, up to 30% per prayer. A blocked hit counts, and so does a hit that deals no damage, but not the hits on the allies you protect. Praying again resets the 30%. Not what the game says: “When you or an Ally is attacked while under the protection of Shield of Aversion, immediately regenerate 1% Faith.”
+Each hit you take under Shield of Aversion restores 1% of your maximum Faith, up to 30% per prayer. Hits you block and hits without damage count, but not those on your allies. Praying again resets the 30%. Not what the game says: “When you or an Ally is attacked while under the protection of Shield of Aversion, immediately regenerate 1% Faith.”
 
 ## Keystones
 
 ### Auto-Chastise
-Faith absorbs 25% of the damage left after toughness, and pays half of what it absorbs. It absorbs nothing while you are knocked down. Each melee kill gives a stack of +1% melee Strength and +0.5% movement speed, up to 12. After 5 s without a melee kill, you lose one stack, then one more every 5 s. Your Faith does not regenerate while you hold your ranged weapon. Known bug: Pious Mantra and Miraculous Resilience lower the damage absorbed instead of its price in Faith.
+Faith absorbs 25% of the damage left after toughness, and pays half of what it absorbs. It absorbs nothing while you are knocked down. Each melee kill gives a stack of +1% melee Strength and +0.5% movement speed, up to 12. Without a melee kill, you lose one stack every 5 s. Your Faith does not regenerate while you hold your ranged weapon. Known bug: Pious Mantra and Miraculous Resilience lower the damage absorbed instead of its price in Faith.
 
 ### Catechism of Austerity (upgrade of Auto-Chastise)
 Auto-Chastise stacks up to 20 times instead of 12 if you equip at most one Act of Faith.
@@ -300,7 +300,7 @@ Your primary Act of Faith enters Attack Mode, which gives +10% Strength. Your se
 Using the same Act of Faith twice in a row enters Tranquility Mode, which gives +15% Faith regeneration. Allies in coherency of another class get 15% faster combat ability regeneration instead. Empowerment Through Repetition switches this talent off.
 
 ### Deafening Oratory (upgrade of Sainted Reliquae)
-Entering a mode staggers enemies within 5 m. Enemies that resist this stagger are forced into a heavy stagger of 2.5 s, unless they are immune. It works once every 5 s.
+Entering a mode staggers enemies within 5 m. Those that resist it get a heavy stagger of 2.5 s, unless immune. It works once every 5 s.
 
 ### Echoes of Faith (upgrade of Sainted Reliquae)
 When you change mode, the bonuses of the previous one, those of Sainted Fury included, stay for 10 s on top of the new ones.
@@ -467,7 +467,7 @@ A successful dodge restores 10% toughness over 3 s, refreshed by each new dodge.
 Every 10 s, heals 1 corruption per Wound you have in total. It cannot give back a Wound already lost to corruption. Each heal costs 5 Faith.
 
 ### Unkillable
-When you or an ally in coherency is revived or otherwise rescued, you restore 25 Faith and the rescued player is unkillable for 6 s. Every rescue counts, whoever does it: a revive, bonds or a net removed, a pull up from a ledge, but not one by Chirurgeon's Tools. No cooldown. Not what the game says: “Whenever you or an Ally in Coherency are revived, you restore 25 Faith to yourself and grant the revived target Unkillable for 6s.”
+When you or an ally in coherency is revived or otherwise rescued, you restore 25 Faith and the rescued player is unkillable for 6 s. Every rescue by hand counts, whoever does it, but not one by Chirurgeon's Tools, Voice of Command, a Medicae Servo-Skull or Blessings of the Saint. No cooldown. Not what the game says: “Whenever you or an Ally in Coherency are revived, you restore 25 Faith to yourself and grant the revived target Unkillable for 6s.”
 
 ### Unshakeable Belief
 Immune to stuns and +10% toughness damage reduction.

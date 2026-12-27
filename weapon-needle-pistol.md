@@ -80,6 +80,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire, Aimed shot: explosion, center (within 0.55 m), special active | all | 2.7 | 2.7 | 3.0 | 3.0 | 3.0 | 2.4 |
 | Hip fire, Aimed shot: explosion, edge (just past 0.55 m), special active; Hip fire, Aimed shot: explosion, edge (at 0.825 m), special active | all | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): Unarmoured +30, Infested +30, Flak +30, Maniac +30, Unyielding +30, Carapace +30.
+
 ### The same from 25 m
 
 Between the two distances, the damage is in between.

@@ -79,6 +79,8 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire, Aimed shot | Mk XIV | 154/247/224 | 154/224/224 | 105/153/153 | 112/163/163 | 91/133/133 | 0/6.3/51 |
 | Hip fire, Aimed shot | Mk VIc | 107/171/155 | 107/155/155 | 73/106/106 | 78/113/113 | 73/106/106 | 0/4.4/35 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### The same from 20 m
 
 Between the two distances, the damage is in between.
