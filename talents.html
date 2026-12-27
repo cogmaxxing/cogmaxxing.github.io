@@ -187,12 +187,17 @@ td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(-
 [style] h1{color:var(--c)}
 h2[id],h3[id]{scroll-margin-top:4rem}
 .syn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;margin:.75rem 0;padding:.8rem 1rem;scroll-margin-top:4rem}
-.syn h3{margin:0 0 .25rem;padding:0;border:0}
+.syn h4{display:inline;font-size:var(--fs-lead);color:var(--c)}.links{color:var(--soft);font-size:var(--fs-small);margin-left:.6rem}.syn h4~p{margin:.25rem 0}
+#works>h3{margin-top:1.5rem}
+/* the smaller ones: two frames side by side, the two lists one under the other */
+.few{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.few .syn{margin:0;border-left-width:1px}
+#common>summary{font-size:var(--fs-lead);color:var(--c);line-height:1.3}#common>summary span{color:var(--soft);font-size:var(--fs-small);font-weight:400;margin-left:.6rem}
 .syn p{max-width:none}.syn .doubt{color:var(--soft)}
 .syn .sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.25rem 1.5rem}
 /* one side alone: its list in two columns, over the width of the frame */
 .syn .sides>:only-child{grid-column:1/-1}.syn .sides>:only-child ul{columns:2;column-gap:1.5rem}.syn .sides>:only-child li{break-inside:avoid}.syn .sides>:only-child li:first-child{margin-top:0}
-.syn h4{color:var(--soft);font-size:var(--fs-small);margin:.25rem 0}
+.syn h5{color:var(--soft);font-size:var(--fs-small);margin:.25rem 0}
+.syn.syn .sides>*{min-width:0}.few .syn .sides{grid-template-columns:minmax(0,1fr)}.few .syn .sides>:only-child ul{columns:1}
 .syn li{margin:.3rem 0;line-height:1.4}
 .syn li span{color:var(--soft)}
 .only{color:var(--soft);padding-left:1.1rem}
@@ -219,11 +224,12 @@ h2[id],h3[id]{scroll-margin-top:4rem}
 .found{flex:1 0 100%;margin:0 0 .6rem;max-width:none;color:var(--soft)}
 .found:empty{display:none}
 .searching .intro,.searching :is(#every,#works)>:is(p,ul){display:none}
+.searching #works>h3,.searching .group>summary{display:none}.searching .few{display:block}.searching .few .syn{margin:.75rem 0}
 .searching #every>h2,.searching #works>h2{margin-top:1.5rem}.searching #every>h3{margin-top:1rem}
 ::highlight(found){background:var(--acc);color:var(--on)}
 @media (max-width:960px){.tal,.syn,h2[id],h3[id]{scroll-margin-top:7.5rem}}
 @media (max-width:640px){.head{display:contents}.head .menu{position:sticky;border-bottom:1px solid var(--line);margin:0 -1rem;padding:.6rem 1rem}.find{margin:.75rem 0}.found{margin:0 0 .75rem}.tal,.syn,h2[id],h3[id]{scroll-margin-top:4rem}.syn .sides>:only-child ul{columns:1}}
-@media (max-width:640px){.syn .sides,.tal,.tal.upgrade{grid-template-columns:minmax(0,1fr)}.tal.upgrade{margin-left:.9rem}.menu{flex-wrap:nowrap;overflow-x:auto}.menu a{white-space:nowrap}}
+@media (max-width:640px){#common>summary span{display:block;margin:.2rem 0 0}.few,.syn .sides,.tal,.tal.upgrade{grid-template-columns:minmax(0,1fr)}.tal.upgrade{margin-left:.9rem}.menu{flex-wrap:nowrap;overflow-x:auto}.menu a{white-space:nowrap}}
 </style></head><body><main>
 <p class="site"><b><a href="index.html">Cogmaxxing</a></b> <span>Darktide weapons, combos, talents, bugs, patch notes and glossary, checked against the game’s code</span><button type="button" class="theme" hidden>Light mode</button></p>
 <script>
@@ -243,7 +249,7 @@ h2[id],h3[id]{scroll-margin-top:4rem}
 <nav class="cards" aria-label="Classes"><a href="talents-veteran.html" style="--c:var(--veteran)"><b>Veteran</b><span><b class="n">76</b> talents</span><span><b class="n">5</b> synergies</span></a><a href="talents-zealot.html" style="--c:var(--zealot)"><b>Zealot</b><span><b class="n">82</b> talents</span><span><b class="n">12</b> synergies</span></a><a href="talents-psyker.html" style="--c:var(--psyker)"><b>Psyker</b><span><b class="n">81</b> talents</span><span><b class="n">9</b> synergies</span></a><a href="talents-ogryn.html" style="--c:var(--ogryn)"><b>Ogryn</b><span><b class="n">86</b> talents</span><span><b class="n">11</b> synergies</span></a><a href="talents-arbitrator.html" style="--c:var(--arbitrator)"><b>Arbitrator</b><span><b class="n">86</b> talents</span><span><b class="n">8</b> synergies</span></a><a href="talents-hive-scum.html" style="--c:var(--hive-scum)"><b>Hive Scum</b><span><b class="n">108</b> talents</span><span><b class="n">10</b> synergies</span></a><a href="talents-skitarius.html" style="--c:var(--skitarius)"><b>Skitarius</b><span><b class="n">97</b> talents</span><span><b class="n">7</b> synergies</span></a><a href="talents-sister-novitiate.html" style="--c:var(--sister-novitiate)"><b>Sister Novitiate</b><span><b class="n">101</b> talents</span><span><b class="n">11</b> synergies</span></a></nav>
 <h2>Limits</h2>
 <ul class="plain"><li>The synergies link the talents of one class. They count neither the weapons, the blessings nor the other players, and they are not a build.</li>
-<li>A synergy is a list of what goes together, not a ranking.</li>
+<li>The main synergies of a class link at least 7 of its talents, or 5 when a keystone uses them or no other class has them. Those of most classes come last. This number does not say how strong a synergy is in game.</li>
 <li>What a class has without a point is not in the lists of talents.</li>
 <li>For an AI assistant, a <a href="assistant.html">text to copy</a> about each class. The assistant can still be wrong: the page is there to check it.</li>
 <li>The code is the decompiled one that <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon publishes on GitHub</a>.</li></ul>

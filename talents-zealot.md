@@ -1,111 +1,19 @@
 # Cogmaxxing: Darktide, Zealot talents and synergies
 
-Which file of this site answers what: https://cogmaxxing.github.io/llms.txt
+All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game, except one point of the 2 talents marked “Tested in game”. 82 talents.
 
-“Not what the game says”: the sentence of the game follows, and the code does something else. The detail: https://cogmaxxing.github.io/bugs.html
+“Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
-## What works together
-
-“Gives”: the talents that bring something. “Uses”: those that profit from it.
+“Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
 
 “Likely”: the game’s code does not settle this link.
 “Read in part”: this talent may do more than what is said here.
 “Yours without a point”: the class has it from the start. It is not in the tree, so not in the list of the talents.
 “Monstrosities”: it includes Pack Masters.
 
-### Burn
-Immolation Grenade and Fire and Fury put Burn on enemies. Purifying Hatred uses it.
-
-Gives:
-- Immolation Grenade: gives Burn, after using your blitz
-- Fire and Fury: gives Burn, after hitting an enemy while you are unkillable
-
-Uses:
-- Purifying Hatred: uses it
-
-### Combat ability used
-Zealous Pilgrim reacts to your combat ability, whichever it is.
-
-Gives:
-- Chorus of Spiritual Fortitude; Fury of the Faithful; Shroudfield: is a combat ability (read in part)
-- Chastise the Wicked: is a combat ability (yours without a point)
-
-Uses:
-- Zealous Pilgrim: reacts to your combat ability (read in part)
-
-### Electrocuted
-Stunstorm Grenade electrocutes enemies. Purifying Hatred deals more damage to them.
-
-Gives:
-- Stunstorm Grenade: electrocutes enemies, after using your blitz
-
-Uses:
-- Purifying Hatred: deals more damage to electrocuted enemies
-
-### Bleed
-Scourge puts Bleed on enemies. Scourge and Blinded by Blood use it.
-
-Gives:
-- Scourge: puts Bleed on the enemy, after landing a critical hit in melee
-
-Uses:
-- Scourge: uses it, after hitting in melee
-- Blinded by Blood: uses it
-
-### Unkillable
-Until Death, Chorus of Spiritual Fortitude and Zealous Pilgrim make you unkillable for a few seconds, except against instant kills. Holy Revenant, Zealous Pilgrim, Fire and Fury and 1 more act during that time, whoever made you unkillable.
-You can take only one of Holy Revenant and Zealous Pilgrim.
-
-Gives:
-- Until Death: makes you unkillable, after taking lethal damage
-- Chorus of Spiritual Fortitude; Zealous Pilgrim: makes you unkillable, after using the ability (read in part)
-
-Uses:
-- Holy Revenant: acts while you are unkillable, after dealing damage
-- Zealous Pilgrim: acts while you are unkillable (read in part)
-- Fire and Fury: acts while you are unkillable, after hitting an enemy
-- Risen: acts while you are unkillable
-
-### Cooldown given back
-Martyr's Purpose, Pious Cut-Throat, Invocation of Death and 2 more give cooldown back to your combat ability: you can use it more often.
-You can take only one of Martyr's Purpose, Pious Cut-Throat and Invocation of Death.
-
-Gives. Each one gives cooldown back:
-- Martyr's Purpose: only while Health is missing, and more as it falls
-- Pious Cut-Throat: after hitting in melee, in the back or on a weakspot
-- Invocation of Death: after landing a critical hit in melee
-- Unrelenting Fury: after using the ability and killing an Elite or Specialist
-- Perfectionist: after using the ability and killing an enemy
-
-Uses:
-- Chorus of Spiritual Fortitude; Fury of the Faithful; Shroudfield: comes back sooner (read in part)
-
-### Backstab
-Backstabber, Time to Kill, Shroudfield and Master-Crafted Shroudfield raise your damage in the back. Pious Cut-Throat and Behind the Lines trigger on melee hits there.
-Enemies lose sight of you, so their back is easier to reach. The game's code does not say that you hit it.
-
-Gives:
-- Shroudfield; Master-Crafted Shroudfield: helps you hit in the back, after using the ability (likely, read in part)
-
-Uses:
-- Backstabber: deals more damage in the back
-- Shroudfield: deals more damage in the back, during stealth (read in part)
-- Master-Crafted Shroudfield: deals more damage in the back, during stealth and for 5 s after (read in part)
-- Pious Cut-Throat: uses hits in the back, after hitting in melee
-- Behind the Lines: uses hits in the back, after killing with a heavy melee hit
-- Time to Kill: deals more damage on a melee hit in the back, at most once every 8 s
-
-### Weakspot hits
-Pious Cut-Throat uses melee weakspot hits, and Hubris weakspot kills. Shroudfield, Master-Crafted Shroudfield and Duellist raise your weakspot damage.
-
-Uses:
-- Duellist: raises your weakspot damage, after a successful dodge
-- Shroudfield: raises your weakspot damage, during stealth (read in part)
-- Master-Crafted Shroudfield: raises your weakspot damage, during a longer stealth (read in part)
-- Pious Cut-Throat: gives cooldown back, after hitting a weakspot in melee
-- Hubris: uses weakspot kills, melee or ranged
+## Main synergies
 
 ### Critical hits
 Fury of the Faithful, the starting Chastise the Wicked and Shroudfield make your attacks critical. Scourge, Blazing Piety and Righteous Warrior raise your chance.
@@ -142,6 +50,88 @@ Uses:
 - Riposte: raises your melee damage, after a successful dodge
 - Dance of Death: cuts your spread and recoil, after a successful dodge
 
+### Unkillable
+Until Death, Chorus of Spiritual Fortitude and Zealous Pilgrim make you unkillable for a few seconds, except against instant kills. Holy Revenant, Zealous Pilgrim, Fire and Fury and 1 more act during that time, whoever made you unkillable.
+You can take only one of Holy Revenant and Zealous Pilgrim.
+
+Gives:
+- Until Death: makes you unkillable, after taking lethal damage
+- Chorus of Spiritual Fortitude; Zealous Pilgrim: makes you unkillable, after using the ability (read in part)
+
+Uses:
+- Holy Revenant: acts while you are unkillable, after dealing damage
+- Zealous Pilgrim: acts while you are unkillable (read in part)
+- Fire and Fury: acts while you are unkillable, after hitting an enemy
+- Risen: acts while you are unkillable
+
+### Backstab
+Backstabber, Time to Kill, Shroudfield and Master-Crafted Shroudfield raise your damage in the back. Pious Cut-Throat and Behind the Lines trigger on melee hits there.
+Enemies lose sight of you, so their back is easier to reach. The game's code does not say that you hit it.
+
+Gives:
+- Shroudfield; Master-Crafted Shroudfield: helps you hit in the back, after using the ability (likely, read in part)
+
+Uses:
+- Backstabber: deals more damage in the back
+- Shroudfield: deals more damage in the back, during stealth (read in part)
+- Master-Crafted Shroudfield: deals more damage in the back, during stealth and for 5 s after (read in part)
+- Pious Cut-Throat: uses hits in the back, after hitting in melee
+- Behind the Lines: uses hits in the back, after killing with a heavy melee hit
+- Time to Kill: deals more damage on a melee hit in the back, at most once every 8 s
+
+## Smaller synergies
+
+### Combat ability used
+Zealous Pilgrim reacts to your combat ability, whichever it is.
+
+Gives:
+- Chorus of Spiritual Fortitude; Fury of the Faithful; Shroudfield: is a combat ability (read in part)
+- Chastise the Wicked: is a combat ability (yours without a point)
+
+Uses:
+- Zealous Pilgrim: reacts to your combat ability (read in part)
+
+### Weakspot hits
+Pious Cut-Throat uses melee weakspot hits, and Hubris weakspot kills. Shroudfield, Master-Crafted Shroudfield and Duellist raise your weakspot damage.
+
+Uses:
+- Duellist: raises your weakspot damage, after a successful dodge
+- Shroudfield: raises your weakspot damage, during stealth (read in part)
+- Master-Crafted Shroudfield: raises your weakspot damage, during a longer stealth (read in part)
+- Pious Cut-Throat: gives cooldown back, after hitting a weakspot in melee
+- Hubris: uses weakspot kills, melee or ranged
+
+### Burn
+Immolation Grenade and Fire and Fury put Burn on enemies. Purifying Hatred uses it.
+
+Gives:
+- Immolation Grenade: gives Burn, after using your blitz
+- Fire and Fury: gives Burn, after hitting an enemy while you are unkillable
+
+Uses:
+- Purifying Hatred: uses it
+
+### Electrocuted
+Stunstorm Grenade electrocutes enemies. Purifying Hatred deals more damage to them.
+
+Gives:
+- Stunstorm Grenade: electrocutes enemies, after using your blitz
+
+Uses:
+- Purifying Hatred: deals more damage to electrocuted enemies
+
+### Bleed
+Scourge puts Bleed on enemies. Scourge and Blinded by Blood use it.
+
+Gives:
+- Scourge: puts Bleed on the enemy, after landing a critical hit in melee
+
+Uses:
+- Scourge: uses it, after hitting in melee
+- Blinded by Blood: uses it
+
+## Common to most classes
+
 ### Toughness replenished
 11 talents restore your Toughness, and so does the starting Chastise the Wicked. Restorative Verses makes your gains bigger.
 
@@ -160,6 +150,20 @@ Gives. Each one restores your Toughness:
 
 Uses:
 - Restorative Verses: makes your Toughness gains bigger, except those of Fury of the Faithful and Chastise the Wicked, more with each missing wound
+
+### Cooldown given back
+Martyr's Purpose, Pious Cut-Throat, Invocation of Death and 2 more give cooldown back to your combat ability: you can use it more often.
+You can take only one of Martyr's Purpose, Pious Cut-Throat and Invocation of Death.
+
+Gives. Each one gives cooldown back:
+- Martyr's Purpose: only while Health is missing, and more as it falls
+- Pious Cut-Throat: after hitting in melee, in the back or on a weakspot
+- Invocation of Death: after landing a critical hit in melee
+- Unrelenting Fury: after using the ability and killing an Elite or Specialist
+- Perfectionist: after using the ability and killing an enemy
+
+Uses:
+- Chorus of Spiritual Fortitude; Fury of the Faithful; Shroudfield: comes back sooner (read in part)
 
 ### Coherency
 7 talents reach your allies in coherency.

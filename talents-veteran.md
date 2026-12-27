@@ -1,18 +1,45 @@
 # Cogmaxxing: Darktide, Veteran talents and synergies
 
-Which file of this site answers what: https://cogmaxxing.github.io/llms.txt
+All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game. 76 talents.
 
-“Not what the game says”: the sentence of the game follows, and the code does something else. The detail: https://cogmaxxing.github.io/bugs.html
+“Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
-## What works together
-
-“Gives”: the talents that bring something. “Uses”: those that profit from it.
+“Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
 
 “Read in part”: this talent may do more than what is said here.
 “Yours without a point”: the class has it from the start. It is not in the tree, so not in the list of the talents.
 “Monstrosities”: it includes Pack Masters.
+
+## Main synergies
+
+### Weakspot hits
+Marksman's Focus, Tunnel Vision and Exhilarating Takedown act on ranged weakspot kills. Precision Strikes, Marksman, Executioner's Stance, Marksman's Focus, Desperado and the starting Volley Fire raise your weakspot damage.
+
+Uses:
+- Precision Strikes: raises your weakspot damage
+- Desperado: raises your melee weakspot damage
+- Executioner's Stance: raises your ranged weakspot damage, during the stance (read in part)
+- Exhilarating Takedown: restores Toughness, after killing at range with a weakspot hit
+- Marksman: raises your weakspot damage, after using the ability
+- Marksman's Focus: gives Focus, after killing at range with a weakspot hit; each Focus raises your ranged weakspot damage
+- Tunnel Vision: restores Stamina, after killing at range with a weakspot hit
+- Volley Fire: raises your ranged weakspot damage, during the stance (yours without a point)
+
+### Grenades given back
+Demolition Team, Grenadier, Demolition Stockpile and 1 more give grenades back or save them, whichever blitz you have.
+
+Gives:
+- Demolition Team: can give 1 grenade back, after you or an ally in coherency kill an Elite or Specialist
+- Grenadier: can send a second grenade at no cost, and you carry 1 more
+- Demolition Stockpile: gives 1 grenade back at intervals
+- Field Improvisation: gives all grenades back, from an Ammo Crate
+
+Uses:
+- Smoke Grenade; Krak Grenade; Shredder Frag Grenade: is a grenade
+
+## Common to most classes
 
 ### Toughness replenished
 10 talents restore your Toughness. Tunnel Vision makes your gains bigger. Born Leader gives your allies a share of them.
@@ -32,16 +59,6 @@ Uses:
 - Born Leader: gives your allies a share of your Toughness gains
 - Tunnel Vision: makes your Toughness gains bigger, while you hold Focus
 
-### Cooldown given back
-Tactical Awareness gives cooldown back to your combat ability: you can use it more often.
-
-Gives:
-- Tactical Awareness: gives cooldown back, after killing a Specialist
-
-Uses:
-- Infiltrate; Executioner's Stance: comes back sooner (read in part)
-- Voice of Command: comes back sooner
-
 ### Coherency
 10 talents reach your allies in coherency, or count them. Born Leader widens the radius.
 
@@ -53,30 +70,15 @@ Uses:
 - Close and Kill; Enhanced Target Priority; Born Leader; Fire Team; Duty and Honour; Target Down!; Redirect Fire!: reaches your allies in coherency too
 - Close Order Drill: stronger with each ally in coherency
 
-### Grenades given back
-Demolition Team, Grenadier, Demolition Stockpile and 1 more give grenades back or save them, whichever blitz you have.
+### Cooldown given back
+Tactical Awareness gives cooldown back to your combat ability: you can use it more often.
 
 Gives:
-- Demolition Team: can give 1 grenade back, after you or an ally in coherency kill an Elite or Specialist
-- Grenadier: can send a second grenade at no cost, and you carry 1 more
-- Demolition Stockpile: gives 1 grenade back at intervals
-- Field Improvisation: gives all grenades back, from an Ammo Crate
+- Tactical Awareness: gives cooldown back, after killing a Specialist
 
 Uses:
-- Smoke Grenade; Krak Grenade; Shredder Frag Grenade: is a grenade
-
-### Weakspot hits
-Marksman's Focus, Tunnel Vision and Exhilarating Takedown act on ranged weakspot kills. Precision Strikes, Marksman, Executioner's Stance, Marksman's Focus, Desperado and the starting Volley Fire raise your weakspot damage.
-
-Uses:
-- Precision Strikes: raises your weakspot damage
-- Desperado: raises your melee weakspot damage
-- Executioner's Stance: raises your ranged weakspot damage, during the stance (read in part)
-- Exhilarating Takedown: restores Toughness, after killing at range with a weakspot hit
-- Marksman: raises your weakspot damage, after using the ability
-- Marksman's Focus: gives Focus, after killing at range with a weakspot hit; each Focus raises your ranged weakspot damage
-- Tunnel Vision: restores Stamina, after killing at range with a weakspot hit
-- Volley Fire: raises your ranged weakspot damage, during the stance (yours without a point)
+- Infiltrate; Executioner's Stance: comes back sooner (read in part)
+- Voice of Command: comes back sooner
 
 ## Talents that exclude each other
 

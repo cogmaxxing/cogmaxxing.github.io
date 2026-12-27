@@ -1,16 +1,36 @@
 # Cogmaxxing: Darktide, Sister Novitiate talents and synergies
 
-Which file of this site answers what: https://cogmaxxing.github.io/llms.txt
+All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game, except one point of the 3 talents marked “Tested in game”. 101 talents.
 
-“Not what the game says”: the sentence of the game follows, and the code does something else. The detail: https://cogmaxxing.github.io/bugs.html
+“Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
-## What works together
-
-“Gives”: the talents that bring something. “Uses”: those that profit from it.
+“Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
 
 “Monstrosities”: it includes Pack Masters.
+
+## Main synergies
+
+### Faith spent
+The 6 Acts of Faith, 4 talents and the special of some weapons (15 or 20 Faith) spend Faith. 8 talents react when you spend enough at once.
+You can take only one of Pious Scorn and Burning Light.
+
+Gives:
+- Neural Whip: spends 20 Faith
+- Auto-Broadcaster: spends 50 Faith
+- Shield of Aversion: spends 65 Faith
+- Icon of Purity: spends 100 Faith
+- Sanctification Grenade: spends 35 Faith
+- Chirurgeon's Tools: spends 75 Faith
+- Accusing Oratory: spends 25 Faith, after double-tagging an enemy
+- My Faith is Unbreakable: spends 10 Faith, after blocking an unblockable attack, too little for the 5 talents that need 15
+- Uncorruptable: spends 5 Faith at each heal, too little for any of them
+- Auto-Chastise: spends Faith when it absorbs damage, half of what it absorbs: only a big hit reaches 10
+
+Uses:
+- Hardened Warrior; Conduit of His Will; Beatific Ballistics: uses 10 Faith or more, spent at once
+- God Emperor's Beacon; Reverberations of Faith; God Emperor Guide Me; Pious Scorn; Burning Light: uses 15 Faith or more, spent at once, with 25 Radiance stacks
 
 ### Burn or Sanctification
 11 talents put it on enemies, 4 use it.
@@ -47,34 +67,6 @@ Gives. Each one gives Faith back:
 - Inspiring Sacrifice.: after using the ability and a player losing health
 - Unshakeable Faith: after using the ability and being hit
 
-### Act of Faith used
-8 talents do something when you use one of the 6 Acts of Faith. “Faith spent” lists them.
-You can take only one of Empowerment Through Repetition and Battlefield Meditation.
-
-Uses:
-- Empowered by the Divine; Sainted Reliquae; Sainted Fury; Echoes of Faith; Empowerment Through Repetition; Inspiring Piety; Deafening Oratory: reacts to an Act of Faith
-- Battlefield Meditation: reacts to an Act of Faith, after using the same Act of Faith twice in a row
-
-### Faith spent
-The 6 Acts of Faith, 4 talents and the special of some weapons (15 or 20 Faith) spend Faith. 8 talents react when you spend enough at once.
-You can take only one of Pious Scorn and Burning Light.
-
-Gives:
-- Neural Whip: spends 20 Faith
-- Auto-Broadcaster: spends 50 Faith
-- Shield of Aversion: spends 65 Faith
-- Icon of Purity: spends 100 Faith
-- Sanctification Grenade: spends 35 Faith
-- Chirurgeon's Tools: spends 75 Faith
-- Accusing Oratory: spends 25 Faith, after double-tagging an enemy
-- My Faith is Unbreakable: spends 10 Faith, after blocking an unblockable attack, too little for the 5 talents that need 15
-- Uncorruptable: spends 5 Faith at each heal, too little for any of them
-- Auto-Chastise: spends Faith when it absorbs damage, half of what it absorbs: only a big hit reaches 10
-
-Uses:
-- Hardened Warrior; Conduit of His Will; Beatific Ballistics: uses 10 Faith or more, spent at once
-- God Emperor's Beacon; Reverberations of Faith; God Emperor Guide Me; Pious Scorn; Burning Light: uses 15 Faith or more, spent at once, with 25 Radiance stacks
-
 ### Melee hits
 11 talents use your melee hits. Neural Whip counts as a melee hit for 7 of them.
 
@@ -91,6 +83,26 @@ Uses:
 - Press the Advantage: uses your melee hits, after hitting a weakspot
 - Shield of Sanctification: uses your melee and ranged hits, after using the ability
 
+### Act of Faith used
+8 talents do something when you use one of the 6 Acts of Faith. “Faith spent” lists them.
+You can take only one of Empowerment Through Repetition and Battlefield Meditation.
+
+Uses:
+- Empowered by the Divine; Sainted Reliquae; Sainted Fury; Echoes of Faith; Empowerment Through Repetition; Inspiring Piety; Deafening Oratory: reacts to an Act of Faith
+- Battlefield Meditation: reacts to an Act of Faith, after using the same Act of Faith twice in a row
+
+### Melee kills
+7 talents use your melee kills.
+
+Uses:
+- Punishing Shot: restores Toughness, after a weakspot kill, melee or ranged
+- Ardent Vengeance: speeds up your Faith regeneration
+- Auto-Chastise: gives stacks
+- Revitalising Aura: restores Toughness and Stamina, after killing an enemy that has Burn or Sanctification
+- Bloodlust: restores Stamina
+- Catechism of Repulsion: restores Toughness, after killing in melee or at range with 8 Auto-Chastise stacks or more
+- Miraculous Replenishment: puts ammo in your clip
+
 ### Current Faith
 4 talents are stronger the more Faith you have, and Miraculous Resilience lasts as long as you have some. “Faith given back” lists what raises it. Spending Faith lowers it.
 
@@ -98,6 +110,8 @@ Uses:
 - Hardened Warrior; Blessed Swiftness; Shield of Faith: stronger with more Faith
 - Resolute: stronger with more Faith, for its damage only: its damage reduction is stronger when Faith is missing
 - Miraculous Resilience: lasts as long as you have Faith left
+
+## Smaller synergies
 
 ### Corruption healed
 Uncorruptable and Purifying Fumes heal your corruption. The first alone triggers Protective Mantra.
@@ -108,6 +122,14 @@ Gives:
 
 Uses:
 - Protective Mantra: reacts when your corruption is healed, but not by Purifying Fumes or Blessed Salve
+
+### Staggering attacks
+Only God Emperor's Beacon uses staggering attacks. Neural Whip counts when it staggers its target. The staggers of Auto-Broadcaster, Pious Rebuke, Deafening Oratory, Shield of Resolve, Accusing Oratory, the Beacon's own blast and that of Sanctification Grenade do not.
+
+Gives:
+- Neural Whip: staggers, after using the ability
+
+## Common to most classes
 
 ### Toughness replenished
 14 talents restore your Toughness. Inspiring Aura and Shared Boon make your gains bigger, and Shared Boon gives your allies a share.
@@ -130,24 +152,6 @@ Gives. Each one restores your Toughness:
 Uses:
 - Inspiring Aura: makes your Toughness gains bigger, and those of your allies in coherency
 - Shared Boon: gives your allies a share of your Toughness gains, and makes yours bigger
-
-### Staggering attacks
-Only God Emperor's Beacon uses staggering attacks. Neural Whip counts when it staggers its target. The staggers of Auto-Broadcaster, Pious Rebuke, Deafening Oratory, Shield of Resolve, Accusing Oratory, the Beacon's own blast and that of Sanctification Grenade do not.
-
-Gives:
-- Neural Whip: staggers, after using the ability
-
-### Melee kills
-7 talents use your melee kills.
-
-Uses:
-- Punishing Shot: restores Toughness, after a weakspot kill, melee or ranged
-- Ardent Vengeance: speeds up your Faith regeneration
-- Auto-Chastise: gives stacks
-- Revitalising Aura: restores Toughness and Stamina, after killing an enemy that has Burn or Sanctification
-- Bloodlust: restores Stamina
-- Catechism of Repulsion: restores Toughness, after killing in melee or at range with 8 Auto-Chastise stacks or more
-- Miraculous Replenishment: puts ammo in your clip
 
 ### Coherency
 11 talents reach your allies in coherency, or count them. Beacon of Virtue widens the radius.

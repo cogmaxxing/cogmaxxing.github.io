@@ -1,36 +1,17 @@
 # Cogmaxxing: Darktide, Ogryn talents and synergies
 
-Which file of this site answers what: https://cogmaxxing.github.io/llms.txt
+All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game. 86 talents.
 
-“Not what the game says”: the sentence of the game follows, and the code does something else. The detail: https://cogmaxxing.github.io/bugs.html
+“Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
-## What works together
-
-“Gives”: the talents that bring something. “Uses”: those that profit from it.
+“Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
 
 “Yours without a point”: the class has it from the start. It is not in the tree, so not in the list of the talents.
 “Monstrosities”: it includes Pack Masters.
 
-### Combat ability used
-Get Stuck In reacts to your combat ability, whichever it is.
-
-Gives:
-- Loyal Protector; Indomitable; Point-Blank Barrage: is a combat ability
-
-Uses:
-- Get Stuck In: reacts to your combat ability
-
-### Bleed
-Batter and Pulverise put Bleed on enemies. Delight in Destruction uses it.
-
-Gives:
-- Batter: puts Bleed on the enemy, after hitting in melee
-- Pulverise: puts Bleed on the enemy, with the charge of Indomitable
-
-Uses:
-- Delight in Destruction: uses it
+## Main synergies
 
 ### Staggered enemies
 Bombs Away!, Frag Bomb, Pained Outburst and 4 more stagger enemies, except those that resist. Hard Knocks and Go Again! use any staggered enemy. Slam only counts those you stagger in melee.
@@ -47,6 +28,30 @@ Uses:
 - Slam: restores Stamina, when your melee hit or push staggers an enemy
 - Hard Knocks; Go Again!: uses staggered enemies, after hitting or pushing in melee
 
+### Explosions
+Bombs Away!, Frag Bomb, Pained Outburst and 2 more set off explosions. Big Boom makes them wider, except the one of Indomitable, and Fire Away adds Burn to those that deal damage.
+
+Gives:
+- Bombs Away!; Frag Bomb: explodes, after using your blitz
+- Pained Outburst: explodes, without damage, when Feel No Pain falls to 4 stacks or fewer
+- Indomitable: ends with an explosion
+- Bigger Box of Hurt: adds grenades to Bombs Away!
+
+Uses:
+- Big Boom: makes your explosions wider, except the one of Indomitable
+- Fire Away: puts Burn on the enemies your explosions damage
+
+## Smaller synergies
+
+### Combat ability used
+Get Stuck In reacts to your combat ability, whichever it is.
+
+Gives:
+- Loyal Protector; Indomitable; Point-Blank Barrage: is a combat ability
+
+Uses:
+- Get Stuck In: reacts to your combat ability
+
 ### Suppressed enemies
 Bombs Away!, Frag Bomb and Big Friendly Rock suppress enemies, except those that resist. Coward Culling uses them.
 
@@ -58,6 +63,16 @@ Gives:
 Uses:
 - Coward Culling: uses suppressed enemies
 
+### Bleed
+Batter and Pulverise put Bleed on enemies. Delight in Destruction uses it.
+
+Gives:
+- Batter: puts Bleed on the enemy, after hitting in melee
+- Pulverise: puts Bleed on the enemy, with the charge of Indomitable
+
+Uses:
+- Delight in Destruction: uses it
+
 ### Reload
 Reloaded and Ready and Bullet Bravado act on a reload. Point-Blank Barrage reloads your weapon at once.
 
@@ -68,16 +83,27 @@ Uses:
 - Reloaded and Ready: acts on a reload
 - Bullet Bravado: acts on a reload, during Point-Blank Barrage
 
-### Cooldown given back
-Maximum Firepower, Go Again! and Bruiser give cooldown back to your combat ability: you can use it more often.
+### Critical hits
+Good Shootin' makes your Lucky Bullets critical. Massacre raises your chance, and Lucky Streak the damage of your critical hits.
 
 Gives:
-- Maximum Firepower: gives cooldown back, after a Lucky Bullet
-- Go Again!: gives cooldown back, after hitting or pushing a staggered enemy in melee
-- Bruiser: gives cooldown back, after you or an ally in coherency kill an Elite
+- Good Shootin': makes your Lucky Bullets critical
+- Massacre: raises your critical chance, after a kill
 
 Uses:
-- Loyal Protector; Indomitable; Point-Blank Barrage: comes back sooner
+- Lucky Streak: raises the damage of your critical hits
+
+### Stamina
+Slam restores Stamina. Pumped Up needs it high, and Concentrate spends it.
+
+Gives:
+- Slam: restores Stamina, when your melee hit or push staggers an enemy
+
+Uses:
+- Pumped Up: cuts the damage you take, above 75% Stamina
+- Concentrate: spends Stamina, for its bonuses
+
+## Common to most classes
 
 ### Toughness replenished
 9 talents restore your Toughness. 4 make your gains bigger.
@@ -109,38 +135,16 @@ Uses:
 - Bonebreaker's Aura; Coward Culling; Stay Close!; Bulletstorm; Get Stuck In: reaches your allies in coherency too
 - No Hurting Friends!; Bruiser: acts on what your allies in coherency do too
 
-### Explosions
-Bombs Away!, Frag Bomb, Pained Outburst and 2 more set off explosions. Big Boom makes them wider, except the one of Indomitable, and Fire Away adds Burn to those that deal damage.
+### Cooldown given back
+Maximum Firepower, Go Again! and Bruiser give cooldown back to your combat ability: you can use it more often.
 
 Gives:
-- Bombs Away!; Frag Bomb: explodes, after using your blitz
-- Pained Outburst: explodes, without damage, when Feel No Pain falls to 4 stacks or fewer
-- Indomitable: ends with an explosion
-- Bigger Box of Hurt: adds grenades to Bombs Away!
+- Maximum Firepower: gives cooldown back, after a Lucky Bullet
+- Go Again!: gives cooldown back, after hitting or pushing a staggered enemy in melee
+- Bruiser: gives cooldown back, after you or an ally in coherency kill an Elite
 
 Uses:
-- Big Boom: makes your explosions wider, except the one of Indomitable
-- Fire Away: puts Burn on the enemies your explosions damage
-
-### Critical hits
-Good Shootin' makes your Lucky Bullets critical. Massacre raises your chance, and Lucky Streak the damage of your critical hits.
-
-Gives:
-- Good Shootin': makes your Lucky Bullets critical
-- Massacre: raises your critical chance, after a kill
-
-Uses:
-- Lucky Streak: raises the damage of your critical hits
-
-### Stamina
-Slam restores Stamina. Pumped Up needs it high, and Concentrate spends it.
-
-Gives:
-- Slam: restores Stamina, when your melee hit or push staggers an enemy
-
-Uses:
-- Pumped Up: cuts the damage you take, above 75% Stamina
-- Concentrate: spends Stamina, for its bonuses
+- Loyal Protector; Indomitable; Point-Blank Barrage: comes back sooner
 
 ## Talents that exclude each other
 

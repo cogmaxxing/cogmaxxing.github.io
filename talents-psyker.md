@@ -1,45 +1,18 @@
 # Cogmaxxing: Darktide, Psyker talents and synergies
 
-Which file of this site answers what: https://cogmaxxing.github.io/llms.txt
+All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game. 81 talents.
 
-“Not what the game says”: the sentence of the game follows, and the code does something else. The detail: https://cogmaxxing.github.io/bugs.html
+“Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
-## What works together
-
-“Gives”: the talents that bring something. “Uses”: those that profit from it.
+“Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
 
 “Read in part”: this talent may do more than what is said here.
 “Yours without a point”: the class has it from the start. It is not in the tree, so not in the list of the talents.
 “Monstrosities”: it includes Pack Masters.
 
-### Combat ability used
-Kinetic Resonance, Warp Siphon and Warp Battery react to your combat ability, whichever it is.
-
-Gives:
-- Venting Shriek; Telekine Shield: is a combat ability
-- Scrier's Gaze: is a combat ability (read in part)
-- Psykinetic's Wrath: is a combat ability (yours without a point)
-
-Uses:
-- Kinetic Resonance: reacts to your combat ability: Brain Rupture charges faster for 10 s
-- Warp Siphon: reacts to your combat ability, which spends your Warp Charges (read in part)
-- Warp Battery: reacts to your combat ability, which can spend 2 more Warp Charges
-
-### Critical hits
-Mettle, Perfect Timing, Precognition and 2 more use critical hits. True Aim makes an attack critical. Scrier's Gaze, Prescience and Souldrinker raise your chance.
-
-Gives:
-- True Aim: gives a critical hit, at range, after 5 weakspot hits
-- Scrier's Gaze: raises your critical chance, during the stance (read in part)
-- Souldrinker: raises your critical chance, after an enemy dies with Soulblaze
-- Prescience: raises your critical chance, and that of your allies in coherency
-
-Uses:
-- Mettle; Perfect Timing; Empathic Evasion: uses critical hits
-- Precognition: raises the damage of your critical hits, with each stack of Scrier's Gaze
-- Disrupt Destiny: raises the damage of your critical hits, with each Precision
+## Main synergies
 
 ### Soulblaze
 Perilous Combustion, Creeping Flames and Wildfire put Soulblaze on enemies. The others act when an enemy dies with it or of it, or make it hit harder.
@@ -74,38 +47,19 @@ Gives. Each one raises your Peril:
 Uses:
 - Quietude: acts when your Peril rises, and when it falls
 
-### Cooldown given back
-Psykinetic's Aura, Warp Siphon and Warp Battery give cooldown back to your combat ability: you can use it more often.
+### Critical hits
+Mettle, Perfect Timing, Precognition and 2 more use critical hits. True Aim makes an attack critical. Scrier's Gaze, Prescience and Souldrinker raise your chance.
 
 Gives:
-- Psykinetic's Aura: gives cooldown back, after killing an Elite or Specialist
-- Warp Siphon: gives cooldown back, for each Warp Charge that your ability spends (read in part)
-- Warp Battery: gives cooldown back, for the 5th and 6th Warp Charge that your ability spends
+- True Aim: gives a critical hit, at range, after 5 weakspot hits
+- Scrier's Gaze: raises your critical chance, during the stance (read in part)
+- Souldrinker: raises your critical chance, after an enemy dies with Soulblaze
+- Prescience: raises your critical chance, and that of your allies in coherency
 
 Uses:
-- Venting Shriek; Telekine Shield: comes back sooner
-- Scrier's Gaze: comes back sooner (read in part)
-- Psykinetic's Wrath: comes back sooner (yours without a point)
-
-### Current Peril
-7 talents are stronger, or act, when your Peril is high. “Peril gained” lists what raises it.
-
-Uses:
-- Venting Shriek: staggers more with the Peril you held before the shout
-- Creeping Flames: puts more Soulblaze on enemies with the Peril you held before the shout
-- One with the Warp; Warp Rider; Warp Splitting; Penetration of the Soul: stronger with more Peril
-- Immaterial Focus: makes you immune to stuns, from 97% Peril
-
-### Coherency
-5 talents reach your allies in coherency. Psychic Vampire acts on their kills too. Puppet Master widens the radius.
-
-Gives:
-- Puppet Master: widens the coherency radius from 8 m to 14 m
-
-Uses:
-- Kinetic Presence; Seer's Presence; Prescience; Psychic Leeching: reaches your allies in coherency too
-- Psychic Vampire: acts on what your allies in coherency do too
-- The Quickening: reaches your allies in coherency too (yours without a point)
+- Mettle; Perfect Timing; Empathic Evasion: uses critical hits
+- Precognition: raises the damage of your critical hits, with each stack of Scrier's Gaze
+- Disrupt Destiny: raises the damage of your critical hits, with each Precision
 
 ### Weakspot hits
 Brain Rupture always hits a weakspot. True Aim counts weakspot hits. By Crack of Bone, Warp Expenditure, Precognition and Cruel Fortune act on a weakspot kill. Scrier's Gaze, Precognition and Disrupt Destiny raise your weakspot damage.
@@ -121,6 +75,30 @@ Uses:
 - Disrupt Destiny: raises your weakspot damage, with each Precision
 - Cruel Fortune: gives more Precision, after killing the marked enemy with a weakspot hit
 - By Crack of Bone: removes Peril, after killing in melee with a weakspot hit
+
+### Combat ability used
+Kinetic Resonance, Warp Siphon and Warp Battery react to your combat ability, whichever it is.
+
+Gives:
+- Venting Shriek; Telekine Shield: is a combat ability
+- Scrier's Gaze: is a combat ability (read in part)
+- Psykinetic's Wrath: is a combat ability (yours without a point)
+
+Uses:
+- Kinetic Resonance: reacts to your combat ability: Brain Rupture charges faster for 10 s
+- Warp Siphon: reacts to your combat ability, which spends your Warp Charges (read in part)
+- Warp Battery: reacts to your combat ability, which can spend 2 more Warp Charges
+
+### Current Peril
+7 talents are stronger, or act, when your Peril is high. “Peril gained” lists what raises it.
+
+Uses:
+- Venting Shriek: staggers more with the Peril you held before the shout
+- Creeping Flames: puts more Soulblaze on enemies with the Peril you held before the shout
+- One with the Warp; Warp Rider; Warp Splitting; Penetration of the Soul: stronger with more Peril
+- Immaterial Focus: makes you immune to stuns, from 97% Peril
+
+## Common to most classes
 
 ### Toughness replenished
 10 talents restore your Toughness. Warp Ghost makes your gains bigger, Empyric Resolve makes them smaller.
@@ -140,6 +118,30 @@ Gives. Each one restores your Toughness:
 Uses:
 - Empyric Resolve: makes your Toughness gains smaller
 - Warp Ghost: makes your Toughness gains bigger
+
+### Cooldown given back
+Psykinetic's Aura, Warp Siphon and Warp Battery give cooldown back to your combat ability: you can use it more often.
+
+Gives:
+- Psykinetic's Aura: gives cooldown back, after killing an Elite or Specialist
+- Warp Siphon: gives cooldown back, for each Warp Charge that your ability spends (read in part)
+- Warp Battery: gives cooldown back, for the 5th and 6th Warp Charge that your ability spends
+
+Uses:
+- Venting Shriek; Telekine Shield: comes back sooner
+- Scrier's Gaze: comes back sooner (read in part)
+- Psykinetic's Wrath: comes back sooner (yours without a point)
+
+### Coherency
+5 talents reach your allies in coherency. Psychic Vampire acts on their kills too. Puppet Master widens the radius.
+
+Gives:
+- Puppet Master: widens the coherency radius from 8 m to 14 m
+
+Uses:
+- Kinetic Presence; Seer's Presence; Prescience; Psychic Leeching: reaches your allies in coherency too
+- Psychic Vampire: acts on what your allies in coherency do too
+- The Quickening: reaches your allies in coherency too (yours without a point)
 
 ## Talents that exclude each other
 

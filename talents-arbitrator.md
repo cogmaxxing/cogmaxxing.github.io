@@ -1,25 +1,16 @@
 # Cogmaxxing: Darktide, Arbitrator talents and synergies
 
-Which file of this site answers what: https://cogmaxxing.github.io/llms.txt
+All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game, except one point of the talent marked “Tested in game”. 86 talents.
 
-“Not what the game says”: the sentence of the game follows, and the code does something else. The detail: https://cogmaxxing.github.io/bugs.html
+“Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
-## What works together
-
-“Gives”: the talents that bring something. “Uses”: those that profit from it.
+“Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
 
 “Monstrosities”: it includes Pack Masters.
 
-### Combat ability used
-Arbites Vigilant reacts to your combat ability, whichever it is.
-
-Gives:
-- Break the Line; Nuncio-Aquila; Castigator's Stance: is a combat ability
-
-Uses:
-- Arbites Vigilant: reacts to your combat ability, with the stacks of Forceful you hold
+## Main synergies
 
 ### Staggering attacks
 Forceful and its 5 upgrades, Force of Will, Hold the Line and Final Warning use staggering attacks. Force of Will needs a melee hit, Final Warning a melee hit or a push. With Concussive, a melee weakspot hit counts as one. Break the Line, Nuncio-Aquila, Impact Boost, The Emperor's Fist and Forceful raise your Impact, so your hits stagger more easily.
@@ -39,40 +30,6 @@ Uses:
 - Arbites Vigilant: uses staggering attacks, to build the stacks of Forceful it spends
 - Judicial Force: uses staggering attacks, when Forceful reaches 10 stacks or runs out
 - Final Warning: uses staggering attacks, in melee or with a push
-
-### Staggered enemies
-Your blitz (Arbites Grenade, Remote Detonation or Voltaic Shock Mine), Break the Line, Voltaic Mandibles Augment and Judicial Force stagger enemies, except those that resist. Concussive does not stagger: an enemy you hit on the weakspot in melee only counts as staggered for 4 s. Breaking Dissent, Strike Down, Suppression Force and Target the Weak use both.
-
-Gives. Each one staggers enemies:
-- Remote Detonation; Arbites Grenade; Voltaic Shock Mine: after using your blitz
-- Break the Line: after using the ability
-- Voltaic Mandibles Augment: when your Cyber-Mastiff pounces or bites
-- Judicial Force: when Forceful reaches 10 stacks or runs out
-
-Uses:
-- Breaking Dissent: uses staggered enemies
-- Strike Down: uses staggered enemies, with your melee attacks
-- Suppression Force; Target the Weak: uses staggered enemies, after hitting or pushing in melee
-
-### Suppressed enemies
-Arbites Grenade and Remote Detonation suppress enemies, except those that resist. Cower, Miscreants! uses them. Nuncio-Aquila and Terminus Warrant raise the suppression you deal.
-
-Gives:
-- Remote Detonation; Arbites Grenade: suppresses enemies, after using your blitz
-
-Uses:
-- Cower, Miscreants!: uses suppressed enemies
-
-### Cooldown given back
-Targeted Brutality, and Obstinate or Malocator depending on your keystone, give cooldown back to your combat ability: you can use it more often.
-
-Gives:
-- Targeted Brutality: gives cooldown back, for each enemy hit by Break the Line
-- Obstinate: gives cooldown back, after spending 20 stacks of Terminus Warrant
-- Malocator: gives cooldown back, after killing an enemy marked by Execution Order
-
-Uses:
-- Break the Line; Nuncio-Aquila; Castigator's Stance: comes back sooner
 
 ### Cyber-Mastiff
 5 talents raise the damage of your Cyber-Mastiff. 9 depend on it.
@@ -96,6 +53,42 @@ Uses:
 - Target Selection: raises your damage, after an Elite or Specialist it pins is killed
 - Canine Morale: gives you and your allies Toughness, when an enemy it pins dies
 
+### Staggered enemies
+Your blitz (Arbites Grenade, Remote Detonation or Voltaic Shock Mine), Break the Line, Voltaic Mandibles Augment and Judicial Force stagger enemies, except those that resist. Concussive does not stagger: an enemy you hit on the weakspot in melee only counts as staggered for 4 s. Breaking Dissent, Strike Down, Suppression Force and Target the Weak use both.
+
+Gives. Each one staggers enemies:
+- Remote Detonation; Arbites Grenade; Voltaic Shock Mine: after using your blitz
+- Break the Line: after using the ability
+- Voltaic Mandibles Augment: when your Cyber-Mastiff pounces or bites
+- Judicial Force: when Forceful reaches 10 stacks or runs out
+
+Uses:
+- Breaking Dissent: uses staggered enemies
+- Strike Down: uses staggered enemies, with your melee attacks
+- Suppression Force; Target the Weak: uses staggered enemies, after hitting or pushing in melee
+
+## Smaller synergies
+
+### Combat ability used
+Arbites Vigilant reacts to your combat ability, whichever it is.
+
+Gives:
+- Break the Line; Nuncio-Aquila; Castigator's Stance: is a combat ability
+
+Uses:
+- Arbites Vigilant: reacts to your combat ability, with the stacks of Forceful you hold
+
+### Suppressed enemies
+Arbites Grenade and Remote Detonation suppress enemies, except those that resist. Cower, Miscreants! uses them. Nuncio-Aquila and Terminus Warrant raise the suppression you deal.
+
+Gives:
+- Remote Detonation; Arbites Grenade: suppresses enemies, after using your blitz
+
+Uses:
+- Cower, Miscreants!: uses suppressed enemies
+
+## Common to most classes
+
 ### Toughness replenished
 13 talents restore your Toughness.
 
@@ -112,6 +105,17 @@ Gives. Each one restores your Toughness:
 - Shield Plates: after blocking an attack
 - Terminal Decree: for each stack of Terminus Warrant spent
 - Canine Morale: when an enemy pinned by your Cyber-Mastiff dies
+
+### Cooldown given back
+Targeted Brutality, and Obstinate or Malocator depending on your keystone, give cooldown back to your combat ability: you can use it more often.
+
+Gives:
+- Targeted Brutality: gives cooldown back, for each enemy hit by Break the Line
+- Obstinate: gives cooldown back, after spending 20 stacks of Terminus Warrant
+- Malocator: gives cooldown back, after killing an enemy marked by Execution Order
+
+Uses:
+- Break the Line; Nuncio-Aquila; Castigator's Stance: comes back sooner
 
 ### Coherency
 5 talents reach your allies in coherency. With Part of the Squad, your Cyber-Mastiff counts as an ally in coherency.

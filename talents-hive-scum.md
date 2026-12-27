@@ -1,17 +1,17 @@
 # Cogmaxxing: Darktide, Hive Scum talents and synergies
 
-Which file of this site answers what: https://cogmaxxing.github.io/llms.txt
+All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game. 108 talents.
 
-“Not what the game says”: the sentence of the game follows, and the code does something else. The detail: https://cogmaxxing.github.io/bugs.html
+“Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
-## What works together
-
-“Gives”: the talents that bring something. “Uses”: those that profit from it.
+“Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
 
 “Yours without a point”: the class has it from the start. It is not in the tree, so not in the list of the talents.
 “Monstrosities”: it includes Pack Masters.
+
+## Main synergies
 
 ### Melee hits
 12 talents use your melee hits. Hyper-Critical adds its own.
@@ -31,67 +31,6 @@ Uses:
 - Boiling Blood: uses your melee hits, on an Elite, Specialist, Monstrosity or Captain during Rampage!
 - Battering Momentum: uses your melee hits, when one attack hits 3 enemies or more
 
-### Staggered enemies
-Blackout, Boom Bringer, Chem Grenade and 5 more stagger enemies, except those that resist. Cheap Shots uses them.
-
-Gives. Each one staggers enemies:
-- Blackout; Boom Bringer; Chem Grenade: after using your blitz
-- Street Tough: around you, when a melee attack hits you, even blocked
-- Vulture's Push: around you, after killing an Elite or Specialist at range
-- Forge's Bellow: when Rampage! starts and ends
-- Booby Trap: when Stimm Supply ends
-- Blinder: after using your blitz (yours without a point)
-
-Uses:
-- Cheap Shots: uses staggered enemies
-
-### Reload
-Unload, Calling for a Time Out, Enhanced Desperado and the starting Desperado act on a reload. Both Desperados also reload your weapon at once.
-
-Gives:
-- Enhanced Desperado: reloads your weapon at once, after using the ability
-- Desperado: reloads your weapon at once, after using the ability (yours without a point)
-
-Uses:
-- Unload: acts on a reload
-- Enhanced Desperado: acts on a reload, which then takes no ammo from your reserve, after using the ability
-- Calling for a Time Out: acts on a reload, while it lasts and for 4 s after, but not on the instant one of Desperado
-- Desperado: acts on a reload, which then takes no ammo from your reserve, after using the ability (yours without a point)
-
-### Cooldown given back
-Focused Resolve and Practiced Deployment give cooldown back to your combat ability: you can use it more often. Chemical Dependency, Hypex, Klay and Kalma make it regenerate faster instead.
-
-Gives:
-- Focused Resolve: gives cooldown back, for each kill that makes Enhanced Desperado last longer
-- Practiced Deployment: gives cooldown back, when you get a stimm, for Stimm Supply only
-
-Uses:
-- Enhanced Desperado; Stimm Supply: comes back sooner
-
-### Melee kills
-Battering Strikes, Splash Damage, Adrenaline Smiter, Pickpocket and Hypex use your melee kills. Hyper-Critical finishes off weakened enemies.
-
-Gives:
-- Hyper-Critical: finishes off a weakened enemy, if it is human-sized, after landing a critical hit in melee
-
-Uses:
-- Battering Strikes; Adrenaline Smiter: uses your melee kills
-- Splash Damage: uses your melee kills, on an Elite
-- Pickpocket: uses your melee kills, on an Elite or Specialist, when your ammo reserve is below 20%
-- Hypex: uses your melee kills, while the stimm of your Cartel Special acts
-
-### Dodged attacks
-Quick and Deadly, Float Like a Butterfly and Regained Posture act when you dodge an attack. Slippery Customer, Vulture's Dodge, Enhanced Desperado and the starting Desperado make you count as dodging.
-
-Gives:
-- Slippery Customer: makes you count as dodging melee attacks, while you slide
-- Enhanced Desperado: makes you count as dodging ranged attacks, after using the ability
-- Vulture's Dodge: makes you count as dodging, against melee and ranged attacks, after landing a critical hit at range
-- Desperado: makes you count as dodging ranged attacks, after using the ability (yours without a point)
-
-Uses:
-- Quick and Deadly; Float Like a Butterfly; Regained Posture: acts when you dodge an attack
-
 ### Chem Toxin
 Chem Grenade, Splash Damage, Coated Weaponry and 2 more put Chem Toxin on enemies. Sample Collector, Potent Tox, Virulent Strain and 3 more use it.
 
@@ -107,6 +46,32 @@ Uses:
 - Virulent Strain; Toxin Mania; Targeted Toxin: uses it
 - Toxic Renewal: uses it, at intervals
 
+### Staggered enemies
+Blackout, Boom Bringer, Chem Grenade and 5 more stagger enemies, except those that resist. Cheap Shots uses them.
+
+Gives. Each one staggers enemies:
+- Blackout; Boom Bringer; Chem Grenade: after using your blitz
+- Street Tough: around you, when a melee attack hits you, even blocked
+- Vulture's Push: around you, after killing an Elite or Specialist at range
+- Forge's Bellow: when Rampage! starts and ends
+- Booby Trap: when Stimm Supply ends
+- Blinder: after using your blitz (yours without a point)
+
+Uses:
+- Cheap Shots: uses staggered enemies
+
+### Dodged attacks
+Quick and Deadly, Float Like a Butterfly and Regained Posture act when you dodge an attack. Slippery Customer, Vulture's Dodge, Enhanced Desperado and the starting Desperado make you count as dodging.
+
+Gives:
+- Slippery Customer: makes you count as dodging melee attacks, while you slide
+- Enhanced Desperado: makes you count as dodging ranged attacks, after using the ability
+- Vulture's Dodge: makes you count as dodging, against melee and ranged attacks, after landing a critical hit at range
+- Desperado: makes you count as dodging ranged attacks, after using the ability (yours without a point)
+
+Uses:
+- Quick and Deadly; Float Like a Butterfly; Regained Posture: acts when you dodge an attack
+
 ### Stimms
 5 talents act on the stimms you use. Practiced Deployment readies Stimm Supply again when you get one.
 
@@ -119,6 +84,35 @@ Uses:
 - Chem Fortified: restores your Toughness, after using a stimm
 - Long Lasting: makes your stimms last longer
 - Blessed Stimms: makes your kills remove Corruption, while a stimm acts on you
+
+## Smaller synergies
+
+### Melee kills
+Battering Strikes, Splash Damage, Adrenaline Smiter, Pickpocket and Hypex use your melee kills. Hyper-Critical finishes off weakened enemies.
+
+Gives:
+- Hyper-Critical: finishes off a weakened enemy, if it is human-sized, after landing a critical hit in melee
+
+Uses:
+- Battering Strikes; Adrenaline Smiter: uses your melee kills
+- Splash Damage: uses your melee kills, on an Elite
+- Pickpocket: uses your melee kills, on an Elite or Specialist, when your ammo reserve is below 20%
+- Hypex: uses your melee kills, while the stimm of your Cartel Special acts
+
+### Reload
+Unload, Calling for a Time Out, Enhanced Desperado and the starting Desperado act on a reload. Both Desperados also reload your weapon at once.
+
+Gives:
+- Enhanced Desperado: reloads your weapon at once, after using the ability
+- Desperado: reloads your weapon at once, after using the ability (yours without a point)
+
+Uses:
+- Unload: acts on a reload
+- Enhanced Desperado: acts on a reload, which then takes no ammo from your reserve, after using the ability
+- Calling for a Time Out: acts on a reload, while it lasts and for 4 s after, but not on the instant one of Desperado
+- Desperado: acts on a reload, which then takes no ammo from your reserve, after using the ability (yours without a point)
+
+## Common to most classes
 
 ### Toughness replenished
 15 talents restore your Toughness, and so does the starting Desperado. Tank and Barrage I to IV make your gains bigger.
@@ -147,6 +141,16 @@ Uses:
 - Gunslinger Improved: acts on what your allies in coherency do too
 - Ruffian; Anarchist; Vulture's Mark: reaches your allies in coherency too
 - Gunslinger: acts on what your allies in coherency do too (yours without a point)
+
+### Cooldown given back
+Focused Resolve and Practiced Deployment give cooldown back to your combat ability: you can use it more often. Chemical Dependency, Hypex, Klay and Kalma make it regenerate faster instead.
+
+Gives:
+- Focused Resolve: gives cooldown back, for each kill that makes Enhanced Desperado last longer
+- Practiced Deployment: gives cooldown back, when you get a stimm, for Stimm Supply only
+
+Uses:
+- Enhanced Desperado; Stimm Supply: comes back sooner
 
 ## Talents that exclude each other
 

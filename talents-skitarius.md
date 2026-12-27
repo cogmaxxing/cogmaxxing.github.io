@@ -1,17 +1,36 @@
 # Cogmaxxing: Darktide, Skitarius talents and synergies
 
-Which file of this site answers what: https://cogmaxxing.github.io/llms.txt
+All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game. 97 talents.
 
-“Not what the game says”: the sentence of the game follows, and the code does something else. The detail: https://cogmaxxing.github.io/bugs.html
+“Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
-## What works together
-
-“Gives”: the talents that bring something. “Uses”: those that profit from it.
+“Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
 
 “Yours without a point”: the class has it from the start. It is not in the tree, so not in the list of the talents.
 “Monstrosities”: it includes Pack Masters.
+
+## Main synergies
+
+### Electrocuted
+Integrated Refraction Emitter, Overcharge Transfer Lattice, Critical Power Overload and 8 more electrocute enemies. Entropic Transfer, Retribution Conduit, Weakness Analysis Doctrine and 1 more use them.
+
+Gives. Each one electrocutes enemies:
+- Integrated Refraction Emitter; Arc Grenades: after using your blitz
+- Overcharge Transfer Lattice: after an enemy damages you in melee
+- Critical Power Overload: without damage or stun, at each Overload
+- Voltaic Arcs: after using Voltaic Emitter
+- Electro-Strike Conduit: after landing a critical hit in melee
+- Voltaic Emitter: after using the ability
+- Overcharged Refraction Emitter: after using Integrated Refraction Emitter
+- Voltaic Burst: after staggering an enemy with a push
+- Voltaic Resistance: when Integrated Refraction Emitter ends
+- Voltaic Expander: after using the ability (yours without a point)
+
+Uses:
+- Entropic Transfer; Retribution Conduit; System Shock: uses electrocuted enemies
+- Weakness Analysis Doctrine: uses electrocuted enemies, when you hit them in melee or at range
 
 ### Combat ability used
 Redline Capacitors, Advanced Power Management, Capacitory Limit Override and 7 more react to your combat ability, whichever it is.
@@ -30,6 +49,27 @@ Uses:
 - Voltaic Restoration; Moebian Conductor: reacts to your combat ability
 - Sequenced Charge: reacts to your combat ability, but only when the charge comes back
 
+### Capacitance given back
+Flux Conduit Build-Up, Reactor Coil Recharge, Capacitor Reclamation Loop and 7 more give Capacitance back to your combat ability: you can use it more often. Redline Capacitors and Static Capacitor Drain make all of it come back faster. Augmented Power-Cycle only speeds up what comes back over time.
+
+Gives. Each one gives Capacitance back:
+- Flux Conduit Build-Up: after landing a critical hit
+- Reactor Coil Recharge: after killing with a weakspot hit
+- Capacitor Reclamation Loop: after one attack hits 3 enemies
+- Arc Grenades: after killing an Elite or Specialist with your blitz
+- Voltaic Emitter: after killing an enemy
+- Advanced Combat Doctrines: after killing an enemy, except while it lasts
+- Higher Purpose: after killing an Elite or Specialist, but not with Chordclaw Strike
+- Kinetic Repulsion: for each ranged attack that Integrated Refraction Emitter absorbs
+- Satiated Steel: after a kill with Chordclaw Strike
+- Voltaic Expander: after killing an enemy (yours without a point)
+
+Uses:
+- Chordclaw Strike: comes back sooner
+- Voltaic Emitter: comes back sooner, after killing an enemy
+- Advanced Combat Doctrines: comes back sooner, after killing an enemy, except while it lasts
+- Voltaic Expander: comes back sooner (yours without a point)
+
 ### Melee hits
 8 talents use your melee hits. Chordclaw Strike and Probing Strikes add their own.
 
@@ -44,6 +84,22 @@ Uses:
 - Uncapped Arrestor; Sustained Assault Doctrine: uses your melee hits
 - Electro-Strike Conduit: uses your melee hits, when they are critical hits
 - Voltaic Emitter: uses your melee and ranged hits, for 15 s after spending 3 charges
+
+### Critical hits
+Power Redistribution Uplink, Flux Conduit Build-Up and Electro-Strike Conduit use critical hits. Chordclaw Strike and Probing Strikes make attacks critical. Piercing Sight, Last Stand Relay and Servo-Sinew Surge raise your chance.
+
+Gives:
+- Chordclaw Strike: gives a critical hit, after using the ability
+- Probing Strikes: gives 3 critical hits instead of 1, when you tap Chordclaw Strike
+- Piercing Sight: raises your ranged critical chance, during Advanced Combat Doctrines
+- Last Stand Relay: raises your critical chance, more while you have no full charge of your ability
+- Servo-Sinew Surge: raises your critical chance, with each stack of Flensing Protocols
+
+Uses:
+- Power Redistribution Uplink; Flux Conduit Build-Up: uses critical hits
+- Electro-Strike Conduit: uses critical hits, when you land them in melee
+
+## Common to most classes
 
 ### Toughness replenished
 17 talents of the tree restore your Toughness, and so does the starting Resurgence. Power Overflow gives your allies a share of it.
@@ -69,60 +125,6 @@ Gives:
 
 Uses:
 - Power Overflow: gives your allies a share of your Toughness gains, only while your Toughness is full
-
-### Electrocuted
-Integrated Refraction Emitter, Overcharge Transfer Lattice, Critical Power Overload and 8 more electrocute enemies. Entropic Transfer, Retribution Conduit, Weakness Analysis Doctrine and 1 more use them.
-
-Gives. Each one electrocutes enemies:
-- Integrated Refraction Emitter; Arc Grenades: after using your blitz
-- Overcharge Transfer Lattice: after an enemy damages you in melee
-- Critical Power Overload: without damage or stun, at each Overload
-- Voltaic Arcs: after using Voltaic Emitter
-- Electro-Strike Conduit: after landing a critical hit in melee
-- Voltaic Emitter: after using the ability
-- Overcharged Refraction Emitter: after using Integrated Refraction Emitter
-- Voltaic Burst: after staggering an enemy with a push
-- Voltaic Resistance: when Integrated Refraction Emitter ends
-- Voltaic Expander: after using the ability (yours without a point)
-
-Uses:
-- Entropic Transfer; Retribution Conduit; System Shock: uses electrocuted enemies
-- Weakness Analysis Doctrine: uses electrocuted enemies, when you hit them in melee or at range
-
-### Critical hits
-Power Redistribution Uplink, Flux Conduit Build-Up and Electro-Strike Conduit use critical hits. Chordclaw Strike and Probing Strikes make attacks critical. Piercing Sight, Last Stand Relay and Servo-Sinew Surge raise your chance.
-
-Gives:
-- Chordclaw Strike: gives a critical hit, after using the ability
-- Probing Strikes: gives 3 critical hits instead of 1, when you tap Chordclaw Strike
-- Piercing Sight: raises your ranged critical chance, during Advanced Combat Doctrines
-- Last Stand Relay: raises your critical chance, more while you have no full charge of your ability
-- Servo-Sinew Surge: raises your critical chance, with each stack of Flensing Protocols
-
-Uses:
-- Power Redistribution Uplink; Flux Conduit Build-Up: uses critical hits
-- Electro-Strike Conduit: uses critical hits, when you land them in melee
-
-### Capacitance given back
-Flux Conduit Build-Up, Reactor Coil Recharge, Capacitor Reclamation Loop and 7 more give Capacitance back to your combat ability: you can use it more often. Redline Capacitors and Static Capacitor Drain make all of it come back faster. Augmented Power-Cycle only speeds up what comes back over time.
-
-Gives. Each one gives Capacitance back:
-- Flux Conduit Build-Up: after landing a critical hit
-- Reactor Coil Recharge: after killing with a weakspot hit
-- Capacitor Reclamation Loop: after one attack hits 3 enemies
-- Arc Grenades: after killing an Elite or Specialist with your blitz
-- Voltaic Emitter: after killing an enemy
-- Advanced Combat Doctrines: after killing an enemy, except while it lasts
-- Higher Purpose: after killing an Elite or Specialist, but not with Chordclaw Strike
-- Kinetic Repulsion: for each ranged attack that Integrated Refraction Emitter absorbs
-- Satiated Steel: after a kill with Chordclaw Strike
-- Voltaic Expander: after killing an enemy (yours without a point)
-
-Uses:
-- Chordclaw Strike: comes back sooner
-- Voltaic Emitter: comes back sooner, after killing an enemy
-- Advanced Combat Doctrines: comes back sooner, after killing an enemy, except while it lasts
-- Voltaic Expander: comes back sooner (yours without a point)
 
 ### Coherency
 9 talents reach your allies in coherency.
