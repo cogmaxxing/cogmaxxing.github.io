@@ -197,7 +197,7 @@ Fury of the Faithful has 2 charges instead of 1. They recharge one after the oth
 Restores 20% of the cooldown of Fury of the Faithful on an elite or specialist kill within 5 s of the dash, once per dash. Any kill of yours counts, damage over time included.
 
 ### Shroudfield
-You turn invisible for 3 s, with +20% movement speed, and enemies stop targeting you. Cooldown 30 s. In stealth: +150% backstab and flanking damage, +150% finesse damage, +100% critical hit chance and +100% melee rending. Finesse is the extra damage of critical and weakspot hits. Hitting an enemy, shooting, throwing a grenade or knife, or helping an ally up ends stealth. During the first 0.5 s, only a hit that deals damage ends it. Pushes, stimms, and damage from Bleed, Burn, electrocution, frag grenades or plasma do not end it.
+You turn invisible for 3 s, with +20% movement speed, and enemies stop targeting you. Cooldown 30 s. In stealth: +150% backstab and flanking damage, +150% finesse damage, +100% critical hit chance and +100% melee rending. Finesse is the extra damage of critical and weakspot hits. Hitting an enemy, shooting, throwing a grenade or knife, or helping an ally up ends stealth. During the first 0.5 s, only a hit that deals damage ends it. Pushes, stimms, and damage from Bleed, Burn or electrocution do not end it.
 
 ### Invigorating Revelation (upgrade of Shroudfield)
 Shroudfield restores 50% toughness when you use it. +30% damage reduction for 8 s after leaving stealth.

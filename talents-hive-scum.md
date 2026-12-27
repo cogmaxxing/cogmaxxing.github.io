@@ -291,7 +291,7 @@ When your toughness breaks, restores 50% of it and makes you immune to stun for 
 +0.5% melee damage for each full 1% of critical hit chance you have, up to +15% at 30%. The chance is the one of the weapon in hand, and every source counts: talents, stimms, perks and blessings.
 
 ### Cheap Shots
-+10% damage against enemies in a light stagger, +15% from a medium stagger up. Electrocution by a grenade or a shock maul counts as a heavy stagger. The hit that staggers does not get the bonus.
++10% damage against enemies in a light stagger, +15% from a medium stagger up. Electrocution by an ally's grenade or shock maul counts as a heavy stagger. The hit that staggers does not get the bonus.
 
 ### Coated Weaponry
 Critical melee hits apply 1 Chem Toxin to each enemy hit, even through a shield, up to 30 counting other sources. Chem Toxin holds for 2.6 s, refreshed by each new stack, then drops 1 stack every 0.35 s.
