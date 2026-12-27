@@ -176,7 +176,7 @@ A kill with the Chordclaw restores 25% Capacitance over 5 s. A new kill only res
 Electrocutes every enemy within 12 m for 2 s and stuns most of them. It does not stun Mutants, Monstrosities, or Captains while their void shield is up, and rarely Poxbursters or Poxwalker Spewers. Spends all your full charges, 3 at most, and each extra charge adds an effect. From 2 charges, ranged enemies it hits within 30 m cannot shoot for 12 s. At 3 charges, your melee and ranged hits also electrocute for 2 s, during the next 15 s. Pushes, arcs, explosions and damage over time do not trigger that last effect, but hits by your Servo-Skull do.
 
 ### Voltaic Arcs (upgrade of Voltaic Emitter)
-On combat ability use, Voltaic Emitter fires 1 arc per charge spent, each at a different enemy in front of you within 12 m. Each arc damages and electrocutes its target, then jumps to other enemies nearby. These arcs cannot be critical hits.
+On combat ability use, Voltaic Emitter fires 1 arc per charge spent, each at a different enemy in front of you within 12 m. Each arc damages and electrocutes its target, then jumps to other enemies nearby. These arcs cannot be critical hits. Known bug: the arcs push the enemies they hit toward you, not away from you. The arcs of Voltaic Resistance do the same.
 
 ### Voltaic Motivator (upgrade of Voltaic Emitter)
 Voltaic Emitter gives +10%, +15% or +20% attack speed for 15 s, for 1, 2 or 3 charges spent. Each use keeps its own 15 s, and the bonuses add up.
@@ -217,7 +217,7 @@ Each ranged attack absorbed by Integrated Refraction Emitter restores 2.5% Capac
 Integrated Refraction Emitter lasts 12 s instead of 8 s. It also electrocutes enemies within 5 m at half time.
 
 ### Voltaic Resistance (upgrade of Integrated Refraction Emitter)
-When Integrated Refraction Emitter ends, it fires 1 arc, even if it absorbed nothing. 7 ranged attacks absorbed give 2 arcs, 13 give 3 and 19 give 4, the maximum. Each arc goes to a different enemy in front of you within 12 m, damages and electrocutes it, then jumps to other enemies nearby. These arcs cannot be critical hits.
+When Integrated Refraction Emitter ends, it fires 1 arc, even if it absorbed nothing. 7 ranged attacks absorbed give 2 arcs, 13 give 3 and 19 give 4, the maximum. Each arc goes to a different enemy in front of you within 12 m, damages and electrocutes it, then jumps to other enemies nearby. These arcs cannot be critical hits. Known bug: the arcs push the enemies they hit toward you, as those of Voltaic Arcs do.
 
 ## Auras
 
@@ -283,7 +283,7 @@ Spending or regaining a full combat ability charge restores 25% toughness over 5
 +25% damage reduction while you sprint or slide. A sprint counts only while you have stamina left.
 
 ### Ablative Wards
-+90% corruption resistance. You take 1 corruption damage every 20 s. This damage cannot kill you.
++90% corruption resistance. You take 1 corruption damage every 20 s. This damage cannot kill you. A Beast of Nurgle that swallows you lets you go only at high corruption. On Damnation, that takes about 3 min instead of 27 s, unless an ally frees you.
 
 ### Adaptive Combat Calibration
 +30% melee cleave while your toughness is above 50%. +30% melee impact while it is at 50% or less.
@@ -322,7 +322,7 @@ When you or an ally in coherency take toughness damage, the player hit restores 
 A melee critical hit electrocutes the first enemy it hits for 3 s, if that enemy survives. It does not stagger Mutants, Monstrosities, or Captains while their void shield is up, and rarely Poxbursters or Poxwalker Spewers.
 
 ### Entropic Transfer
-Electrocuting an enemy, or renewing its electrocution, restores 12% toughness over 4 s. A new electrocution only restarts the 4 s. Any electrocution you cause counts, including arcs from weapons and grenades, except those of Lightning Reflexes and Overwhelming Force on a Shock Maul (on an Arc Maul, they count).
+Electrocuting an enemy restores 12% toughness over 4 s. Renewing its electrocution does too, except with an Arc Maul. A new electrocution only restarts the 4 s. Any electrocution you cause counts, including arcs from weapons and grenades, except those of Lightning Reflexes and Overwhelming Force on a Shock Maul (on an Arc Maul, they count). Known bug: hitting an enemy that your Arc Maul has already electrocuted does not count. The toughness comes again only once that electrocution has ended.
 
 ### Evasive Servo Recovery
 Each successful dodge restores 10% stamina. Dodging a melee attack, a net, a leap or a grab counts. Dodging a shot counts only if you dodge as the enemy is about to fire, and never against Gunners, Reapers or Snipers.

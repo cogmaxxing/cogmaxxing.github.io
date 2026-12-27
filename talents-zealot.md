@@ -232,7 +232,7 @@ Heals 1.5 corruption per second in the current wound, for you and allies in cohe
 +15% toughness damage reduction for you and allies in coherency. Does not stack with the same aura from another Zealot, nor with The Emperor's Will.
 
 ### Zealous
--15% stamina cost, and stamina regeneration starts 0.15 s sooner, for you and allies in coherency. Does not stack with the same aura from another Zealot.
+-15% stamina cost, and stamina regeneration starts 0.15 s sooner, for you and allies in coherency. Does not stack with the same aura from another Zealot. Known bug: the TAB screen can show this aura under the name and the text of Benediction. The effect is the right one.
 
 ## Keystones
 

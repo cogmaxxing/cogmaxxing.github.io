@@ -202,7 +202,7 @@ Stimm Supply is ready again at once when you get a stimm in an empty slot, picke
 ## Blitz
 
 ### Blackout
-A quick grenade that staggers enemies within 3.5 m, most strongly within 2.25 m. You carry 5. The explosion deals no damage, and does not stagger Mutants, Monstrosities, or Captains while their void shield is up. Gives back 1 grenade every 20 kills within 12.5 m, with any attack. Kills made while you carry all your grenades do not count. Chem Toxin kills only count on enemies you hit with the Needle Pistol. Blinder, the blitz of the class without a point, is the same grenade, but you carry 3.
+A quick grenade that staggers enemies within 3.5 m, most strongly within 2.25 m. You carry 5. The explosion deals no damage, and does not stagger Mutants, Monstrosities, or Captains while their void shield is up. Gives back 1 grenade every 20 kills within 12.5 m, with any attack. Kills made while you carry all your grenades do not count. Kills by damage over time do not count, except by Chem Toxin on enemies you hit with the Needle Pistol. Blinder, the blitz of the class without a point, is the same grenade, but you carry 3. Not what the game says: “Every 20 Kills at Close Range generates 1 Grenade(s).”
 
 ### Boom Bringer
 Replaces Blinder. You carry 2 missiles, and kills do not give them back. The missile explodes on impact, or after 1.5 s of flight. The explosion reaches 7 m, and deals more than twice as much damage within 4 m. The missile's direct hit ignores shields, and cannot be critical. Firing also hits enemies within 6 m behind you, pushes them back and applies 1 Burn.
@@ -322,7 +322,7 @@ For 1 s after a kill, your melee hits deal extra damage equal to 25% of the dama
 With your ranged weapon in hand, +25% damage up to 12.5 m, falling to +10% at 30 m and beyond. It also applies to your explosions and your Chem Toxin.
 
 ### Jittery
-Your dodges recover in 40% less time if you have at least 75% stamina when the dodge ends. Sliding before they have recovered cancels this.
+Your dodges recover in 40% less time if you have at least 75% stamina when the dodge ends. Sliding before they have recovered cancels this. Not what the game says: “+40% Dodge Recovery Speed while Stamina is above 75%.”
 
 ### Long Lasting
 The Cartel Special and the Celerity, Combat and Concentration Stimms last 20 s on you instead of 15 s. It does not change Stimm Supply, the Med Stimm or the stimms you give to an ally. The Cartel Special's cooldown waits for its end, so it starts 5 s later.
@@ -403,7 +403,7 @@ Restores 1% toughness every second for each enemy with Chem Toxin within 15 m, u
 +2% ranged damage for 7 s after a reload. +2% more for each 10% of the clip you spend during those 7 s. Each reload restarts the 7 s and the count, and so does each shell of a weapon loaded shell by shell. Using Desperado counts as a reload.
 
 ### Virulent Strain
-Applying Chem Toxin to an enemy makes it take 10% more damage from everyone for 5 s, refreshed by each new stack. It ends sooner if the enemy has no Chem Toxin left. Adding stacks to an ally's Chem Toxin does not count, nor does a stack above the cap. Two Hive Scum do not add up on the same enemy.
+Applying Chem Toxin to an enemy makes it take 10% more damage from everyone for 5 s, refreshed by each new stack. It ends sooner if the enemy has no Chem Toxin left. Adding stacks to an ally's Chem Toxin does not count. Two Hive Scum do not add up on the same enemy. Known bug: at 30 stacks, or at 6 in the cloud of the Chem Grenade, more Chem Toxin does not renew the 5 s, and the 10% ends.
 
 ### Voice of Tertium
 Restores 8% toughness on each ranged kill within 12.5 m, or 15% for an elite or specialist. Kills by Chem Toxin or an explosion do not count. Not what the game says: “Replenish +8% Toughness on Ranged Kill. Elites and Specials instead replenish +15% Toughness.”

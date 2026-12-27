@@ -171,7 +171,7 @@ During Scrier's Gaze, 20% less Peril generation, and you quell Peril in 30% less
 Peril at 100% does not make you explode for 11.5 s after Scrier's Gaze ends, instead of 1.5 s.
 
 ### Telekine Shield
-Places a wall that blocks enemy ranged attacks for 17.5 s. It can stop nets and the vomit of a Poxwalker Spewer, but not ground fire, gas or the explosion of a Poxburster. You and allies can shoot through it. It breaks after 20 hits, counted at most once every 0.33 s. Cooldown 40 s.
+Places a wall that blocks enemy ranged attacks for 17.5 s. It can stop nets and the vomit of a Poxwalker Spewer, but not ground fire, gas or the explosion of a Poxburster. Known bug: the wall has gaps. About half of the nets fired straight at it go through, and some enemies cross it untouched. Telekine Dome has no gap. You and allies can shoot through it. It breaks after 20 hits, counted at most once every 0.33 s. Cooldown 40 s.
 
 ### Bolstered Shield (upgrade of Telekine Shield)
 +1 charge of Telekine Shield. The charges recharge one after the other.
@@ -404,4 +404,4 @@ Up to +20% damage with any attack, in proportion to your Peril.
 Up to +100% cleave for melee and ranged attacks, Assail included, in proportion to your Peril. Only damage goes through more enemies, not stagger.
 
 ### Wildfire
-When an enemy dies with at least 2 of your Soulblaze stacks, the same number, 4 at most, spreads to enemies within 5 m. These stacks are shared between the enemies: 4 stacks near 4 enemies give 1 each. An enemy that already has as many stacks as the number spread gets none. A sleeping Daemonhost gets none, an awake one can. Not what the game says: “When an Enemy dies while affected by your Soulblaze, nearby Enemies each gain up to 4 Stacks of Soulblaze. They cannot gain more stacks than the dying Enemy had.”
+When an enemy dies with at least 2 of your Soulblaze stacks, the same number, 4 at most, spreads to enemies within 5 m. These stacks are shared between the enemies: 4 stacks near 4 enemies give 1 each. An enemy that already has as many stacks as the number spread gets none. A sleeping Daemonhost gets none, an awake one can. With one or two living enemies near the dead one, other dying enemies make you lose stacks: 1 or 2 are given out of 4. Not what the game says: “When an Enemy dies while affected by your Soulblaze, nearby Enemies each gain up to 4 Stacks of Soulblaze. They cannot gain more stacks than the dying Enemy had.”

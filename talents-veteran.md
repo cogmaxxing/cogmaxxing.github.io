@@ -87,7 +87,7 @@ You can take only one of Counter-Fire and The Bigger they Are ....
 ## Combat abilities
 
 ### Executioner's Stance
-Draws your ranged weapon and starts a 6 s stance (30 s cooldown), which ends at once if you are netted, pounced or grabbed. During the stance: +25% ranged damage, +25% ranged weakspot damage, +100% ranged Impact, and 10% toughness restored per second. Also 38% less spread, 24% less recoil, 60% less sway, and immunity to stuns, slowdowns and suppression. When the stance starts, it outlines specialists at any distance and human-sized elites within 50 m. Killing any specialist or human-sized elite restarts the 6 s, outlined or not. Known bug: in a mission, a kill restarts the stance but outlines no new enemy.
+Draws your ranged weapon and starts a 6 s stance (30 s cooldown), which ends at once if you are netted, pounced or grabbed. During the stance: +25% ranged damage, +25% ranged weakspot damage, +100% ranged Impact, and 10% toughness restored per second. Also 38% less spread, 24% less recoil, 60% less sway, and immunity to stuns, slowdowns and suppression. When the stance starts, it outlines specialists at any distance and human-sized elites within 50 m. Killing any specialist or human-sized elite restarts the 6 s, outlined or not. Known bug: in a mission, a kill restarts the stance but outlines no new enemy. The stance can also lock until you die, like Infiltrate.
 
 ### Counter-Fire (upgrade of Executioner's Stance)
 Executioner's Stance also outlines Scab Shooters, Scab Stalkers and Dreg Stalkers within 50 m. Killing one of them restarts the stance.
@@ -99,7 +99,7 @@ Executioner's Stance also outlines enemies for allies in coherency, for 5 s. The
 Executioner's Stance lasts 9 s instead of 6 s. It also outlines Ogryns, Monstrosities and Captains within 50 m. Killing one of them restarts the stance.
 
 ### Infiltrate
-Restores all your toughness and makes you invisible for up to 8 s, with +25% movement speed. +30% damage during stealth and for 8 s after it ends. With Overwatch, the damage of two uses adds up, to +60%. Hitting an enemy, shooting, throwing a grenade overhand or helping an ally up ends stealth early. Bleed, Burn, grenade explosions and underhand throws do not, unless a Krak Grenade hits an enemy directly. When stealth ends, enemies within 9 m are suppressed, and the weaker ones staggered. 40 s cooldown.
+Restores all your toughness and makes you invisible for up to 8 s, with +25% movement speed. 40 s cooldown. +30% damage during stealth and for 8 s after it ends. With Overwatch, the damage of two uses adds up, to +60%. Hitting an enemy, shooting, throwing a grenade overhand or helping an ally up ends stealth early. Bleed, Burn, grenade explosions and underhand throws do not, unless a Krak Grenade hits an enemy directly. When stealth ends, enemies within 9 m are suppressed, and the weaker ones staggered. Known bug: if a stun, net or grab hits you just as you press the key, the ability can lock: it looks ready but answers no press until you die.
 
 ### Hunter's Resolve (upgrade of Infiltrate)
 +50% toughness damage reduction during Infiltrate's stealth and for 10 s after it ends. With Overwatch, the effects of two uses overlap and multiply, for 75%. Not what the game says: “Infiltrate provides +50% Toughness Damage Reduction for 10s on leaving Stealth.”
@@ -157,7 +157,7 @@ You carry 1 more grenade. Each throw has a 20% chance to send a second grenade a
 +7.5% damage for you and allies in coherency. The same aura from two Veterans counts once.
 
 ### Survivalist
-An elite or specialist kill by you or an ally in coherency restores 0.5% of the maximum ammo reserve to all of you. Once every 5 s, for the whole group. The death of any elite or specialist starts the 5 s, even one that restores nothing. Fractions of a round are kept for the next gain.
+An elite or specialist kill by you or an ally in coherency restores 0.5% of the maximum ammo reserve to all of you. Once every 5 s, for the whole group. Known bug: the death of any elite or specialist starts the 5 s, even one that restores nothing, like a kill by a player out of your coherency. Fractions of a round are kept for the next gain.
 
 ## Keystones
 

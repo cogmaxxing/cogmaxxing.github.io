@@ -171,7 +171,7 @@ What each one adds to the damage was not measured for ranged weapons.
 - **Deathspitter**. The game: “+6.5% Strength for 3.5s on Close Range Kill.” When: One stack for each kill at close range with a ranged hit of the weapon. Each kill renews the time. The stacks fall together when the time runs out.
 - **Execution**. The game: “+20% Damage Bonus vs Staggered enemies.” When: The enemy is staggered.
 - **Fire Frenzy**. The game: “Gain +10% Close Damage for 3.5 seconds after killing an enemy at close range, stacking 5 times.” When: One stack for each kill at close range with a ranged hit of the weapon. Each kill renews the time. The stacks fall together when the time runs out. The bonus is full at close range and falls with the distance.
-- **Full Bore**. The game: “+20% Strength for 5s when every pellet in a shot hits the same enemy.” When: One enemy takes every pellet of a shot. Doing it again renews the time.
+- **Full Bore**. The game: “+20% Strength for 5s when every pellet in a shot hits the same enemy.” When: One enemy takes every pellet of a shot. Doing it again renews the time. In a mission, a shot that kills the enemy often gives nothing.
 - **High Voltage**. The game: “+25% Damage vs Electrocuted enemies.” When: The enemy is electrocuted.
 - **Powderburn**. The game: “+20% Damage against Suppressed Enemies, +40% Suppression and -40% Recoil on Close Range Kill.” When: Kill an enemy at close range with a ranged hit of the weapon. Each kill renews the time. The damage counts on a suppressed enemy only.
 - **Punishing Salvo**. The game: “+50% Weakspot Damage on Second, Third and Fourth shots in a Salvo.” When: Hit the weakspot with the second, third or fourth shot of a salvo. Nothing for the first shot, nor from the fifth one on.
@@ -181,6 +181,8 @@ What each one adds to the damage was not measured for ranged weapons.
 ## Its bugs, on the Bugs page
 
 - **Combat, Huntsman’s and Exterminator Shotguns: Stability and Mobility** (not tested in game). On these shotguns, a shot from the hip does not follow the Spread that the weapon card shows under Stability and Mobility. The gap is small: a few centimeters at 10 m between the lowest and the highest bar. https://cogmaxxing.github.io/bugs.html#combat-huntsman-s-and-exterminator-shotguns-stability-and-mobility
+- **Full Bore: a shot that kills** (not tested in game). The code: In a mission, the bonus often does not come when the shot kills the enemy. An enemy that drops at once, without a death animation, is already gone when the blessing looks at it. On the Kickback, the bonus is +30%. https://cogmaxxing.github.io/bugs.html#full-bore-a-shot-that-kills
+- **Scattershot: one enemy hit** (not tested in game). The code: A shot that hits one enemy gives nothing. From two enemies, it gives +12% for each, the first one included. https://cogmaxxing.github.io/bugs.html#scattershot-one-enemy-hit
 
 ## What 1.14 changed
 

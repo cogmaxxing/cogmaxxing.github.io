@@ -176,7 +176,7 @@ When the stacks go: Bleed (16 at most, whatever gives them) 1.5 s after the last
 - **Both Barrels**. The game: “Killing an enemy by firing both barrels makes your next Reload +70% faster.” When: Kill an enemy with a shot of both barrels. The next reload has the bonus.
 - **Deathspitter**. The game: “+6.5% Strength for 5s on Close Range Kill.” When: One stack for each kill at close range with a ranged hit of the weapon. Each kill renews the time. The stacks fall together when the time runs out.
 - **Flechette**. The game: “6 Bleed Stacks on Critical Hit.” When: Hit an enemy with a critical shot. The bleed does its own damage over time. The stacks do not depend on how many pellets hit.
-- **Full Bore**. The game: “+20% Strength for 5s when every pellet in a shot hits the same enemy.” When: One enemy takes every pellet of a shot. Doing it again renews the time.
+- **Full Bore**. The game: “+20% Strength for 5s when every pellet in a shot hits the same enemy.” When: One enemy takes every pellet of a shot. Doing it again renews the time. In a mission, a shot that kills the enemy often gives nothing.
 - **Hit & Run**. The game: “Immune to Ranged Attacks for 1s on Close Range Kill.” When: Kill an enemy at close range with a ranged hit of the weapon. Each kill renews the time. Shots miss you. Flamers, explosions, a Trapper's net and a Hound's leap do not. It stays when you change weapon.
 - **Man-Stopper**. The game: “Increased Cleave on Critical Hit and gain +25% Ranged Attack Stagger.” When: Hit with a critical shot. The Impact counts on every ranged hit. The shot goes through more enemies. Armor can still stop it.
 - **Run 'n' Gun**. The game: “You can Hipfire with this weapon while Sprinting. +15% Close Damage while Sprinting. Also reduces weapon spread at all times by -10%.” When: Sprint. The lower spread is always there. It also lets you shoot from the hip while you sprint. The bonus is full at close range and falls with the distance.
@@ -187,6 +187,8 @@ When the stacks go: Bleed (16 at most, whatever gives them) 1.5 s after the last
 ## Its bugs, on the Bugs page
 
 - **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
+- **Full Bore: a shot that kills** (not tested in game). The code: In a mission, the bonus often does not come when the shot kills the enemy. An enemy that drops at once, without a death animation, is already gone when the blessing looks at it. On the Kickback, the bonus is +30%. https://cogmaxxing.github.io/bugs.html#full-bore-a-shot-that-kills
+- **Scattershot: one enemy hit** (not tested in game). The code: A shot that hits one enemy gives nothing. From two enemies, it gives +12% for each, the first one included. https://cogmaxxing.github.io/bugs.html#scattershot-one-enemy-hit
 
 ## What 1.14 changed
 

@@ -156,7 +156,7 @@ What each one adds to the damage was not measured for ranged weapons.
 
 - **Deathspitter**. The game: “+6.5% Strength for 3.5s on Close Range Kill.” When: One stack for each kill at close range with a ranged hit of the weapon. Each kill renews the time. The stacks fall together when the time runs out.
 - **Fire Frenzy**. The game: “Gain +10% Close Damage for 3.5 seconds after killing an enemy at close range, stacking 5 times.” When: One stack for each kill at close range with a ranged hit of the weapon. Each kill renews the time. The stacks fall together when the time runs out. The bonus is full at close range and falls with the distance.
-- **Full Bore**. The game: “+20% Strength for 5s when every pellet in a shot hits the same enemy.” When: One enemy takes every pellet of a shot. Doing it again renews the time.
+- **Full Bore**. The game: “+20% Strength for 5s when every pellet in a shot hits the same enemy.” When: One enemy takes every pellet of a shot. Doing it again renews the time. In a mission, a shot that kills the enemy often gives nothing.
 - **High Voltage**. The game: “+25% Damage vs Electrocuted enemies.” When: The enemy is electrocuted.
 - **Man-Stopper**. The game: “Increased Cleave on Critical Hit and gain +25% Ranged Attack Stagger.” When: Hit with a critical shot. The Impact counts on every ranged hit. The shot goes through more enemies. Armor can still stop it.
 - **No Respite**. The game: “Up to +20% Damage on Hit (Staggered Enemy), scaling with Stagger.” When: The enemy is staggered. One stack for each time it was staggered before it recovered. The first hit on an enemy that stands has nothing. The sentence gives the value of one stagger as the most. The code counts up to seven.
@@ -168,6 +168,8 @@ What each one adds to the damage was not measured for ranged weapons.
 ## Its bugs, on the Bugs page
 
 - **No Respite, on every weapon that has it** (not tested in game). The code: It gives +20% Damage at rank IV for each time that the enemy was staggered before it recovered, seven times at most: up to +140%. The text shows the value of one stagger as if it was the maximum. The first hit on an enemy that stands has nothing. https://cogmaxxing.github.io/bugs.html#no-respite-on-every-weapon-that-has-it
+- **Full Bore: a shot that kills** (not tested in game). The code: In a mission, the bonus often does not come when the shot kills the enemy. An enemy that drops at once, without a death animation, is already gone when the blessing looks at it. On the Kickback, the bonus is +30%. https://cogmaxxing.github.io/bugs.html#full-bore-a-shot-that-kills
+- **Scattershot: one enemy hit** (not tested in game). The code: A shot that hits one enemy gives nothing. From two enemies, it gives +12% for each, the first one included. https://cogmaxxing.github.io/bugs.html#scattershot-one-enemy-hit
 
 ## What 1.14 changed
 

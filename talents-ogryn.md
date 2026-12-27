@@ -182,7 +182,7 @@ Each of the three shouts of Loyal Protector restores 10% toughness, even if it h
 Enemies hit by Loyal Protector take 20% more damage from everyone for 15 s. Each of its three shouts restarts the 15 s. Does not stack with another Ogryn's.
 
 ### Point-Blank Barrage
-Draws your ranged weapon, reloads it at once from your reserve, and lasts 12 s. +25% fire rate and +65% reload speed. With the ranged weapon in hand, aiming, bracing and shooting slow you half as much. Also with it in hand, +15% damage within 12.5 m, fading to nothing at 30 m, explosions and damage over time included. When it ends, half the ammo you spent returns to your reserve, and Lucky Bullets count as spent. Cooldown: 60 s.
+Draws your ranged weapon, reloads it at once from your reserve, and lasts 12 s. Cooldown: 60 s. +25% fire rate and +65% reload speed. With the ranged weapon in hand, aiming, bracing and shooting slow you half as much. Also with it in hand, +15% damage within 12.5 m, fading to nothing at 30 m, explosions and damage over time included. When it ends, half the ammo you spent returns to your reserve, and Lucky Bullets count as spent. Known bug: the special attack of a Grenadier Gauntlet spends a grenade, and nothing comes back for it.
 
 ### Bullet Bravado (upgrade of Point-Blank Barrage)
 During Point-Blank Barrage, each shot restores 2.5% toughness, hit or miss and whatever its number of pellets, and each reload restores 15%. The instant reload that starts the ability counts.
@@ -236,7 +236,7 @@ Each Lucky Bullet gives you and allies in coherency +15% ranged damage for 8 s, 
 Lucky Bullets are always critical hits. On Twin-Linked Heavy Stubbers, one starts a series of 6 critical shots.
 
 ### Heat of Battle (upgrade of Burst Limiter Override)
-Each stack of Burst Limiter Override also gives +1.5% fire rate, +15% at 10 stacks. Known bug: with another Ogryn who has Burst Limiter Override in the team, the server can give you the fire rate of their stacks while you have none.
+Each stack of Burst Limiter Override also gives +1.5% fire rate, +15% at 10 stacks. The fire rate goes up by jumps, because the time between two shots is rounded to steps of 1/52 s. By itself, it does nothing before 3 stacks on the Krourk Mk V, 5 on the Achlys Mk VII and 8 on the Gorgonum Mk IV Twin-Linked Heavy Stubber. Known bug: with another Ogryn who has Burst Limiter Override in the team, the server can give you the fire rate of their stacks while you have none.
 
 ### Maximum Firepower (upgrade of Burst Limiter Override)
 Each Lucky Bullet removes 2 s from your ability cooldown, over 2 s. Another Lucky Bullet restarts the effect and does not add up. Not what the game says: “+100% Ability Cooldown Reduction for 2.5s when Lucky Bullet triggers.”
