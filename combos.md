@@ -39,6 +39,7 @@ Under the comparison, “A group that dies”: when each enemy of the group dies
 - `cmp`, optional: up to 8 combos to compare against the same `e` and `n`, each “weapon~steps”, with “_” between them, and “~3” after the steps to repeat from step 3.
 - `o`, optional: the order of the lists, `first_s` (Damage / s, one enemy), `group_s` (Damage / s, group) or `stagger_s` (Staggers / s). Without it, `group_s` when `n` is 2 or more, `first_s` when `n` is 1. A group of one has no `group_s`: the list is then in the order of `first_s`.
 - `no`, optional: the steps that the combos in order never play, with “.” between them. The names are those of `c`, and here “-on” is for every attack when it hits with the special active: `no=H3` takes out Heavy 3 without the special, `no=H3.H3-on` both. `special` is everything that the special button gives, in the place of S, On and Off. The combo of `c` does not change, and a step that the weapon does not have is left aside.
+- `vs`, optional: two to 8 weapons side by side, by their addresses with “_” between them. The page shows for each one its highest combo in the situations of “Which combo, and when”.
 - `min`, optional: the least staggers / s of the combos in order, as `min=2.5`: the highest damage among the combos that stagger so often.
 
 Example, Mk IIb, Heavy 1 and block, against a group: https://cogmaxxing.github.io/combos.html#w=hallowed-mkiib-novitiate-blade-and-shield&e=dreg-rager&n=3&c=H1.B
