@@ -160,9 +160,9 @@ When the stacks go: Burn (31 at most, whatever gives them) 4 s after the last hi
 
 ## Its bugs, on the Bugs page
 
-- **No Respite, on every weapon that has it** (not tested in game). The code: It gives +20% Damage at rank IV for each time that the enemy was staggered before it recovered, seven times at most: up to +140%. The text shows the value of one stagger as if it was the maximum. The first hit on an enemy that stands has nothing. https://cogmaxxing.github.io/bugs.html#no-respite-on-every-weapon-that-has-it
-- **Infantry Lasgun Mk IIb: Efficiency** (not tested in game). The code: On the Kantrael Mk IIb, the shot costs half, not a third: 1 round of ammo in place of 2. The Mk VII and the Mk IX do what the text says: 1 in place of 3. https://cogmaxxing.github.io/bugs.html#infantry-lasgun-mk-iib-efficiency
 - **Falter, on every ranged weapon that has it** (not tested in game). The code: The bonus does not add 90% to the stagger. It takes 90% off the stagger resistance of the enemy on a weakspot hit. An enemy without resistance, like a Poxwalker, gains only the 30% of Impact. One with a lot of it, like a Plasma Gunner or a Reaper, can gain far more than 90%. https://cogmaxxing.github.io/bugs.html#falter-on-every-ranged-weapon-that-has-it
+- **Infantry Lasgun Mk IIb: Efficiency** (not tested in game). The code: On the Kantrael Mk IIb, the shot costs half, not a third: 1 round of ammo in place of 2. The Mk VII and the Mk IX do what the text says: 1 in place of 3. https://cogmaxxing.github.io/bugs.html#infantry-lasgun-mk-iib-efficiency
+- **No Respite, on every weapon that has it** (not tested in game). The code: It gives +20% Damage at rank IV for each time that the enemy was staggered before it recovered, seven times at most: up to +140%. The text shows the value of one stagger as if it was the maximum. The first hit on an enemy that stands has nothing. https://cogmaxxing.github.io/bugs.html#no-respite-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

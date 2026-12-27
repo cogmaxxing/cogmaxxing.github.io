@@ -148,10 +148,10 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
-- **Grenadier Gauntlet: Pulverise** (not tested in game). The code: The bonus lasts 3 s, at every rank. Each new melee kill of the gauntlet starts the 3 s again. https://cogmaxxing.github.io/bugs.html#grenadier-gauntlet-pulverise
-- **Grenadier Gauntlet: Gauntlet Momentum below rank IV** (not tested in game). Gauntlet Momentum gives +5% Melee Strength for each stack at every rank. The text says 2%, 3% and 4% at ranks I to III. Rank IV does what it says. https://cogmaxxing.github.io/bugs.html#grenadier-gauntlet-gauntlet-momentum-below-rank-iv
-- **Rumbler and Grenadier Gauntlet: Shattering Impact** (not tested in game). The code: The explosion gives the 4 stacks too, to every enemy that it hits. An enemy hit by the grenade and by its explosion has 8. https://cogmaxxing.github.io/bugs.html#rumbler-and-grenadier-gauntlet-shattering-impact
 - **Grenadier Gauntlet: Blaze Away** (not tested in game). The code: A punch counts as a shot. Five punches in a row give the five stacks, and no shot is needed. The bonus counts for the punches too, from the first one: +8% Strength at rank IV, up to +40%. Raising the sight starts again from zero. https://cogmaxxing.github.io/bugs.html#grenadier-gauntlet-blaze-away
+- **Grenadier Gauntlet: Gauntlet Momentum below rank IV** (not tested in game). Gauntlet Momentum gives +5% Melee Strength for each stack at every rank. The text says 2%, 3% and 4% at ranks I to III. Rank IV does what it says. https://cogmaxxing.github.io/bugs.html#grenadier-gauntlet-gauntlet-momentum-below-rank-iv
+- **Grenadier Gauntlet: Pulverise** (not tested in game). The code: The bonus lasts 3 s, at every rank. Each new melee kill of the gauntlet starts the 3 s again. https://cogmaxxing.github.io/bugs.html#grenadier-gauntlet-pulverise
+- **Rumbler and Grenadier Gauntlet: Shattering Impact** (not tested in game). The code: The explosion gives the 4 stacks too, to every enemy that it hits. An enemy hit by the grenade and by its explosion has 8. https://cogmaxxing.github.io/bugs.html#rumbler-and-grenadier-gauntlet-shattering-impact
 
 ## What 1.14 changed
 

@@ -207,8 +207,8 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 ## Its bugs, on the Bugs page
 
-- **Trauma, on every weapon that has it** (not tested in game). The code: Every attack that hits adds a stack, whichever enemy it hits. Changing target loses nothing. The first attack gives none. The stacks fall together after 2 s without a hit. https://cogmaxxing.github.io/bugs.html#trauma-on-every-weapon-that-has-it
 - **Skullcrusher and Thunderstrike, on every weapon that has them** (not tested in game). The code: The enemy does not have to be Staggered before your hit. The hit or the push that staggers it gives the 4 stacks at once. At rank IV, your next hit already has the +40%, and the one after it the full +80%. With the text, the first hit would only stagger, and the +40% would start at the third one. The same goes for Thunderstrike, which has the same sentence with Impact. https://cogmaxxing.github.io/bugs.html#skullcrusher-and-thunderstrike-on-every-weapon-that-has-them
+- **Trauma, on every weapon that has it** (not tested in game). The code: Every attack that hits adds a stack, whichever enemy it hits. Changing target loses nothing. The first attack gives none. The stacks fall together after 2 s without a hit. https://cogmaxxing.github.io/bugs.html#trauma-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

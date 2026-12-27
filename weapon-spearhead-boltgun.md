@@ -180,8 +180,8 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
-- **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
 - **Inspiring Barrage: the first shot of a salvo** (not tested in game). The game: “+4% Toughness for every shot fired during continuous fire. Stacks 5 times.” The code: The first shot gives Toughness only once, in the very first salvo. In the next salvos it gives nothing, and the second shot gives two steps. It concerns the weapons where one shot is one step: the Kickback, the Thugshot, the Ripper Gun, the Heavy Stubber Mk IIIa and Mk II, and a Spearhead Boltgun with fewer than 20 rounds. https://cogmaxxing.github.io/bugs.html#inspiring-barrage-the-first-shot-of-a-salvo
+- **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

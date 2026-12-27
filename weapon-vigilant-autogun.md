@@ -136,8 +136,8 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
-- **No Respite, on every weapon that has it** (not tested in game). The code: It gives +20% Damage at rank IV for each time that the enemy was staggered before it recovered, seven times at most: up to +140%. The text shows the value of one stagger as if it was the maximum. The first hit on an enemy that stands has nothing. https://cogmaxxing.github.io/bugs.html#no-respite-on-every-weapon-that-has-it
 - **Falter, on every ranged weapon that has it** (not tested in game). The code: The bonus does not add 90% to the stagger. It takes 90% off the stagger resistance of the enemy on a weakspot hit. An enemy without resistance, like a Poxwalker, gains only the 30% of Impact. One with a lot of it, like a Plasma Gunner or a Reaper, can gain far more than 90%. https://cogmaxxing.github.io/bugs.html#falter-on-every-ranged-weapon-that-has-it
+- **No Respite, on every weapon that has it** (not tested in game). The code: It gives +20% Damage at rank IV for each time that the enemy was staggered before it recovered, seven times at most: up to +140%. The text shows the value of one stagger as if it was the maximum. The first hit on an enemy that stands has nothing. https://cogmaxxing.github.io/bugs.html#no-respite-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

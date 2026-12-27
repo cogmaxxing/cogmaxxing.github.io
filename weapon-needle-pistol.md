@@ -126,8 +126,8 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
-- **Stakethrower, Heavy Laspistol and Needle Pistol: Concentrated Fire** (not tested in game). The game: “Up to +10% Critical Chance on Chained Ranged Weak Spot Hit (Any Target).” The code: Each shot of the chain that hits a weakspot adds the number of the text, five times at most. At rank IV, the Stakethrower has up to +50% Critical Chance, not +10%. The Heavy Laspistol and the Needle Pistol have up to +25%, where their text says “Up to +5%”. A shot that hits no weakspot removes the whole bonus. https://cogmaxxing.github.io/bugs.html#stakethrower-heavy-laspistol-and-needle-pistol-concentrated-fire
 - **Hot-Shot, on every weapon that has it** (not tested in game). The code: It gives more than the text says. It does not add 50% to your Cleave: it halves the share of your Cleave that an enemy hit in the weakspot uses. That is worth twice the Cleave. On Heresy and above, a fully charged shot of the Helbore Lasgun can hit two Poxwalkers in a line. In the head, 50% more Cleave would make it three, and the code makes it four. On the Galvanic Rifle, the text says 35%, and it is worth 54%. https://cogmaxxing.github.io/bugs.html#hot-shot-on-every-weapon-that-has-it
+- **Stakethrower, Heavy Laspistol and Needle Pistol: Concentrated Fire** (not tested in game). The game: “Up to +10% Critical Chance on Chained Ranged Weak Spot Hit (Any Target).” The code: Each shot of the chain that hits a weakspot adds the number of the text, five times at most. At rank IV, the Stakethrower has up to +50% Critical Chance, not +10%. The Heavy Laspistol and the Needle Pistol have up to +25%, where their text says “Up to +5%”. A shot that hits no weakspot removes the whole bonus. https://cogmaxxing.github.io/bugs.html#stakethrower-heavy-laspistol-and-needle-pistol-concentrated-fire
 
 ## What 1.14 changed
 

@@ -216,8 +216,8 @@ When the stacks go: Soulblaze (31 at most, whatever gives them) 8 s after the la
 
 ## Its bugs, on the Bugs page
 
-- **Blaze Force Greatsword: Unstable Power** (not tested in game). The code: It gives up to +20% Strength at rank IV: +5% for each 20% of Peril, four times at most. It is full from 80% Peril. The text shows one of the four steps as if it was the maximum. The other ranks are written the same way: 3.5%, 4% and 4.5% a step. https://cogmaxxing.github.io/bugs.html#blaze-force-greatsword-unstable-power
 - **Blaze Force Greatsword: Murderous Tranquility** (not tested in game). The code: Each enemy from the third one on can give the 5% again, in the same attack. Enemies reached at the same instant count for one. Six enemies hit one after the other give 20%. https://cogmaxxing.github.io/bugs.html#blaze-force-greatsword-murderous-tranquility
+- **Blaze Force Greatsword: Unstable Power** (not tested in game). The code: It gives up to +20% Strength at rank IV: +5% for each 20% of Peril, four times at most. It is full from 80% Peril. The text shows one of the four steps as if it was the maximum. The other ranks are written the same way: 3.5%, 4% and 4.5% a step. https://cogmaxxing.github.io/bugs.html#blaze-force-greatsword-unstable-power
 
 ## What 1.14 changed
 

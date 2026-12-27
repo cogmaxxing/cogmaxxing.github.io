@@ -155,8 +155,8 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
-- **Meltagun: Stability** (not tested in game). The Stability of the Meltagun changes neither its recoil nor its spread. https://cogmaxxing.github.io/bugs.html#meltagun-stability
 - **Meltagun: braced shot cut by a climb** (not tested in game). If you climb a ledge in the 0.2 s between the press of a braced shot and the shot, the Meltagun stops obeying. It no longer fires, reloads or leaves the brace until you change weapon. https://cogmaxxing.github.io/bugs.html#meltagun-braced-shot-cut-by-a-climb
+- **Meltagun: Stability** (not tested in game). The Stability of the Meltagun changes neither its recoil nor its spread. https://cogmaxxing.github.io/bugs.html#meltagun-stability
 - **Meltagun: Showstopper** (not tested in game). The code: Only a kill by the beam counts. An Elite or a Specialist killed by the fire that the beam left never explodes. https://cogmaxxing.github.io/bugs.html#meltagun-showstopper
 
 ## What 1.14 changed

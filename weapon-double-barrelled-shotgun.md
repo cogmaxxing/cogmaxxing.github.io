@@ -186,9 +186,9 @@ When the stacks go: Bleed (16 at most, whatever gives them) 1.5 s after the last
 
 ## Its bugs, on the Bugs page
 
-- **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
 - **Full Bore: a shot that kills** (not tested in game). The code: In a mission, the bonus often does not come when the shot kills the enemy. An enemy that drops at once, without a death animation, is already gone when the blessing looks at it. On the Kickback, the bonus is +30%. https://cogmaxxing.github.io/bugs.html#full-bore-a-shot-that-kills
 - **Scattershot: one enemy hit** (not tested in game). The code: A shot that hits one enemy gives nothing. From two enemies, it gives +12% for each, the first one included. https://cogmaxxing.github.io/bugs.html#scattershot-one-enemy-hit
+- **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

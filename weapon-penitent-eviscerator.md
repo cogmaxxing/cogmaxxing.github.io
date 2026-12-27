@@ -165,9 +165,9 @@ When the stacks go: Bleed (16 at most, whatever gives them) 1.5 s after the last
 
 ## Its bugs, on the Bugs page
 
-- **Penitent Eviscerator: Opportunist** (not tested in game). On the Penitent Eviscerator, Opportunist at rank IV gives less rending against staggered enemies than at rank III. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-opportunist
-- **Penitent Eviscerator: Bloodletter** (not tested in game). On the Penitent Eviscerator, a special attack that cleaves through enemies, instead of sticking to one, applies no Bleed from Bloodletter. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-bloodletter
 - **Penitent Eviscerator: a sprint during the special charge** (not tested in game). If you start to sprint while you charge the special attack, it stops gaining Strength. Up to +50% is lost. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-a-sprint-during-the-special-charge
+- **Penitent Eviscerator: Bloodletter** (not tested in game). On the Penitent Eviscerator, a special attack that cleaves through enemies, instead of sticking to one, applies no Bleed from Bloodletter. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-bloodletter
+- **Penitent Eviscerator: Opportunist** (not tested in game). On the Penitent Eviscerator, Opportunist at rank IV gives less rending against staggered enemies than at rank III. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-opportunist
 
 ## What 1.14 changed
 

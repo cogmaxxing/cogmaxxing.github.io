@@ -164,8 +164,8 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
-- **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
 - **Stakethrower and Inferno Force Staff: Blaze Away** (not tested in game). The game: “+3% Strength for every 10% of magazine spent during continuous fire. Stacks 5 times.” The code: It counts shots, not tenths of a magazine: one stack for each shot already fired without a stop, five at most. The Inferno Force Staff has the same text, with +8%, and no magazine. Its stream is four shots a second, so the bonus is full after a little more than a second. The Stakethrower holds 16 bolts, so the bonus is full after 5 bolts, a third of the magazine and not half of it. https://cogmaxxing.github.io/bugs.html#stakethrower-and-inferno-force-staff-blaze-away
+- **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

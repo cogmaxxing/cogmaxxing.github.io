@@ -172,8 +172,8 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
-- **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
 - **Galvanic Rifle and Quickdraw Stub Revolver: Trickshooter** (not tested in game). The code: A shot that hits no weakspot does not break the chain. The stacks go only when 3.5 s pass without a weakspot hit, and they go together. https://cogmaxxing.github.io/bugs.html#galvanic-rifle-and-quickdraw-stub-revolver-trickshooter
+- **Terrifying Barrage, on every weapon that has it** (not tested in game). The code: The radius is 12 m, and it is counted from you, not from the enemy that you kill. It is 12 m at every rank: the rank changes the strength of the suppression, not the radius. It works once every 1.5 s at most: a second kill in that time suppresses nobody. https://cogmaxxing.github.io/bugs.html#terrifying-barrage-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

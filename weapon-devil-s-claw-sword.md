@@ -201,7 +201,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 ## Its bugs, on the Bugs page
 
-- Above, with the blessing: Trauma; Vicious Slice; Skullcrusher and Thunderstrike. https://cogmaxxing.github.io/bugs.html
+- Above, with the blessing: Vicious Slice; Skullcrusher and Thunderstrike; Trauma. https://cogmaxxing.github.io/bugs.html
 
 ## What 1.14 changed
 

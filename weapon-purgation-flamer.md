@@ -173,8 +173,8 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
-- **Purgation Flamer and Hand Flamer: Overpressure** (not tested in game). The code: The bonus goes up as the tank empties. A full tank gives nothing. At rank IV it gives +5% Strength for each 18% of the tank that is spent, and +25% from a tenth of the tank left. https://cogmaxxing.github.io/bugs.html#purgation-flamer-and-hand-flamer-overpressure
 - **Purgation Flamer and Hand Flamer: Everlasting Flame** (not tested in game). The code: A critical shot spends the tank like any other shot. Then up to 5 rounds go from the reserve to the tank at rank IV, never more than the tank can hold. So the tank goes up on a critical shot. The reserve pays more than the shot: 5 rounds, not 1. https://cogmaxxing.github.io/bugs.html#purgation-flamer-and-hand-flamer-everlasting-flame
+- **Purgation Flamer and Hand Flamer: Overpressure** (not tested in game). The code: The bonus goes up as the tank empties. A full tank gives nothing. At rank IV it gives +5% Strength for each 18% of the tank that is spent, and +25% from a tenth of the tank left. https://cogmaxxing.github.io/bugs.html#purgation-flamer-and-hand-flamer-overpressure
 
 ## What 1.14 changed
 

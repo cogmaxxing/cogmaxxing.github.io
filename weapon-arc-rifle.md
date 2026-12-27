@@ -132,9 +132,9 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
-- **No Respite, on every weapon that has it** (not tested in game). The code: It gives +20% Damage at rank IV for each time that the enemy was staggered before it recovered, seven times at most: up to +140%. The text shows the value of one stagger as if it was the maximum. The first hit on an enemy that stands has nothing. https://cogmaxxing.github.io/bugs.html#no-respite-on-every-weapon-that-has-it
-- **Arc Rifle: Overwhelming Fire** (not tested in game). The code: Its own arcs break the count. When a shot arcs to another enemy, the count starts again from zero, even if you always aim at the same one. On a lone enemy, a shot hits twice, once with the shot and once with the arc. The first stack comes at the third shot. https://cogmaxxing.github.io/bugs.html#arc-rifle-overwhelming-fire
 - **Arc Rifle: Charmed Reload** (not tested in game). The code: The sentence is right, but the four ranks do the same thing: each one moves 1 round. What changes with the rank is a reload speed, from 6% at rank I to 15% at rank IV. It is written in the code, and the game never reads it. https://cogmaxxing.github.io/bugs.html#arc-rifle-charmed-reload
+- **Arc Rifle: Overwhelming Fire** (not tested in game). The code: Its own arcs break the count. When a shot arcs to another enemy, the count starts again from zero, even if you always aim at the same one. On a lone enemy, a shot hits twice, once with the shot and once with the arc. The first stack comes at the third shot. https://cogmaxxing.github.io/bugs.html#arc-rifle-overwhelming-fire
+- **No Respite, on every weapon that has it** (not tested in game). The code: It gives +20% Damage at rank IV for each time that the enemy was staggered before it recovered, seven times at most: up to +140%. The text shows the value of one stagger as if it was the maximum. The first hit on an enemy that stands has nothing. https://cogmaxxing.github.io/bugs.html#no-respite-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 
