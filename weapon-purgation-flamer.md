@@ -143,7 +143,7 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-This mark: dodges in a row 2; dodge distance, × that of the class 0.715; sprint speed added, m/s 0.016; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 2.
+This mark: dodges in a row 2; dodge distance, × that of the class 0.715; sprint speed bonus, m/s 0.016; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 2.
 
 ## Defense
 

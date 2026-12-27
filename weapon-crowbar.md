@@ -31,7 +31,7 @@ Special button, Switch Mode: strengthens every swing until you turn it off.
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 1.03; sprint speed added, m/s 0.27; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; light attacks per second 2; heavy attacks per second 0.98.
+This mark: dodges in a row 4; dodge distance, × that of the class 1.03; sprint speed bonus, m/s 0.27; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; light attacks per second 2; heavy attacks per second 0.98.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

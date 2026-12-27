@@ -45,7 +45,7 @@ Over the 45 enemies:
 
 |  | Mk III | Mk Ia | Mk II |
 |---|---|---|---|
-| Sprint speed added, m/s | 0 | -0.2 | 0.125 |
+| Sprint speed bonus, m/s | 0 | -0.2 | 0.125 |
 | Stamina of a push | 1.05 | 1.4 | 0.88 |
 | Light attacks per second | 1.32 | 1.08 | 1.26 |
 | Heavy attacks per second | 0.73 | 0.67 | 0.85 |

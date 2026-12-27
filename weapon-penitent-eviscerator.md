@@ -31,7 +31,7 @@ Special button: an attack.
 
 ## Mobility and stamina
 
-This mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed added, m/s 0.27; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 5; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 1.13; heavy attacks per second 0.84.
+This mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed bonus, m/s 0.27; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 5; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 1.13; heavy attacks per second 0.84.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

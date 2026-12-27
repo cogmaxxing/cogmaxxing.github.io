@@ -47,7 +47,7 @@ Over the 45 enemies:
 |---|---|---|
 | Light attacks per second | 1.33 | 1.32 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed added, m/s 0.016; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; heavy attacks per second 0.86.
+The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed bonus, m/s 0.016; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; heavy attacks per second 0.86.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

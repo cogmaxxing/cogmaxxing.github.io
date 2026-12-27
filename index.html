@@ -85,7 +85,7 @@ li+li{margin-top:.35rem}
 })();
 </script>
 <p class="lead">Darktide weapons, combos, talents, blessings, bugs, patches and glossary, checked against the game’s code.</p>
-<form class="seek" role="search" hidden><input type="search" aria-label="Search the whole site" placeholder="A talent, a weapon, a blessing, a bug, a word" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><p role="status"></p><ul></ul></form>
+<form class="seek" role="search" hidden><input type="search" aria-label="Search the whole site" placeholder="A weapon, a talent, an enemy, a bug" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><p role="status"></p><ul></ul></form>
 <script>
 (() => {
   const form = document.querySelector(".seek"), field = form.querySelector("input"), said = form.querySelector("p"), box = form.closest("dialog"), b = document.querySelector(".tosearch");
@@ -97,12 +97,15 @@ li+li{margin-top:.35rem}
     s.onerror = () => { s.remove(); asked = false; said.textContent = "The search did not load. Leave the field and come back to try again."; };
     document.head.append(s);
   });
-  document.addEventListener("keydown", ev => { if (ev.key === "/" && !ev.ctrlKey && !ev.altKey && !ev.metaKey && !ev.target.closest?.("input:not([type=checkbox]), select, textarea, dialog")) { ev.preventDefault(); show(); } });
+  // Ctrl+K, Cmd+K on a Mac. While the search or another dialog is open, the key stays the browser's
+  const mac = /^(Mac|iP)/.test(navigator.platform), at = b || field;
+  at.title = `Search the whole site (${mac ? "Cmd" : "Ctrl"}+K)`; at.setAttribute("aria-keyshortcuts", mac ? "Meta+K" : "Control+K");
+  document.addEventListener("keydown", ev => { if (ev.key.toLowerCase() === "k" && ev.ctrlKey !== mac && ev.metaKey === mac && !ev.altKey && !ev.shiftKey && !document.querySelector("dialog[open]")) { ev.preventDefault(); show(); } });
   form.onsubmit = ev => ev.preventDefault();
   if (box) { b.onclick = show; b.hidden = false; box.querySelector("button").onclick = () => box.close(); } else form.hidden = false;
 })();
 </script>
-<!-- last change --><p class="asof">Last change: 27 December 2026. <a href="news.html">What’s new</a></p><!-- /last change -->
+<!-- last change --><p class="asof">Last change: 28 December 2026. <a href="news.html">What’s new</a></p><!-- /last change -->
 <nav aria-label="Pages">
 <h2 class="group">Look something up</h2>
 <div class="cards" style="--n:2">
@@ -118,7 +121,7 @@ li+li{margin-top:.35rem}
 </div>
 <h2 class="group">Understand the numbers</h2>
 <div class="cards" style="--n:3">
-<a href="glossary.html"><b>Glossary</b> <span class="what">Ten words of the talents, the blessings and the weapons, with the numbers of Auric and Havoc 40.</span> <span class="eg">Hit mass, Cleave, Rending, Stagger, Toughness…</span></a>
+<a href="glossary.html"><b>Glossary</b> <span class="what">The words of the talents, the blessings and the weapons, and the armor of each enemy, with the numbers of Auric and Havoc 40.</span> <span class="eg">Hit mass, Cleave, Rending, Armor types, Stagger…</span></a>
 <a href="methodology.html"><b>Methodology</b> <span class="what">How each number is proven, and what is not.</span> <span class="eg">Read, sealed, replayed by the game’s code, seen in game</span></a>
 <a href="assistant.html"><b>AI assistant</b> <span class="what">Give ChatGPT, Gemini, Claude or another assistant the files of this site.</span> <span class="eg">A text to copy, for a class, a weapon or everything</span></a>
 </div>

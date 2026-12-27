@@ -47,7 +47,7 @@ Over the 45 enemies:
 | Light attacks per second | 1.75 | 1.81 |
 | Heavy attacks per second | 1.05 | 1.04 |
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.03; sprint speed added, m/s 0.27; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2; stamina of a blocked melee attack, from the front 1.
+The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.03; sprint speed bonus, m/s 0.27; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2; stamina of a blocked melee attack, from the front 1.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

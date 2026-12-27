@@ -154,7 +154,7 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.948; sprint speed added, m/s 0.597; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.
+The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.948; sprint speed bonus, m/s 0.597; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.
 
 ## Defense
 

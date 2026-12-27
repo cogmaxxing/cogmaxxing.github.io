@@ -116,7 +116,7 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-This mark: dodges in a row 3; dodge distance, × that of the class 0.75; sprint speed added, m/s -0.2; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5.
+This mark: dodges in a row 3; dodge distance, × that of the class 0.75; sprint speed bonus, m/s -0.2; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5.
 
 ## Defense
 

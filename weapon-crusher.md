@@ -46,7 +46,7 @@ Over the 45 enemies:
 |---|---|---|
 | Light attacks per second | 1.42 | 1.51 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.912; sprint speed added, m/s -0.2; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 6; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 1.2; heavy attacks per second 0.96.
+The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.912; sprint speed bonus, m/s -0.2; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 6; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 1.2; heavy attacks per second 0.96.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

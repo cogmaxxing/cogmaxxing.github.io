@@ -135,7 +135,7 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-This mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed added, m/s 0.016; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; stamina of a push 1.5; stamina of a blocked melee attack, from the front 0.4; stamina of a blocked shot, from the front 0.2.
+This mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed bonus, m/s 0.016; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; stamina of a push 1.5; stamina of a blocked melee attack, from the front 0.4; stamina of a blocked shot, from the front 0.2.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

@@ -31,7 +31,7 @@ Special button: an attack.
 
 ## Mobility and stamina
 
-This mark: dodges in a row 3; dodge distance, × that of the class 0.948; sprint speed added, m/s 0.27; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; light attacks per second 1.81; heavy attacks per second 1.07.
+This mark: dodges in a row 3; dodge distance, × that of the class 0.948; sprint speed bonus, m/s 0.27; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; light attacks per second 1.81; heavy attacks per second 1.07.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

@@ -1,6 +1,6 @@
 // The search of the whole site: a page loads this file when the field has the focus. Each line: a name, what it is, its address
 (() => {      // its names stay in it: the page has its own
-  const MOST = 50, SEARCH_LINES = [
+  const MOST = 50, CLOSE = 10, LOOK = ["weapons.html", "talents.html", "blessings.html", "bugs.html", "glossary.html"], SEARCH_LINES = [
 ["A Tertium Welcome","Talent, Hive Scum","talents-hive-scum.html#a-tertium-welcome"],
 ["Ablative Motion Routines","Talent, Skitarius","talents-skitarius.html#ablative-motion-routines"],
 ["Ablative Wards","Talent, Skitarius","talents-skitarius.html#ablative-wards"],
@@ -24,6 +24,7 @@
 ["Adaptive Combat Engram","Talent, Skitarius","talents-skitarius.html#adaptive-combat-engram"],
 ["Adhesive Charge","Blessing, ranged, 1 weapon","blessings.html#ranged-adhesive-charge"],
 ["Admonishing Sermon","Talent, Sister Novitiate, upgrade of Auto-Broadcaster","talents-sister-novitiate.html#admonishing-sermon"],
+["Admonition Champion","Enemy, Captain","glossary.html#enemy-admonition-champion"],
 ["Admonition Champion: not counted as a captain","Bugs page, game","bugs.html#admonition-champion-not-counted-as-a-captain"],
 ["Admonition Champion: powered hits can go through him","Bugs page, game","bugs.html#admonition-champion-powered-hits-can-go-through-him"],
 ["Adrenaline Assassin","Talent, Hive Scum, upgrade of Adrenaline Frenzy","talents-hive-scum.html#adrenaline-assassin"],
@@ -41,6 +42,7 @@
 ["Agripinaa Mk VII Combat Shotgun","Weapon, ranged","weapons.html#w=agripinaa-mk-vii-combat-shotgun"],
 ["Agripinaa Mk VIII Braced Autogun","Weapon, ranged","weapons.html#w=agripinaa-mk-viii-braced-autogun"],
 ["Agripinaa Mk XIV Quickdraw Stub Revolver","Weapon, ranged","weapons.html#w=agripinaa-mk-xiv-quickdraw-stub-revolver"],
+["AI assistant","Page, a text to copy","assistant.html"],
 ["All or Nothing","Blessing, melee, 10 weapons","blessings.html#melee-all-or-nothing"],
 ["Alley Rat","Talent, Hive Scum","talents-hive-scum.html#alley-rat"],
 ["Always Prepared","Talent, Veteran, upgrade of Weapons Specialist","talents-veteran.html#always-prepared"],
@@ -60,6 +62,7 @@
 ["Arbites Grenade","Bugs page, Arbitrator","bugs.html#arbitrator-arbites-grenade"],
 ["Arbites Revelatum","Talent, Arbitrator","talents-arbitrator.html#arbites-revelatum"],
 ["Arbites Vigilant","Talent, Arbitrator, upgrade of Forceful","talents-arbitrator.html#arbites-vigilant"],
+["Arbitrator","Class, its talents and what works together","talents-arbitrator.html"],
 ["Arbitrator Armour","Talent, Arbitrator","talents-arbitrator.html#arbitrator-armour"],
 ["Arc Grenades","Talent, Skitarius","talents-skitarius.html#arc-grenades"],
 ["Arc Grenades","Bugs page, Skitarius","bugs.html#skitarius-arc-grenades"],
@@ -67,7 +70,10 @@
 ["Arc Rifle: Overwhelming Fire","Bugs page, weapon","bugs.html#arc-rifle-overwhelming-fire"],
 ["Ardent Vengeance","Talent, Sister Novitiate","talents-sister-novitiate.html#ardent-vengeance"],
 ["Aridin Mk I Power Falchion","Weapon, melee","weapons.html#w=aridin-mk-i-power-falchion"],
+["Armor types","Glossary","glossary.html#armor-types"],
 ["Armourbane","Blessing, ranged, 1 weapon","blessings.html#ranged-armourbane"],
+["Armoured Groaner","Enemy, Horde","glossary.html#enemy-armoured-groaner"],
+["Armoured Pox Hound","Enemy, Specialist","glossary.html#enemy-armoured-pox-hound"],
 ["Artemia Mk III Purgation Flamer","Weapon, ranged","weapons.html#w=artemia-mk-iii-purgation-flamer"],
 ["Artificer Servo-Skull","Talent, Skitarius","talents-skitarius.html#artificer-servo-skull"],
 ["Assail","Talent, Psyker","talents-psyker.html#assail"],
@@ -104,6 +110,7 @@
 ["Battlefield Meditation","Talent, Sister Novitiate, upgrade of Sainted Reliquae","talents-sister-novitiate.html#battlefield-meditation"],
 ["Beacon of Purity","Talent, Zealot","talents-zealot.html#beacon-of-purity"],
 ["Beacon of Virtue","Talent, Sister Novitiate","talents-sister-novitiate.html#beacon-of-virtue"],
+["Beast of Nurgle","Enemy, Monstrosity","glossary.html#enemy-beast-of-nurgle"],
 ["Beat Them Back","Talent, Ogryn","talents-ogryn.html#beat-them-back"],
 ["Beatific Ballistics","Talent, Sister Novitiate","talents-sister-novitiate.html#beatific-ballistics"],
 ["Becalming Eruption","Talent, Psyker, upgrade of Venting Shriek","talents-psyker.html#becalming-eruption"],
@@ -138,6 +145,7 @@
 ["Blessed Salve","Bugs page, Sister Novitiate","bugs.html#sister-novitiate-blessed-salve"],
 ["Blessed Stimms","Talent, Hive Scum","talents-hive-scum.html#blessed-stimms"],
 ["Blessed Swiftness","Talent, Sister Novitiate","talents-sister-novitiate.html#blessed-swiftness"],
+["Blessings","Page, what each one gives, and when","blessings.html"],
 ["Blinded by Blood","Talent, Zealot","talents-zealot.html#blinded-by-blood"],
 ["Blinded by Blood","Bugs page, Zealot","bugs.html#zealot-blinded-by-blood"],
 ["Blitzes Used, at the end of a mission: not the Boom Bringer","Bugs page, game","bugs.html#blitzes-used-at-the-end-of-a-mission-not-the-boom-bringer"],
@@ -187,11 +195,13 @@
 ["Brute-Brainer Mk V Latrine Shovel","Weapon, melee","weapons.html#w=brute-brainer-mk-v-latrine-shovel"],
 ["Brute-Brainer Mk XIX Latrine Shovel","Weapon, melee","weapons.html#w=brute-brainer-mk-xix-latrine-shovel"],
 ["Brutish Strength","Talent, Ogryn","talents-ogryn.html#brutish-strength"],
+["Bugs","Page, what does not do what the game says","bugs.html"],
 ["Bull Butcher Mk III Cleaver","Weapon, melee","weapons.html#w=bull-butcher-mk-iii-cleaver"],
 ["Bullet Bravado","Talent, Ogryn, upgrade of Point-Blank Barrage","talents-ogryn.html#bullet-bravado"],
 ["Bulletstorm","Talent, Ogryn, upgrade of Burst Limiter Override","talents-ogryn.html#bulletstorm"],
 ["Bully Club","Weapon, melee, 3 marks","weapons.html#only=bully-club"],
 ["Bully Club: No Guts, No Glory","Bugs page, weapon","bugs.html#bully-club-no-guts-no-glory"],
+["Bulwark","Enemy, Elite","glossary.html#enemy-bulwark"],
 ["Burning Light","Talent, Sister Novitiate, upgrade of God Emperor's Beacon","talents-sister-novitiate.html#burning-light"],
 ["Burning Persecution","Blessing, melee, 1 weapon","blessings.html#melee-burning-persecution"],
 ["Burst Limiter Override","Talent, Ogryn","talents-ogryn.html#burst-limiter-override"],
@@ -207,6 +217,7 @@
 ["Canine Morale","Talent, Arbitrator","talents-arbitrator.html#canine-morale"],
 ["Capacitor Reclamation Loop","Talent, Skitarius","talents-skitarius.html#capacitor-reclamation-loop"],
 ["Capacitory Limit Override","Talent, Skitarius, upgrade of Redline Capacitors","talents-skitarius.html#capacitory-limit-override"],
+["Carapace Armoured","Armor type, the enemies that wear it","glossary.html#armor-carapace"],
 ["Castigator's Stance","Talent, Arbitrator","talents-arbitrator.html#castigator-s-stance"],
 ["Catachan Mk I Devil's Claw Sword","Weapon, melee","weapons.html#w=catachan-mk-i-devil-s-claw-sword"],
 ["Catachan Mk III Combat Blade","Weapon, melee","weapons.html#w=catachan-mk-iii-combat-blade"],
@@ -227,6 +238,7 @@
 ["Channelled Aggression","Talent, Hive Scum, upgrade of Rampage!","talents-hive-scum.html#channelled-aggression"],
 ["Channelled Devastation","Talent, Hive Scum","talents-hive-scum.html#channelled-devastation"],
 ["Channelled Motive Force","Talent, Skitarius","talents-skitarius.html#channelled-motive-force"],
+["Chaos Spawn","Enemy, Monstrosity","glossary.html#enemy-chaos-spawn"],
 ["Charged Strike","Talent, Psyker, upgrade of Smite","talents-psyker.html#charged-strike"],
 ["Charged Up","Talent, Psyker, upgrade of Empowered Psionics","talents-psyker.html#charged-up"],
 ["Charmed Reload","Blessing, ranged, 2 weapons","blessings.html#ranged-charmed-reload"],
@@ -260,6 +272,7 @@
 ["Combat Blade","Weapon, melee, 2 marks","weapons.html#only=combat-blade"],
 ["Combat Shotgun","Weapon, ranged, 3 marks","weapons.html#k=ranged&only=combat-shotgun"],
 ["Combat, Huntsman’s and Exterminator Shotguns: Stability and Mobility","Bugs page, weapon","bugs.html#combat-huntsman-s-and-exterminator-shotguns-stability-and-mobility"],
+["Combos","Page, build and compare melee combos","combos.html"],
 ["Commendation from Condemnation","Talent, Arbitrator, upgrade of Break the Line","talents-arbitrator.html#commendation-from-condemnation"],
 ["Competitive Urge","Talent, Veteran","talents-veteran.html#competitive-urge"],
 ["Concentrate","Talent, Ogryn","talents-ogryn.html#concentrate"],
@@ -291,7 +304,9 @@
 ["Cruel Fortune","Talent, Psyker, upgrade of Disrupt Destiny","talents-psyker.html#cruel-fortune"],
 ["Crunch!","Talent, Ogryn","talents-ogryn.html#crunch"],
 ["Crusher","Weapon, melee, 2 marks","weapons.html#only=crusher"],
+["Crusher","Enemy, Elite","glossary.html#enemy-crusher"],
 ["Crystalline Will","Talent, Psyker","talents-psyker.html#crystalline-will"],
+["Daemonhost","Enemy, Monstrosity","glossary.html#enemy-daemonhost"],
 ["Damage Reduction, Damage Resistance","Glossary","glossary.html#toughness"],
 ["Dance of Death","Talent, Zealot","talents-zealot.html#dance-of-death"],
 ["Data Sensor Protocol","Talent, Skitarius","talents-skitarius.html#data-sensor-protocol"],
@@ -326,6 +341,15 @@
 ["Dominate","Talent, Ogryn","talents-ogryn.html#dominate"],
 ["Don't Feel a Thing","Talent, Ogryn, upgrade of Heavy Hitter","talents-ogryn.html#don-t-feel-a-thing"],
 ["Double-Barrelled Shotgun","Weapon, ranged, 2 marks","weapons.html#k=ranged&only=double-barrelled-shotgun"],
+["Dreg Bruiser","Enemy, Roamer","glossary.html#enemy-dreg-bruiser"],
+["Dreg Gunner","Enemy, Elite","glossary.html#enemy-dreg-gunner"],
+["Dreg Rager","Enemy, Elite","glossary.html#enemy-dreg-rager"],
+["Dreg Ritualist","Enemy, Ritualist","glossary.html#enemy-dreg-ritualist"],
+["Dreg Shotgunner","Enemy, Elite","glossary.html#enemy-dreg-shotgunner"],
+["Dreg Stalker","Enemy, Roamer","glossary.html#enemy-dreg-stalker"],
+["Dreg Tox Bomber","Enemy, Specialist","glossary.html#enemy-dreg-tox-bomber"],
+["Dreg Tox Flamer","Enemy, Specialist","glossary.html#enemy-dreg-tox-flamer"],
+["Dreg Vanguard","Enemy, Roamer","glossary.html#enemy-dreg-vanguard"],
 ["Drive them Back","Talent, Arbitrator","talents-arbitrator.html#drive-them-back"],
 ["Driven by Faith","Talent, Sister Novitiate","talents-sister-novitiate.html#driven-by-faith"],
 ["Dual Stub Pistols: weakspots on Unarmoured","Bugs page, weapon","bugs.html#dual-stub-pistols-weakspots-on-unarmoured"],
@@ -414,6 +438,7 @@
 ["Fire Frenzy","Blessing, ranged, 8 weapons","blessings.html#ranged-fire-frenzy"],
 ["Fire Team","Talent, Veteran","talents-veteran.html#fire-team"],
 ["Fires of Hatred","Blessing, melee, 1 weapon","blessings.html#melee-fires-of-hatred"],
+["Flak Armoured","Armor type, the enemies that wear it","glossary.html#armor-flak"],
 ["Flechette","Blessing, ranged, 4 weapons","blessings.html#ranged-flechette"],
 ["Fleet of Foot","Talent, Sister Novitiate","talents-sister-novitiate.html#fleet-of-foot"],
 ["Flensing Protocols","Talent, Skitarius","talents-skitarius.html#flensing-protocols"],
@@ -458,6 +483,7 @@
 ["Ghost","Blessing, ranged, 7 weapons","blessings.html#ranged-ghost"],
 ["Gloriana Mk III Penitent Eviscerator","Weapon, melee","weapons.html#w=gloriana-mkiii-penitent-eviscerator"],
 ["Gloryhunter","Blessing, ranged, 13 weapons","blessings.html#ranged-gloryhunter"],
+["Glossary","Page, the words, the enemies and the armor types","glossary.html"],
 ["Go Again!","Talent, Ogryn, upgrade of Loyal Protector","talents-ogryn.html#go-again"],
 ["Go Again!","Bugs page, Ogryn","bugs.html#ogryn-go-again"],
 ["Go Get 'Em!","Talent, Arbitrator","talents-arbitrator.html#go-get-em"],
@@ -479,6 +505,7 @@
 ["Grenadier Gauntlet: Blaze Away","Bugs page, weapon","bugs.html#grenadier-gauntlet-blaze-away"],
 ["Grenadier Gauntlet: Gauntlet Momentum below rank IV","Bugs page, weapon","bugs.html#grenadier-gauntlet-gauntlet-momentum-below-rank-iv"],
 ["Grenadier Gauntlet: Pulverise","Bugs page, weapon","bugs.html#grenadier-gauntlet-pulverise"],
+["Groaner","Enemy, Horde","glossary.html#enemy-groaner"],
 ["Gromm Mk I & Mk V Battle Maul & Slab Shield","Weapon, melee","weapons.html#w=gromm-mk-i-mk-v-battle-maul-slab-shield"],
 ["Gunslinger Improved","Talent, Hive Scum","talents-hive-scum.html#gunslinger-improved"],
 ["Gunsmith","Talent, Skitarius","talents-skitarius.html#gunsmith"],
@@ -518,6 +545,7 @@
 ["Hit & Run","Blessing, ranged, 6 weapons","blessings.html#ranged-hit-run"],
 ["Hit mass","Glossary","glossary.html#hit-mass"],
 ["Hive City Brawler","Talent, Hive Scum","talents-hive-scum.html#hive-city-brawler"],
+["Hive Scum","Class, its talents and what works together","talents-hive-scum.html"],
 ["Hold the Line","Talent, Arbitrator","talents-arbitrator.html#hold-the-line"],
 ["Hold the Line","Bugs page, Arbitrator","bugs.html#arbitrator-hold-the-line"],
 ["Holy Cause","Talent, Zealot, upgrade of Chorus of Spiritual Fortitude","talents-zealot.html#holy-cause"],
@@ -564,6 +592,7 @@
 ["Infectious Zeal","Talent, Zealot, upgrade of Blazing Piety","talents-zealot.html#infectious-zeal"],
 ["Infectious Zeal","Bugs page, Zealot","bugs.html#zealot-infectious-zeal"],
 ["Infernus","Blessing, ranged, 5 weapons","blessings.html#ranged-infernus"],
+["Infested","Armor type, the enemies that wear it","glossary.html#armor-infested"],
 ["Infiltrate","Talent, Veteran","talents-veteran.html#infiltrate"],
 ["Infiltrate","Bugs page, Veteran","bugs.html#veteran-infiltrate"],
 ["Inner Tranquility","Talent, Psyker, upgrade of Warp Siphon","talents-psyker.html#inner-tranquility"],
@@ -671,6 +700,7 @@
 ["Malocator","Talent, Arbitrator, upgrade of Execution Order","talents-arbitrator.html#malocator"],
 ["Man and Cyber-Mastiff","Talent, Arbitrator","talents-arbitrator.html#man-and-cyber-mastiff"],
 ["Man-Stopper","Blessing, ranged, 5 weapons","blessings.html#ranged-man-stopper"],
+["Maniac","Armor type, the enemies that wear it","glossary.html#armor-maniac"],
 ["Maniac","Talent, Zealot, upgrade of Martyrdom","talents-zealot.html#maniac"],
 ["March","Talent, Arbitrator","talents-arbitrator.html#march"],
 ["Marksman","Talent, Veteran, upgrade of Executioner's Stance, Infiltrate or Voice of Command","talents-veteran.html#marksman"],
@@ -695,6 +725,7 @@
 ["Meltagun: Showstopper","Bugs page, weapon","bugs.html#meltagun-showstopper"],
 ["Meltagun: Stability","Bugs page, weapon","bugs.html#meltagun-stability"],
 ["Mercy Killer","Blessing, melee, 2 weapons","blessings.html#melee-mercy-killer"],
+["Methodology","Page, how each number is proven","methodology.html"],
 ["Mettle","Talent, Psyker","talents-psyker.html#mettle"],
 ["Might of the Ecclesiarchy","Talent, Sister Novitiate","talents-sister-novitiate.html#might-of-the-ecclesiarchy"],
 ["Mind in Motion","Talent, Psyker","talents-psyker.html#mind-in-motion"],
@@ -716,6 +747,8 @@
 ["Munitorum Mk VII Sapper Shovel","Weapon, melee","weapons.html#w=munitorum-mk-vii-sapper-shovel"],
 ["Munitorum Mk X Relic Blade","Weapon, melee","weapons.html#w=munitorum-mk-x-relic-blade"],
 ["Murderous Tranquility","Blessing, melee, 1 weapon","blessings.html#melee-murderous-tranquility"],
+["Mutant","Enemy, Specialist","glossary.html#enemy-mutant"],
+["Mutated Poxwalker","Enemy, Horde","glossary.html#enemy-mutated-poxwalker"],
 ["My Faith is Unbreakable","Talent, Sister Novitiate","talents-sister-novitiate.html#my-faith-is-unbreakable"],
 ["Needle Pistol","Weapon, ranged, 2 marks","weapons.html#k=ranged&only=needle-pistol"],
 ["Neural Whip","Talent, Sister Novitiate","talents-sister-novitiate.html#neural-whip"],
@@ -741,6 +774,7 @@
 ["Obscurus Mk II Blaze Force Sword","Weapon, melee","weapons.html#w=obscurus-mk-ii-blaze-force-sword"],
 ["Obstinate","Talent, Arbitrator, upgrade of Terminus Warrant","talents-arbitrator.html#obstinate"],
 ["Offensive Defence","Blessing, melee, 3 weapons","blessings.html#melee-offensive-defence"],
+["Ogryn","Class, its talents and what works together","talents-ogryn.html"],
 ["Omnissian Recharge Litany","Talent, Skitarius","talents-skitarius.html#omnissian-recharge-litany"],
 ["On the Brink","Talent, Zealot, upgrade of Martyrdom","talents-zealot.html#on-the-brink"],
 ["On Your Toes","Talent, Veteran, upgrade of Weapons Specialist","talents-veteran.html#on-your-toes"],
@@ -769,12 +803,14 @@
 ["Overwhelming Force","Blessing, melee, 2 weapons","blessings.html#melee-overwhelming-force"],
 ["Pacemaker","Talent, Ogryn","talents-ogryn.html#pacemaker"],
 ["Pacemaker","Bugs page, Ogryn","bugs.html#ogryn-pacemaker"],
+["Pack Master","Enemy, Monstrosity","glossary.html#enemy-pack-master"],
 ["Pack Master: his blows electrocute his own side","Bugs page, game","bugs.html#pack-master-his-blows-electrocute-his-own-side"],
 ["Pack Master: the charge against an Ogryn who blocks","Bugs page, game","bugs.html#pack-master-the-charge-against-an-ogryn-who-blocks"],
 ["Pained Outburst","Talent, Ogryn, upgrade of Feel No Pain","talents-ogryn.html#pained-outburst"],
 ["Pained Outburst","Bugs page, Ogryn","bugs.html#ogryn-pained-outburst"],
 ["Paired Transonic Blades: Flak Armour","Bugs page, weapon","bugs.html#paired-transonic-blades-flak-armour"],
 ["Part of the Squad","Talent, Arbitrator","talents-arbitrator.html#part-of-the-squad"],
+["Patch notes","Page, the notes beside the code","1.14.html"],
 ["Path of the Penitent","Talent, Sister Novitiate","talents-sister-novitiate.html#path-of-the-penitent"],
 ["Path of the Reliquarius","Talent, Sister Novitiate","talents-sister-novitiate.html#path-of-the-reliquarius"],
 ["Patient Hunter","Talent, Hive Scum, upgrade of Vulture's Mark","talents-hive-scum.html#patient-hunter"],
@@ -804,6 +840,7 @@
 ["Pious Rebuke","Talent, Sister Novitiate, upgrade of Icon of Purity","talents-sister-novitiate.html#pious-rebuke"],
 ["Pious Scorn","Talent, Sister Novitiate, upgrade of God Emperor's Beacon","talents-sister-novitiate.html#pious-scorn"],
 ["Pious Sermon","Talent, Sister Novitiate, upgrade of Auto-Broadcaster","talents-sister-novitiate.html#pious-sermon"],
+["Plague Ogryn","Enemy, Monstrosity","glossary.html#enemy-plague-ogryn"],
 ["Plasma Gun","Weapon, ranged, 2 marks","weapons.html#k=ranged&only=plasma-gun"],
 ["Plasma Gun: Gets Hot!","Bugs page, weapon","bugs.html#plasma-gun-gets-hot"],
 ["Plasteel Plates","Talent, Arbitrator","talents-arbitrator.html#plasteel-plates"],
@@ -824,6 +861,10 @@
 ["Power Sword: Power Cycler","Bugs page, weapon","bugs.html#power-sword-power-cycler"],
 ["Power, Strength","Glossary","glossary.html#impact"],
 ["Powerdrive","Talent, Skitarius, upgrade of Power Overload","talents-skitarius.html#powerdrive"],
+["Pox Hound","Enemy, Specialist","glossary.html#enemy-pox-hound"],
+["Poxburster","Enemy, Specialist","glossary.html#enemy-poxburster"],
+["Poxwalker","Enemy, Horde","glossary.html#enemy-poxwalker"],
+["Poxwalker Spewer","Enemy, Specialist","glossary.html#enemy-poxwalker-spewer"],
 ["Practiced Deployment","Talent, Hive Scum, upgrade of Stimm Supply","talents-hive-scum.html#practiced-deployment"],
 ["Precision Combat Augurs","Talent, Skitarius","talents-skitarius.html#precision-combat-augurs"],
 ["Precision Strikes","Talent, Veteran","talents-veteran.html#precision-strikes"],
@@ -844,6 +885,7 @@
 ["Providence","Talent, Zealot","talents-zealot.html#providence"],
 ["Psychic Leeching","Talent, Psyker, upgrade of Empowered Psionics","talents-psyker.html#psychic-leeching"],
 ["Psychic Vampire","Talent, Psyker, upgrade of Warp Siphon","talents-psyker.html#psychic-vampire"],
+["Psyker","Class, its talents and what works together","talents-psyker.html"],
 ["Psykinetic Grip","Talent, Psyker","talents-psyker.html#psykinetic-grip"],
 ["Psykinetic's Aura","Talent, Psyker","talents-psyker.html#psykinetic-s-aura"],
 ["Pulverise","Talent, Ogryn, upgrade of Indomitable","talents-ogryn.html#pulverise"],
@@ -887,6 +929,7 @@
 ["Razor-Jaw Augment","Talent, Arbitrator","talents-arbitrator.html#razor-jaw-augment"],
 ["Reactor Coil Recharge","Talent, Skitarius","talents-skitarius.html#reactor-coil-recharge"],
 ["Reality Anchor","Talent, Psyker, upgrade of Scrier's Gaze","talents-psyker.html#reality-anchor"],
+["Reaper","Enemy, Elite","glossary.html#enemy-reaper"],
 ["Reassuringly Accurate","Blessing, ranged, 2 weapons","blessings.html#ranged-reassuringly-accurate"],
 ["Rebreather","Talent, Arbitrator","talents-arbitrator.html#rebreather"],
 ["Reciprocity","Talent, Veteran","talents-veteran.html#reciprocity"],
@@ -933,6 +976,7 @@
 ["Righteous Fury","Talent, Sister Novitiate","talents-sister-novitiate.html#righteous-fury"],
 ["Righteous Fury","Bugs page, Sister Novitiate","bugs.html#sister-novitiate-righteous-fury"],
 ["Righteous Warrior","Talent, Zealot, upgrade of Blazing Piety","talents-zealot.html#righteous-warrior"],
+["Rinda Karnak","Enemy, Captain","glossary.html#enemy-rinda-karnak"],
 ["Riposte","Talent, Zealot","talents-zealot.html#riposte"],
 ["Riposte","Blessing, melee, 6 weapons","blessings.html#melee-riposte"],
 ["Ripper Gun","Weapon, ranged, 3 marks","weapons.html#k=ranged&only=ripper-gun"],
@@ -940,6 +984,7 @@
 ["Risen","Talent, Zealot, upgrade of Until Death","talents-zealot.html#risen"],
 ["Rising Heat","Blessing, ranged, 1 weapon","blessings.html#ranged-rising-heat"],
 ["Roaring Advance","Blessing, ranged, 3 weapons","blessings.html#ranged-roaring-advance"],
+["Rodin Karnak","Enemy, Captain","glossary.html#enemy-rodin-karnak"],
 ["Ruffian","Talent, Hive Scum","talents-hive-scum.html#ruffian"],
 ["Rumbler and Grenadier Gauntlet: Shattering Impact","Bugs page, weapon","bugs.html#rumbler-and-grenadier-gauntlet-shattering-impact"],
 ["Rumbler, shots from the hip: Blaze Away and Blast Zone","Bugs page, weapon","bugs.html#rumbler-shots-from-the-hip-blaze-away-and-blast-zone"],
@@ -967,9 +1012,24 @@
 ["Sapper Shovel","Weapon, melee, 3 marks","weapons.html#only=sapper-shovel"],
 ["Satiated Steel","Talent, Skitarius, upgrade of Chordclaw Strike","talents-skitarius.html#satiated-steel"],
 ["Savage Sweep","Blessing, melee, 7 weapons","blessings.html#melee-savage-sweep"],
+["Scab Bomber","Enemy, Specialist","glossary.html#enemy-scab-bomber"],
+["Scab Bruiser","Enemy, Roamer","glossary.html#enemy-scab-bruiser"],
+["Scab Captain","Enemy, Captain","glossary.html#enemy-scab-captain"],
+["Scab Flamer","Enemy, Specialist","glossary.html#enemy-scab-flamer"],
 ["Scab Flamer and Dreg Tox Flamer: the tank that explodes","Bugs page, game","bugs.html#scab-flamer-and-dreg-tox-flamer-the-tank-that-explodes"],
+["Scab Gunner","Enemy, Elite","glossary.html#enemy-scab-gunner"],
+["Scab Mauler","Enemy, Elite","glossary.html#enemy-scab-mauler"],
 ["Scab Mauler: when you stand higher, two blows look the same","Bugs page, game","bugs.html#scab-mauler-when-you-stand-higher-two-blows-look-the-same"],
+["Scab Plasma Gunner","Enemy, Elite","glossary.html#enemy-scab-plasma-gunner"],
+["Scab Radio Operator","Enemy, Elite","glossary.html#enemy-scab-radio-operator"],
+["Scab Rager","Enemy, Elite","glossary.html#enemy-scab-rager"],
+["Scab Shooter","Enemy, Roamer","glossary.html#enemy-scab-shooter"],
+["Scab Shotgunner","Enemy, Elite","glossary.html#enemy-scab-shotgunner"],
+["Scab Sniper","Enemy, Specialist","glossary.html#enemy-scab-sniper"],
+["Scab Stalker","Enemy, Roamer","glossary.html#enemy-scab-stalker"],
+["Scab Trapper","Enemy, Specialist","glossary.html#enemy-scab-trapper"],
 ["Scab Trapper: the Skitarius and the Sister are chosen last","Bugs page, game","bugs.html#scab-trapper-the-skitarius-and-the-sister-are-chosen-last"],
+["Scab Vanguard","Enemy, Roamer","glossary.html#enemy-scab-vanguard"],
 ["Scabs in the hordes of a Dreg mission","Bugs page, game","bugs.html#scabs-in-the-hordes-of-a-dreg-mission"],
 ["Scandar Mk III Power Sword","Weapon, melee","weapons.html#w=scandar-mk-iii-power-sword"],
 ["Scattershot","Blessing, ranged, 5 weapons","blessings.html#ranged-scattershot"],
@@ -1009,7 +1069,9 @@
 ["Shredder Frag Grenade","Talent, Veteran","talents-veteran.html#shredder-frag-grenade"],
 ["Shroudfield","Talent, Zealot","talents-zealot.html#shroudfield"],
 ["Simple Minded","Talent, Ogryn","talents-ogryn.html#simple-minded"],
+["Sister Novitiate","Class, its talents and what works together","talents-sister-novitiate.html"],
 ["Skirmisher","Talent, Veteran","talents-veteran.html#skirmisher"],
+["Skitarius","Class, its talents and what works together","talents-skitarius.html"],
 ["Skullcrusher","Blessing, melee, 9 weapons","blessings.html#melee-skullcrusher"],
 ["Skullcrusher and Thunderstrike, on every weapon that has them","Bugs page, weapon","bugs.html#skullcrusher-and-thunderstrike-on-every-weapon-that-has-them"],
 ["Skullcrusher with Concussive (Arbitrator)","Bugs page, weapon","bugs.html#skullcrusher-with-concussive-arbitrator"],
@@ -1094,6 +1156,7 @@
 ["Tactical Axe","Weapon, melee, 3 marks","weapons.html#only=tactical-axe"],
 ["Tactical Reload","Talent, Veteran","talents-veteran.html#tactical-reload"],
 ["Take a Swing","Blessing, melee, 3 weapons","blessings.html#melee-take-a-swing"],
+["Talents","Page, the eight classes","talents.html"],
 ["Tank","Talent, Hive Scum","talents-hive-scum.html#tank"],
 ["Target Down!","Talent, Veteran, upgrade of Focus Target!","talents-veteran.html#target-down"],
 ["Target Neutralised","Talent, Arbitrator","talents-arbitrator.html#target-neutralised"],
@@ -1110,6 +1173,7 @@
 ["Telekine Shield","Bugs page, Psyker","bugs.html#psyker-telekine-shield"],
 ["Telekine Shield: you go back to the weapon, not to the Blitz","Bugs page, game","bugs.html#telekine-shield-you-go-back-to-the-weapon-not-to-the-blitz"],
 ["Tenderiser","Blessing, melee, 1 weapon","blessings.html#melee-tenderiser"],
+["Tentacled Poxwalker","Enemy, Horde","glossary.html#enemy-tentacled-poxwalker"],
 ["Terminal Decree","Talent, Arbitrator, upgrade of Terminus Warrant","talents-arbitrator.html#terminal-decree"],
 ["Terminus Warrant","Talent, Arbitrator","talents-arbitrator.html#terminus-warrant"],
 ["Terrifying Barrage","Blessing, ranged, 19 weapons","blessings.html#ranged-terrifying-barrage"],
@@ -1165,6 +1229,7 @@
 ["Turtolsky Mk VI Heavy Sword","Weapon, melee","weapons.html#w=turtolsky-mk-vi-heavy-sword"],
 ["Turtolsky Mk VII Heavy Sword","Weapon, melee","weapons.html#w=turtolsky-mk-vii-heavy-sword"],
 ["Twin-Linked Heavy Stubber","Weapon, ranged, 3 marks","weapons.html#k=ranged&only=twin-linked-heavy-stubber"],
+["Unarmoured","Armor type, the enemies that wear it","glossary.html#armor-unarmoured"],
 ["Unbreakable","Talent, Ogryn","talents-ogryn.html#unbreakable"],
 ["Unburdened","Talent, Sister Novitiate","talents-sister-novitiate.html#unburdened"],
 ["Uncanny Strike","Blessing, melee, 5 weapons","blessings.html#melee-uncanny-strike"],
@@ -1188,9 +1253,11 @@
 ["Unstoppable Force","Blessing, melee, 4 weapons","blessings.html#melee-unstoppable-force"],
 ["Unstoppable Momentum","Talent, Ogryn","talents-ogryn.html#unstoppable-momentum"],
 ["Until Death","Talent, Zealot","talents-zealot.html#until-death"],
+["Unyielding","Armor type, the enemies that wear it","glossary.html#armor-unyielding"],
 ["Up Close","Talent, Arbitrator","talents-arbitrator.html#up-close"],
 ["Valuable Distraction","Talent, Ogryn, upgrade of Loyal Protector","talents-ogryn.html#valuable-distraction"],
 ["Venting Shriek","Talent, Psyker","talents-psyker.html#venting-shriek"],
+["Veteran","Class, its talents and what works together","talents-veteran.html"],
 ["Vicious Offering","Talent, Zealot","talents-zealot.html#vicious-offering"],
 ["Vicious Slice","Blessing, melee, 1 weapon","blessings.html#melee-vicious-slice"],
 ["Vigilant Autogun","Weapon, ranged, 3 marks","weapons.html#k=ranged&only=vigilant-autogun"],
@@ -1242,6 +1309,7 @@
 ["Weakness Analysis Doctrine","Talent, Skitarius","talents-skitarius.html#weakness-analysis-doctrine"],
 ["Weakspot","Glossary","glossary.html#weakspot"],
 ["Weakspot Damage","Glossary","glossary.html#critical"],
+["Weapons","Page, every weapon side by side","weapons.html"],
 ["Weapons Specialist","Talent, Veteran","talents-veteran.html#weapons-specialist"],
 ["Weight of Fire","Blessing, ranged, 1 weapon","blessings.html#ranged-weight-of-fire"],
 ["Weight of the Lex","Talent, Arbitrator","talents-arbitrator.html#weight-of-the-lex"],
@@ -1264,25 +1332,53 @@
 ["Zarona Mk IIa Quickdraw Stub Revolver","Weapon, ranged","weapons.html#w=zarona-mk-iia-quickdraw-stub-revolver"],
 ["Zarona Mk VI Combat Shotgun","Weapon, ranged","weapons.html#w=zarona-mk-vi-combat-shotgun"],
 ["Zarona Mk VI Combat Shotgun: the special shell and weakspots","Bugs page, weapon","bugs.html#zarona-mk-vi-combat-shotgun-the-special-shell-and-weakspots"],
+["Zealot","Class, its talents and what works together","talents-zealot.html"],
 ["Zealous","Talent, Zealot","talents-zealot.html#zealous"],
 ["Zealous","Bugs page, Zealot","bugs.html#zealot-zealous"],
 ["Zealous Dedication","Talent, Arbitrator","talents-arbitrator.html#zealous-dedication"],
 ["Zealous Focus","Talent, Sister Novitiate","talents-sister-novitiate.html#zealous-focus"],
 ["Zealous Pilgrim","Talent, Zealot, upgrade of Until Death","talents-zealot.html#zealous-pilgrim"]];
   const form = document.querySelector(".seek"), field = form.querySelector("input"), said = form.querySelector("p"), list = form.querySelector("ul"), box = form.closest("dialog");
-  const flat = s => s.toLowerCase().replace(/[’‘]/g, "'"), names = SEARCH_LINES.map(line => flat(line[0]));
-  const begins = (name, word) => { for (let at = name.indexOf(word); at >= 0; at = name.indexOf(word, at + 1)) if (!at || !/[\p{L}\p{N}']/u.test(name[at - 1])) return true; return false; };
-  // the lines are in the order of their names: each group keeps it
-  function find(text) {
-    const words = flat(text).split(/\s+/).filter(Boolean), phrase = words.join(" "), groups = [[], [], []];
-    if (words.length) names.forEach((name, i) => { if (words.every(w => name.includes(w))) groups[name.startsWith(phrase) ? 0 : words.every(w => begins(name, w)) ? 1 : 2].push(SEARCH_LINES[i]); });
-    return groups.flat();
+  const MATCH = (() => {
+    const OTHER = [["armor","armour"],["armored","armoured"],["unarmored","unarmoured"],["defense","defence"],["dueling","duelling"],["duelist","duellist"],["barreled","barrelled"],["honor","honour"],["judgment","judgement"],["pulverize","pulverise"],["demonhost","daemonhost"],["knife","combat blade"],["bolter","boltgun"],["chainsaw","chainsword"],["chain saw","chainsword"],["machine gun","heavy stubber"],["grenade launcher","rumbler"],["flamethrower","flamer"],["trauma","voidblast force staff"],["surge","electrokinetic force staff"],["purgatus","inferno force staff"],["brain burst","brain rupture"],["arbites","arbitrator"],["skitarii","skitarius"],["sororitas","sister novitiate"],["dog","pox hound"],["dog","cyber mastiff"],["bon","beast of nurgle"],["boss","beast of nurgle"],["boss","chaos spawn"],["boss","daemonhost"],["boss","plague ogryn"],["boss","pack master"],["boss","admonition champion"],["boss","rinda karnak"],["boss","rodin karnak"],["boss","scab captain"]], NUMERAL = /^[ivxlc]+[a-g]?$/;
+    const flat = s => s.normalize("NFD").toLowerCase().replace(/[\u0300-\u036f'’‘]/g, "").replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\bmk(?=[ivxlc])/g, "mk ").trim();
+    const words = s => flat(s).split(" ").filter(Boolean);
+    const read = s => { const t = flat(s), own = ` ${t} `, all = own + OTHER.filter(x => own.includes(` ${x[1]} `)).map(x => x[0] + " ").join(""), w = all.trim().split(" ");
+      return { t, all, w, known:OTHER.filter(x => x[1] === t).map(x => x[0]), tight:" " + w.map((_, i) => w.slice(i, i + 3).join("")).join(" ") }; };
+    const has = (n, w) => NUMERAL.test(w) ? n.all.includes(" " + w) : n.all.includes(w) || n.tight.includes(" " + w);
+    const fits = (n, q) => q.every(w => has(n, w));
+    const rank = (n, q, p = q.join(" ")) => !q.length || !fits(n, q) ? 9 : n.t === p || n.known.includes(p) ? 0 : n.t.startsWith(p) ? 1 : q.every(w => n.all.includes(` ${w} `)) ? 2 : q.every(w => n.all.includes(" " + w)) ? 3 : 4;
+    const far = (a, b) => { let old = [], row = [...Array(b.length + 1).keys()];
+      for (let i = 1; i <= a.length; i++) { const now = [i];
+        for (let j = 1; j <= b.length; j++) { const k = +(a[i - 1] !== b[j - 1]); now[j] = Math.min(row[j] + 1, now[j - 1] + 1, row[j - 1] + k); if (k && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) now[j] = Math.min(now[j], old[j - 2] + 1); }
+        old = row; row = now; }
+      return row[b.length]; };
+    const near = (names, q) => { const known = {}, out = [];
+      const cost = (w, x) => { const most = w.length < 4 || NUMERAL.test(w) ? 0 : w.length < 7 ? 1 : 2; if (Math.abs(w.length - x.length) > most) return 9; const d = known[w + " " + x] ??= far(w, x); return d > most ? 9 : d; };
+      names.forEach((n, i) => { let sum = 0; for (const w of q) { if (!has(n, w)) sum += Math.min(...n.w.map(x => cost(w, x))); if (sum > 8) return; } if (q.length) out.push([sum, n.w.length, i]); });
+      return out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(x => x[2]); };
+    return { words, read, fits, rank, near };
+  })();
+  const names = SEARCH_LINES.map(line => MATCH.read(line[0])), bug = i => SEARCH_LINES[i][1].startsWith("Bugs page"), size = i => names[i].t.split(" ").length;
+  // the names that have the words. The bugs about a thing come after the thing
+  function find(q) {
+    const all = [];
+    names.forEach((n, i) => { const k = MATCH.rank(n, q); if (k < 9) all.push([bug(i) && k ? Math.max(k, 3) : k, +bug(i), size(i), i]); });
+    return all.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]).map(x => x[3]);
+  }
+  // none has them: [what is said, the lines]
+  function instead(q, text) {
+    const near = MATCH.near(names, q);
+    if (near.length) return [`No name has “${text}”. Close to it:`, near.slice(0, CLOSE)];
+    const long = q.filter(w => w.length > 3), count = names.map(n => long.filter(w => MATCH.fits(n, [w])).length), most = Math.max(...count), some = names.map((_, i) => i).filter(i => count[i] === most);
+    if (most) return [`No name has all of “${text}”. With ${most > 1 ? most + " of its words" : "one of its words"}:`, some.sort((a, b) => bug(a) - bug(b) || size(a) - size(b) || a - b).slice(0, CLOSE)];
+    return [`No name on this site is close to “${text}”. The pages to look through:`, LOOK.map(file => SEARCH_LINES.findIndex(x => x[2] === file))];
   }
   function show() {
-    const found = find(field.value), n = found.length;
-    said.textContent = !field.value.trim() ? "" : !n ? "Nothing on this site has this in its name." : n > MOST ? `${n} results, the first ${MOST} here` : n + (n > 1 ? " results" : " result");
-    list.replaceChildren(...found.slice(0, MOST).map(([name, what, address]) => {
-      const li = document.createElement("li"), a = document.createElement("a"), small = document.createElement("small");
+    const text = field.value.trim(), q = MATCH.words(text), right = find(q), n = right.length, [words, found] = n || !q.length ? ["", right] : instead(q, text);
+    said.textContent = !q.length ? "" : words || (n > MOST ? `${n} results, the first ${MOST} here` : n + (n > 1 ? " results" : " result"));
+    list.replaceChildren(...found.slice(0, MOST).map(i => {
+      const [name, what, address] = SEARCH_LINES[i], li = document.createElement("li"), a = document.createElement("a"), small = document.createElement("small");
       a.href = address; a.textContent = name + " "; small.textContent = what; a.append(small); li.append(a);
       return li;
     }));
@@ -1296,7 +1392,7 @@
     if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); (all[at + (ev.key === "ArrowDown" ? 1 : -1)] || (ev.key === "ArrowUp" ? field : all[at]))?.focus(); }
     else if (ev.key === "Escape") { ev.preventDefault(); if (box) box.close(); else { field.value = ""; show(); field.focus(); } }
   });
-  // Enter opens the first result, which has the ground of a chosen one while the field has the focus. On a phone it puts the keyboard away, which hides the results
+  // Enter opens the first result, right or near, which has the ground of a chosen one while the field has the focus. On a phone it puts the keyboard away, which hides the results
   form.onsubmit = ev => { ev.preventDefault(); if (matchMedia("(pointer:coarse)").matches) field.blur(); else links()[0]?.click(); };
   // a result can be on this page: the dialog leaves
   if (box) box.addEventListener("click", ev => { if (ev.target === box || ev.target.closest("a") && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) box.close(); });

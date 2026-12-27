@@ -32,7 +32,7 @@ Special button, Blessed Blade: a blessing for 40 s, its bonus and its cost not c
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 0.98; sprint speed added, m/s 0.27; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 1.84; heavy attacks per second 0.99.
+This mark: dodges in a row 4; dodge distance, × that of the class 0.98; sprint speed bonus, m/s 0.27; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 1.84; heavy attacks per second 0.99.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

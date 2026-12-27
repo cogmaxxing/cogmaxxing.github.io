@@ -52,7 +52,7 @@ Over the 45 enemies:
 | Light attacks per second | 2.36 | 2.26 | 2.52 |
 | Heavy attacks per second | 1.3 | 1.33 | 1.25 |
 
-The same on every mark: sprint speed added, m/s 0.885; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 3; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 4; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 2.
+The same on every mark: sprint speed bonus, m/s 0.885; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 3; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 4; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 2.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

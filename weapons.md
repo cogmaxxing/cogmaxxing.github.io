@@ -14,13 +14,13 @@ The columns:
 
 - Light: Damage of each light attack on one enemy, weapon special not active: one number for each attack, in the order of the chain. The page of the weapon gives the type and the direction of each attack. “Then stuck”: in an enemy that stops the swing, the weapon stays in it and hurts again. The page of the weapon gives this damage.
 - Heavy: Damage of each heavy attack on one enemy, weapon special not active: one number for each attack, in the order of the chain. The page of the weapon gives the type and the direction of each attack. “Then stuck”: in an enemy that stops the swing, the weapon stays in it and hurts again. The page of the weapon gives this damage.
-- Light / s: Light attacks per second, over the chain that repeats. The page of the weapon says from which attack it repeats.
-- Heavy / s: Heavy attacks per second, over the chain that repeats. The page of the weapon says from which attack it repeats.
+- Light attacks / s: Light attacks per second, over the chain that repeats. The page of the weapon says from which attack it repeats.
+- Heavy attacks / s: Heavy attacks per second, over the chain that repeats. The page of the weapon says from which attack it repeats.
 - Light cleave: Hit mass that each light attack goes through with damage. 0: the swing stops at the first enemy, which is still hit. One number for each attack, in the order of the chain.
 - Heavy cleave: Hit mass that each heavy attack goes through with damage. 0: the swing stops at the first enemy, which is still hit. One number for each attack, in the order of the chain.
 - Dodges: Dodges in a row before they get shorter.
 
-| Weapon | Address | Classes | All about it | Light | Heavy | Light / s | Heavy / s | Light cleave | Heavy cleave | Dodges |
+| Weapon | Address | Classes | All about it | Light | Heavy | Light attacks / s | Heavy attacks / s | Light cleave | Heavy cleave | Dodges |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | Branx Mk III Arbites Shock Maul | branx-mk-iii-arbites-shock-maul | Arbitrator | https://cogmaxxing.github.io/weapon-arbites-shock-maul.md | 251/251/170/220 | 350/248 | 1.81 | 1.07 | 1.65/1.65/11.65/5.45 | 4.95/11.10 | 3 |
 | Branx Mk III Arc Maul | branx-mk-iii-arc-maul | Skitarius | https://cogmaxxing.github.io/weapon-arc-maul.md | 145/145/198/165 | 314/314/223/223 | 1.64 | 1.07 | 11.10/11.10/1.65/4.95 | 4.95/4.95/11.10/11.10 | 4 |

@@ -148,7 +148,7 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 0.912; sprint speed added, m/s 0.597; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.
+This mark: dodges in a row 4; dodge distance, × that of the class 0.912; sprint speed bonus, m/s 0.597; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.
 
 ## Defense
 

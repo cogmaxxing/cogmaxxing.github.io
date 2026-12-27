@@ -31,7 +31,7 @@ Special button: an attack.
 
 ## Mobility and stamina
 
-This mark: dodges in a row 3; dodge distance, × that of the class 0.93; sprint speed added, m/s -0.2; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 10; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; light attacks per second 1.25; heavy attacks per second 0.72.
+This mark: dodges in a row 3; dodge distance, × that of the class 0.93; sprint speed bonus, m/s -0.2; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 10; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; light attacks per second 1.25; heavy attacks per second 0.72.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

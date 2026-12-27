@@ -46,7 +46,7 @@ Over the 45 enemies:
 |---|---|---|
 | Heavy attacks per second | 1.07 | 0.9 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.98; sprint speed added, m/s 0.27; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; light attacks per second 1.51.
+The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.98; sprint speed bonus, m/s 0.27; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; light attacks per second 1.51.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

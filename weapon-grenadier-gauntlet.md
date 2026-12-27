@@ -126,7 +126,7 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 1; sprint speed added, m/s 0; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 8; light attacks per second 1.54; heavy attacks per second 0.69.
+This mark: dodges in a row 4; dodge distance, × that of the class 1; sprint speed bonus, m/s 0; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 8; light attacks per second 1.54; heavy attacks per second 0.69.
 
 ## Defense
 

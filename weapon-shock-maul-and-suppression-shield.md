@@ -50,7 +50,7 @@ Over the 45 enemies:
 | Light attacks per second | 1.66 | 1.62 |
 | Heavy attacks per second | 1.13 | 0.96 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed added, m/s -0.2; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; stamina of a push 0.7; stamina of a blocked melee attack, from the front 0.28; stamina of a blocked shot, from the front 0.2.
+The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed bonus, m/s -0.2; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; stamina of a push 0.7; stamina of a blocked melee attack, from the front 0.28; stamina of a blocked shot, from the front 0.2.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

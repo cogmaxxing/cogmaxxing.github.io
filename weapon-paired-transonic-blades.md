@@ -31,7 +31,7 @@ Special button, Switch Mode: strengthens every swing until you turn it off.
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 1.1; sprint speed added, m/s 0.2; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 2.08; heavy attacks per second 0.95.
+This mark: dodges in a row 4; dodge distance, × that of the class 1.1; sprint speed bonus, m/s 0.2; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 2.08; heavy attacks per second 0.95.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

@@ -49,7 +49,7 @@ Over the 45 enemies:
 | Light attacks per second | 2.14 | 2.12 | 2.11 |
 | Heavy attacks per second | 1.12 | 1.07 | 1.12 |
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.09; sprint speed added, m/s 0.27; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 3; stamina of a push 1; stamina of a blocked melee attack, from the front 1; stamina of a blocked shot, from the front 0.5.
+The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.09; sprint speed bonus, m/s 0.27; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 3; stamina of a push 1; stamina of a blocked melee attack, from the front 1; stamina of a blocked shot, from the front 0.5.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

@@ -31,7 +31,7 @@ Special button, Stoke the Flames: an attack. It takes 40 of its 120 charges. The
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 0.912; sprint speed added, m/s -0.2; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.7; light attacks per second 1.44; heavy attacks per second 0.83.
+This mark: dodges in a row 4; dodge distance, × that of the class 0.912; sprint speed bonus, m/s -0.2; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.7; light attacks per second 1.44; heavy attacks per second 0.83.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

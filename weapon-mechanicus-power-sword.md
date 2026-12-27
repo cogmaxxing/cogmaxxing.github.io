@@ -31,7 +31,7 @@ Special button: an attack. It takes 1 of its 6 charges. 5 s after its last use, 
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 0.98; sprint speed added, m/s 0.27; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 6; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 1.76; heavy attacks per second 1.05.
+This mark: dodges in a row 4; dodge distance, × that of the class 0.98; sprint speed bonus, m/s 0.27; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 6; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 1.76; heavy attacks per second 1.05.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

@@ -48,7 +48,7 @@ Over the 45 enemies:
 | Light attacks per second | 1.73 | 1.95 | 1.77 |
 | Heavy attacks per second | 0.74 | 0.89 | 0.91 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.995; sprint speed added, m/s 0.713; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 8; stamina of a push 2; stamina of a blocked melee attack, from the front 1.
+The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.995; sprint speed bonus, m/s 0.713; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 8; stamina of a push 2; stamina of a blocked melee attack, from the front 1.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 

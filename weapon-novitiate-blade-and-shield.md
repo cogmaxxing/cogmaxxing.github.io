@@ -50,7 +50,7 @@ Over the 45 enemies:
 | Light attacks per second | 1.68 | 1.56 |
 | Heavy attacks per second | 0.93 | 1.03 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed added, m/s -0.2; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 0.7; stamina of a blocked melee attack, from the front 0.28; stamina of a blocked shot, from the front 0.2.
+The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed bonus, m/s -0.2; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 0.7; stamina of a blocked melee attack, from the front 0.28; stamina of a blocked shot, from the front 0.2.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
@@ -211,7 +211,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 ## Its bugs, on the Bugs page
 
-- **Novitiate Blade and Shield: bullets** (not tested in game). The Weapon Special blocks the melee attacks for its 2 s, and never the bullets. Both marks do the same. Another limit, which looks like a choice: on the Hallowed Mk Ia, the windup of Heavy 2 lets the bullets through too. The other windups block both, and so does every windup on the Hallowed Mk IIb. https://cogmaxxing.github.io/bugs.html#novitiate-blade-and-shield-bullets
+- **Novitiate Blade and Shield: bullets** (not tested in game). The Weapon Special blocks the melee attacks for its 2 s, and never the bullets. Both marks do the same. Another limit, which looks like a choice: on the Hallowed Mk Ia, the windup of Heavy 2 lets the bullets through too. The other windups block both, and so does every windup on the Hallowed Mk IIb. One more, the same on the three melee shields: the attacks that go through a block, like the overhead of a Crusher or of a Scab Mauler, are stopped by Block, and not during the windup of a Heavy. https://cogmaxxing.github.io/bugs.html#novitiate-blade-and-shield-bullets
 
 ## What 1.14 changed
 

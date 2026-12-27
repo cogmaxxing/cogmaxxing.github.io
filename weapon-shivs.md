@@ -47,7 +47,7 @@ Over the 45 enemies:
 | Light attacks per second | 2.36 | 2.48 |
 | Heavy attacks per second | 1.27 | 1.16 |
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.13; sprint speed added, m/s 0.785; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 4; stamina of a push 1.5; stamina of a blocked melee attack, from the front 0.5.
+The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.13; sprint speed bonus, m/s 0.785; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 4; stamina of a push 1.5; stamina of a blocked melee attack, from the front 0.5.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
