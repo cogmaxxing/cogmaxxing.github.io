@@ -178,13 +178,13 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 - **Opportunist**. The game: “+25% Melee Rending vs Staggered Enemies.” When: The enemy is staggered.
 - **Perfect Strike**. The game: “Critical Hits ignore Hit Mass bonus from Armour. +10% Melee Critical Hit Damage.” When: Every critical melee hit. A critical attack is not stopped by armor and goes through more enemies. Damage at full: light and heavy chain nothing.
 - **Power Surge**. The game: “Special Attacks on Armoured Enemies cause an additional Shockwave. Special Attacks have +25% Explosion Radius.” When: Hit an enemy in Flak or Carapace armor with the special attack: one more explosion for each activation. The explosion does its own damage.
-- **Skullcrusher**. The game: “Target receives 4 Stack(s) of +10% Damage if already Staggered. Lasts 5s.” When: Hit or push an enemy that is staggered. The stacks are on the enemy: every player gains, and other sources fill the same stacks. They count only while it is staggered. The sentence says “already Staggered”. In the code the hit that staggers the enemy counts too.
+- **Skullcrusher**. The game: “Target receives 4 Stack(s) of +10% Damage if already Staggered. Lasts 5s.” When: Hit or push an enemy that is staggered. The stacks are on the enemy: every player gains, and other sources fill the same stacks. They count only while it is staggered. “Already Staggered”: the hit that staggers counts too.
 - **Supercharge**. The game: “16 stacks of Brittleness on Energised Hit.” When: Hit an enemy with an energised attack. The stacks are on the enemy: every player gains, and other sources fill the same stacks.
-- **Thunderstrike**. The game: “Target receives 4 Stack(s) of +10% Impact if already Staggered. Lasts 5s.” When: Hit or push an enemy that is staggered. More stagger. The sentence says “already Staggered”. In the code the hit that staggers the enemy counts too.
+- **Thunderstrike**. The game: “Target receives 4 Stack(s) of +10% Impact if already Staggered. Lasts 5s.” When: Hit or push an enemy that is staggered. More stagger. “Already Staggered”: the hit that staggers counts too.
 
 ## Its bugs, on the Bugs page
 
-None is known on this site.
+- **Skullcrusher and Thunderstrike, on every weapon that has them** (not tested in game). The code: The enemy does not have to be Staggered before your hit. The hit or the push that staggers it gives the 4 stacks at once. At rank IV, your next hit already has the +40%, and the one after it the full +80%. With the text, the first hit would only stagger, and the +40% would start at the third one. The same goes for Thunderstrike, which has the same sentence with Impact. https://cogmaxxing.github.io/bugs.html#skullcrusher-and-thunderstrike-on-every-weapon-that-has-them
 
 ## What 1.14 changed
 

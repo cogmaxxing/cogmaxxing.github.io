@@ -180,7 +180,7 @@ When the stacks go: Bleed (16 at most, whatever gives them) 1.5 s after the last
 
 - **Executor**. The game: “+6% Strength on Repeated Weak Spot Hit. Stacks 5 times.” When: One stack for each weakspot hit. Hitting the first enemy of an attack elsewhere than in the weakspot, or the end of the time, removes them all. On the body it does not last: an attack whose first hit is not in the weakspot removes it. Damage at full: light and heavy chain +30%.
 - **Flesh Tearer**. The game: “8 Bleed Stacks on Critical Hit.” When: Hit an enemy with a critical melee hit. The special attack gives none. The bleed does its own damage over time.
-- **Haymaker**. The game: “+4% to Instakill human-sized enemies on Chained Heavy Hit. Stacks 5 times. Note that other potential triggers will not be activated on Instakill.” When: One stack for each heavy hit, and the chance counts at each one. Without one, a stack goes every 5 s. A kill, not more damage. Never on an Ogryn, a Captain or a Monstrosity. “Chained” is not in the code: a light attack or a miss removes no stack.
+- **Haymaker**. The game: “+4% to Instakill human-sized enemies on Chained Heavy Hit. Stacks 5 times. Note that other potential triggers will not be activated on Instakill.” When: One stack for each heavy hit, and the chance counts at each one. Without one, a stack goes every 5 s. A kill, not more damage. Never on an Ogryn, a Captain or a Monstrosity. “Chained”: a light attack or a miss removes no stack.
 - **Lacerate**. The game: “4 Bleed Stacks on non-Weak Spot Hits.” When: Hit an enemy elsewhere than in the weakspot. The bleed does its own damage over time.
 - **Mercy Killer**. The game: “+60% Weak Spot Damage (Enemies with Bleed Stacks).” When: The enemy bleeds, and you hit its weakspot.
 - **Precognition**. The game: “+45% Finesse Damage for 2s on successful Dodge.” When: Dodge an attack. Damage at full: light chain +11 to +35%, heavy chain +12 to +30% (Mk I); light chain +11 to +34%, heavy chain +11 to +29% (Mk III).
@@ -190,7 +190,7 @@ When the stacks go: Bleed (16 at most, whatever gives them) 1.5 s after the last
 
 ## Its bugs, on the Bugs page
 
-None is known on this site.
+- **Haymaker, on every weapon that has it** (not tested in game). The code: Nothing breaks the chain. A light attack, a push or a miss removes no stack: one stack goes for each 5 s without a heavy hit. Each enemy that a heavy attack hits gives a stack. At rank IV, one heavy attack that hits five enemies gives the five stacks at once, and each heavy hit after it has a 20% chance to kill. https://cogmaxxing.github.io/bugs.html#haymaker-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

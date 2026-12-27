@@ -198,7 +198,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 ## Its bugs, on the Bugs page
 
 - **Relic Blade and Power Falchion: Heatsink** (not tested in game). The code: At rank IV it removes 10% Heat over 3 s only while the weapon is locked by its Heat. The rest of the time it removes a quarter of that, 2.5%. Only the first enemy hit by an attack counts. https://cogmaxxing.github.io/bugs.html#relic-blade-and-power-falchion-heatsink
-- **Relic Blade and Power Falchion: Cranial Grounding** (not tested in game). The code: A hit to the body does not break the chain. The stacks go only when 3 s pass without a weakspot hit, and they go together. https://cogmaxxing.github.io/bugs.html#relic-blade-and-power-falchion-cranial-grounding
+- **Relic Blade and Power Falchion: Cranial Grounding** (not tested in game). The code: A hit to the body does not break the chain. The stacks go only when 3 s pass without a weakspot hit, and they go together. The bonus is not weakspot damage alone. It is Finesse, which counts for critical hits too: at rank IV, five stacks give +20%. https://cogmaxxing.github.io/bugs.html#relic-blade-and-power-falchion-cranial-grounding
 - **Relic Blade and Power Falchion: Heat of a powered attack** (not tested in game). The Heat that each powered attack should add is written in the code and never used. A powered attack adds the value meant for the time with the power on instead: 5% to 3% on the Relic Blade, 4.5% to 2.5% on the Power Falchion, from the lowest to the highest Heat Management. The unused value goes from 10% to 3%. You gain from it, above all with a low bar. https://cogmaxxing.github.io/bugs.html#relic-blade-and-power-falchion-heat-of-a-powered-attack
 
 ## What 1.14 changed

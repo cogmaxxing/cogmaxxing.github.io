@@ -172,12 +172,12 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 - **Slaughterer**. The game: “+8% Strength for 4.5s on Kill. Stacks 5 times.” When: One stack for each melee kill. Each kill renews the time. Damage at full: light and heavy chain +40%.
 - **Sunder**. The game: “Increased Cleave and +20% Heavy Melee Attack Damage on Energised Attacks.” When: While the weapon is energised. The other half is not a number: an energised attack is not stopped by armor and goes through more enemies. Damage at full: light chain nothing, heavy chain +20%.
 - **Supercharge**. The game: “4 stacks of Brittleness on Energised Hit.” When: Hit an enemy with an energised attack. The stacks are on the enemy: every player gains, and other sources fill the same stacks.
-- **Thrust**. The game: “Up to +20% Strength based on the charge time of your heavy attacks. Stacks 3 times.” When: Hold a heavy attack. The first stack comes when it is ready, then one every 0.12 to 0.25 s, depending on the weapon. Holding it for the full bonus slows the loop. The sentence gives the value of one stack as the most. The code counts three. Damage at full: light chain nothing, heavy chain +60%.
+- **Thrust**. The game: “Up to +20% Strength based on the charge time of your heavy attacks. Stacks 3 times.” When: Hold a heavy attack. The first stack comes when it is ready, then one every 0.12 to 0.25 s, depending on the weapon. Holding it for the full bonus slows the loop. “Up to” is the value of one of its three stacks. Damage at full: light chain nothing, heavy chain +60%.
 - **Wrath**. The game: “+50% Cleave on Hit. Stacks 5 times.” When: One stack at the end of each attack that hits. An attack that hits nobody, or the end of the time, removes them all. The attack goes through more enemies.
 
 ## Its bugs, on the Bugs page
 
-None is known on this site.
+- **Power Sword: Power Cycler** (not tested in game). The code: The 10% of Impact is for one step, and ranks III and IV have two. At rank IV, the first attack of a chain has +10% Impact, the second one and the next ones +20%. The two extra hits are right. https://cogmaxxing.github.io/bugs.html#power-sword-power-cycler
 
 ## What 1.14 changed
 

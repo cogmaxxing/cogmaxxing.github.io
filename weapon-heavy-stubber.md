@@ -158,7 +158,7 @@ What each one adds to the damage was not measured for ranged weapons.
 
 ## Its bugs, on the Bugs page
 
-- **Heavy Stubber Mk IIa, Mk IIIa and Mk II: Inspiring Barrage** (not tested in game). The code: On these three marks, each step takes 5% of the magazine, not 10%. The toughness comes about twice as fast. With 40 rounds, the Krourk Mk IIa gives a step for each 2 rounds. A step gives +4%, the next one +8%, and so on up to +20% from the fifth one: 10 rounds give 60% Toughness, not 12%. https://cogmaxxing.github.io/bugs.html#heavy-stubber-mk-iia-mk-iiia-and-mk-ii-inspiring-barrage
+- **Heavy Stubber Mk IIa, Mk IIIa and Mk II: Inspiring Barrage** (not tested in game). The code: On these three marks, each step takes 5% of the magazine, not 10%. The toughness comes two or three times as fast, depending on the magazine. With 40 rounds, the Krourk Mk IIa gives a step for each 2 rounds. A step gives +4%, the next one +8%, and so on up to +20% from the fifth one: 10 rounds give 60% Toughness, not 12%. https://cogmaxxing.github.io/bugs.html#heavy-stubber-mk-iia-mk-iiia-and-mk-ii-inspiring-barrage
 - **Inspiring Barrage: the first shot of a salvo** (not tested in game). The game: “+4% Toughness for every shot fired during continuous fire. Stacks 5 times.” The code: The first shot gives Toughness only once, in the very first salvo. In the next salvos it gives nothing, and the second shot gives two steps. It concerns the weapons where one shot is one step: the Kickback, the Thugshot, the Ripper Gun, the Heavy Stubber Mk IIIa and Mk II, and a Spearhead Boltgun with fewer than 20 rounds. https://cogmaxxing.github.io/bugs.html#inspiring-barrage-the-first-shot-of-a-salvo
 
 ## What 1.14 changed

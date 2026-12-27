@@ -192,7 +192,7 @@ When the stacks go: Bleed (16 at most, whatever gives them) 1.5 s after the last
 - **Opportunist**. The game: “+25% Melee Rending vs Staggered Enemies.” When: The enemy is staggered.
 - **Rev it Up**. The game: “+20% Movement Speed for 2s on Weapon Special Activation.” When: Activate the special of the weapon.
 - **Slaughterer**. The game: “+8% Strength for 4.5s on Kill. Stacks 5 times.” When: One stack for each melee kill. Each kill renews the time. Damage at full: light and heavy chain +40%.
-- **Thrust**. The game: “Up to +20% Strength based on the charge time of your heavy attacks. Stacks 3 times.” When: Hold a heavy attack. The first stack comes when it is ready, then one every 0.12 to 0.25 s, depending on the weapon. Holding it for the full bonus slows the loop. The sentence gives the value of one stack as the most. The code counts three. Damage at full: light chain nothing, heavy chain +60%.
+- **Thrust**. The game: “Up to +20% Strength based on the charge time of your heavy attacks. Stacks 3 times.” When: Hold a heavy attack. The first stack comes when it is ready, then one every 0.12 to 0.25 s, depending on the weapon. Holding it for the full bonus slows the loop. “Up to” is the value of one of its three stacks. Damage at full: light chain nothing, heavy chain +60%.
 - **Thunderous**. The game: “Hitting an enemy gives them 4 stacks of 2.5% Brittleness. Debuff lasts for 5 seconds and can have a maximum of 16 stacks.” When: Hit an enemy. A push counts. The stacks are on the enemy: every player gains, and other sources fill the same stacks.
 
 ## Its bugs, on the Bugs page

@@ -222,18 +222,18 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 “Damage at full”: what every stack adds to one turn of the light and of the heavy chain, over the armor types, body and weakspot. A blessing without it changes no damage of a hit, or only against some enemies.
 
 - **Confident Strike**. The game: “+8% toughness on Chained Hit.” When: Each attack of a chain that hits, from the second one.
-- **Haymaker**. The game: “+4% to Instakill human-sized enemies on Chained Heavy Hit. Stacks 5 times. Note that other potential triggers will not be activated on Instakill.” When: One stack for each heavy hit, and the chance counts at each one. Without one, a stack goes every 5 s. A kill, not more damage. Never on an Ogryn, a Captain or a Monstrosity. “Chained” is not in the code: a light attack or a miss removes no stack.
+- **Haymaker**. The game: “+4% to Instakill human-sized enemies on Chained Heavy Hit. Stacks 5 times. Note that other potential triggers will not be activated on Instakill.” When: One stack for each heavy hit, and the chance counts at each one. Without one, a stack goes every 5 s. A kill, not more damage. Never on an Ogryn, a Captain or a Monstrosity. “Chained”: a light attack or a miss removes no stack.
 - **Momentum**. The game: “Hitting at least 3 enemies with an attack, restores +15% toughness.” When: Hit three enemies or more with one attack. Each one from the third on can give it again, 0.12 s apart at least.
-- **No Guts, No Glory**. The game: “+50% Toughness Regeneration per second for 5s on Elite Special Action Hit.” When: Hit an Elite with the special attack. “+50%” is half of the toughness that Coherency gives. It gives nothing while an enemy fights you in melee, unless a talent allows it.
+- **No Guts, No Glory**. The game: “+50% Toughness Regeneration per second for 5s on Elite Special Action Hit.” When: Hit an Elite with the special attack. “+50%” is what one ally in Coherency gives, and nothing while an enemy fights you in melee, unless a talent allows it.
 - **Perfect Strike**. The game: “Critical Hits ignore Hit Mass bonus from Armour. +10% Melee Critical Hit Damage.” When: Every critical melee hit. A critical attack is not stopped by armor and goes through more enemies. Damage at full: light and heavy chain nothing.
-- **Skullcrusher**. The game: “Target receives 4 Stack(s) of +10% Damage if already Staggered. Lasts 5s.” When: Hit or push an enemy that is staggered. The stacks are on the enemy: every player gains, and other sources fill the same stacks. They count only while it is staggered. The sentence says “already Staggered”. In the code the hit that staggers the enemy counts too.
+- **Skullcrusher**. The game: “Target receives 4 Stack(s) of +10% Damage if already Staggered. Lasts 5s.” When: Hit or push an enemy that is staggered. The stacks are on the enemy: every player gains, and other sources fill the same stacks. They count only while it is staggered. “Already Staggered”: the hit that staggers counts too.
 - **Smackdown**. The game: “+20% Critical Chance for 4.5s on Special Action Hit (Staggered Enemy).” When: Hit a staggered enemy with the special attack. The stagger of the same hit counts. Damage at full: light and heavy chain +2 to +4%.
-- **Thrust**. The game: “Up to +20% Strength based on the charge time of your heavy attacks. Stacks 3 times.” When: Hold a heavy attack. The first stack comes when it is ready, then one every 0.12 to 0.25 s, depending on the weapon. Holding it for the full bonus slows the loop. The sentence gives the value of one stack as the most. The code counts three. Damage at full: light chain nothing, heavy chain +60%.
+- **Thrust**. The game: “Up to +20% Strength based on the charge time of your heavy attacks. Stacks 3 times.” When: Hold a heavy attack. The first stack comes when it is ready, then one every 0.12 to 0.25 s, depending on the weapon. Holding it for the full bonus slows the loop. “Up to” is the value of one of its three stacks. Damage at full: light chain nothing, heavy chain +60%.
 - **Thunderous**. The game: “Hitting an enemy gives them 4 stacks of +2.5% Brittleness. Debuff lasts for 5 seconds and can have a maximum of 16 stacks.” When: Hit an enemy. A push counts. The stacks are on the enemy: every player gains, and other sources fill the same stacks.
 
 ## Its bugs, on the Bugs page
 
-None is known on this site.
+- Above, with the blessing: Haymaker; No Guts, No Glory; Skullcrusher and Thunderstrike. https://cogmaxxing.github.io/bugs.html
 
 ## What 1.14 changed
 

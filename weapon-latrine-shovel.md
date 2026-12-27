@@ -214,14 +214,14 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 - **Confident Strike**. The game: “+8% toughness on Chained Hit.” When: Each attack of a chain that hits, from the second one.
 - **Opportunist**. The game: “+25% Melee Rending vs Staggered Enemies.” When: The enemy is staggered.
 - **Perfect Strike**. The game: “Critical Hits ignore Hit Mass bonus from Armour. +10% Melee Critical Hit Damage.” When: Every critical melee hit. A critical attack is not stopped by armor and goes through more enemies. Damage at full: light and heavy chain nothing.
-- **Skullcrusher**. The game: “Target receives 4 Stack(s) of +10% Damage if already Staggered. Lasts 5s.” When: Hit or push an enemy that is staggered. The stacks are on the enemy: every player gains, and other sources fill the same stacks. They count only while it is staggered. The sentence says “already Staggered”. In the code the hit that staggers the enemy counts too.
+- **Skullcrusher**. The game: “Target receives 4 Stack(s) of +10% Damage if already Staggered. Lasts 5s.” When: Hit or push an enemy that is staggered. The stacks are on the enemy: every player gains, and other sources fill the same stacks. They count only while it is staggered. “Already Staggered”: the hit that staggers counts too.
 - **Sucker Punch**. The game: “+15% Critical Chance for 3s on Special Action Hit.” When: Hit an enemy with the special attack. Damage at full: light chain +2 to +8%, heavy chain +1 to +4% (Mk III); light chain +2 to +6%, heavy chain +2 to +3% (Mk V); light chain +1 to +116%, heavy chain +0 to +4% (Mk XIX).
-- **Thrust**. The game: “Up to +20% Strength based on the charge time of your heavy attacks. Stacks 3 times.” When: Hold a heavy attack. The first stack comes when it is ready, then one every 0.12 to 0.25 s, depending on the weapon. Holding it for the full bonus slows the loop. The sentence gives the value of one stack as the most. The code counts three. Damage at full: light chain nothing, heavy chain +60%.
+- **Thrust**. The game: “Up to +20% Strength based on the charge time of your heavy attacks. Stacks 3 times.” When: Hold a heavy attack. The first stack comes when it is ready, then one every 0.12 to 0.25 s, depending on the weapon. Holding it for the full bonus slows the loop. “Up to” is the value of one of its three stacks. Damage at full: light chain nothing, heavy chain +60%.
 - **Thunderous**. The game: “Hitting an enemy gives them 4 stacks of +2.5% Brittleness. Debuff lasts for 5 seconds and can have a maximum of 16 stacks.” When: Hit an enemy. A push counts. The stacks are on the enemy: every player gains, and other sources fill the same stacks.
 
 ## Its bugs, on the Bugs page
 
-None is known on this site.
+- Above, with the blessing: Skullcrusher and Thunderstrike. https://cogmaxxing.github.io/bugs.html
 
 ## What 1.14 changed
 

@@ -190,6 +190,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 ## Its bugs, on the Bugs page
 
 - **Limbsplitter, on every weapon that has it** (not tested in game). The code: The bonus comes back only after 3.5 s without any melee hit: each hit starts the wait again. A player who keeps hitting gets it once, on the first attack. On the Cruncher the same rule applies, with +25% Strength and 2 s. https://cogmaxxing.github.io/bugs.html#limbsplitter-on-every-weapon-that-has-it
+- **Decimator, on every weapon that has it** (not tested in game). The code: The bonus does not wait for more than two attacks. Each attack that hits gives a stack when it ends, from the first one. At rank IV, the second attack of a chain already has +5% Strength, the third one +10%, and the eleventh one the full +50%. https://cogmaxxing.github.io/bugs.html#decimator-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 
