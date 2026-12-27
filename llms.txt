@@ -13,6 +13,7 @@
   - [Hive Scum](https://cogmaxxing.github.io/talents-hive-scum.md)
   - [Skitarius](https://cogmaxxing.github.io/talents-skitarius.md)
   - [Sister Novitiate](https://cogmaxxing.github.io/talents-sister-novitiate.md)
+- Which mark, attack or combo of a weapon, what it staggers, what it blocks, its blessings and its bugs: one file for each family, https://cogmaxxing.github.io/weapon-FAMILY.md, for example https://cogmaxxing.github.io/weapon-power-sword.md. weapons.md has every address
 - The damage, rate, cleave, dodges, magazine or reload of a weapon: [Weapons](https://cogmaxxing.github.io/weapons.md)
 - What the combo maker computes, and how to write the link of a melee combo: [Combos](https://cogmaxxing.github.io/combos.md)
 - Which talents, blessings and weapons do something else than the game says, and the bugs of the game: [Bugs](https://cogmaxxing.github.io/bugs.html)
