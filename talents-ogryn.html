@@ -2,6 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cogmaxxing: Darktide Ogryn talents</title>
 <meta name="description" content="What each talent of the Darktide Ogryn does in the game’s code, and which talents work together.">
+<meta property="og:title" content="Cogmaxxing: Darktide Ogryn talents">
+<meta property="og:description" content="What each talent of the Darktide Ogryn does in the game’s code, and which talents work together.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cogmaxxing.github.io/talents-ogryn.html">
+<meta property="og:image" content="https://cogmaxxing.github.io/images/talents-ogryn.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cogmaxxing: Darktide Ogryn talents. The title of the page and one example from it.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="talents-ogryn.md"><link rel="describedby" href="llms.txt">
 <meta name="color-scheme" content="dark light"><script>
 const keptTheme = () => { let t; try { t = localStorage.getItem("theme"); } catch { t = window.name.replace("theme=", ""); } return /^(dark|light)$/.test(t) ? t : ""; };
@@ -29,11 +38,26 @@ a code{color:inherit}
 sup{font-size:.75em;font-weight:600;line-height:1;color:var(--code);margin-left:.15em}
 .lead{font-size:var(--fs-lead)}
 .site{max-width:none;color:var(--soft);margin:0 0 .5rem}
-p.site{display:flex;align-items:center;gap:.75rem}p.site .theme{margin-left:auto}
-.theme{position:relative;flex:none;font:inherit;font-size:var(--fs-small);line-height:1.5;white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--nink);padding:.2rem .7rem;margin:0;cursor:pointer}
-.theme:hover{border-color:var(--acc);color:var(--ink)}
-.theme:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-@media (max-width:640px){.theme{min-height:0}.theme::after{content:"";position:absolute;inset:-.3rem 0}}
+p.site{display:flex;align-items:center;gap:.75rem}p.site .tosearch{margin-left:auto}
+:is(.theme,.tosearch){position:relative;flex:none;font:inherit;font-size:var(--fs-small);line-height:1.5;white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--nink);padding:.2rem .7rem;margin:0;cursor:pointer}
+:is(.theme,.tosearch):hover{border-color:var(--acc);color:var(--ink)}
+:is(.theme,.tosearch):focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media (max-width:640px){:is(.theme,.tosearch){min-height:0}:is(.theme,.tosearch)::after{content:"";position:absolute;inset:-.3rem 0}}
+.seek{margin:0}.seek[hidden]{display:none}
+.seek input{box-sizing:border-box;width:100%;min-height:2.75rem;font:inherit;font-size:var(--fs-text);background:var(--card);color:var(--ink);border:1px solid var(--soft);border-radius:8px;padding:.4rem .9rem;margin:0}
+.seek input::placeholder{color:var(--soft);opacity:1}
+.seek :is(input,a):focus-visible{outline:2px solid var(--link);outline-offset:-1px}
+.seek p{max-width:none;margin:.5rem 0;font-size:var(--fs-small);color:var(--soft)}.seek p:empty{display:none}
+.seek ul{list-style:none;margin:0;padding:0;max-width:none}.seek li+li{margin:0}
+.seek a{display:flex;text-decoration:none;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1rem;min-height:2.5rem;box-sizing:border-box;padding:.3rem .9rem;border-bottom:1px solid var(--line);line-height:1.35}
+.seek a small{color:var(--soft);font-size:var(--fs-small)}
+.seek a:hover,.seek input:focus~ul li:first-child a{background:var(--nbg)}
+#search{width:min(44rem,100vw - 1.5rem);max-width:none;max-height:min(44rem,100dvh - 5rem);margin:3.5rem auto auto;padding:.75rem;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:10px}
+#search[open]{display:flex;flex-direction:column}#search::backdrop{background:var(--shade)}
+#search .seek{display:flex;flex-direction:column;min-height:0}#search ul{overflow-y:auto;overscroll-behavior:contain}
+#search>button{order:1;flex:none;align-self:flex-end;font:inherit;font-size:var(--fs-small);min-height:2.5rem;margin:.5rem 0 0;padding:0 .9rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+#search>button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+@media (max-width:640px){#search{margin-top:.75rem;max-height:calc(100dvh - 1.5rem)}}
 .pages{display:flex;gap:.25rem;border-bottom:1px solid var(--line)}
 .pages a{color:var(--soft);text-decoration:none;padding:.45rem .9rem;border-bottom:3px solid transparent;margin-bottom:-1px}
 .pages a:hover{color:var(--ink)}
@@ -44,6 +68,7 @@ p.site{display:flex;align-items:center;gap:.75rem}p.site .theme{margin-left:auto
 .site b a{color:inherit;text-decoration:none}.site b a:hover{text-decoration:underline}
 .credits{margin:2.5rem 0 0;padding-top:.75rem;border-top:1px solid var(--line)}
 .n{color:var(--acc);font-weight:600}
+.name{position:relative}
 /* a title has a colour when its part is about a thing that has one, such as a class */
 [style*="--c:"] :is(h3,.fold>summary),section[style*="--c:"]>h2{color:var(--c)}
 ul{list-style:none;margin:0;padding:0}
@@ -179,11 +204,12 @@ td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(-
 .plain li+li{margin-top:.35rem}
 .plain summary{font-size:inherit;color:var(--link)}.plain ul{list-style:disc;padding:.4rem 0 0 1.2rem}
 @media (max-width:900px){/* eight tabs on one line */.pages{gap:0;overflow:auto hidden;scrollbar-width:none;margin:0 -1rem;padding:0 1rem}.pages a{flex:none;padding:.45rem .4rem;margin-bottom:0;font-size:var(--fs-small);white-space:nowrap}}
-@media (max-width:640px){main{padding-top:1rem}p.site{display:grid;grid-template-columns:1fr auto;gap:.15rem .75rem;font-size:var(--fs-note)}p.site span{grid-area:2/1/auto/-1;line-height:1.4}.index,.legend,.versions li{grid-template-columns:minmax(0,1fr)}.versions li>p{grid-column:1}.legend dd{margin-bottom:.4rem}.index dd{grid-template-columns:minmax(0,1fr)}.thing th,.thing td{padding-right:.6rem}.thing .num,.thing .num:last-child{min-width:3.2rem}.thing .list th,.thing .list td{padding-right:.45rem}.thing .list .num,.thing .list .num:last-child{min-width:2.5rem}.thing th.num{white-space:normal}.thing .at{min-width:4.3rem}.thing .what{min-width:5rem}.thing h5 small{display:block;margin:0}.chip:first-of-type{margin-left:0}.thing .row>div+div{border-left:0;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.5rem}#overview tr,#overview td{display:block}#overview th{display:none}#overview td{border:0;padding:0}#overview tr{border-bottom:1px solid var(--line);padding:.5rem 0}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px solid var(--line)}.seen{grid-template-columns:minmax(0,1fr)}.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.25rem;padding:.6rem 1rem}.menu a{flex:none}}
+@media (max-width:640px){main{padding-top:1rem}p.site{display:grid;grid-template-columns:1fr auto auto;gap:.15rem .5rem;font-size:var(--fs-note)}p.site span{grid-area:2/1/auto/-1;line-height:1.4}.index,.legend,.versions li{grid-template-columns:minmax(0,1fr)}.versions li>p{grid-column:1}.legend dd{margin-bottom:.4rem}.index dd{grid-template-columns:minmax(0,1fr)}.thing th,.thing td{padding-right:.6rem}.thing .num,.thing .num:last-child{min-width:3.2rem}.thing .list th,.thing .list td{padding-right:.45rem}.thing .list .num,.thing .list .num:last-child{min-width:2.5rem}.thing th.num{white-space:normal}.thing .at{min-width:4.3rem}.thing .what{min-width:5rem}.thing h5 small{display:block;margin:0}.chip:first-of-type{margin-left:0}.thing .row>div+div{border-left:0;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.5rem}#overview tr,#overview td{display:block}#overview th{display:none}#overview td{border:0;padding:0}#overview tr{border-bottom:1px solid var(--line);padding:.5rem 0}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px solid var(--line)}.seen{grid-template-columns:minmax(0,1fr)}.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.25rem;padding:.6rem 1rem}.menu a{flex:none}}
 /* under the finger of a player, 40 pixels: the thing itself, or the empty area around it when it stands in a row of its kind */
 @media (max-width:640px){button,select,input:not([type=checkbox]){min-height:2.5rem;box-sizing:border-box}summary{padding-block:max(0px,(2.5rem - 1lh)/2)}
 .places>summary{margin-block:-.35rem}
-.menu a,.parts a{position:relative}.menu a::after,.parts a::after{content:"";position:absolute;inset:-.3rem 0}.parts{row-gap:.5rem}.parts a{padding-block:.2rem}.up{padding-block:.45rem}}
+.menu a,.parts a{position:relative}.menu a::after,.parts a::after{content:"";position:absolute;inset:-.3rem 0}.parts{row-gap:.5rem}.parts a{padding-block:.2rem}.up{padding-block:.45rem}
+/* a name that is a link at the head of a row: the area is above it, where nothing else is pressed */.name::after{content:"";position:absolute;inset:-.7rem 0 -.3rem}}
 [style] h1{color:var(--c)}
 h2[id],h3[id]{scroll-margin-top:4rem}
 .syn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;margin:.75rem 0;padding:.8rem 1rem;scroll-margin-top:4rem}
@@ -231,7 +257,7 @@ h2[id],h3[id]{scroll-margin-top:4rem}
 @media (max-width:640px){.head{display:contents}.head .menu{position:sticky;border-bottom:1px solid var(--line);margin:0 -1rem;padding:.6rem 1rem}.find{margin:.75rem 0}.found{margin:0 0 .75rem}.tal,.syn,h2[id],h3[id]{scroll-margin-top:4rem}.syn .sides>:only-child ul{columns:1}}
 @media (max-width:640px){#common>summary span{display:block;margin:.2rem 0 0}.few,.syn .sides,.tal,.tal.upgrade{grid-template-columns:minmax(0,1fr)}.tal.upgrade{margin-left:.9rem}.menu{flex-wrap:nowrap;overflow-x:auto}.menu a{white-space:nowrap}}
 </style></head><body><main>
-<p class="site"><b><a href="index.html">Cogmaxxing</a></b> <span>Darktide weapons, combos, talents, bugs, patch notes and glossary, checked against the game’s code</span><button type="button" class="theme" hidden>Light mode</button></p>
+<p class="site"><b><a href="index.html">Cogmaxxing</a></b> <span>Darktide weapons, combos, talents, bugs, patch notes and glossary, checked against the game’s code</span><button type="button" class="tosearch" aria-haspopup="dialog" aria-keyshortcuts="/" title="Search the whole site (key /)" hidden>Search</button><button type="button" class="theme" hidden>Light mode</button></p>
 <script>
 (() => {
   const root = document.documentElement, b = document.querySelector(".theme"), device = matchMedia("(prefers-color-scheme:light)");
@@ -242,8 +268,25 @@ h2[id],h3[id]{scroll-margin-top:4rem}
   b.hidden = false; say();
 })();
 </script>
-<nav class="pages" aria-label="Pages"><a href="weapons.html">Weapons</a><a href="combos.html">Combos</a><a href="talents.html" aria-current=page>Talents</a><a href="bugs.html">Bugs</a><a href="1.14.html">Patch notes</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><a href="assistant.html">AI assistant</a><script>new ResizeObserver(([{ target:n }]) => { const cut = n.querySelector("[aria-current]").getBoundingClientRect().right - n.getBoundingClientRect().right; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".pages"));</script></nav>
-<div class="head"><nav class="menu" aria-label="Classes"><a href="talents-veteran.html" style="--c:var(--veteran)">Veteran</a><a href="talents-zealot.html" style="--c:var(--zealot)">Zealot</a><a href="talents-psyker.html" style="--c:var(--psyker)">Psyker</a><a href="talents-ogryn.html" style="--c:var(--ogryn)" aria-current=page>Ogryn</a><a href="talents-arbitrator.html" style="--c:var(--arbitrator)">Arbitrator</a><a href="talents-hive-scum.html" style="--c:var(--hive-scum)">Hive Scum</a><a href="talents-skitarius.html" style="--c:var(--skitarius)">Skitarius</a><a href="talents-sister-novitiate.html" style="--c:var(--sister-novitiate)">Sister Novitiate</a><script>new ResizeObserver(([{ target:n }]) => { const cut = n.querySelector("[aria-current]").getBoundingClientRect().right - n.getBoundingClientRect().right; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".menu"));</script></nav>
+<dialog id="search" aria-label="Search the whole site"><form class="seek" role="search"><input type="search" aria-label="Search the whole site" placeholder="A talent, a weapon, a blessing, a bug, a word" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><p role="status"></p><ul></ul></form><button type="button">Close</button></dialog>
+<script>
+(() => {
+  const form = document.querySelector(".seek"), field = form.querySelector("input"), said = form.querySelector("p"), box = form.closest("dialog"), b = document.querySelector(".tosearch");
+  const show = () => { if (box && !box.open) box.showModal(); field.focus(); field.select(); };
+  let asked = false;
+  field.addEventListener("focus", () => {
+    if (asked) return;
+    const s = document.createElement("script"); asked = true; s.src = "search.js";
+    s.onerror = () => { s.remove(); asked = false; said.textContent = "The search did not load. Leave the field and come back to try again."; };
+    document.head.append(s);
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "/" && !ev.ctrlKey && !ev.altKey && !ev.metaKey && !ev.target.closest?.("input:not([type=checkbox]), select, textarea, dialog")) { ev.preventDefault(); show(); } });
+  form.onsubmit = ev => ev.preventDefault();
+  if (box) { b.onclick = show; b.hidden = false; box.querySelector("button").onclick = () => box.close(); } else form.hidden = false;
+})();
+</script>
+<nav class="pages" aria-label="Pages"><a href="weapons.html">Weapons</a><a href="combos.html">Combos</a><a href="talents.html" aria-current=page>Talents</a><a href="bugs.html">Bugs</a><a href="1.14.html">Patch notes</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><a href="assistant.html">AI assistant</a><script>new ResizeObserver(([{ target:n }]) => { const tab = n.querySelector("[aria-current]"), cut = tab ? tab.getBoundingClientRect().right - n.getBoundingClientRect().right : 0; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".pages"));</script></nav>
+<div class="head"><nav class="menu" aria-label="Classes"><a href="talents-veteran.html" style="--c:var(--veteran)">Veteran</a><a href="talents-zealot.html" style="--c:var(--zealot)">Zealot</a><a href="talents-psyker.html" style="--c:var(--psyker)">Psyker</a><a href="talents-ogryn.html" style="--c:var(--ogryn)" aria-current=page>Ogryn</a><a href="talents-arbitrator.html" style="--c:var(--arbitrator)">Arbitrator</a><a href="talents-hive-scum.html" style="--c:var(--hive-scum)">Hive Scum</a><a href="talents-skitarius.html" style="--c:var(--skitarius)">Skitarius</a><a href="talents-sister-novitiate.html" style="--c:var(--sister-novitiate)">Sister Novitiate</a><script>new ResizeObserver(([{ target:n }]) => { const tab = n.querySelector("[aria-current]"), cut = tab ? tab.getBoundingClientRect().right - n.getBoundingClientRect().right : 0; if (cut > 0) n.scrollLeft += cut + 16; }).observe(document.querySelector(".menu"));</script></nav>
 <form class="find" role="search" hidden><input type="search" placeholder="Search a talent by name" aria-label="Search the talents and the synergies by name" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" hidden>Clear</button></form>
 <script>document.querySelector(".find").hidden = false;</script>
 <p class="found" role="status"></p></div>
@@ -371,7 +414,7 @@ h2[id],h3[id]{scroll-margin-top:4rem}
 <div class="tal" id="won-t-give-in"><h4>Won&#x27;t Give In</h4><div><p><b class="n">+20%</b> damage reduction per ally within <b class="n">20 m</b> who is knocked down, disabled or hanging from a ledge, up to <b class="n">60%</b> with three.</p><p>Dead allies do not count.</p></div></div>
 </div>
 </div>
-<footer class="site credits">This page is not made or approved by Fatshark.<br>How each number is proven, and what is not: <a href="methodology.html">Methodology</a>.<br>Site: Keet (<a href="https://github.com/keetseel-arch">keetseel-arch</a>). Decompiled code of the game: <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon</a>. Warhammer 40,000: Darktide, its texts and its patch notes: <a href="https://www.fatshark.se/">Fatshark</a>.<br>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.<br>Text version of this page, without JavaScript: <a href="talents-ogryn.md">talents-ogryn.md</a>. For an AI assistant: <a href="llms.txt">llms.txt</a>, and <a href="assistant.html">a text to copy</a>.</footer>
+<footer class="site credits">This page is not made or approved by Fatshark.<br>How each number is proven, and what is not: <a href="methodology.html">Methodology</a>. What changed on this site: <a href="news.html">What’s new</a>.<br>Site: Keet (<a href="https://github.com/keetseel-arch">keetseel-arch</a>). Decompiled code of the game: <a href="https://github.com/Aussiemon/Darktide-Source-Code">Aussiemon</a>. Warhammer 40,000: Darktide, its texts and its patch notes: <a href="https://www.fatshark.se/">Fatshark</a>.<br>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.<br>Text version of this page, without JavaScript: <a href="talents-ogryn.md">talents-ogryn.md</a>. For an AI assistant: <a href="llms.txt">llms.txt</a>, and <a href="assistant.html">a text to copy</a>.</footer>
 </main>
 <script>
 (() => {

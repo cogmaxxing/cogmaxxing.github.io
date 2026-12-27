@@ -6,12 +6,16 @@
 <meta property="og:description" content="Darktide weapons, combos, talents, bugs, patch notes and glossary, checked against the game’s code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cogmaxxing.github.io/">
+<meta property="og:image" content="https://cogmaxxing.github.io/images/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cogmaxxing. The title of the page and one example from it.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="describedby" href="llms.txt">
 <meta name="color-scheme" content="dark light"><script>
 const keptTheme = () => { let t; try { t = localStorage.getItem("theme"); } catch { t = window.name.replace("theme=", ""); } return /^(dark|light)$/.test(t) ? t : ""; };
 document.documentElement.dataset.theme = keptTheme();
 </script>
-<meta property="og:image" content="https://cogmaxxing.github.io/images/patch-notes.png">
 <style>
 :root{--fs-note:.8125rem;--fs-small:.9375rem;--fs-text:1rem;--fs-lead:1.125rem;--fs-part:1.375rem;--fs-title:clamp(1.625rem,5vw,2.25rem)}
 :root{--bg:#0f1318;--card:#181e26;--ink:#e4e8ee;--soft:#98a4b3;--line:#2f3945;--nbg:#26313d;--nink:#c3ccd8;--pit:#0a0d11;--lift:#1d242e;--pill:#0f1318;--on:#14110a;--onbug:#1c0b08;--strong:#ffffff;--shade:#000000aa;--faint:#2c333d;--went:#7a8594;--acc:#d9b25f;--link:#8fe6ff;--ok:#9bbf9a;--okbg:#1d2c26;--best:#9bbf9a;--onbest:#14110a;--diff:#ff8d7a;--diffbg:#3a2320;--said:#8fb8ff;--code:#7fdcc6;--extra:#ffb454;--agree:#86d19a;--name-only:#eba4c8;--not-found:#b9a5f5;--veteran:#a9cf6b;--zealot:#ffa04d;--psyker:#b7a2ff;--ogryn:#e0a98a;--arbitrator:#6fb4ff;--hive-scum:#e3d95b;--skitarius:#ff8273;--sister-novitiate:#f5a3cb;--infested:#3fcf7f;--flak:#b9a878;--maniac:#ff5f8f;--unyielding:#e27dff;--carapace:#4fc3dc;--block:#a9b4c1;--Vanguard:#728dff;--Strikedown:#d2849c;--Relentless:#4fff8b;--Assassin:#9ea800;--far:.7;--done:.8;--c:var(--acc);color-scheme:dark}
@@ -47,10 +51,25 @@ a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 @media (max-width:640px){main{padding-top:1rem}.cards a{display:block;padding:.9rem 1rem}.cards b,.what,.eg{display:block}.eg{margin-top:.6rem}}
 ul{margin:0;padding:0 0 0 1.2rem;max-width:44rem}
 li+li{margin-top:.35rem}
-.theme{position:relative;flex:none;font:inherit;font-size:var(--fs-small);line-height:1.5;white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--nink);padding:.2rem .7rem;margin:0;cursor:pointer}
-.theme:hover{border-color:var(--acc);color:var(--ink)}
-.theme:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-@media (max-width:640px){.theme{min-height:0}.theme::after{content:"";position:absolute;inset:-.3rem 0}}
+:is(.theme,.tosearch){position:relative;flex:none;font:inherit;font-size:var(--fs-small);line-height:1.5;white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--nink);padding:.2rem .7rem;margin:0;cursor:pointer}
+:is(.theme,.tosearch):hover{border-color:var(--acc);color:var(--ink)}
+:is(.theme,.tosearch):focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media (max-width:640px){:is(.theme,.tosearch){min-height:0}:is(.theme,.tosearch)::after{content:"";position:absolute;inset:-.3rem 0}}
+.seek{margin:0}.seek[hidden]{display:none}
+.seek input{box-sizing:border-box;width:100%;min-height:2.75rem;font:inherit;font-size:var(--fs-text);background:var(--card);color:var(--ink);border:1px solid var(--soft);border-radius:8px;padding:.4rem .9rem;margin:0}
+.seek input::placeholder{color:var(--soft);opacity:1}
+.seek :is(input,a):focus-visible{outline:2px solid var(--link);outline-offset:-1px}
+.seek p{max-width:none;margin:.5rem 0;font-size:var(--fs-small);color:var(--soft)}.seek p:empty{display:none}
+.seek ul{list-style:none;margin:0;padding:0;max-width:none}.seek li+li{margin:0}
+.seek a{display:flex;text-decoration:none;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1rem;min-height:2.5rem;box-sizing:border-box;padding:.3rem .9rem;border-bottom:1px solid var(--line);line-height:1.35}
+.seek a small{color:var(--soft);font-size:var(--fs-small)}
+.seek a:hover,.seek input:focus~ul li:first-child a{background:var(--nbg)}
+#search{width:min(44rem,100vw - 1.5rem);max-width:none;max-height:min(44rem,100dvh - 5rem);margin:3.5rem auto auto;padding:.75rem;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:10px}
+#search[open]{display:flex;flex-direction:column}#search::backdrop{background:var(--shade)}
+#search .seek{display:flex;flex-direction:column;min-height:0}#search ul{overflow-y:auto;overscroll-behavior:contain}
+#search>button{order:1;flex:none;align-self:flex-end;font:inherit;font-size:var(--fs-small);min-height:2.5rem;margin:.5rem 0 0;padding:0 .9rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+#search>button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+@media (max-width:640px){#search{margin-top:.75rem;max-height:calc(100dvh - 1.5rem)}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin:0 0 .5rem}.top h1{margin:0}
 .credits{margin:2.5rem 0 0;padding-top:.75rem;border-top:1px solid var(--line);color:var(--soft)}
 </style></head><body><main>
@@ -66,6 +85,24 @@ li+li{margin-top:.35rem}
 })();
 </script>
 <p class="lead">Darktide weapons, combos, talents, bugs, patch notes and glossary, checked against the game’s code.</p>
+<form class="seek" role="search" hidden><input type="search" aria-label="Search the whole site" placeholder="A talent, a weapon, a blessing, a bug, a word" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><p role="status"></p><ul></ul></form>
+<script>
+(() => {
+  const form = document.querySelector(".seek"), field = form.querySelector("input"), said = form.querySelector("p"), box = form.closest("dialog"), b = document.querySelector(".tosearch");
+  const show = () => { if (box && !box.open) box.showModal(); field.focus(); field.select(); };
+  let asked = false;
+  field.addEventListener("focus", () => {
+    if (asked) return;
+    const s = document.createElement("script"); asked = true; s.src = "search.js";
+    s.onerror = () => { s.remove(); asked = false; said.textContent = "The search did not load. Leave the field and come back to try again."; };
+    document.head.append(s);
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "/" && !ev.ctrlKey && !ev.altKey && !ev.metaKey && !ev.target.closest?.("input:not([type=checkbox]), select, textarea, dialog")) { ev.preventDefault(); show(); } });
+  form.onsubmit = ev => ev.preventDefault();
+  if (box) { b.onclick = show; b.hidden = false; box.querySelector("button").onclick = () => box.close(); } else form.hidden = false;
+})();
+</script>
+<!-- last change --><p class="asof">Last change: 27 December 2026. <a href="news.html">What’s new</a></p><!-- /last change -->
 <nav aria-label="Pages">
 <h2 class="group">Look something up</h2>
 <div class="cards" style="--n:3">
@@ -101,6 +138,6 @@ li+li{margin-top:.35rem}
 <li>Ideas: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3367063781">bath.rawr</a> (a lighter weapons table, the damage on each enemy of an attack), MicroVAX (comparing attacks by type, the explosions), Agayek (the map of the attacks of the combo page: its places, the colors by type, the dashed short press), Nik (on a phone, tick the weapons to show), Jimidiah (on the combo page: the combos without an attack, those that stagger enough, which combo to use and when).</li>
 <li>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.</li>
 </ul>
-<footer class="site credits">This site is not made or approved by Fatshark. The sentences between quotation marks are theirs.<br>For an AI assistant, this site in text: <a href="llms.txt">llms.txt</a>, and <a href="assistant.html">a text to copy</a>.</footer>
+<footer class="site credits">This site is not made or approved by Fatshark. The sentences between quotation marks are theirs.<br>What changed on this site: <a href="news.html">What’s new</a>.<br>For an AI assistant, this site in text: <a href="llms.txt">llms.txt</a>, and <a href="assistant.html">a text to copy</a>.</footer>
 </main>
 </body></html>
