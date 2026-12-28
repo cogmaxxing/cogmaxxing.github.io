@@ -18,29 +18,29 @@ Damage/s, or stagger/s, of its best combo.
 
 | Question | Mk IV | Mk V | Mk II | The higher one |
 |---|---|---|---|---|
-| One Crusher (Carapace) | 283 `L1 H2 On` | 259 `L1 On` | 271 `H1 On L1 L2` | Mk IV +4% over the next |
-| One Dreg Rager (Maniac) | 441 `L1 H2 On` | 345 `L1 On` | 426 `H1 On L1 L2` | Mk IV +3% over the next |
-| One Scab Mauler (Flak) | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | Mk IV and Mk II, the same |
-| One Plague Ogryn (Unyielding, a boss) | 458 `H1 H2 On` | 513 `L1 On` | 454 `L1 L2 L3 On` | Mk V +12% over the next |
-| 5 Crushers (Carapace) | 283 `L1 H2 On` | 259 `L1 On` | 271 `H1 On L1 L2` | Mk IV +4% over the next |
-| 5 Dreg Ragers (Maniac) | 483 `(L1) H2 L3` | 755 `H1 On` | 426 `H1 On L1 L2` | Mk V +56% over the next |
-| 5 Scab Gunners (Flak) | 539 `H1 H2 On` | 755 `H1 On` | 535 `L1 L2 L3 On` | Mk V +40% over the next |
+| One Crusher (Carapace) | 289 `L1 H2 On` | 259 `L1 On` | 280 `H1 On L1 L2` | Mk IV +3% over the next |
+| One Dreg Rager (Maniac) | 450 `L1 H2 On` | 345 `L1 On` | 440 `H1 On L1 L2` | Mk IV +2% over the next |
+| One Scab Mauler (Flak) | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | Mk II +1% over the next |
+| One Plague Ogryn (Unyielding, a boss) | 468 `H1 H2 On` | 513 `L1 On` | 473 `L1 L2 On` | Mk V +8% over the next |
+| 5 Crushers (Carapace) | 289 `L1 H2 On` | 259 `L1 On` | 280 `H1 On L1 L2` | Mk IV +3% over the next |
+| 5 Dreg Ragers (Maniac) | 483 `(L1) H2 L3` | 755 `H1 On` | 440 `H1 On L1 L2` | Mk V +56% over the next |
+| 5 Scab Gunners (Flak) | 551 `H1 H2 On` | 755 `H1 On` | 557 `L1 L2 On` | Mk V +36% over the next |
 | Horde: 5 Poxwalkers (Infested) | 555 `(L1) H2 L3` | 1015 `H1 On` | 493 `L1 H2 B` | Mk V +83% over the next |
 | Horde: 12 Poxwalkers (Infested) | 555 `(L1) H2 L3` | 1190 `H1 On` | 493 `L1 H2 B` | Mk V +115% over the next |
 | Horde: 12 Groaners (Unarmoured) | 789 `(L1) H2 L3` | 1311 `H1 On` | 646 `H1 H2` | Mk V +66% over the next |
 | Stagger, 12 Poxwalkers | 12.0 `P PF-psy L2 L3` | 12.8 `L1 P On` | 12.4 `L1 H2 P` | Mk V +4% over the next |
 | Stagger, 5 Scab Gunners | 1.3 `P PF-psy H2` | 0.7 `P PF-psy H2` | 1.3 `H1 P PF-psy` | Mk II +3% over the next |
 | Stagger, 5 Dreg Ragers | 1.3 `H1 P PF-psy H2` | 2.8 `L1 On` | 1.3 `H1 P PF-psy` | Mk V +115% over the next |
-| Stagger, 5 Crushers | 0.7 `L1 P PF-psy On` | 0.7 `P PF-psy H2` | 0.7 `L1 On P PF-psy` | Mk IV and Mk II, the same |
+| Stagger, 5 Crushers | 0.7 `L1 P PF-psy On` | 0.7 `P PF-psy H2` | 0.7 `L1 On P PF-psy` | Mk II +1% over the next |
 | Windups that a hit does not interrupt | none | none | 1 of 4 | Mk II |
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk IV is higher against 20 and the Mk V against 6; against 19 the first two are the same. The widest gap: Mk V +12% against Beast of Nurgle.
-- Damage/s on a group of 5: the Mk IV is higher against 2 and the Mk V against 39; against 4 the first two are the same. The widest gap: Mk V +101% against Dreg Tox Flamer.
-- Damage/s on a group of 12: the Mk IV is higher against 2 and the Mk V against 39; against 4 the first two are the same. The widest gap: Mk V +119% against Dreg Tox Flamer.
-- Stagger/s on a group of 5: the Mk IV is higher against 1, the Mk V against 16 and the Mk II against 7; against 21 the first two are the same. The widest gap: Mk V +115% against Dreg Rager.
-- Stagger/s on a group of 12: the Mk IV is higher against 1, the Mk V against 19 and the Mk II against 7; against 18 the first two are the same. The widest gap: Mk V +115% against Dreg Rager.
+- Damage/s on one enemy: the Mk IV is higher against 13, the Mk V against 6 and the Mk II against 19; against 7 the first two are the same. The widest gap: Mk V +8% against Beast of Nurgle.
+- Damage/s on a group of 5: the Mk IV is higher against 2, the Mk V against 39 and the Mk II against 4. The widest gap: Mk V +101% against Dreg Tox Flamer.
+- Damage/s on a group of 12: the Mk IV is higher against 2, the Mk V against 39 and the Mk II against 4. The widest gap: Mk V +119% against Dreg Tox Flamer.
+- Stagger/s on a group of 5: the Mk IV is higher against 1, the Mk V against 16 and the Mk II against 10; against 18 the first two are the same. The widest gap: Mk V +115% against Dreg Rager.
+- Stagger/s on a group of 12: the Mk IV is higher against 1, the Mk V against 19 and the Mk II against 10; against 15 the first two are the same. The widest gap: Mk V +115% against Dreg Rager.
 
 ## Mobility and stamina
 
@@ -165,42 +165,42 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 | Enemy | Armor type | 1 enemy: Mk IV | 1 enemy: Mk V | 1 enemy: Mk II | 5: Mk IV | 5: Mk V | 5: Mk II | 12: Mk IV | 12: Mk V | 12: Mk II | Stagger/s, 12: Mk IV | Stagger/s, 12: Mk V | Stagger/s, 12: Mk II |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Groaner | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 437 `H1 On L1 L2` | 789 `(L1) H2 L3` | 1015 `H1 On` | 600 `H1 H2` | as 5 | 1311 `H1 On` | 646 `H1 H2` | 13.3 `P PF-psy L2 L3` | 14.2 `L1 P On` | 13.6 `L1 H2 P` |
-| Dreg Stalker | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 437 `H1 On L1 L2` | 555 `(L1) H2 L3` | 1015 `H1 On` | 501 `L1 H2 B` | as 5 | 1106 `H1 On` | as 5 | 12.0 `P PF-psy L2 L3` | 12.2 `L1 P On` | 12.2 `L1 L2 P PF-psy` |
-| Dreg Tox Bomber | Unarmoured | 913 `(L1) H2 L3` | 690 `L1 On` | 874 `H1 On L1 L2` | 1109 `(L1) H2 L3` | 2030 `H1 On` | 1002 `L1 H2 B` | as 5 | 2211 `H1 On` | as 5 | 9.5 `P PF-psy L2 L3` | 12.2 `L1 P On` | 10.3 `L1 L2 P PF-psy` |
-| Scab Sniper | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 437 `H1 On L1 L2` | 555 `(L1) H2 L3` | 1015 `H1 On` | 501 `L1 H2 B` | as 5 | 1106 `H1 On` | as 5 | 12.0 `P PF-psy L2 L3` | 12.2 `L1 P On` | 11.8 `L1 H2 P` |
-| Dreg Bruiser | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 437 `H1 On L1 L2` | 525 `(L1) H2 L3` | 1015 `H1 On` | 470 `H1 L2` | as 5 | as 5 | as 5 | 10.8 `P PF-psy L2 L3` | 11.5 `L1 P On` | 10.9 `L1 L2 P PF-psy` |
-| Dreg Ritualist | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 437 `H1 On L1 L2` | 525 `(L1) H2 L3` | 1015 `H1 On` | 470 `H1 L2` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 11.5 `L1 P On` | 10.3 `L1 L2 P PF-psy` |
-| Dreg Vanguard | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 437 `H1 On L1 L2` | 457 `(L1) H2 L3` | 579 `L1 On` | 437 `H1 On L1 L2` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 9.5 `L1 P On` | 9.6 `L1 L2 P PF-psy` |
+| Groaner | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 453 `L1 L2 L3 On` | 789 `(L1) H2 L3` | 1015 `H1 On` | 600 `H1 H2` | as 5 | 1311 `H1 On` | 646 `H1 H2` | 13.3 `P PF-psy L2 L3` | 14.2 `L1 P On` | 13.6 `L1 H2 P` |
+| Dreg Stalker | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 453 `L1 L2 L3 On` | 555 `(L1) H2 L3` | 1015 `H1 On` | 501 `L1 H2 B` | as 5 | 1106 `H1 On` | as 5 | 12.0 `P PF-psy L2 L3` | 12.2 `L1 P On` | 12.2 `L1 L2 P PF-psy` |
+| Dreg Tox Bomber | Unarmoured | 913 `(L1) H2 L3` | 690 `L1 On` | 906 `L1 L2 L3 On` | 1109 `(L1) H2 L3` | 2030 `H1 On` | 1002 `L1 H2 B` | as 5 | 2211 `H1 On` | as 5 | 9.5 `P PF-psy L2 L3` | 12.2 `L1 P On` | 10.3 `L1 L2 P PF-psy` |
+| Scab Sniper | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 453 `L1 L2 L3 On` | 555 `(L1) H2 L3` | 1015 `H1 On` | 501 `L1 H2 B` | as 5 | 1106 `H1 On` | as 5 | 12.0 `P PF-psy L2 L3` | 12.2 `L1 P On` | 11.8 `L1 H2 P` |
+| Dreg Bruiser | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 453 `L1 L2 L3 On` | 525 `(L1) H2 L3` | 1015 `H1 On` | 470 `H1 L2` | as 5 | as 5 | as 5 | 10.8 `P PF-psy L2 L3` | 11.5 `L1 P On` | 10.9 `L1 L2 P PF-psy` |
+| Dreg Ritualist | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 453 `L1 L2 L3 On` | 525 `(L1) H2 L3` | 1015 `H1 On` | 470 `H1 L2` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 11.5 `L1 P On` | 10.3 `L1 L2 P PF-psy` |
+| Dreg Vanguard | Unarmoured | 457 `(L1) H2 L3` | 345 `L1 On` | 453 `L1 L2 L3 On` | 457 `(L1) H2 L3` | 579 `L1 On` | 453 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 9.5 `L1 P On` | 9.6 `L1 L2 P PF-psy` |
 | Mutated Poxwalker, Poxwalker, Tentacled Poxwalker | Infested | 457 `(L1) H2 L3` | 345 `L1 On` | 421 `H1 L2` | 555 `(L1) H2 L3` | 1015 `H1 On` | 493 `L1 H2 B` | as 5 | 1190 `H1 On` | as 5 | 12.0 `P PF-psy L2 L3` | 12.8 `L1 P On` | 12.4 `L1 H2 P` |
 | Poxwalker Spewer | Infested | 1370 `(L1) H2 L3` | 1035 `L1 On` | 1263 `H1 L2` | 1574 `(L1) H2 L3` | 3045 `H1 On` | 1358 `H1 L2` | as 5 | as 5 | as 5 | 10.8 `P PF-psy L2 L3` | 11.5 `L1 P On` | 10.9 `L1 L2 P PF-psy` |
 | Pox Hound | Infested | 1370 `(L1) H2 L3` | 1035 `L1 On` | 1263 `H1 L2` | 1574 `(L1) H2 L3` | 2266 `H1 On` | 1263 `H1 L2` | as 5 | as 5 | as 5 | 10.8 `P PF-psy L2 L3` | 10.8 `L1 P L2 B` | 10.3 `L1 L2 P PF-psy` |
 | Poxburster | Infested | 1370 `(L1) H2 L3` | 1035 `L1 On` | 1263 `H1 L2` | 1370 `(L1) H2 L3` | 2266 `H1 On` | 1263 `H1 L2` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 10.1 `L1 P On` | 9.6 `L1 L2 P PF-psy` |
-| Armoured Groaner, Scab Stalker | Flak | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 1015 `H1 On` | 549 `L1 L2 On` | as 5 | 1190 `H1 On` | as 5 | 12.0 `P PF-psy L2 L3` | 12.8 `L1 P On` | 12.4 `L1 H2 P` |
-| Scab Shooter | Flak | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 1015 `H1 On` | 549 `L1 L2 On` | as 5 | 1190 `H1 On` | as 5 | 9.5 `P PF-psy L2 L3` | 12.8 `L1 P On` | 9.6 `L1 L2 P PF-psy` |
-| Scab Bomber | Flak | 1078 `H1 H2 On` | 690 `L1 On` | 1069 `L1 L2 L3 On` | 1078 `H1 H2 On` | 2030 `H1 On` | 1086 `L1 L2 On` | as 5 | 2211 `H1 On` | as 5 | 9.5 `P PF-psy L2 L3` | 12.2 `L1 P On` | 9.6 `L1 L2 P PF-psy` |
-| Scab Bruiser | Flak | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 755 `H1 On` | 543 `L1 L2 On` | as 5 | as 5 | as 5 | 10.8 `P PF-psy L2 L3` | 10.8 `L1 P L2 B` | 10.9 `L1 L2 P PF-psy` |
-| Dreg Gunner | Flak | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 755 `H1 On` | 535 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 10.8 `P PF-psy L2 L3` | 10.8 `L1 P L2 B` | 10.3 `L1 L2 P PF-psy` |
-| Dreg Shotgunner, Scab Shotgunner | Flak | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 755 `H1 On` | 535 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 1.9 `P PF-psy H2` | 2.9 `On P PF-psy L4` | 2.1 `H1 L2 L3 P PF-psy` |
-| Rinda Karnak | Flak | 1078 `H1 H2 On` | 690 `L1 On` | 1069 `L1 L2 L3 On` | 1078 `H1 H2 On` | 1511 `H1 On` | 1069 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
-| Rodin Karnak | Flak | 1078 `H1 H2 On` | 690 `L1 On` | 1069 `L1 L2 L3 On` | 1078 `H1 H2 On` | 1511 `H1 On` | 1069 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 0.7 `P PF-psy L2 B` | 0.7 `P PF-psy H2` | 0.7 `L1 B P PF-psy` |
-| Scab Plasma Gunner | Flak | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 755 `H1 On` | 535 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 1.3 `P PF-psy H2` | 0.7 `P PF-psy H2` | 0.7 `L1 On P PF-psy` |
-| Scab Gunner, Scab Radio Operator | Flak | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 755 `H1 On` | 535 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 1.3 `P PF-psy H2` | 0.7 `P PF-psy H2` | 1.3 `H1 P PF-psy` |
-| Armoured Pox Hound | Flak | 809 `H1 H2 On` | 518 `L1 On` | 802 `L1 L2 L3 On` | 809 `H1 H2 On` | 869 `L1 On` | 802 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 9.5 `L1 P On` | 9.6 `L1 L2 P PF-psy` |
-| Scab Mauler | Flak | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 579 `L1 On` | 535 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 1.9 `P PF-psy H2` | 2.3 `On P PF-psy L4` | 2.0 `H1 P PF-psy` |
-| Scab Vanguard | Flak | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 9.5 `L1 P L2 B` | 9.6 `L1 L2 P PF-psy` |
-| Reaper | Flak | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 345 `L1 On` | 535 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 0.7 `L1 P PF-psy On` | 0.7 `P PF-psy H2` | 0.7 `L1 On P PF-psy` |
-| Admonition Champion, Scab Captain | Flak | 1078 `H1 H2 On` | 690 `L1 On` | 1069 `L1 L2 L3 On` | 1078 `H1 H2 On` | 690 `L1 On` | 1069 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
-| Dreg Tox Flamer, Scab Flamer | Maniac | 881 `L1 H2 On` | 690 `L1 On` | 852 `H1 On L1 L2` | 1012 `(L1) H2 L3` | 2030 `H1 On` | 874 `H1 On L1 L2` | as 5 | 2211 `H1 On` | as 5 | 9.5 `P PF-psy L2 L3` | 12.2 `L1 P On` | 10.3 `L1 L2 P PF-psy` |
-| Scab Trapper | Maniac | 441 `L1 H2 On` | 345 `L1 On` | 426 `H1 On L1 L2` | 483 `(L1) H2 L3` | 906 `H1 On` | 437 `H1 On L1 L2` | as 5 | as 5 | as 5 | 10.8 `P PF-psy L2 L3` | 10.8 `L1 P On` | 10.9 `L1 L2 P PF-psy` |
-| Dreg Rager | Maniac | 441 `L1 H2 On` | 345 `L1 On` | 426 `H1 On L1 L2` | 483 `(L1) H2 L3` | 755 `H1 On` | 426 `H1 On L1 L2` | as 5 | as 5 | as 5 | 1.3 `H1 P PF-psy H2` | 2.8 `L1 On` | 1.3 `H1 P PF-psy` |
-| Mutant | Maniac | 1101 `L1 H2 On` | 863 `L1 On` | 1065 `H1 On L1 L2` | 1101 `L1 H2 On` | 1448 `L1 On` | 1065 `H1 On L1 L2` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
-| Bulwark | Unyielding | 539 `H1 H2 On` | 604 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 604 `L1 On` | 535 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 0.7 `L1 P PF-psy On` | 0.7 `P PF-psy H2` | 0.7 `L1 On P PF-psy` |
-| Beast of Nurgle, Pack Master | Unyielding | 539 `H1 H2 On` | 604 `L1 On` | 535 `L1 L2 L3 On` | 539 `H1 H2 On` | 604 `L1 On` | 535 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
-| Chaos Spawn, Plague Ogryn | Unyielding | 458 `H1 H2 On` | 513 `L1 On` | 454 `L1 L2 L3 On` | 458 `H1 H2 On` | 513 `L1 On` | 454 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
-| Daemonhost | Unyielding | 377 `H1 H2 On` | 423 `L1 On` | 374 `L1 L2 L3 On` | 377 `H1 H2 On` | 423 `L1 On` | 374 `L1 L2 L3 On` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
-| Scab Rager | Carapace | 283 `L1 H2 On` | 259 `L1 On` | 271 `H1 On L1 L2` | 283 `L1 H2 On` | 259 `L1 On` | 271 `H1 On L1 L2` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 9.5 `L1 P L2 B` | 9.6 `L1 L2 P PF-psy` |
-| Crusher | Carapace | 283 `L1 H2 On` | 259 `L1 On` | 271 `H1 On L1 L2` | 283 `L1 H2 On` | 259 `L1 On` | 271 `H1 On L1 L2` | as 5 | as 5 | as 5 | 0.7 `L1 P PF-psy On` | 0.7 `P PF-psy H2` | 0.7 `L1 On P PF-psy` |
+| Armoured Groaner, Scab Stalker | Flak | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 1015 `H1 On` | 573 `L1 L2 On` | as 5 | 1190 `H1 On` | as 5 | 12.0 `P PF-psy L2 L3` | 12.8 `L1 P On` | 12.4 `L1 H2 P` |
+| Scab Shooter | Flak | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 1015 `H1 On` | 573 `L1 L2 On` | as 5 | 1190 `H1 On` | as 5 | 9.5 `P PF-psy L2 L3` | 12.8 `L1 P On` | 9.6 `L1 L2 P PF-psy` |
+| Scab Bomber | Flak | 1102 `H1 H2 On` | 690 `L1 On` | 1114 `L1 L2 On` | 1102 `H1 H2 On` | 2030 `H1 On` | 1133 `L1 L2 On` | as 5 | 2211 `H1 On` | as 5 | 9.5 `P PF-psy L2 L3` | 12.2 `L1 P On` | 9.6 `L1 L2 P PF-psy` |
+| Scab Bruiser | Flak | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 755 `H1 On` | 567 `L1 L2 On` | as 5 | as 5 | as 5 | 10.8 `P PF-psy L2 L3` | 10.8 `L1 P L2 B` | 10.9 `L1 L2 P PF-psy` |
+| Dreg Gunner | Flak | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 755 `H1 On` | 557 `L1 L2 On` | as 5 | as 5 | as 5 | 10.8 `P PF-psy L2 L3` | 10.8 `L1 P L2 B` | 10.3 `L1 L2 P PF-psy` |
+| Dreg Shotgunner, Scab Shotgunner | Flak | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 755 `H1 On` | 557 `L1 L2 On` | as 5 | as 5 | as 5 | 1.9 `P PF-psy H2` | 2.9 `On P PF-psy L4` | 2.1 `H1 L2 L3 P PF-psy` |
+| Rinda Karnak | Flak | 1102 `H1 H2 On` | 690 `L1 On` | 1114 `L1 L2 On` | 1102 `H1 H2 On` | 1511 `H1 On` | 1114 `L1 L2 On` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
+| Rodin Karnak | Flak | 1102 `H1 H2 On` | 690 `L1 On` | 1114 `L1 L2 On` | 1102 `H1 H2 On` | 1511 `H1 On` | 1114 `L1 L2 On` | as 5 | as 5 | as 5 | 0.7 `P PF-psy L2 B` | 0.7 `P PF-psy H2` | 0.7 `L1 B P PF-psy` |
+| Scab Plasma Gunner | Flak | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 755 `H1 On` | 557 `L1 L2 On` | as 5 | as 5 | as 5 | 1.3 `P PF-psy H2` | 0.7 `P PF-psy H2` | 0.7 `L1 On P PF-psy` |
+| Scab Gunner, Scab Radio Operator | Flak | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 755 `H1 On` | 557 `L1 L2 On` | as 5 | as 5 | as 5 | 1.3 `P PF-psy H2` | 0.7 `P PF-psy H2` | 1.3 `H1 P PF-psy` |
+| Armoured Pox Hound | Flak | 827 `H1 H2 On` | 518 `L1 On` | 835 `L1 L2 On` | 827 `H1 H2 On` | 869 `L1 On` | 835 `L1 L2 On` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 9.5 `L1 P On` | 9.6 `L1 L2 P PF-psy` |
+| Scab Mauler | Flak | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 579 `L1 On` | 557 `L1 L2 On` | as 5 | as 5 | as 5 | 1.9 `P PF-psy H2` | 2.3 `On P PF-psy L4` | 2.0 `H1 P PF-psy` |
+| Scab Vanguard | Flak | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 9.5 `L1 P L2 B` | 9.6 `L1 L2 P PF-psy` |
+| Reaper | Flak | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 345 `L1 On` | 557 `L1 L2 On` | as 5 | as 5 | as 5 | 0.7 `L1 P PF-psy On` | 0.7 `P PF-psy H2` | 0.7 `L1 On P PF-psy` |
+| Admonition Champion, Scab Captain | Flak | 1102 `H1 H2 On` | 690 `L1 On` | 1114 `L1 L2 On` | 1102 `H1 H2 On` | 690 `L1 On` | 1114 `L1 L2 On` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
+| Dreg Tox Flamer, Scab Flamer | Maniac | 900 `L1 H2 On` | 690 `L1 On` | 879 `H1 On L1 L2` | 1012 `(L1) H2 L3` | 2030 `H1 On` | 903 `H1 On L1 L2` | as 5 | 2211 `H1 On` | as 5 | 9.5 `P PF-psy L2 L3` | 12.2 `L1 P On` | 10.3 `L1 L2 P PF-psy` |
+| Scab Trapper | Maniac | 450 `L1 H2 On` | 345 `L1 On` | 440 `H1 On L1 L2` | 483 `(L1) H2 L3` | 906 `H1 On` | 451 `H1 On L1 L2` | as 5 | as 5 | as 5 | 10.8 `P PF-psy L2 L3` | 10.8 `L1 P On` | 10.9 `L1 L2 P PF-psy` |
+| Dreg Rager | Maniac | 450 `L1 H2 On` | 345 `L1 On` | 440 `H1 On L1 L2` | 483 `(L1) H2 L3` | 755 `H1 On` | 440 `H1 On L1 L2` | as 5 | as 5 | as 5 | 1.3 `H1 P PF-psy H2` | 2.8 `L1 On` | 1.3 `H1 P PF-psy` |
+| Mutant | Maniac | 1125 `L1 H2 On` | 863 `L1 On` | 1099 `H1 On L1 L2` | 1125 `L1 H2 On` | 1448 `L1 On` | 1099 `H1 On L1 L2` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
+| Bulwark | Unyielding | 551 `H1 H2 On` | 604 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 604 `L1 On` | 557 `L1 L2 On` | as 5 | as 5 | as 5 | 0.7 `L1 P PF-psy On` | 0.7 `P PF-psy H2` | 0.7 `L1 On P PF-psy` |
+| Beast of Nurgle, Pack Master | Unyielding | 551 `H1 H2 On` | 604 `L1 On` | 557 `L1 L2 On` | 551 `H1 H2 On` | 604 `L1 On` | 557 `L1 L2 On` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
+| Chaos Spawn, Plague Ogryn | Unyielding | 468 `H1 H2 On` | 513 `L1 On` | 473 `L1 L2 On` | 468 `H1 H2 On` | 513 `L1 On` | 473 `L1 L2 On` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
+| Daemonhost | Unyielding | 386 `H1 H2 On` | 423 `L1 On` | 390 `L1 L2 On` | 386 `H1 H2 On` | 423 `L1 On` | 390 `L1 L2 On` | as 5 | as 5 | as 5 | 0 | 0 | 0 |
+| Scab Rager | Carapace | 289 `L1 H2 On` | 259 `L1 On` | 280 `H1 On L1 L2` | 289 `L1 H2 On` | 259 `L1 On` | 280 `H1 On L1 L2` | as 5 | as 5 | as 5 | 9.5 `P PF-psy L2 L3` | 9.5 `L1 P L2 B` | 9.6 `L1 L2 P PF-psy` |
+| Crusher | Carapace | 289 `L1 H2 On` | 259 `L1 On` | 280 `H1 On L1 L2` | 289 `L1 H2 On` | 259 `L1 On` | 280 `H1 On L1 L2` | as 5 | as 5 | as 5 | 0.7 `L1 P PF-psy On` | 0.7 `P PF-psy H2` | 0.7 `L1 On P PF-psy` |
 
 ## Blessings, at rank IV
 

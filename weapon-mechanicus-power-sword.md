@@ -10,6 +10,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button: an attack. It takes 1 of its 6 charges. 5 s after its last use, time gives 1 back, then 1 every second. Each charge held adds 5% to the damage, the stagger and the cleave of a swing. Read in the code, not tested in game.
 
+Held longer, a heavy with the special active gains Strength (damage, stagger and cleave): +12.5% when it is ready, then again every 0.25 s, up to +50% after 0.75 s more. The numbers here are those of an attack let go as soon as it is ready.
+
 ## Its best combos
 
 | Question | Best combo |

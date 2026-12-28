@@ -11,6 +11,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button: strengthens every swing until you turn it off, its cost not counted.
 
+Held longer, a heavy started from a sprint does more damage, with no more stagger or cleave: +8% when it is ready, then again every 0.25 s of sprint, up to +24% after 0.5 s more. The numbers here are those of an attack let go as soon as it is ready.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.

@@ -10,6 +10,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button: an attack.
 
+Held longer, a heavy gains Strength (damage, stagger and cleave): +10% when it is ready, then again every 0.25 s, up to +40% after 0.75 s more. The numbers here are those of an attack let go as soon as it is ready.
+
 ## Its best combos
 
 | Question | Best combo |

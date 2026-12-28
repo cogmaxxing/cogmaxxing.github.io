@@ -8,17 +8,21 @@ Game version 1.14.3. Read in the code, not tested in game, except the time of on
 
 For one combo, repeated again and again: the time of one turn, the damage to the nearest enemy (“Damage, one enemy”) and to all the enemies hit, added (“Damage, group”), the damage per second, and the staggers per second (each enemy that each hit staggers, light or stronger). Each step comes at the first moment when the game accepts it. The special of some weapons uses charges: a combo starts with all of them, and repeats only when each turn gets back, by its hits and by time, at least what it takes. Some charges strengthen the swings while they are held: 5% for each one on the Branx Mk VI Mechanicus Power Sword, so 30% with its 6 charges. The damage and the stagger count the charges held just before the hit, the cleave those held just before the swing starts. A special has already taken its own by then. The numbers per second are those of a turn that repeats, with the charges it has left. Read in the code, not tested in game. For each attack that can follow, what it adds. Under it, the combos of the weapon in the order of one measure, and “Every weapon”: the best combo of each weapon on one measure, 20 weapons. “Which combo, and when” gives the highest combo of the weapon in a few situations: a horde, an armored group, Ragers, one Crusher, one Mauler, one boss, and to stagger a horde or Ragers, and the place of its number among all the melee weapons. The page can also search the combos of a weapon without some of its steps, as the highest damage per second on a Scab Mauler without Heavy 3: “Without”, above the combos in order, or `no` in the link.
 
+“Your bonuses”: four boxes, in percent, for what the talents, blessings and perks of the player add. Strength: damage, staggers, and the enemies that a swing goes through. Damage: damage only. Impact: staggers only. Cleave: the enemies that a swing goes through. Empty, they count nothing. Filled, each one counts on every hit, all the time, in every number of the page. “Every weapon” and “Which combo, and when” keep the combos chosen without a bonus. Not there: a bonus of critical hits, of weakspots, of attack speed, or against one type of enemy.
+
 Under “Damage, group”, the page says how many of the enemies within reach take damage, as “1 of 3 damaged”, and the damage of each, nearest first. A swing stops on the first Carapace Armoured enemy (Crusher, Scab Rager): the enemies behind it take nothing from that swing. A push or a shout still reaches them. Read in the game’s code, not tested in game.
 
 Under the comparison, “A group that dies”: when each enemy of the group dies, for each combo of the comparison. The nearest enemy is always hit first.
 
 ## What is not counted
 
-- Talents, blessings, perks and bonuses of attack speed. Every bar of the weapon is at 80%.
+- Talents, blessings and perks, but for the four bonuses that you type under “Your bonuses”. Bonuses of attack speed. Every bar of the weapon is at 80%.
 - Weakspots and critical hits. Every hit is on the body.
+- When a bonus is there. One that you type counts on every hit, all the time, against every enemy, even if in the game it comes and goes, or is for one type of enemy.
 - The lower hit mass of an enemy that is already staggered, and what a second stagger changes. Each stagger is the one of an enemy at rest.
 - Death, outside “A group that dies”: an enemy keeps taking hits and keeps its hit mass, whatever it has taken.
 - Explosions, electric arcs, burning and bleeding. What a weapon does while it stays in the enemy is counted.
+- What some weapons gain when you keep an attack held: the combo lets go of it as soon as it is ready. The line under such a weapon says how much, and what to type to see it.
 - The heat and the Peril of a special. The combo always has enough.
 - The charges that only kills give back: those of the Shivs and of the Blaze Force Greatswords. The combo always has enough. On the other weapons, what gives charges besides hits and time: a hit stopped by a Suppression Shield, blessings, talents and ammunition.
 - What else moves the stamina: a hit that a block stops uses some, a sprint too. Talents and curios change the bar, its cost and how fast it comes back.
@@ -42,6 +46,7 @@ Under the comparison, “A group that dies”: when each enemy of the group dies
 - `vs`, optional: two to 12 weapons side by side, by their addresses with “_” between them. The page shows for each one its highest combo in the situations of “Which combo, and when”.
 - The link opens on what it holds: the comparison (`cmp`), else the weapons side by side (`vs`), else the combos in order (`no`, `min`), else the combo (`c`).
 - `min`, optional: the least staggers / s of the combos in order, as `min=2.5`: the highest damage among the combos that stagger so often.
+- `plus`, optional: the bonuses of the player in percent, four numbers from 0 to 300 with “,” between them, in the order Strength, Damage, Impact, Cleave: `plus=25,0,0,50`.
 
 Example, Mk IIb, Heavy 1 and block, against a group: https://cogmaxxing.github.io/combos.html#w=hallowed-mkiib-novitiate-blade-and-shield&e=dreg-rager&n=3&c=H1.B
 

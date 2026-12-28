@@ -11,6 +11,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button: strengthens the next swing, 5 s at most.
 
+Held longer, a heavy gains Strength (damage, stagger and cleave): +12.5% when it is ready, then again every 0.2 s, up to +37.5% after 0.4 s more. The numbers here are those of an attack let go as soon as it is ready.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.

@@ -34,7 +34,7 @@
 
 ## What to know
 
-- The numbers of weapons and combos count no talent, no blessing and no perk, and every weapon bar at 80%.
-- A data file writes a repeated value once, in its first list: "$12" is line 12 of that list.
-- Content that is not in the game yet is left out.
+- The numbers of weapons and combos count no talent, no blessing and no perk, and every weapon bar at 80%. The combo maker has boxes for bonuses.
+- A data file writes a repeated value once: "$12" is line 12 of its first list.
+- Unreleased content is left out.
 - This site is not made or approved by Fatshark.
