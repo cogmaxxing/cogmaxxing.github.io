@@ -1115,6 +1115,8 @@
 ["Spur V","Talent, Hive Scum","talents-hive-scum.html#spur-v"],
 ["Stagger","Glossary","glossary.html#stagger"],
 ["Stagger build-up","Bugs page, game","bugs.html#stagger-build-up"],
+["Stagger reduction","Glossary","glossary.html#stagger-reduction"],
+["Stagger resistance","Glossary","glossary.html#stagger-reduction"],
 ["Stakethrower and Inferno Force Staff: Blaze Away","Bugs page, weapon","bugs.html#stakethrower-and-inferno-force-staff-blaze-away"],
 ["Stakethrower, Heavy Laspistol and Needle Pistol: Concentrated Fire","Bugs page, weapon","bugs.html#stakethrower-heavy-laspistol-and-needle-pistol-concentrated-fire"],
 ["Stalwart","Talent, Zealot, upgrade of Blazing Piety","talents-zealot.html#stalwart"],

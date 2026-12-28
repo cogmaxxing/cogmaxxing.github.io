@@ -200,7 +200,7 @@ The damage of an effect over time, on the body, beside that of the hit. “Stack
 
 “Damage at full”: what every stack adds to one turn of the light and of the heavy chain, over the armor types, body and weakspot. A blessing without it changes no damage of a hit, or only against some enemies.
 
-- **Falter**. The game: “On Weakspot Hit, decrease Stagger Resistance on enemies by 90%.” When: Hit an enemy in the weakspot. More stagger. It counts only on an enemy that resists stagger, like a Crusher, a Mauler, a Bulwark or a monster, not on a Gunner, a Trapper or a Poxwalker.
+- **Falter**. The game: “On Weakspot Hit, decrease Stagger Resistance on enemies by 90%.” When: Hit an enemy in the weakspot. More stagger. It counts only on an enemy with a stagger reduction, like a Crusher, a Mauler, a Bulwark or a Monstrosity other than the Beast of Nurgle, not on a Gunner, a Trapper or a Poxwalker. The “Stagger Resistance” of the sentence is the stagger reduction in the code.
 - **Hammerblow**. The game: “+25% Impact for 3.5s on Hit. Stacks 5 times.” When: One stack for each enemy hit. Each hit renews the time. More stagger.
 - **High Voltage**. The game: “+25% Damage vs Electrocuted enemies.” When: The enemy is electrocuted.
 - **Lightning Reflexes**. The game: “Blocking an attack grants you +25% Melee Strength for 3 seconds. Additionally, on Perfect Block, this also Stuns the attacker. Cooldown 3 seconds.” When: Block a melee attack. One block for each bonus: it cannot be renewed before it ends. Damage at full: light and heavy chain +25%.

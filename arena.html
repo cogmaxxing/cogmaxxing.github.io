@@ -387,8 +387,20 @@ const C = (() => {
 //   lacking(mark, state)                               -> the moves that the game refuses now for want of charges: [{id, needs, has}]
 //   strike(data, act, on, enemy, group, charged)       -> what one attack does to a group, each enemy apart. `charged`: {hit, cleave}, see `power` below. Absent: 1
 //   kill(data, weapon, ids, enemy, size, loop)         -> when each enemy of a counted group dies, the combo repeated as `loop` (one of `run`) says
+//   fight(the same)                                    -> the same, with `steps`: what each attack did until then, one after the other
 //   boosted(data, [{stat, value}])                     -> the same data for a player with these bonuses, for every call above. Without it: none. See `BONUSES` below
+//   worked(data, hits, H, [{stat, value}], aim, clock, attacking) -> the same data, each hit of a swing and of a push worked out from what it is made of: `hits`, the content of builds/hits.json,
+//                                                         by `H`, the module tools/hit.mjs. Every bonus that `H` knows then counts, for every call above. `aim`: {head, critical}, where
+//                                                         every swing hits and what it is. `clock`: "shortest" or "longest", an enemy stays staggered from one hit to the next. `attacking`: true, he strikes back. See `worked` below
+//   breakpoint(data, act, on, enemy)                   -> {damage, hits}: how many times this attack must land on an enemy at full health to kill it, the enemy alone
+//   more(data, [{stat, value}], effects, E)            -> the data of `worked` for a player who has these bonuses too, and these blessings: `effects`, their rows for `E`, the module tools/effects.mjs
+//   own(data, innate, weapon, E)                       -> {effects, aside}: what a weapon does by itself to the enemies that it hits, as `effects` for `more`. `innate`: builds/innate.json
+//   felled(data, weapon, ids, enemy, loop)             -> how many attacks of a combo kill one enemy alone, and what is missing to save one. See `felled` below
+//   saves(data, weapon, ids, enemy, loop, perks, blessings) -> the same, whether one critical saves an attack, which perks do, from which tier, and which blessings
 //   ended(step)                                        -> when an attack of a combo is over, a blade that stays in the enemy included
+//
+// A step of `ids` is its short name, « H1 », or an object with what is its own: {id: "H1", head, critical}. `head`, `critical`: where this attack hits and what it is, in
+// the place of the `aim` of `worked`, which they need
 //
 // The rules, and the function of the game that each one follows
 //   steps       the game looks at the buttons and moves its actions `steps_per_s` times per second, and every moment here is one of these steps.
@@ -406,10 +418,11 @@ const C = (() => {
 //   swing       ActionSweep._process_hit: the hit mass of each enemy is added, and the swing stops at the enemy that reaches the cleave
 //   stuck       ActionSweep._can_start_stickyness: the weapon stays in the enemy that stopped the swing, and no attack starts before the step after it leaves.
 //               It stays from the step that stopped the swing (sweep_aborted_t, action_sweep.lua:584 and :731), the first one of the window: see `ended`
-//   stun        the state of the player changes one step after the hit, then its actions wait for the delay (player_character_state_stunned.lua:131)
+//   stun        the state of the player changes one step after the hit that stopped the swing (process_hit, weapon_special_self_disorientation.lua:69), then its
+//               actions wait for the delay (player_character_state_stunned.lua:131)
 //   special     the classes of scripts/extension_systems/weapon/special_classes
-//   stagger     StaggerCalculation.calculate, for an enemy at rest
-//   blessing    its bonus begins at the first step at which its time is over (action_block.lua:113). Until it ends the game refuses another one
+//   stagger     StaggerCalculation.calculate, for an enemy at rest, or as the hits before left him with the clock of `worked`
+//   bless       the bonus of a weapon that is blessed (Blessed Blade) begins at the first step at which its time is over (action_block.lua:113). Until it ends the game refuses another one
 //               (action_condition_func of the action, in the weapon files). What the bonus does to the damage is left out
 //   stamina     Stamina.drain and Stamina.update, see `stamina` below
 //   charges     the classes of scripts/extension_systems/weapon/special_classes that count them, see `recharge` and `balance` below
@@ -418,8 +431,8 @@ const C = (() => {
 //               (stagger_calculation.lua:190-198), and of cleave (DamageProfile.max_hit_mass, damage_profile.lua:38-58)
 //   death       only in `kill`: everywhere else an enemy keeps taking hits. The swing that kills an enemy adds its whole hit mass first (action_sweep.lua:1376,
 //               then the damage, :1414), and a dead enemy has none for the next swing (HitMass.target_hit_mass, hit_mass.lua:126-129)
-// Left out: talents, blessings, perks and curios (but for the bonuses of `boosted`, which always count), weakspots and critical hits, explosions, arcs,
-// burning and bleeding, the heat and the Peril of a special, and the movement of everyone. Who shows a number says so.
+// Left out: talents, blessings, perks and curios (but for the bonuses given to `boosted`, `worked` and `more`), weakspots and critical hits without the `aim` of `worked`, explosions, arcs, the damage
+// of a fire or of a bleeding, the heat and the Peril of a special, and the movement of everyone. Who shows a number says so.
 
 const RANKS = ["", "Light", "Medium", "Heavy"];
 const SMALL = 1e-9;
@@ -508,6 +521,7 @@ function total(bonuses) {
 }
 const NONE = total([]);
 const boosted = (data, bonuses) => ({...data, bonuses: total(bonuses)});
+const typed = bonuses => total(bonuses.filter(b => BONUSES.includes(b.stat)).map(({stat, value, stacks = 1}) => ({stat, value: value * stacks})));
 
 // The factors on one attack: {damage, stagger, cleave}, from the bonuses and from what the charges held give (`power`)
 function factors(mine, charged) {
@@ -563,6 +577,12 @@ function begins(data, mark, s, move) {
     const {guard, cooldown} = clock(name);           // the game looks at them before it ends the running action
     if (guard) t = Math.max(t, up(last + guard));
     if (cooldown && isOn(mark, s, t)) t = Math.max(t, up(s.since + cooldown));
+    if (move.held && k && k === move.path.length - 1) {
+      // held longer: the attack leaves one step after the event that gives the stack that it waits for, or by itself
+      const h = holds(data, mark, move), n = move.held;
+      if (!h || (n === "full" ? !h.full : !(Number.isInteger(n) && n > 0 && n <= (h.steps ?? n)))) throw new RangeError(`${move.id} cannot be held ${n}${h && h.steps ? `: ${h.steps} steps at most` : ""}`);
+      t = Math.max(t, n === "full" ? running.start + h.full : up(running.start + h.first + (n - 1) * h.every) + one);
+    }
     over();
     running = {name, start: t};
     starts.push([name, t]);
@@ -624,7 +644,8 @@ function needs(data, st, enemy, ranged) {
 //   enemy  its entry in `enemies` of the data (its code, for `run` and `kill`). Absent: the kind that the call names
 //   at     the seconds between the first step of the window of a swing and the moment when the swing reaches it. Absent: 0, the same moment for everyone
 //   side   1 when a push does not have it in the middle, 0 when it does. Absent: only the first of the list is in the middle
-// `at` and `side` are read at each attack: who knows the places gives them before each `apply`
+//   state  only with `worked`: what the enemy is in, {attack: what he is doing, which shrugs off more, burning, bleeding...}, see `recovers` in tools/hit.mjs. Absent: at rest
+// `at`, `side` and `state` are read at each attack: who knows them gives them before each `apply`
 function gather(size) {
   return (typeof size === "number" ? Array(size).fill({}) : size).map(own => ({...own, damage: 0, hits: 0, staggered: 0, kinds: {}, stagger: {rank: 0, held: false}, gone: false}));
 }
@@ -636,37 +657,307 @@ function named(data, size) {
   return size.map(own => own.enemy === undefined ? own : {...own, enemy: data.enemies[own.enemy]});
 }
 
-// What one attack does to the enemies still there, the nearest first: {hits: [{who, damage, stagger, late}], needs, stopped, stuck, locks}
-// `late`: seconds after the hit, for what a weapon does while it stays in the enemy.
-function strike(data, act, on, enemy, group, charged = {hit: 1, cleave: 1}) {
-  const power = factors(data.bonuses || NONE, charged);
-  const parts = on && act.parts.on || act.parts.off || act.parts.on, out = {hits: [], stopped: false, stuck: 0, locks: false};
-  const by = act.kind === "sweep" || act.kind === "weapon_shout" ? "melee" : act.kind === "push" ? "push" : "ranged";
-  const there = group.map((_, i) => i).filter(i => !group[i].gone), foe = i => group[there[i]].enemy || enemy;
-  const hit = (part, rank) => {
-    const line = part.damage[Math.min(rank, part.damage.length - 1)], enemy = foe(out.hits.length);
-    out.hits.push({who: there[out.hits.length], damage: line[enemy.armour] * enemy[by] * power.damage, stagger: stagger(data, part.stagger, rank, enemy, by === "ranged", power.stagger)});
+// The data of `boosted`, with its hits worked out by tools/hit.mjs (`H`) from builds/hits.json (`hits`). A shout, a throw and a hit at a distance keep the results of
+// builds/combos.json, and count the bonuses of `BONUSES` alone. `bonuses`: [{stat, value, stacks, on}], any stat of `H.knows`. `on`: "enemy" for a bonus that sits on the enemies.
+// `aim`: with `head`, every swing hits every enemy on the head. It is a weakspot on all but two, the Armoured Pox Hound and the Beast of Nurgle. The armor of the head then
+// counts, for the stop of the swing too: the head of a Mauler stops it, his body does not. With `critical`, every swing is a critical one: show it only for a player who has it
+// for sure. A push always hits the body and is never critical (push_attack.lua:92-93). Not here: a critical that comes one time in ten.
+// `clock`: without it, every hit finds the enemies as the group gives them, at rest. With "shortest" or "longest", each hit leaves them staggered for the shortest or the longest time that
+// the game can draw, and the next ones find them so: easier or harder to stagger, lighter for a swing, « staggered » for the bonuses that ask for it. A stagger that does nothing, because the
+// enemy just had one as strong, does not count as one. A shout, a throw and a hit at a distance keep the stagger that they give an enemy at rest,
+// for the time that a blow just strong enough gives
+// `attacking`: false, the enemies do nothing. true, each one strikes whenever he is not staggered, and some then shrug off more (`attacks` of builds/hits.json): a Crusher 50 and not 15.
+// An attack on the move shrugs off more still: give it in his `state`, which comes first
+// A stat of `H.ASIDE` (the critical chance, the attack speed...) is taken and changes no number: `work.aside` lists them with the reason, for a page that says so
+function worked(data, hits, H, bonuses = [], aim = {}, clock = null, attacking = false) {
+  if (![null, "shortest", "longest"].includes(clock)) throw new RangeError(`no such clock: ${clock}`);
+  if (hits.game !== data.game) throw new RangeError(`builds/hits.json is for ${hits.game}, builds/combos.json for ${data.game}`);
+  const each = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v, k)])), part = n => Array.isArray(n) ? n.map(part) : hits.parts[n];
+  const made = row => each(row, half => each(half, part));
+  return more({...data,
+    enemies: each(data.enemies, (e, code) => ({...e, ...hits.enemies[code], code, attacking})),
+    marks: each(data.marks, (m, code) => ({...m, held: (hits.held || {})[code], acts: each(m.acts, (a, action) => hits.marks[code][action] ? {...a, made: made(hits.marks[code][action])} : a)})),
+    work: {H, E: null, rows: null, blunt: hits.parts.some(p => p.blunt), knows: H.knows(hits), aim: {head: !!aim.head, critical: !!aim.critical}, bonuses: [], effects: [], clock: clock && {...hits.clock, luck: clock === "longest" ? 1 : 0}}}, bonuses);
+}
+
+// The data of `worked` with these bonuses beside those that it has: a stat adds up with itself, and enters at its own stage.
+// `effects`: what gives a bonus for a time, or changes what a swing goes through: the rows and the rules of the blessings of the player, see tools/effects.mjs, and `E`: that module, given once.
+//   A row that lasts as long as a heavy is held, {stat, each, most, on: "hold", ends: "swing"}, needs no `E`
+//   `work.aside` lists what changes no number here, with the reason: a chance under 100 %, a row that no combo can give, a rule that is not in `RULES`, a row with a `switch` (who knows that it is on gives
+//   the row without that field). A row that nobody knows is refused
+// The rows count in `run`, `kill`, `felled`, `saves` and `next`: each attack gives its moments, and each hit meets the stacks of its own step. In `run` nobody dies: what a kill gives counts
+// only where enemies do, in `kill`, `felled` and `saves`. A shout, a throw and a hit at a distance give no stack
+const OUTSIDE = ["dodge", "block", "cloud", "stamina", "heat", "peril"];                 // `on` of a row that a combo does not say: the caller gives the bonus itself, with its `stacks`
+const RULES = {
+  sure_crit: "the next attack is a critical one",
+  passes_carapace: "no armor stops the swing",
+  quarter_mass: "each enemy counts for a quarter of his hit mass, and no armor stops the swing (action_sweep.lua:1367)",
+  cleave_held: "a heavy held until it leaves by itself has no limit to its cleave (:335-343)",
+  cleave_weakspot_kill: "a kill on a weakspot takes nothing from the cleave, three times in a swing, and never on an Ogryn (:1424)",
+};
+const CHANCE = ["critical_strike_chance", "melee_critical_strike_chance"];               // 100 % of it makes a critical. What the class has by itself is not in it
+function more(data, bonuses, effects = [], E = data.work.E) {
+  const {work} = data, {H, knows} = work, known = b => knows.has(b.stat) || H.ASIDE[b.stat], wrong = bonuses.find(b => !known(b) || !Number.isFinite(b.value));
+  if (wrong) throw new RangeError(`not a bonus counted here: ${wrong.stat} ${wrong.value}`);
+  if (E && E.RATE !== data.steps_per_s) throw new RangeError(`${data.steps_per_s} steps per second, and tools/effects.mjs counts ${E.RATE}`);
+  const no = effects.map(r => [r, unfit(r, work, known, E)]).find(x => x[1]);
+  if (no) throw new RangeError(`not an effect counted here: ${JSON.stringify(no[0])}: ${no[1]}`);
+  const all = [...work.bonuses, ...bonuses], counted = all.filter(b => !H.ASIDE[b.stat]), mine = counted.filter(b => b.on !== "enemy"), his = counted.filter(b => b.on === "enemy"), given = [...work.effects, ...effects];
+  // chances that add up to 100 % at their most can make a critical: they then count
+  const likely = sum([...all.filter(b => CHANCE.includes(b.stat)).map(b => b.value * (b.stacks ?? 1)), ...given.filter(r => CHANCE.includes(r.stat)).map(r => r.each * (r.most || 1))]) >= 1 - SMALL;
+  const chance = stat => H.ASIDE[stat] && !(likely && CHANCE.includes(stat)) ? H.ASIDE[stat] : null;
+  const why = r => chance(r.stat) || (r.rule && !RULES[r.rule] ? "no rule for it here" : OUTSIDE.includes(r.on) ? `${r.on}: a combo does not say it` : r.switch ? `${r.switch}: only the player knows` : null);
+  const followed = given.filter(r => r.on !== "hold" && !OUTSIDE.includes(r.on) && !why(r));
+  const its = followed.filter(r => r.to === "enemy"), first = r => its.find(o => o.state === r.state), twin = its.find(r => ["stat", "each", "most", "seconds", "every", "ends"].some(k => first(r)[k] !== r[k]));
+  if (twin) throw new RangeError(`two rows give « ${twin.state} », and it is not the same`);
+  return {...data, bonuses: typed(mine), work: {...work, bonuses: all, effects: given, E, aside: [...all.filter(b => chance(b.stat)).map(b => ({...b, why: chance(b.stat)})), ...given.filter(why).map(r => ({...r, of: r, why: why(r)}))],
+    mine: H.total(mine), its: H.total(his), rows: followed.length ? {own: followed.filter(r => r.to !== "enemy"), its, states: its.filter(r => first(r) === r), mine, his} : null}};
+}
+// What a weapon does by itself to the enemies that it hits, from builds/innate.json (`innate`): {effects: the rows for `more`, aside: [{row, why}]}. A state of an enemy counts from the next hit on him:
+// Brittleness (Heavy Sword, Bone Saw), more damage taken (Pickaxe), an electrocuted enemy (Arc Maul). Not here: what a heavy gains while it is held (`grown`), which every attack already has
+function own(data, innate, weapon, E = data.work.E) {
+  const STUCK = ", stuck blade, last", swings = Object.entries(data.marks[weapon].acts).filter(x => x[1].kind === "sweep" && x[1].made), effects = [], aside = [];
+  for (const row of innate.weapons[weapon] || []) {
+    const state = innate.states[row.state], does = row.attacks || [], all = does.filter(a => !a.endsWith(STUCK)), more = (row.if || []).filter(w => w !== "no_shield");          // the shields are down here
+    if (row.on === "swing") { effects.push({stat: row.stat, each: row.each}); continue; }
+    if (!state || row.on !== "hit") { aside.push({row, why: `${row.on}: a combo does not say it`}); continue; }
+    if (does.length && !all.length) continue;                                                                                     // the last blow of a blade that stays: `blows` of the row of its attacks
+    const is = part => swings.filter(([, a]) => Object.values(a.made).every(part)).map(x => x[0]), these = swings.map(x => x[0]).filter(a => all.includes(a)).join();
+    const which = these === is(() => true).join() ? [] : these && these === is(half => half.hit.special).join() ? ["special"] : null;
+    const why = !Object.keys(state.stats).length && !E.STATES[row.state] ? "it changes no melee hit" : more.length || row.charges || row.weakspot ? "only some of its hits do it" : which ? null : "only some of its attacks do it";
+    if (state.every_s) aside.push({row, why: "a damage over time is not counted"});
+    else if (why) aside.push({row, why});
+    if (why) continue;
+    const when = ["melee", ...which, ...row.special === undefined ? [] : [row.special ? "special_on" : "!special_on"]], blows = innate.weapons[weapon].some(r => r.state === row.state && (r.attacks || []).some(a => a.endsWith(STUCK)));
+    for (const [stat, each] of [...Object.entries(state.stats), ...Object.keys(state.stats).length ? [] : [[]]]) {
+      const base = {to: "enemy", state: row.state, ...stat && {stat, each}, most: row.most, on: "hit", ...blows && {blows}, seconds: state.seconds, ...state.every_s ? {every: state.every_s, ends: "one"} : {ends: "all"}};
+      effects.push({...base, per_hit: row.per_hit, if: when}, ...row.crit ? [{...base, per_hit: row.crit, if: [...when, "critical"]}] : []);
+    }
+  }
+  return {effects, aside};
+}
+
+// Why a row cannot be followed, or null
+function unfit(row, {H, blunt}, known, E) {
+  if (row.stat ? !known(row) || !Number.isFinite(row.each) : !row.rule && !row.state) return "no such stat";
+  if (row.stat && !H.ASIDE[row.stat] && !!row.times !== H.MULTIPLIES.has(row.stat)) return `its stacks ${row.times ? "add up" : "multiply"}`;
+  if (row.on === "hold") return row.ends === "swing" && row.most > 0 ? null : "a heavy that is held gives until its swing ends";
+  if (OUTSIDE.includes(row.on)) return null;
+  if (!E) return "it needs tools/effects.mjs";
+  if (!blunt && [row.if || [], row.broken_by || []].flat(2).some(w => w.endsWith("blunt"))) return "builds/hits.json calls no hit blunt: it is older than this rule";
+  return E.refused(row);
+}
+
+// ---- What a player and the enemies have at each step, from the rows of `more`. `fx`, in the state of a combo: {own: the state of each row of the player, wait: the moments that no step has seen yet,
+// combo: the place of the last attack in the combo}. `marks`, on each enemy: the state of each row that sits on him, by the name of what he has. Plain data, never changed in place
+const stepOf = (data, t) => Math.ceil(t * data.steps_per_s - NEAR);
+const before = ({E, rows}) => ({own: rows.own.map(E.begin), wait: [], combo: 0});
+// What the moments before this step give
+function seen({E, rows}, fx, step) {
+  const due = fx.wait.filter(m => m.step < step);
+  return due.length ? {...fx, wait: fx.wait.filter(m => m.step >= step), own: fx.own.map((s, i) => due.reduce((s, m) => E.after(rows.own[i], s, m), s))} : fx;
+}
+const marked = ({E, rows}, marks, moment) => rows.its.reduce((all, row) => ({...all, [row.state]: E.after(row, all[row.state] || E.begin(row), moment)}), marks || {});
+// The data of a hit, or of a swing that starts: {now, rules, sure: the attack is a critical one, stacks: [{row, n}]}. The player as he is at `step`, the enemy with these `marks` at `then`
+function lit(data, fx, step, marks = {}, then = step) {
+  const {E, H, rows, bonuses} = data.work, some = list => list.filter(x => x.n);
+  const own = some(rows.own.map((row, i) => ({row, n: E.count(row, fx.own[i], step)}))), his = some(rows.states.map(row => ({row, n: marks[row.state] ? E.count(row, marks[row.state], then) : 0})));
+  const gives = list => list.filter(x => x.row.stat && !H.ASIDE[x.row.stat]).map(({row, n}) => ({stat: row.stat, value: row.each, stacks: n})), mine = [...rows.mine, ...gives(own)];
+  const chance = sum([...bonuses.map(b => CHANCE.includes(b.stat) ? b.value * (b.stacks ?? 1) : 0), ...own.map(({row, n}) => CHANCE.includes(row.stat) ? row.each * n : 0)]);
+  const rules = new Set(own.map(x => x.row.rule).filter(Boolean));
+  return {rules, sure: rules.has("sure_crit") || chance >= 1 - SMALL, stacks: [...own, ...his], now: {...data, bonuses: typed(mine), work: {...data.work, mine: H.total(mine), its: H.total([...rows.his, ...gives(his)])}}};
+}
+// The place of an attack in a combo, after each action of a move (ActionHandler._update_combo_count, action_handler.lua:499): one more for a swing, the same for the windup before it, 0 for all
+// the rest and for whatever starts when nothing runs. The game stops the count at a number that is not in its files; no row asks for more than 2
+const LAST_PLACE = 7;
+function placed(mark, s, move, combo) {
+  const swing = name => (mark.acts[name] || {}).kind === "sweep";
+  return move.path.reduce((n, [name], k) => !k && !s.at || move.ends === k + 1 ? 0 : swing(name) ? Math.min(n + 1, LAST_PLACE) : !mark.acts[name] && swing((move.path[k + 1] || [])[0]) ? n : 0, combo);
+}
+// What the rows have at the moment t, written alike for two turns that go on alike
+function alike({work, ...data}, fx, marks, t) {
+  if (!work || !work.rows || !fx) return null;
+  const {E, rows} = work, step = stepOf(data, t);
+  return [fx.own.map((s, i) => E.like(rows.own[i], s, step)), fx.wait.map(m => ({...m, step: Math.min(m.step - step, 0)})), fx.combo, marks.map(all => rows.states.map(r => all && all[r.state] ? E.like(r, all[r.state], step) : null))];
+}
+
+// The same data for an attack that has an aim of its own. `held`: it left by itself, held to the end
+function aimed(data, {head, critical, held}) {
+  held = held === "full" || undefined;
+  if (head === undefined && critical === undefined && !held) return data;
+  if (!data.work) throw new RangeError("an attack on the head or a critical one: only with the data of `worked`");
+  return {...data, work: {...data.work, aim: {head: head ?? data.work.aim.head, critical: critical ?? data.work.aim.critical, held}}};
+}
+
+// How long the attack of a move can be held: {first, every, full, steps}, or null. `steps`: how many steps before it leaves by itself, null: as many as one wants. In seconds from the windup.
+// The button is counted to go down when the windup starts: pressed before, the attack leaves by itself that much sooner
+function holds(data, mark, move) {
+  const row = mark.held && mark.held.windups[(move.path.at(-2) || [])[0]];
+  if (!row || (mark.acts[move.to] || {}).kind !== "sweep" || !move.path.at(-1)[1]) return null;
+  const [first, every, hold, window] = row, {up, past} = steps(data), full = hold === undefined ? null : past(up(hold) + window);
+  let n = 0;
+  if (full) while (up(first + n * every) < full) n++;
+  return {first, every, full, steps: full ? n : null};
+}
+
+// The bonuses of an attack held for `n` steps, from what the weapon gives by itself and from the effects of the player
+function grown(data, mark, move, n) {
+  const from = move.path.at(-2)[0], rows = [...(mark.held.own || []).filter(r => !r.switch && (!r.windups || r.windups.includes(from))), ...data.work.effects.filter(r => r.on === "hold")];
+  return rows.map(r => ({stat: r.stat, value: r.each, stacks: Math.min(r.most, n)}));
+}
+
+// What `strike` asks of an attack made of `parts`, for a weapon whose charges multiply the power by `charged`
+function maker(data, parts, charged) {
+  const {H, mine, its, aim, clock} = data.work, is = (part, enemy, rank = 1) => H.facts(part, enemy, part.every ? {rank, ...aim, held: false} : {rank, ...aim});       // `every`: the later blows of a blade that stays do not know that the attack left by itself (action_sweep.lua:792)
+  const [on_hit, on_cleave] = [charged.hit, charged.cleave].map(x => ({...mine, power_level_modifier: (mine.power_level_modifier || 0) + x - 1}));
+  const damage = (part, enemy, rank) => { const what = is(part, enemy, rank); return H.damage(part, what, what.zone.armour, on_hit, its, rank); };
+  // one blow at the moment t: with a clock, `works`: the stagger does something, `lasts`: the shortest and the longest time that the game can draw, `state`: the enemy after it
+  const blow = (part, enemy, rank, t) => {
+    const got = H.stagger(data, part, is(part, enemy, rank), enemy, on_hit, its, rank), out = {damage: damage(part, enemy, rank)}, state = clock && H.shaken(clock, part, enemy, got, t, on_hit, clock.luck);
+    const works = clock && state.started === t, kind = works ? state.kind : got.kind;
+    out.stagger = {rank: kind ? Math.min(data.ranks[kind], 3) : 0, held: kind === "sticky", strength: got.strength, kind};
+    if (clock) Object.assign(out, {state, before: enemy.state.level}, kind && {works}, works && {lasts: H.lasts(clock, part, enemy, got, on_hit)});
+    return out;
   };
-  out.needs = needs(data, parts.hit.stagger, there.length ? foe(0) : enemy, by === "ranged");
+  return {
+    armour: enemy => is(parts.hit, enemy).zone.armour,
+    halts: enemy => is(parts.hit, enemy).zone.armour === H.CARAPACE,
+    needs: enemy => H.needs(data, parts.hit, is(parts.hit, enemy), enemy, on_hit, its),
+    cleave: enemy => H.cleave(parts.hit, is(parts.hit, enemy), on_cleave),
+    mass: enemy => H.mass(enemy, is(parts.hit, enemy), on_hit, its),
+    // the blows of a blade that stays, for all of them together. With a clock, `blows`: each one at its step (SweepStickyness.num_damage_instances_this_frame)
+    stuck(enemy, t) {
+      if (!clock) return {damage: sum(parts.stuck.map(part => damage(part, enemy, 1)))};
+      const blows = [];
+      parts.stuck.forEach((part, i) => {
+        const then = blowAt(data, part, i, t);
+        blows.push({t: then, ...blow(part, {...enemy, state: H.recovers(enemy, i ? blows[i - 1].state : enemy.state, then)}, 1, then)});
+      });
+      return {damage: sum(blows.map(b => b.damage)), blows, state: blows.at(-1).state};
+    },
+    hit: (name, enemy, rank, t) => blow(parts[name], enemy, rank, t),
+    blow, is,
+  };
+}
+const blowAt = ({steps_per_s: n}, part, i, t) => t + Math.max(0, Math.ceil(part.every * (i + 1) * n - NEAR) - 1) / n;
+// The state that a shout, a throw or a hit at a distance leaves: builds/hits.json does not hold them, so the least that a stagger of this kind can do
+function shaken(data, enemy, {kind}, t) {
+  const {H, clock} = data.work, state = H.shaken(clock, {attack: "ranged", stagger: {}}, enemy, {kind, left: 0, force: 0}, t);
+  return {state, before: enemy.state.level, ...kind && {works: state.started === t}};
+}
+
+// How long after the first moment of a hit it meets this enemy. A push meets everyone at once (ActionPush._push), and so do the other attacks that are no swing
+const reached = (act, enemy) => act.kind === "sweep" && enemy.at || 0;
+
+// What one attack does to the enemies still there, the nearest first: {hits: [{who, damage, stagger, late}], needs, stopped, stuck, locks}
+// `late`: seconds after the hit, for what a weapon does while it stays in the enemy. `when`: the moment of the first hit, for the clock of `worked`
+// `live`: with the rows of `more`, {fx, start: what `lit` says at the step when the swing starts, mortal, swing: what is true of the whole swing}. Then `out.fx`: after the hits, and on each hit `marks`: what sits on the enemy after it
+function strike(data, act, on, enemy, group, charged = {hit: 1, cleave: 1}, when = 0, live = null) {
+  if (data.work && data.work.rows && !live) throw new RangeError("a blessing counts in a combo: `run`, `kill`, `felled`, `saves` or `next`");
+  const half = of => on && of.on || of.off || of.on, parts = half(act.parts), out = {hits: [], stopped: false, stuck: 0, locks: false}, make = data => act.made && maker(data, half(act.made), charged);
+  let power = factors(data.bonuses || NONE, charged), made = make(data), rules = new Set();
+  const by = act.kind === "sweep" || act.kind === "weapon_shout" ? "melee" : act.kind === "push" ? "push" : "ranged";
+  const there = group.map((_, i) => i).filter(i => !group[i].gone), clock = data.work && data.work.clock, at = i => when + reached(act, group[there[i]]);
+  const foe = i => {
+    const {enemy: own = enemy, state} = group[there[i]];
+    return clock ? {...own, state: data.work.H.recovers(own, state, at(i))} : state && made ? {...own, state} : own;
+  };
+  const between = live && meet(data, group, live, when, out);
+  // the enemy as he is when the swing reaches him, and with `live` the player too
+  const look = (i, enemy = foe(i), t = at(i)) => {
+    if (!live) return enemy;
+    const is = between.look(there[i], t);
+    made = make(is.now); power = factors(is.now.bonuses, charged); rules = is.rules;
+    return between.is(there[i], enemy, t);
+  };
+  // `live`: gives {is, died}
+  const hit = (name, rank, i, enemy) => {
+    const who = there[i];
+    if (made) {
+      out.hits.push({who, ...made.hit(name, enemy, rank + 1, at(i))});
+      return live && between.tell(out.hits.at(-1), half(act.made)[name], made, enemy, rank + 1, i + 1, at(i));
+    }
+    const part = parts[name], line = part.damage[Math.min(rank, part.damage.length - 1)];
+    out.hits.push({who, damage: line[enemy.armour] * enemy[by] * power.damage, stagger: stagger(data, part.stagger, rank, enemy, by === "ranged", power.stagger)});
+    if (clock) Object.assign(out.hits.at(-1), shaken(data, enemy, out.hits.at(-1).stagger, at(i)));
+  };
+  const nearest = there.length ? look(0) : enemy;
+  out.needs = made ? made.needs(nearest) : needs(data, parts.hit.stagger, nearest, by === "ranged");
   if (act.kind === "sweep") {
-    const mass = enemy => enemy.mass * (act.mass ? act.mass[enemy.armour] : 1), cleave = parts.hit.cleave === null ? Infinity : parts.hit.cleave * power.cleave;
-    const always = enemy => enemy.stops_swings && !act.through_carapace || (act.stops_on || []).some(t => enemy.tags.includes(t))
-      || on && (act.stops_on_special || []).some(t => enemy.tags.includes(t));
-    for (let i = 0, total = 0; i < there.length && !out.stopped; i++) {
-      total += mass(foe(i));
-      out.stopped = always(foe(i)) || total >= cleave - SMALL;
-      hit(out.stopped && parts.stop || parts.hit, i);
+    const armour = enemy => made ? made.armour(enemy) : enemy.armour;             // of the place hit
+    const mass = enemy => (made ? made.mass(enemy) : enemy.mass) * (act.mass ? act.mass[armour(enemy)] : 1) * (rules.has("quarter_mass") ? .25 : 1);
+    // with `live`, the cleave is the one of the step when the swing starts (ActionSweep.start), not of its first hit
+    const cleave = live ? live.start.rules.has("cleave_held") && data.work.aim.held ? Infinity : make(live.start.now).cleave(nearest)
+      : made ? made.cleave(nearest) : parts.hit.cleave === null ? Infinity : parts.hit.cleave * power.cleave;
+    const always = enemy => (made ? made.halts(enemy) : enemy.stops_swings) && !act.through_carapace && !rules.has("passes_carapace") && !rules.has("quarter_mass")
+      || (act.stops_on || []).some(t => enemy.tags.includes(t)) || (on || !act.parts.off) && (act.stops_on_special || []).some(t => enemy.tags.includes(t));
+    for (let i = 0, total = 0, rank = 0, killed = 0; i < there.length && !out.stopped; i++, rank++) {
+      const enemy = look(i), heavy = mass(enemy);
+      total += heavy;
+      out.stopped = always(enemy) || total >= cleave - SMALL;
+      const {is, died} = hit(out.stopped && parts.stop ? "stop" : "hit", rank, i, enemy) || {};
+      if (died && killed++ <= 2 && rules.has("cleave_weakspot_kill") && is.weakspot && !is.ogryn) { total -= heavy; rank--; out.stopped = false; }
     }
     const stuck = parts.stuck, last = out.stopped && stuck && foe(out.hits.length - 1);
-    if (last && !(stuck.not_in || []).includes(last.armour)) {
-      out.hits.push({who: out.hits.at(-1).who, damage: stuck.damage[last.armour] * last.melee * power.damage, late: stuck.s});
+    if (last && !(stuck.not_in || []).includes(armour(last))) {
+      const {who, state} = out.hits.at(-1), stays = clock ? {...last, state} : last, i = out.hits.length - 1;
+      out.hits.push({who, ...live ? between.stuck(half(act.made).stuck, i, stays, at(i), look, () => made) : made ? made.stuck(stays, at(i)) : {damage: stuck.damage[last.armour] * last.melee * power.damage}, late: stuck.s});
       out.stuck = stuck.s;
       out.locks = !!stuck.locks;
     }
-  } else if (act.kind === "push") there.forEach((k, i) => hit((group[k].side ?? i) ? parts.sides : parts.hit, 0));
-  else if (act.kind === "weapon_shout") there.forEach(() => hit(parts.hit, 0));
-  else if (there.length) hit(parts.hit, 0);
+  } else if (act.kind === "push") there.forEach((k, i) => hit((group[k].side ?? i) ? "sides" : "hit", 0, i, look(i)));
+  else if (act.kind === "weapon_shout") there.forEach((_, i) => hit("hit", 0, i, look(i)));
+  else if (there.length) hit("hit", 0, 0, nearest);
+  if (live) out.fx = between.fx();
   return out;
+}
+
+// What goes on between a player and a group during one attack, for the rows of `more`: what each hit meets, and what it gives. `when`: the first hit
+function meet(data, group, {fx, mortal, swing}, when, out) {
+  const {work} = data, {E, H, rows} = work, marks = {}, hurt = {}, his = who => marks[who] || group[who].marks || {}, words = rows.states.filter(r => E.STATES[r.state]);
+  return {
+    fx: () => fx,
+    look(who, t) {
+      const step = stepOf(data, t), mine = E.WHOLE_SWING ? stepOf(data, when) : step, is = lit(data, fx = seen(work, fx, mine), mine, his(who), step);
+      out.stacks ||= is.stacks;
+      return is;
+    },
+    // a blessing that puts a state on an enemy makes him « bleeding » or « burning » for as long as the state lasts
+    is(who, enemy, t) {
+      const on = words.filter(r => his(who)[r.state] && E.count(r, his(who)[r.state], stepOf(data, t)));
+      return on.length ? {...enemy, state: {...enemy.state, ...Object.fromEntries(on.map(r => [E.STATES[r.state], true]))}} : enemy;
+    },
+    tell(hit, part, made, enemy, rank, n, t) {
+      const {who, damage, state} = hit, lost = group[who].damage + (hurt[who] || 0), died = mortal && lost + damage >= enemy.health - DEAD;
+      if (mortal && lost >= enemy.health - DEAD) return {died: false};                           // dead already: a blade that stays in him hits nobody
+      hurt[who] = (hurt[who] || 0) + damage;
+      // one_hit: more than all his health, and no more than a fifth of it was gone (attack.lua:528). staggered: he is, whether or not this hit did it (check_proc_functions.lua:537)
+      const is = {...made.is(part, enemy, rank), special_on: !!swing && swing.special_on, first: n === 1, one_hit: died && damage >= enemy.health && lost <= .2 * enemy.health, staggered: state ? state.level > 0 : enemy.state?.level > 0 || !!hit.stagger.kind};
+      const moment = {step: stepOf(data, t), word: "hit", is, n, died, who};
+      fx = {...fx, wait: [...fx.wait, moment]};
+      if (rows.its.length) marks[who] = hit.marks = marked(work, his(who), moment);
+      // `state` keeps what the group gave, never what a blessing put on him: that one ends at its own time
+      if (state) for (const r of words) hit.state = {...hit.state, [E.STATES[r.state]]: group[who].state?.[E.STATES[r.state]]};
+      return {is, died};
+    },
+    // the blows of a blade that stays, each one at its step and each one « on the first enemy » (action_sweep.lua:792)
+    stuck(parts, i, enemy, t, look, made) {
+      const blows = [], {who} = out.hits.at(-1);
+      parts.forEach((part, k) => {
+        const then = blowAt(data, part, k, t), foe = look(i, work.clock ? {...enemy, state: H.recovers(enemy, k ? blows[k - 1].state : enemy.state, then)} : enemy, then);
+        blows.push({who, t: then, ...made().blow(part, foe, 1, then)});
+        this.tell(blows[k], part, made(), foe, 1, 1, then);
+      });
+      const {state, marks} = blows.at(-1);
+      return {damage: sum(blows.map(b => b.damage)), blows, ...state && {state}, ...marks && {marks}};
+    },
+  };
+}
+
+// The blows of a blade that stays in the enemy are in `damage`. Not counted: the charges of the weapon, which `run` and `kill` count, and what the enemy heals
+function breakpoint(data, act, on, enemy) {
+  const damage = sum(strike(data, act, on, enemy, gather(1)).hits.map(h => h.damage));
+  return {damage, hits: damage > 0 ? Math.max(1, Math.ceil((enemy.health - DEAD) / damage)) : Infinity};
 }
 
 // The hits of one attack reach the group
@@ -674,8 +965,11 @@ function land(group, hits) {
   for (const h of hits) {
     const e = group[h.who];
     e.damage += h.damage;
+    if (h.state) e.state = h.state;
+    if (h.marks) e.marks = h.marks;
     if (h.stagger) {
       e.hits++;
+      if (h.works === false) continue;                             // staggered already: this one changes nothing
       if (h.stagger.rank) { e.staggered++; e.kinds[h.stagger.kind] = (e.kinds[h.stagger.kind] || 0) + 1; }
       if (h.stagger.rank > e.stagger.rank || h.stagger.rank === e.stagger.rank && h.stagger.held) e.stagger = {rank: h.stagger.rank, held: h.stagger.held, kind: h.stagger.kind};
     }
@@ -685,10 +979,22 @@ function land(group, hits) {
 // The moment when an attack is over: the end of its window, or the step at which a blade that stays leaves the enemy, its last hit. A swing is counted to stop at
 // the hit of the enemy that stops it: the first step of its window, unless the group says when it is reached (`at`). An enemy met later keeps the blade longer
 const ended = did => did.stuck ? did.hits.at(-1).t : did.hit[1];
+// The step at which the game closes the window of a swing, and a special pays: the hit of the enemy that stops it, else the first step past the window
+// (_exit_damage_window, action_sweep.lua:536 and :645)
+const closed = did => did.stopped ? did.hits.filter(h => !h.late).at(-1).t : did.hit[1];
 
-// One step, on a group as the steps before left it: [the state after it, what it did]. The group is not changed here: `land` does it
-function apply(data, mark, s, move, enemy, group) {
+// One step, on a group as the steps before left it: [the state after it, what it did]. The group is not changed here: `land` does it. `mortal`: an enemy dies when his health is gone, for what a
+// kill gives. With the rows of `more`, `did.stacks`: [{row, n}], what the first hit met
+function apply(data, mark, s, move, enemy, group, mortal = false) {
+  const same = data;
+  data = aimed(data, move);
   const {one, up, past, near} = steps(data), {starts, last} = begins(data, mark, s, move), t = starts.at(-1)[1], begin = starts[0][1];
+  let held = 0;                                // the steps for which the attack was held
+  if (move.held) {
+    const {first, every} = holds(data, mark, move), from = starts.at(-2)[1];
+    while (up(from + first + held * every) < t) held++;
+    data = more(data, grown(data, mark, move, held));
+  }
   const rule = chargesOf(mark), events = [];
   let charges = rule && arrive(rule, s, begin), on = s.on;
   const had = rule && charges.n;               // the charges when the step begins
@@ -701,6 +1007,12 @@ function apply(data, mark, s, move, enemy, group) {
   }
   const did = {id: move.id, step: move.step, to: move.to, path: move.path.map(x => x[0]), begin, start: t, hits: [], enemies: 0, first: 0, group: 0, stagger: {rank: 0, held: false}, strength: 0, staggers: [0, 0, 0, 0]};
   const next = {at: move.to || null, t, free: 0, on: s.on, since: s.since, last, lock: 0, ...s.blessed === undefined ? {} : {blessed: s.blessed}};
+  const {work} = data, rows = work && work.rows;
+  let fx = rows && (s.fx || before(work));
+  if (rows) {
+    const from = stepOf(data, begin);                    // the action that starts before the end of a window ends the swing
+    next.fx = fx = {...fx, combo: placed(mark, s, move, fx.combo), wait: fx.wait.map(m => m.step > from ? {...m, step: from} : m)};
+  }
   if (move.step === "block") {
     did.end = Math.max(up(t + move.hold), t + one);
     return done({...next, free: did.end + one}, did);
@@ -727,10 +1039,24 @@ function apply(data, mark, s, move, enemy, group) {
   did.hit = [first, act.kind === "sweep" || act.kind === "melee_explosive" ? past(t + act.hit[1]) : first];
   // only a swing is a melee attack for the game (attack_types.melee, action_sweep.lua:1508): a push takes no power from the charges
   if (rule && rule.power && act.kind === "sweep") did.power = {hit: power(rule, s, events, first), cleave: power(rule, s, events, t)};
-  const {hits, ...how} = strike(data, act, next.on, enemy, group, did.power);
+  let live = null, swing;
+  if (rows) {
+    const step = stepOf(data, t), start = lit(data, fx = seen(work, fx, step), step);
+    if (act.kind === "sweep") {
+      if (start.sure && !data.work.aim.critical) { data = aimed(data, {critical: true}); start.now = aimed(start.now, {critical: true}); }
+      const {hit} = next.on && act.made.on || act.made.off || act.made.on;
+      // an attack that turns its own special on has that half alone
+      swing = {melee: true, heavy: hit.strength === "heavy", special_on: next.on || !act.made.off, critical: data.work.aim.critical, blunt: !!hit.blunt, combo: fx.combo};
+      fx = {...fx, wait: [...fx.wait, {step, word: "start", is: swing}]};
+    }
+    live = {fx, start, mortal, swing};
+  }
+  if (data !== same) did.aim = data.work.aim;
+  if (held) did.held = held;
+  const {hits, fx: after, ...how} = strike(data, act, next.on, enemy, group, did.power, first, live);
   Object.assign(did, how);
   did.stuck = up(did.stuck);
-  did.hits = hits.map(h => ({...h, t: did.hit[0] + (group[h.who].at || 0) + (h.late ? did.stuck : 0)}));
+  did.hits = hits.map(h => ({...h, t: did.hit[0] + reached(act, group[h.who]) + (h.late ? did.stuck : 0)}));
   if (hits.length) {
     const nearest = hits[0].who, blows = hits.filter(h => h.stagger);
     did.enemies = blows.length;
@@ -738,22 +1064,27 @@ function apply(data, mark, s, move, enemy, group) {
     did.group = sum(hits.map(h => h.damage));
     did.strength = hits[0].stagger.strength;                                       // strength and stagger: of the nearest enemy
     did.stagger = hits[0].stagger;
-    did.staggers = [0, 1, 2, 3].map(r => blows.filter(h => h.stagger.rank === r).length);     // how many enemies get none, light, medium, heavy
+    did.staggers = [0, 1, 2, 3].map(r => blows.filter(h => (h.works === false ? 0 : h.stagger.rank) === r).length);     // how many enemies get none, light, medium, heavy
   }
   if (rule) {
     // what the hits give: so much for the first enemy, so much for each one after. Then what a swing that hits, or a shout, takes with the special on
     const [first, others] = act.wins && act.wins[next.on ? "on" : "off"] || [0, 0], wins = did.enemies ? first + (did.enemies - 1) * others : 0;
     if (wins) note({t: did.hit[0], wins});
     if (rule.swing && next.on && (act.kind === "weapon_shout" || act.kind === "sweep" && did.enemies)) {
-      note({t: did.hit[1], pays: rule.swing});
+      note({t: closed(did), pays: rule.swing});
       if (charges.n < rule.keeps) { next.on = false; charges = {...charges, ends: true}; }      // it goes off by itself when the action ends (WeaponSpecialHitCharges.on_sweep_action_finish)
     }
+  }
+  if (rows) {
+    // a swing is over when its window closes or when its blade leaves the enemy, a push at its hits (ActionPush._push)
+    const over = act.kind === "sweep" ? {word: "over", is: swing, step: stepOf(data, did.stuck ? ended(did) : closed(did))} : act.kind === "push" && {word: "pushed", step: stepOf(data, first)};
+    next.fx = over ? {...after, wait: [...after.wait, {...over, hits: did.enemies}]} : after;
   }
   if (did.stuck && did.locks) next.lock = ended(did) + one;
   if (act.kind === "sweep" && mark.special.life === "one") next.on = false;          // only a swing uses the special up, never a push
   if (did.on && act.stun && did.stopped) {           // the powered hit of a thunder hammer stuns the player and ends the attack
     did.stun = act.stun;
-    return done({...next, at: null, free: did.hit[1] + one + up(act.stun), last: (mark.clock[move.to] || {}).sets ? t : last}, did);
+    return done({...next, at: null, free: closed(did) + one + up(act.stun), last: (mark.clock[move.to] || {}).sets ? t : last}, did);
   }
   return done(next, did);
 }
@@ -776,11 +1107,15 @@ function taken(group) {
     strongest: [...strongest.values()].sort((a, b) => b.rank - a.rank || b.n - a.n || (a.kind < b.kind ? -1 : 1))};
 }
 
-// Plays `ids` from a state on a fresh group. Stops at the first step that cannot follow.
-function play(data, mark, state, ids, enemy, size) {
-  const steps = [], group = gather(size);
+// The move that a step of `ids` names, among those possible now, with what the step says of it. undefined when it cannot follow
+const nameOf = step => typeof step === "string" ? step : step.id;
+const chosen = (moves, step) => { const move = moves.find(m => m.id === nameOf(step)); return move && typeof step !== "string" ? {...step, ...move} : move; };
+
+// Plays `ids` from a state on a fresh group, or on `group`. Stops at the first step that cannot follow.
+function play(data, mark, state, ids, enemy, size, group = gather(size)) {
+  const steps = [];
   for (const id of ids) {
-    const move = choices(mark, state).find(m => m.id === id);
+    const move = chosen(choices(mark, state), id);
     if (!move) return {steps, state, group, valid: false};
     const [after, did] = apply(data, mark, state, move, enemy, group);
     land(group, did.hits);
@@ -829,15 +1164,41 @@ function settled(data, mark, state, turn, enemy, size) {
   }
 }
 
+// The turn that comes again and again on enemies that stay staggered from one turn to the next: the same enemies turn after turn, until a turn begins as an earlier one did. What the turns
+// between the two do, on the average of one: what `taken` says, and `time`. null when a step cannot follow
+const LONG = 400;                                                // turns: after so many without a return, the average of the second half of them
+function steady(data, mark, state, turn, enemy, size) {
+  const rule = chargesOf(mark), begun = [], group = gather(size), round = x => Math.round(x * 1e6) / 1e6;
+  for (;;) {
+    const at = {state, group: group.map(e => e.state), marks: group.map(e => e.marks)}, r = play(data, mark, state, turn, enemy, size, group);
+    if (!r.valid) return null;
+    at.t = r.steps[0].begin;
+    at.like = JSON.stringify([rule ? round(arrive(rule, state, at.t).n) : 0, group.map((e, i) => {
+      const s = data.work.H.recovers(e.enemy || enemy, at.group[i], at.t), left = x => x === undefined ? null : round(Math.max(0, x - at.t));
+      return [s.level, s.kind, left(s.until), left(s.immune), left(s.end), Math.min(s.count, 12), round(s.pool), s.pool && round(at.t - s.since), s.mass, s.first];
+    }), alike(data, at.state.fx, at.marks, at.t)]);
+    const n = begun.length, from = begun.findIndex(b => b.like === at.like), since = from >= 0 ? from : n === LONG ? LONG / 2 : -1;
+    if (since >= 0) {
+      const turns = n - since, b = begun[since], again = gather(size);
+      again.forEach((e, i) => { e.state = b.group[i]; e.marks = b.marks[i]; });
+      const all = taken(play(data, mark, b.state, Array(turns).fill(turn).flat(), enemy, size, again).group), share = x => x / turns;
+      return {...all, first: share(all.first), group: share(all.group), each: all.each.map(share), staggered: share(all.staggered), kinds: Object.fromEntries(Object.entries(all.kinds).map(([k, v]) => [k, share(v)])),
+        time: (at.t - b.t) / turns};
+    }
+    begun.push(at);
+    state = r.state;
+  }
+}
+
 // The combo again and again, from its step `from`: the time of one turn, what it does, and the three measures (`first_s`, `group_s`,
 // `stagger_s`), each one divided by that time, or null when it cannot turn. `each_s`: `each` divided by that time, the damage per second of each enemy. `stagger_kinds`: `stagger_s` cut by the game's name of each stagger, {kind: per second}. `back`: the steps put
 // before the first one to return to it. The turn is the same each time: the second and the third are compared. `block_at` and `next_at`: seconds after the
 // begin of the last step of a turn, the begin of the block put before the next turn (null without one), and the begin of the first step of the next turn.
 // `charges`: null without a charge to pay, else what `balance` says of the charges that the combo leaves, see `lasts`. With `asked`, `won`: what a turn
 // gives back, and `full`: how many turns a weapon with all its charges pays, null = without end. On a weapon whose charges give power, the damage and the
-// staggers are those of the turn that comes again and again (`settled`), not of the first ones
+// staggers are those of the turn that comes again and again (`settled`), not of the first ones. With the clock of `worked`, everything is the average of the turns that `steady` finds
 function loop(data, mark, state, ids, from, enemy, size, back, asked) {
-  const turn = [...back, ...ids.slice(from)], turns = [], rule = chargesOf(mark), {on, charges: left} = state, played = state;
+  const turn = [...back, ...ids.slice(from)], turns = [], rule = chargesOf(mark), {on, charges: left} = state, played = state, rows = data.work && data.work.rows, clock = data.work && data.work.clock || rows;
   if (rule) state = {...state, charges: PLENTY};
   for (let k = 0; k < 3; k++) {
     const r = play(data, mark, state, turn, enemy, size);
@@ -845,9 +1206,10 @@ function loop(data, mark, state, ids, from, enemy, size, back, asked) {
     turns.push(r);
     state = r.state;
   }
-  const at = turns.map(r => r.steps[0].begin), time = at[2] - at[1], a = taken(turns[1].group);
+  const at = turns.map(r => r.steps[0].begin), a = taken(turns[1].group);
+  let time = at[2] - at[1];
   let b = taken(turns[2].group);
-  if (Math.abs(time - (turns[2].steps.at(-1).start - turns[1].steps.at(-1).start)) > 1e-6 || Math.abs(a.group - b.group) > 1e-6 || a.staggered !== b.staggered) return null;
+  if (!rows && (Math.abs(time - (turns[2].steps.at(-1).start - turns[1].steps.at(-1).start)) > 1e-6 || Math.abs(a.group - b.group) > 1e-6 || a.staggered !== b.staggered)) return null;                 // with blessings, two turns can differ: `steady` takes the average
   const pushes = turns[2].steps.filter(s => s.step === "push").map(s => s.hit[0]);
   const last = turns[1].steps.at(-1).begin, next = turns[2].steps[back.length];
   const events = rule ? turns.map(r => r.steps.flatMap(s => s.charges)) : [];
@@ -856,7 +1218,11 @@ function loop(data, mark, state, ids, from, enemy, size, back, asked) {
     charges = balance(rule, left || full(rule), at, events, time, on);
     if (asked) Object.assign(charges, {full: balance(rule, full(rule), at, events, time, on).turns, won: won(rule, events[2], time, turns[1].state.on)});
   }
-  if (rule && rule.power && lasts({charges})) b = taken(settled(data, mark, played, turn, enemy, size).group);
+  if (clock) {
+    const s = steady(data, mark, rule && !(rule.power && lasts({charges})) ? state : played, turn, enemy, size);
+    if (!s) return null;
+    ({time, ...b} = s);
+  } else if (rule && rule.power && lasts({charges})) b = taken(settled(data, mark, played, turn, enemy, size).group);
   return {from, back, time, charges, block_at: back.length ? turns[2].steps[0].begin - last : null, next_at: next.begin - last, stamina: stamina(data, mark, pushes, time), ...b, first_s: b.first / time, group_s: b.group / time, each_s: b.each.map(x => x / time), stagger_s: b.staggered / time,
     stagger_kinds: Object.fromEntries(Object.entries(b.kinds).map(([k, v]) => [k, v / time]))};
 }
@@ -927,20 +1293,26 @@ function run(data, weapon, ids, enemy_code, size, from = null) {
 // - `stopped`: why enemies are left: {id} a step that cannot follow, even after a block, {id, needs, has} a step that lacks charges (a block would be
 //   there to wait), {} the enemies left after LONGEST seconds. null when they are all dead. The toughness of an enemy is not counted: see `toughness`
 const LONGEST = 180, DEAD = 1e-6;
-function kill(data, weapon, ids, enemy_code, size, {from, back}) {
-  const mark = data.marks[weapon], enemy = data.enemies[enemy_code], group = gather(named(data, size)), kills = [], turn = [...back, ...ids.slice(from)];
+function kill(data, weapon, ids, enemy_code, size, loop) {
+  const {kills, blocks, stopped} = fight(data, weapon, ids, enemy_code, size, loop);
+  return {kills, blocks, stopped};
+}
+// The same, with `steps`: what each step did, the blocks included. `critical`: the place in `steps` of an attack that is a critical one, whatever the others are
+function fight(data, weapon, ids, enemy_code, size, {from, back}, critical = null) {
+  const mark = data.marks[weapon], enemy = data.enemies[enemy_code], group = gather(named(data, size)), kills = [], played = [], turn = [...back, ...ids.slice(from)];
   let state = REST, left = [...ids], blocks = 0, blocked = false, stopped = null;
   while (kills.length < group.length && !stopped) {
     if (state.t > LONGEST) { stopped = {}; break; }
     if (!left.length) left = [...turn];
-    const id = left[0], moves = choices(mark, state), move = moves.find(m => m.id === id), block = moves.find(m => m.id === "B");
+    const id = nameOf(left[0]), moves = choices(mark, state), move = chosen(moves, left[0]), block = moves.find(m => m.id === "B");
     if (!move) {
       const lack = lacking(mark, state).find(x => x.id === id);
       if (lack || blocked || !block) { stopped = lack || {id}; break; }
       blocks++;
     } else left.shift();
     blocked = !move;
-    const [after, did] = apply(data, mark, state, move || block, enemy, group);
+    const [after, did] = apply(data, mark, state, played.length === critical ? {...move || block, critical: true} : move || block, enemy, group, true);
+    played.push(did);
     for (const h of [...did.hits].sort((a, b) => a.t - b.t)) {
       const e = group[h.who];
       land(group, [h]);
@@ -948,7 +1320,57 @@ function kill(data, weapon, ids, enemy_code, size, {from, back}) {
     }
     state = after;
   }
-  return {kills: kills.sort((a, b) => a - b), blocks, stopped};
+  return {kills: kills.sort((a, b) => a - b), blocks, stopped, steps: played};
+}
+
+// How many attacks of a combo kill one enemy alone, at full health: the breakpoint of a combo, right when an attack changes the next ones too. `loop`: as for `kill`
+//   hits     the attacks that hurt him, the last one included. null when he does not die: `stopped` says why, as for `kill`
+//   attacks  [{step, id, damage, critical}] of each one. `step`: its place among all the steps played. `seconds`: until he dies
+//   missing  how much more damage, as a share, kills him one attack sooner: .03, « 3 % more damage makes it 4 ». null when one attack is enough
+//   spare    how much damage the last attack does too much, as a share of his health. Below THIN, a weapon a little under the bars of builds/combos.json needs more
+const THIN = .01;
+function felled(data, weapon, ids, enemy_code, loop, critical = null) {
+  const {health} = data.enemies[enemy_code], {kills, stopped, steps} = fight(data, weapon, ids, enemy_code, 1, loop, critical);
+  const attacks = steps.map((did, step) => ({step, id: did.id, damage: sum(did.hits.map(h => h.damage)), critical: !!(did.aim || data.work?.aim || {}).critical})).filter(a => a.damage > 0);
+  if (!kills.length) return {hits: null, attacks, stopped};
+  const taken = sum(attacks.map(a => a.damage)), before = taken - attacks.at(-1).damage;
+  return {hits: attacks.length, seconds: kills[0], missing: before ? health / before - 1 : null, spare: Math.max(0, taken / health - 1), attacks, stopped};
+}
+
+// What saves an attack against one enemy alone, on the data of `worked`: `felled`, then
+//   critical  {hits, at}: the fewest attacks when one of them is a critical one, and which one, counted from 1: the first of those that do as well. hits: null, no place saves one.
+//             null: not looked at, since every attack is critical already, or he takes more than MANY of them
+//   perks     [{code, tier, hits}]: each perk that saves one, with the lowest tier that does. Given: [{code, stat, tiers: [the value of each one]}], and `no`, why it changes no hit
+//   blessings [{code, hits}]: each blessing that saves one, at the numbers given: [{code, effects: [its rows and its rules]}], and `no`, why it changes no hit. The data then needs
+//             tools/effects.mjs, see `more`. All that it does along the combo counts
+//   aside     [{code, why}]: the perks and the blessings given that change no number here
+// What saves an attack must still save it on an enemy with THIN more health: the bars of a weapon are not that exact
+const MANY = 40;
+function saves(data, weapon, ids, enemy_code, loop, perks = [], blessings = []) {
+  const {H} = data.work, base = felled(data, weapon, ids, enemy_code, loop), out = {...base, critical: null, perks: [], blessings: [], aside: []};
+  const enemy = data.enemies[enemy_code], enemies = {...data.enemies, [enemy_code]: {...enemy, health: enemy.health * (1 + THIN)}};
+  const sure = (data, critical) => felled({...data, enemies}, weapon, ids, enemy_code, loop, critical).hits ?? Infinity;
+  for (const {code, stat, tiers, no} of perks) {
+    const why = no || H.ASIDE[stat], at = tier => sure(more(data, [{stat, value: tiers[tier - 1]}]));
+    if (why) out.aside.push({code, why});
+    else if (base.hits > 1 && at(tiers.length) < base.hits) for (let tier = 1; tier <= tiers.length; tier++) {
+      const hits = at(tier);
+      if (hits < base.hits) { out.perks.push({code, tier, hits}); break; }
+    }
+  }
+  for (const {code, effects = [], no} of blessings) {
+    const his = no ? null : more(data, [], effects), left = no ? [] : his.work.aside.filter(a => effects.includes(a.of));
+    if (no || left.length === effects.length) out.aside.push({code, why: no || [...new Set(left.map(a => a.why))].join(". ")});
+    else if (base.hits > 1) { const hits = sure(his); if (hits < base.hits) out.blessings.push({code, hits}); }
+  }
+  if (base.hits !== null && base.hits <= MANY && base.attacks.some(a => !a.critical)) {
+    out.critical = {hits: null};
+    for (const [k, a] of base.attacks.entries()) {
+      const hits = k + 1 < base.hits && !a.critical ? sure(data, a.step) : Infinity;
+      if (hits < (out.critical.hits ?? base.hits)) out.critical = {hits, at: k + 1};
+    }
+  }
+  return out;
 }
 
 // What each possible step would add to a combo already played (`run`): the fields of a step, and `adds`, its seconds
@@ -960,7 +1382,7 @@ function next(data, weapon, played, enemy_code) {
   });
 }
 
-return {RANKS, REST, PLENTY, BONUSES, boosted, isOn, choices, lacking, gather, strike, land, stagger, needs, stamina, ended, apply, play, loop, lasts, ways, refusal, run, LONGEST, kill, next, taken};
+return {RANKS, REST, PLENTY, BONUSES, THIN, MANY, boosted, worked, more, own, holds, breakpoint, felled, saves, isOn, choices, lacking, gather, strike, land, stagger, needs, stamina, ended, steps, apply, play, loop, steady, lasts, ways, refusal, run, LONGEST, kill, fight, next, taken};
 })();
 </script>
 <script>
