@@ -39,6 +39,7 @@ Under the comparison, “A group that dies”: when each enemy of the group dies
 - `e`: the address of an enemy, in the list below.
 - `n`: the enemies within reach: 1, 2, 3, 5, 8, 12. Without it, 3.
 - `c`: the steps, with “.” between them, from the steps of the weapon below. L1 is Light 1, H1 Heavy 1, P the push, PF the push follow-up, S the special attack, B the block, On and Off turn the weapon special on and off. “-on” at the end: the attack with the special active. An attack without a number takes its name from the movement of the swing: H-stab is Heavy stab. A step that cannot follow the one before, or that lacks charges, ends the combo there, and the page says so.
+- The Arena, a board seen from above, reads the same `w` and `c`: `https://cogmaxxing.github.io/arena.html#w=WEAPON&c=STEPS` shows which enemies around the player each attack hits.
 - `f`, optional: the step from which the combo repeats, its number from 1. Without it the page chooses.
 - `cmp`, optional: up to 12 combos to compare against the same `e` and `n`, each “weapon~steps”, with “_” between them, and “~3” after the steps to repeat from step 3.
 - `o`, optional: the order of the lists, `first_s` (Damage / s, one enemy), `group_s` (Damage / s, group) or `stagger_s` (Staggers / s). Without it, `group_s` when `n` is 2 or more, `first_s` when `n` is 1. A group of one has no `group_s`: the list is then in the order of `first_s`.

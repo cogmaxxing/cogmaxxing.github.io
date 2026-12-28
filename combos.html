@@ -205,7 +205,8 @@ td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(-
 .plain{list-style:disc;max-width:46rem;padding:.8rem 1rem .8rem 2.2rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 .plain li+li{margin-top:.35rem}
 .plain summary{font-size:inherit;color:var(--link)}.plain ul{list-style:disc;padding:.4rem 0 0 1.2rem}
-@media (max-width:900px){/* the nine tabs, on two lines when one is too short */.pages{gap:0;flex-wrap:wrap}.pages a{padding:.45rem .4rem;font-size:var(--fs-small);white-space:nowrap}}
+@media (max-width:1050px){/* the ten tabs, on two lines when one is too short */.pages{gap:0;flex-wrap:wrap}.pages a{padding:.45rem .4rem;font-size:var(--fs-small);white-space:nowrap}}
+@media (max-width:480px){.pages a{padding-inline:.25rem}}
 @media (max-width:640px){main{padding-top:1rem}p.site{display:grid;grid-template-columns:1fr auto auto;gap:.15rem .5rem;font-size:var(--fs-note)}p.site span{grid-area:2/1/auto/-1;line-height:1.4}.index,.legend,.versions li{grid-template-columns:minmax(0,1fr)}.versions li>p{grid-column:1}.legend dd{margin-bottom:.4rem}.index dd{grid-template-columns:minmax(0,1fr)}.thing th,.thing td{padding-right:.6rem}.thing .num,.thing .num:last-child{min-width:3.2rem}.thing .list th,.thing .list td{padding-right:.45rem}.thing .list .num,.thing .list .num:last-child{min-width:2.5rem}.thing th.num{white-space:normal}.thing .at{min-width:4.3rem}.thing .what{min-width:5rem}.thing h5 small{display:block;margin:0}.chip:first-of-type{margin-left:0}.thing .row>div+div{border-left:0;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.5rem}#overview tr,#overview td{display:block}#overview th{display:none}#overview td{border:0;padding:0}#overview tr{border-bottom:1px solid var(--line);padding:.5rem 0}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px solid var(--line)}.seen{grid-template-columns:minmax(0,1fr)}.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.25rem;padding:.6rem 1rem}.menu a{flex:none}}
 /* under the finger of a player, 40 pixels: the thing itself, or the empty area around it when it stands in a row of its kind */
 @media (max-width:640px){button,select,input:not([type=checkbox]){min-height:2.5rem;box-sizing:border-box}summary{padding-block:max(0px,(2.5rem - 1lh)/2)}
@@ -265,6 +266,7 @@ main{max-width:84rem}
 .bar h2{margin:0;font-size:var(--fs-lead)}#whom{margin-right:auto}
 .acts{display:flex;gap:.4rem}
 .acts button{padding:.15rem .6rem;font-size:var(--fs-small);background:var(--card)}
+.acts a{color:var(--link);font-size:var(--fs-small);padding:.15rem .3rem;white-space:nowrap}.acts a[hidden]{display:none}.acts a:focus-visible{outline:2px solid var(--link);outline-offset:1px}
 .acts button:disabled{opacity:.4;cursor:default;border-color:var(--line)}
 .track{overflow-x:auto;scrollbar-width:thin}
 .rail{position:relative;height:5.5rem;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--px));min-width:100%}
@@ -498,7 +500,7 @@ details.out,details.searched{margin:.4rem 0 0}
 #side .share{display:flex;align-items:center;gap:.35rem;justify-content:flex-end}#side .share>span{flex:1 1 auto;height:.3rem;border-radius:2px;background:var(--line);display:flex;justify-content:flex-start}#side .share i{border-radius:2px;background:var(--soft)}#side .best .share i{background:var(--best)}
 #side .steps span[class^=t-]{color:var(--c)}#side .steps .sep{color:var(--soft)}
 .sits,.sit{display:none}
-@media (max-width:640px){#pickside{width:100%}table.lines2.side{display:none}.sits,.sit{display:block}.sits{list-style:none;margin:.5rem 0;padding:0}.sits li{display:flex;align-items:center;gap:.3rem .6rem;padding:.15rem 0}.sits li b{flex:1}.sits .moves{margin:0}.sits button{font:inherit;background:none;border:0;color:var(--link);text-decoration:underline;min-height:2.75rem}
+@media (max-width:640px){.acts a{display:inline-flex;align-items:center;min-height:2.5rem}.acts a[hidden]{display:none}#pickside{width:100%}table.lines2.side{display:none}.sits,.sit{display:block}.sits{list-style:none;margin:.5rem 0;padding:0}.sits li{display:flex;align-items:center;gap:.3rem .6rem;padding:.15rem 0}.sits li b{flex:1}.sits .moves{margin:0}.sits button{font:inherit;background:none;border:0;color:var(--link);text-decoration:underline;min-height:2.75rem}
 .sit{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:.5rem .8rem;margin:.6rem 0}.sit h3{margin:0;padding:0;border:0;font-size:var(--fs-text)}.sit small{color:var(--soft);font-size:var(--fs-note)}
 .sit :is(a,p){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .6rem;margin:.4rem 0 0;padding:.4rem 0 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:2.75rem}.sit a>b{font-weight:400;font-size:var(--fs-small)}.sit .n{font-weight:600;text-align:right}.sit .best .n{color:var(--onbest);background:var(--best);border-radius:4px;padding:0 .35rem}.sit .share{grid-column:1/-1}.sit .steps{grid-column:1/-1}}
 .stam h3{font-size:var(--fs-text);margin:0 0 .3rem}
@@ -551,7 +553,7 @@ details.searched .plain{margin:.3rem 0 0}
   if (box) { b.onclick = show; b.hidden = false; box.querySelector("button").onclick = () => box.close(); } else form.hidden = false;
 })();
 </script>
-<nav class="pages" aria-label="Pages"><a href="weapons.html">Weapons</a><a href="combos.html" aria-current=page>Combos</a><a href="talents.html">Talents</a><a href="blessings.html">Blessings</a><a href="bugs.html">Bugs</a><a href="1.14.html">Patch notes</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><a href="assistant.html">AI assistant</a></nav>
+<nav class="pages" aria-label="Pages"><a href="weapons.html">Weapons</a><a href="combos.html" aria-current=page>Combos</a><a href="arena.html">Arena</a><a href="talents.html">Talents</a><a href="blessings.html">Blessings</a><a href="bugs.html">Bugs</a><a href="1.14.html">Patch notes</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><a href="assistant.html">AI assistant</a></nav>
 <h1>Combo maker</h1>
 <p class="lead">Build a combo attack by attack, then compare it with up to 11 others. Or see <button type="button" id="tolist" data-to="ranked">every combo of this weapon</button>, in the order of damage / s on one enemy, damage / s on a group, or staggers / s.</p>
 <p class="status">Read in the code, not tested in game.</p>
@@ -584,7 +586,7 @@ details.searched .plain{margin:.3rem 0 0}
 <p class="small" id="sideplus" hidden></p>
 <div id="side"></div></section>
 <div id="steps"></div>
-<div id="maker"><div class="now"><div class="bar"><h2 id="title" tabindex="-1"></h2><span class="small" id="whom"></span><div class="acts"><span id="told" role="status"></span><button type="button" class="add" id="keep" data-f="keep" aria-label="Add to the comparison">+ Compare</button><span class="small" id="room"></span><button type="button" id="see" data-f="see" hidden></button><button type="button" id="undo" data-f="undo">Remove last step</button><button type="button" id="again" data-f="again">Start again</button><button type="button" data-copy="steps" data-f="copylink">Copy link</button><button type="button" id="copy" data-f="copy">Copy as text</button></div></div>
+<div id="maker"><div class="now"><div class="bar"><h2 id="title" tabindex="-1"></h2><span class="small" id="whom"></span><div class="acts"><span id="told" role="status"></span><button type="button" class="add" id="keep" data-f="keep" aria-label="Add to the comparison">+ Compare</button><span class="small" id="room"></span><button type="button" id="see" data-f="see" hidden></button><button type="button" id="undo" data-f="undo">Remove last step</button><button type="button" id="again" data-f="again">Start again</button><button type="button" data-copy="steps" data-f="copylink">Copy link</button><a id="toarena" data-f="toarena" title="Who is within reach: the same weapon and the same steps, on a board seen from above" hidden>See it in the Arena</a><button type="button" id="copy" data-f="copy">Copy as text</button></div></div>
 <div class="track" id="track"></div>
 <div class="sums" id="sums"></div></div>
 <div class="stam" id="stamina" hidden></div>
@@ -2554,6 +2556,7 @@ function render() {
   $("latelysaid").textContent = `From your last visit, kept on this device: ${[some ? `the combo ${r.steps.map(name).join(" ")}` : "", S.cmp && `${many(chosen().length, "combo", "combos")} in the comparison`, S.vs && `${many(beside().length, "weapon", "weapons")} side by side`, S.no && `the list without ${listed(taken().map(outName))}`, S.min && `the list from ${S.min} staggers / s`, S.plus && `your bonuses (${plusWords()})`].filter(Boolean).join(", ") || "the weapon and the enemy"}.`;
   $("undo").disabled = $("again").disabled = !some;
   $("keep").disabled = $("copy").disabled = !r.hits.length;
+  $("toarena").hidden = !r.hits.length || r.steps.some(s => (UNSEEN[w[0]] || []).includes(s.to)); $("toarena").href = `arena.html#w=${w[1]}&c=${r.done.join(".")}`;
   $("told").textContent = told; told = "";
   $("added").textContent = added; added = "";
   $("see").hidden = !S.cmp; $("see").textContent = `See the comparison (${chosen().length} of ${MOST})`;
@@ -2636,6 +2639,7 @@ const MATCH = (() => {
     return out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(x => x[2]); };
   return { words, read, fits, rank, near };
 })();
+const UNSEEN = {"powermaul_p3_m1":["action_pushfollow_special"],"forcesword_2h_p1_m1":["action_fling_target"],"forcesword_2h_p1_m2":["action_fling_target"],"forcesword_p1_m2":["action_fling_target"],"forcesword_p1_m3":["action_fling_target"],"forcesword_p1_m1":["action_fling_target"],"maul_2h_p1_m1":["action_special_activation_1","action_special_activation_2","action_special_activation_3"],"transonic_sword_transonic_knife_p1_m1":["action_heavy_1_special","action_heavy_2"],"dual_shivs_p1_m1":["action_special_throw","action_pushfollow","action_heavy_2","action_heavy_1","action_light_alt_2","action_light_1","action_light_2"],"dual_shivs_p1_m2":["action_special_throw","action_pushfollow","action_heavy_pushfollow","action_light_2","action_light_4","action_light_alt_2"],"powermaul_shield_p1_m1":["action_special_activation"],"powermaul_shield_p1_m2":["action_special_activation"]};      // the attacks that the Arena does not show, by weapon: a combo that has one gets no link to it
 const READ = D.weapons.map(w => MATCH.read(`${w[2]} ${w[3]} ${w[4].map(c => D.classes[c][0]).join(" ")}`));
 let CLOSE = false;
 function options(filter) {

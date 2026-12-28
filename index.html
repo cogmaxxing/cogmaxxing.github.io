@@ -34,6 +34,7 @@ a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .lead{font-size:var(--fs-lead);max-width:none;text-wrap:balance}
 .group{font-size:var(--fs-small);font-weight:600;color:var(--soft);margin:1.75rem 0 .6rem}
 .cards{display:grid;gap:.75rem;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.cards+.cards{margin-top:.75rem}
 .cards a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:1.1rem 1.2rem 1rem;line-height:1.5;text-decoration:none}
 .cards a:hover{border-color:var(--acc);background:var(--lift)}
 .cards a:hover b{color:var(--acc)}
@@ -108,9 +109,12 @@ li+li{margin-top:.35rem}
 <!-- last change --><p class="asof">Last change: 28 December 2026. <a href="news.html">What’s new</a></p><!-- /last change -->
 <nav aria-label="Pages">
 <h2 class="group">Look something up</h2>
-<div class="cards" style="--n:2">
+<div class="cards" style="--n:3">
 <a href="weapons.html"><b>Weapons</b> <span class="what">Every weapon side by side: damage by armor type, speed, cleave, ammunition, reload, mobility.</span> <span class="eg">Arbites Shock Maul, Branx Mk III, damage of the light attacks:<br><i>251</i> / <i>251</i> / 170 / 220</span></a>
 <a href="combos.html"><b>Combos</b> <span class="what">Build a melee combo attack by attack, or see the highest one of a weapon in each situation.</span> <span class="eg"><span class="steps"><i style="--c:var(--maniac)">H1</i><i style="--c:var(--unyielding)">On</i><i style="--c:var(--block)">B</i></span>Achlys Mk VI Power Sword, one Scab Mauler: <span class="one"><i style="--c:var(--acc)">358.6</i> damage / s</span></span></a>
+<a href="arena.html"><b>Arena</b> <span class="what">Put enemies around you, play a melee combo and see who is hit, in what order and for how much.</span> <span class="eg"><span class="steps"><i style="--c:var(--maniac)">H1</i></span>Brunt's Pride Mk II Bully Club, 12 Poxwalkers around you: <span class="one"><i style="--c:var(--acc)">5</i> hit, <i style="--c:var(--acc)">573</i> damage</span></span></a>
+</div>
+<div class="cards" style="--n:2">
 <a href="talents.html"><b>Talents</b> <span class="what">What each talent does in the code, and which ones work together.</span> <span class="eg"><span class="set"><i style="--c:var(--veteran)">Veteran</i> <i style="--c:var(--zealot)">Zealot</i> <i style="--c:var(--psyker)">Psyker</i> <i style="--c:var(--ogryn)">Ogryn</i> <i style="--c:var(--arbitrator)">Arbitrator</i> <i style="--c:var(--hive-scum)">Hive Scum</i> <i style="--c:var(--skitarius)">Skitarius</i> <i style="--c:var(--sister-novitiate)">Sister Novitiate</i></span></span></a>
 <a href="blessings.html"><b>Blessings</b> <span class="what">What each blessing of a melee or ranged weapon gives, when, and on which weapons.</span> <span class="eg">Chained Deathblow: <i style="--c:var(--acc)">+20%</i> Critical Chance, <i style="--c:var(--acc)">3 s</i><br>Kill an enemy with a weakspot hit.</span></a>
 </div>
@@ -140,6 +144,7 @@ li+li{margin-top:.35rem}
 <li>Damage calculator, with talents and blessings: <a href="https://atomanledger.com/">Atoman Ledger</a>, by SenorCerveza.</li>
 <li>Build planner and damage calculator, for every class: <a href="https://therealfr34k.github.io/darktide-build-calculator/">FR34K’s Darktide Build Calculator</a>, by FR34K.</li>
 <li>Ideas: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3367063781">bath.rawr</a> (a lighter weapons table, the damage on each enemy of an attack, the critical bonus of the Galvanic Rifle), MicroVAX (comparing attacks by type, the explosions, on the combo page the weapons side by side), Agayek (the map of the attacks of the combo page: its places, the colors by type, the dashed short press), Nik (on a phone, tick the weapons to show), Jimidiah (on the combo page: the combos without an attack, those that stagger enough, which combo to use and when).</li>
+<li>Model of the default player of the Arena: Reginald.</li>
 <li>In doubt, always check <a href="https://steamcommunity.com/id/kulii/myworkshopfiles/?section=guides">kuli’s guides</a> first.</li>
 </ul>
 <footer class="site credits">This site is not made or approved by Fatshark. The sentences between quotation marks are theirs.<br>What changed on this site: <a href="news.html">What’s new</a>.<br>For an AI assistant, this site in text: <a href="llms.txt">llms.txt</a>, and <a href="assistant.html">a text to copy</a>.</footer>

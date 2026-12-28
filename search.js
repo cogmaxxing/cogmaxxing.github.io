@@ -61,6 +61,7 @@
 ["Arbites Grenade","Talent, Arbitrator","talents-arbitrator.html#arbites-grenade"],
 ["Arbites Grenade","Bugs page, Arbitrator","bugs.html#arbitrator-arbites-grenade"],
 ["Arbites Revelatum","Talent, Arbitrator","talents-arbitrator.html#arbites-revelatum"],
+["Arbites Shock Maul: the shock of the special attack","Bugs page, weapon","bugs.html#arbites-shock-maul-the-shock-of-the-special-attack"],
 ["Arbites Vigilant","Talent, Arbitrator, upgrade of Forceful","talents-arbitrator.html#arbites-vigilant"],
 ["Arbitrator","Class, its talents and what works together","talents-arbitrator.html"],
 ["Arbitrator Armour","Talent, Arbitrator","talents-arbitrator.html#arbitrator-armour"],
@@ -69,6 +70,7 @@
 ["Arc Rifle: Charmed Reload","Bugs page, weapon","bugs.html#arc-rifle-charmed-reload"],
 ["Arc Rifle: Overwhelming Fire","Bugs page, weapon","bugs.html#arc-rifle-overwhelming-fire"],
 ["Ardent Vengeance","Talent, Sister Novitiate","talents-sister-novitiate.html#ardent-vengeance"],
+["Arena","Page, who a melee combo hits around you, seen from above","arena.html"],
 ["Aridin Mk I Power Falchion","Weapon, melee","weapons.html#w=aridin-mk-i-power-falchion"],
 ["Armor types","Glossary","glossary.html#armor-types"],
 ["Armourbane","Blessing, ranged, 1 weapon","blessings.html#ranged-armourbane"],
@@ -1347,7 +1349,7 @@
 ["Zealous Pilgrim","Talent, Zealot, upgrade of Until Death","talents-zealot.html#zealous-pilgrim"]];
   const form = document.querySelector(".seek"), field = form.querySelector("input"), said = form.querySelector("p"), list = form.querySelector("ul"), box = form.closest("dialog");
   const MATCH = (() => {
-    const OTHER = [["armor","armour"],["armored","armoured"],["unarmored","unarmoured"],["defense","defence"],["dueling","duelling"],["duelist","duellist"],["barreled","barrelled"],["honor","honour"],["judgment","judgement"],["pulverize","pulverise"],["demonhost","daemonhost"],["knife","combat blade"],["bolter","boltgun"],["chainsaw","chainsword"],["chain saw","chainsword"],["machine gun","heavy stubber"],["grenade launcher","rumbler"],["flamethrower","flamer"],["trauma","voidblast force staff"],["surge","electrokinetic force staff"],["purgatus","inferno force staff"],["brain burst","brain rupture"],["arbites","arbitrator"],["skitarii","skitarius"],["sororitas","sister novitiate"],["dog","pox hound"],["dog","cyber mastiff"],["bon","beast of nurgle"],["boss","beast of nurgle"],["boss","chaos spawn"],["boss","daemonhost"],["boss","plague ogryn"],["boss","pack master"],["boss","admonition champion"],["boss","rinda karnak"],["boss","rodin karnak"],["boss","scab captain"]], NUMERAL = /^[ivxlc]+[a-g]?$/;
+    const OTHER = [["armor","armour"],["armored","armoured"],["unarmored","unarmoured"],["defense","defence"],["dueling","duelling"],["duelist","duellist"],["barreled","barrelled"],["honor","honour"],["judgment","judgement"],["pulverize","pulverise"],["demonhost","daemonhost"],["knife","combat blade"],["bolter","boltgun"],["chainsaw","chainsword"],["chain saw","chainsword"],["machine gun","heavy stubber"],["grenade launcher","rumbler"],["flamethrower","flamer"],["trauma","voidblast force staff"],["surge","electrokinetic force staff"],["purgatus","inferno force staff"],["brain burst","brain rupture"],["arbites","arbitrator"],["skitarii","skitarius"],["sororitas","sister novitiate"],["dog","pox hound"],["dog","cyber mastiff"],["bon","beast of nurgle"],["boss","beast of nurgle"],["boss","chaos spawn"],["boss","daemonhost"],["boss","plague ogryn"],["boss","pack master"],["boss","admonition champion"],["boss","rinda karnak"],["boss","rodin karnak"],["boss","scab captain"],["who gets hit","arena"],["position","arena"],["cleave simulator","arena"],["surrounded","arena"]], NUMERAL = /^[ivxlc]+[a-g]?$/;
     const flat = s => s.normalize("NFD").toLowerCase().replace(/[\u0300-\u036f'’‘]/g, "").replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\bmk(?=[ivxlc])/g, "mk ").trim();
     const words = s => flat(s).split(" ").filter(Boolean);
     const read = s => { const t = flat(s), own = ` ${t} `, all = own + OTHER.filter(x => own.includes(` ${x[1]} `)).map(x => x[0] + " ").join(""), w = all.trim().split(" ");
