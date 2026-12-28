@@ -1,6 +1,6 @@
 # Cogmaxxing
 
-> Darktide weapons, combos, talents, blessings, bugs, patches and glossary, checked against the game's code, version 1.14.3 (15 December 2026). Read in the code, not tested in game, except what a file marks as tested.
+> Darktide weapons, combos, enemies, talents, blessings, bugs, patches and glossary, checked against the game's code, version 1.14.3 (15 December 2026). Read in the code, not tested in game, except what a file marks as tested.
 
 ## Which file answers what
 
@@ -18,25 +18,25 @@
 - The damage, rate, cleave, dodges, magazine or reload of a weapon: [Weapons](https://cogmaxxing.github.io/weapons.md)
 - What a melee combo does, and how to write its link: [Combos](https://cogmaxxing.github.io/combos.md)
 - Who a melee attack hits around you: [Arena](https://cogmaxxing.github.io/arena.md)
-- The bugs of enemies, missions and menus, and where those of talents and weapons are: [Bugs](https://cogmaxxing.github.io/bugs.md)
-- What 1.14 and its hotfixes changed, announced or not: [Patch notes 1.14](https://cogmaxxing.github.io/1.14.html)
+- Bugs of enemies, missions and menus, and where the others are: [Bugs](https://cogmaxxing.github.io/bugs.md)
+- What 1.14 changed, announced or not: [Patch notes 1.14](https://cogmaxxing.github.io/1.14.html)
+- What an enemy does, and what beats it: [Bestiary](https://cogmaxxing.github.io/bestiary.html)
 - What hit mass, cleave, stagger and other words are, and which blessings and talents use them: [Glossary](https://cogmaxxing.github.io/glossary.html)
 - How a number is proven, and what is not: [Methodology](https://cogmaxxing.github.io/methodology.html)
 - For a player (weapons, combos and arena need JavaScript):
-  - [Home](https://cogmaxxing.github.io/index.html)
   - [Talents](https://cogmaxxing.github.io/talents.html)
   - [Blessings](https://cogmaxxing.github.io/blessings.html)
   - [Bugs](https://cogmaxxing.github.io/bugs.html)
   - [Weapons](https://cogmaxxing.github.io/weapons.html)
   - [Combo maker](https://cogmaxxing.github.io/combos.html)
   - [Arena](https://cogmaxxing.github.io/arena.html)
-- The data of the weapons and the combos:
+- Data of the weapons and combos:
   - [Weapons data](https://cogmaxxing.github.io/weapons-data.json)
   - [Combos data](https://cogmaxxing.github.io/combos-data.json)
 
 ## What to know
 
-- The numbers of weapons and combos count no talent, no blessing and no perk, and every weapon bar at 80%. The combo maker has boxes for bonuses.
+- The numbers of weapons and combos count no talent, no blessing and no perk, and every weapon bar at 80%. The combo maker takes bonuses.
 - A data file writes a repeated value once: "$12" is line 12 of its first list.
 - Unreleased content is left out.
 - This site is not made or approved by Fatshark.
