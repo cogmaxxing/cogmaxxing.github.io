@@ -10,6 +10,10 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button: strengthens every swing until you turn it off, its electric arcs not counted. With it on, each swing that hits takes 5 of its 40 charges. With it off, each enemy hit gives 1 back, and time gives 1 every 2.5 s.
 
+Each hit electrocutes the enemy for 5 s, and a swing does 10% more damage to an electrocuted enemy: so from the second hit on. The numbers here do not count this 10%.
+
+With the special active, opens a Bulwark’s shield in one hit: the push follow-up.
+
 ## Its best combos
 
 | Question | Best combo |
@@ -31,11 +35,13 @@ Special button: strengthens every swing until you turn it off, its electric arcs
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 1.03; sprint speed bonus, m/s 0.27; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; light attacks per second 1.64; heavy attacks per second 1.07.
+This mark: dodges in a row 4; dodge distance, m 2.06; sprint speed bonus, m/s 0.27; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; light attacks per second 1.64; heavy attacks per second 1.07.
+
+A dodge lasts 0.27 s. The 12th in a row still goes 68% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|

@@ -33,11 +33,13 @@ Held longer, a heavy with the special active gains Strength (damage, stagger and
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 0.98; sprint speed bonus, m/s 0.27; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 6; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 1.76; heavy attacks per second 1.05.
+This mark: dodges in a row 4; dodge distance, m 1.96; sprint speed bonus, m/s 0.27; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 6; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 1.76; heavy attacks per second 1.05.
+
+A dodge lasts 0.29 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|

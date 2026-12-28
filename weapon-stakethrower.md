@@ -6,6 +6,8 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+Special button, Bless: for 15 Faith, your next bolt does 2480 damage instead of 885 to an Unarmoured enemy, 1250 instead of 371 to a Carapace one, and goes through more enemies (cleave 8 instead of 2). The blessed bolt also burns the enemy for 8 s: each second it loses 2.5% of the health it has left, 200 at most. So about 18% of its health in all, 1600 at most, whatever its armor. The numbers here do not count it.
+
 ## Its shots
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -110,7 +112,9 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-This mark: dodges in a row 3; dodge distance, × that of the class 0.948; sprint speed bonus, m/s 0.597; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.
+This mark: dodges in a row 3; dodge distance, m 2.37; sprint speed bonus, m/s 0.597; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; walking speed while aiming, % of the normal speed 71.
+
+A dodge lasts 0.33 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense
 

@@ -10,6 +10,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button: an attack.
 
+A hit or a push that staggers an enemy electrocutes it for 2 s, unless its armor stops much of the hit. This does no damage by itself: it is for the talents and the blessings that need an electrocuted enemy. The special attack on an enemy already electrocuted shocks it for 3.5 s: about 399 damage to an Unarmoured enemy, 624 to a Flak one, 624 to a Carapace one. The numbers here do not count this shock.
+
 ## Its best combos
 
 | Question | Best combo |
@@ -31,11 +33,13 @@ Special button: an attack.
 
 ## Mobility and stamina
 
-This mark: dodges in a row 3; dodge distance, × that of the class 0.948; sprint speed bonus, m/s 0.27; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; light attacks per second 1.81; heavy attacks per second 1.07.
+This mark: dodges in a row 3; dodge distance, m 1.9; sprint speed bonus, m/s 0.27; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; light attacks per second 1.81; heavy attacks per second 1.07.
+
+A dodge lasts 0.25 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|
@@ -167,6 +171,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 ## Its bugs, on the Bugs page
 
+- **Relentless Strikes, on every weapon that has it** (not tested in game). The code: A hit on another enemy takes all the stacks away at once, even in the same swing. If each of your swings goes through the same two enemies, you hit the same enemy every time and the stacks never build up. A push that touches two enemies does the same. On one enemy alone, the first hit gives no stack and the sixth one brings the fifth. https://cogmaxxing.github.io/bugs.html#relentless-strikes-on-every-weapon-that-has-it
 - **Shock Mauls: Lightning Reflexes and Overwhelming Force** (tested in game). On the Shock Maul, the shock of Lightning Reflexes and of Overwhelming Force is not yours. It gets none of your bonuses, and a kill by the shock does not trigger your talents that need a kill. The Lightning Reflexes of the Arbites Shock Maul and of the Shock Maul and Suppression Shield has the same bug. The Arc Maul does not. https://cogmaxxing.github.io/bugs.html#shock-mauls-lightning-reflexes-and-overwhelming-force
 
 ## What 1.14 changed

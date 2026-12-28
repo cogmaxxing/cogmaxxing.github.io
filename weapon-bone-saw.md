@@ -10,6 +10,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button, Switch Mode: strengthens every swing until you turn it off.
 
+Each hit of a swing puts 1 stack of Chem Toxin on the enemy (1 more on a critical hit). One stack alone does 233 damage to an Unarmoured enemy, 140 to a Flak one, 84 to a Carapace one; an enemy that you keep hitting takes far more, up to 30 stacks that do 875 every 0.35 s, 315 to Carapace. With the special on, a hit puts 7.5% Brittleness instead, for 5 s, up to 37.5%: the next hits, yours and those of allies, do more damage to its armor. The numbers here do not count the toxin or the Brittleness.
+
 ## Its best combos
 
 | Question | Best combo |
@@ -31,11 +33,13 @@ Special button, Switch Mode: strengthens every swing until you turn it off.
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 1.03; sprint speed bonus, m/s 0.27; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; light attacks per second 1.59; heavy attacks per second 0.88.
+This mark: dodges in a row 4; dodge distance, m 2.58; sprint speed bonus, m/s 0.27; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; light attacks per second 1.59; heavy attacks per second 0.88.
+
+A dodge lasts 0.29 s. The 12th in a row still goes 68% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|
@@ -170,6 +174,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 - **Decimator, on every weapon that has it** (not tested in game). The code: The bonus does not wait for more than two attacks. Each attack that hits gives a stack when it ends, from the first one. At rank IV, the second attack of a chain already has +5% Strength, the third one +10%, and the eleventh one the full +50%. https://cogmaxxing.github.io/bugs.html#decimator-on-every-weapon-that-has-it
 - **Limbsplitter, on every weapon that has it** (not tested in game). The code: The bonus comes back only after 3.5 s without any melee hit: each hit starts the wait again. A player who keeps hitting gets it once, on the first attack. On the Cruncher the same rule applies, with +25% Strength and 2 s. https://cogmaxxing.github.io/bugs.html#limbsplitter-on-every-weapon-that-has-it
+- **Relentless Strikes, on every weapon that has it** (not tested in game). The code: A hit on another enemy takes all the stacks away at once, even in the same swing. If each of your swings goes through the same two enemies, you hit the same enemy every time and the stacks never build up. A push that touches two enemies does the same. On one enemy alone, the first hit gives no stack and the sixth one brings the fifth. https://cogmaxxing.github.io/bugs.html#relentless-strikes-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

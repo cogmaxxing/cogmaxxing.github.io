@@ -8,6 +8,8 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+M1, M2: special button, Bayonet Attack: a melee hit: tap it for a light one, hold it for a heavy one. Mk IV: special button, Bayonet Attack: a melee hit.
+
 ## How the marks differ
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -159,7 +161,13 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.75; sprint speed bonus, m/s 0; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 4.
+|  | M1 | Mk IV | M2 |
+|---|---|---|---|
+| Walking speed while aiming, % of the normal speed | 44 | 44 | 50 |
+
+The same on every mark: dodges in a row 3; dodge distance, m 1.88; sprint speed bonus, m/s 0; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 4.
+
+A dodge lasts 0.37 s. The 12th in a row still goes 70% as far as the first.
 
 ## Defense
 

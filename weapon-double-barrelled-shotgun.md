@@ -7,6 +7,8 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+Mk XI: special button, Bash: a melee hit: tap it for a light one, hold it for a heavy one. The shot of both shells at once is not on this button: it is your braced shot, with two shells loaded. Pellets: even when only one hits an enemy, the game counts at least: hip fire and braced shot 7 of 16 (Infested 9, Flak 6, Unyielding 8, Carapace 4); braced shot with both shells 5 of 32 (Infested 10, Flak 3, Maniac 4, Carapace 2). Mk IV: special button, Bash: a melee hit: tap it for a light one, hold it for a heavy one. The shot of both shells at once is not on this button: it is your hip fire, with two shells loaded. Pellets: even when only one hits an enemy, the game counts at least: hip fire and aimed shot 9 of 16 (Infested 11, Flak 8, Unyielding 10, Carapace 6); hip fire with both shells 5 of 32 (Infested 10, Flak 3, Maniac 4, Carapace 2).
+
 ## How the marks differ
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -161,7 +163,13 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 0.83; sprint speed bonus, m/s 0.597; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.
+|  | Mk XI | Mk IV |
+|---|---|---|
+| Walking speed while aiming, % of the normal speed | 87 | 71 |
+
+The same on every mark: dodges in a row 4; dodge distance, m (Veteran, Zealot, Hive Scum, Sister Novitiate) 2.08; dodge distance, m (Psyker, Arbitrator) 1.66; sprint speed bonus, m/s 0.597; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.
+
+A dodge lasts 0.31 s (Arbitrator and Psyker), 0.33 s (Hive Scum), 0.4 s (Zealot), 0.42 s (Sister Novitiate and Veteran). The 12th in a row still goes 64% as far as the first.
 
 ## Defense
 

@@ -7,6 +7,8 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+Mk III: special button, Special Ammo: loads one special shell for your next shot, one at a time. You carry 6 of them, apart from your ammunition, and an ammunition pickup gives them all back. From the hip, with every pellet on the enemy, it does the same damage as another. It electrocutes the enemy for 3 s, which does little damage by itself (about 23 to an Unarmoured enemy, 46 to a Carapace one), not counted here. Pellets: even when only one hits an enemy, the game counts at least: hip fire 7 of 13 (Infested 6, Carapace 4); hip fire with a special shell 4 of 13 (Unarmoured 5, Flak 6, Unyielding 8); aimed shot 8 of 13 (Carapace 5); aimed shot with a special shell 9 of 13 (Carapace 6). Mk VIII: special button, Special Ammo: loads one special shell for your next shot, one at a time. You carry 6 of them, apart from your ammunition, and an ammunition pickup gives them all back. From the hip, with every pellet on the enemy, it does the same damage as another. It gives the enemy 25% Brittleness for 8 s: the hits that follow, yours and those of allies, do more damage to its armor. The shot that puts it does not gain from it, and no number here counts it. Pellets: even when only one hits an enemy, the game counts at least: hip fire 7 of 21 (Unyielding 10, Carapace 8); hip fire with a special shell 9 of 24 (Unyielding 8, Carapace 6); aimed shot 9 of 18 (Carapace 8); aimed shot with a special shell 9 of 18 (Unyielding 8, Carapace 6).
+
 ## How the marks differ
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -147,7 +149,13 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 0.83; sprint speed bonus, m/s 0.27; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7.
+|  | Mk III | Mk VIII |
+|---|---|---|
+| Walking speed while aiming, % of the normal speed | 96 | 90 |
+
+The same on every mark: dodges in a row 4; dodge distance, m 1.66; sprint speed bonus, m/s 0.27; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7.
+
+A dodge lasts 0.31 s. The 12th in a row still goes 64% as far as the first.
 
 ## Defense
 

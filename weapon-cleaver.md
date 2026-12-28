@@ -48,11 +48,13 @@ Over the 45 enemies:
 | Light attacks per second | 1.73 | 1.95 | 1.77 |
 | Heavy attacks per second | 0.74 | 0.89 | 0.91 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.995; sprint speed bonus, m/s 0.713; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 8; stamina of a push 2; stamina of a blocked melee attack, from the front 1.
+The same on every mark: dodges in a row 3; dodge distance, m 2.98; sprint speed bonus, m/s 0.713; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 8; stamina of a push 2; stamina of a blocked melee attack, from the front 1.
+
+A dodge lasts 0.48 s. The 12th in a row still goes 73% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|

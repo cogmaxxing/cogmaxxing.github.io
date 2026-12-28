@@ -7,6 +7,8 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+M2: special button, Switch Mode: changes what your darts put on the enemy, until you press it again. A dart puts 6 stacks of Chem Toxin on the enemy (1 more on a critical hit, 1 more on a weakspot), but not through a shield. If nothing else hits it, this toxin alone does 1840 damage to an Unarmoured enemy, 1100 to a Flak one, 662 to a Carapace one. With the special on, a dart puts 2 stacks, then bursts where it stops: 1 stack more on that enemy and on those right beside. An enemy that dies in the next 12 s bursts into a cloud that puts 1 stack on the enemies around it. The numbers here do not count the toxin. Mk VI: special button, Switch Mode: changes what your darts put on the enemy, until you press it again. A dart puts 6 stacks of Chem Toxin on the enemy (2 more on a critical hit, 2 more on a weakspot), but not through a shield. If nothing else hits it, this toxin alone does 1840 damage to an Unarmoured enemy, 1100 to a Flak one, 662 to a Carapace one. With the special on, a dart puts 2 stacks, then bursts where it stops: 1 stack more on that enemy and on those right beside. An enemy that dies in the next 12 s explodes. The numbers here do not count the toxin.
+
 ## How the marks differ
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -103,7 +105,9 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.948; sprint speed bonus, m/s 0.885; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.
+The same on every mark: dodges in a row 3; dodge distance, m 2.37; sprint speed bonus, m/s 0.885; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7; walking speed while aiming, % of the normal speed 88.
+
+A dodge lasts 0.25 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense
 

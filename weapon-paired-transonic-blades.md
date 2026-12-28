@@ -31,11 +31,13 @@ Special button, Switch Mode: strengthens every swing until you turn it off.
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 1.1; sprint speed bonus, m/s 0.2; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 2.08; heavy attacks per second 0.95.
+This mark: dodges in a row 4; dodge distance, m 2.2; sprint speed bonus, m/s 0.2; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 2.08; heavy attacks per second 0.95.
+
+A dodge lasts 0.25 s. The 12th in a row still goes 62% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|

@@ -8,6 +8,8 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+Special button, Bash: a melee hit: tap it for a light one, hold it for a heavy one.
+
 ## How the marks differ
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -114,7 +116,13 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.78; sprint speed bonus, m/s 0.27; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.
+|  | Mk IX | Mk III | Mk VII |
+|---|---|---|---|
+| Walking speed while aiming, % of the normal speed | 49 | 71 | 49 |
+
+The same on every mark: dodges in a row 3; dodge distance, m (Veteran, Zealot, Hive Scum, Sister Novitiate) 1.95; dodge distance, m (Psyker, Arbitrator, Skitarius) 1.56; sprint speed bonus, m/s 0.27; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.
+
+A dodge lasts 0.25 s (Arbitrator, Skitarius and Psyker), 0.27 s (Hive Scum), 0.33 s (Zealot), 0.37 s (Sister Novitiate and Veteran). The 12th in a row still goes 73% as far as the first.
 
 ## Defense
 

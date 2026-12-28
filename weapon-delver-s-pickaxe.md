@@ -12,6 +12,10 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Mk III, Mk II: special button, Pull: an attack. Mk Ia: special button: an attack.
 
+The special attack makes the enemy take 10% more damage from everyone for 5 s, not counted here.
+
+Mk III, Mk II: opens a Bulwark’s shield in one hit: the special. Breaks a Vanguard’s shield in one hit: every Heavy attack. Mk Ia: about 12 Light attacks or about 8 Heavy attacks in a row, from the front, open a Bulwark’s shield.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.
@@ -50,11 +54,13 @@ Over the 45 enemies:
 | Light attacks per second | 1.32 | 1.08 | 1.26 |
 | Heavy attacks per second | 0.73 | 0.67 | 0.85 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.93; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 10; stamina of a blocked melee attack, from the front 0.6.
+The same on every mark: dodges in a row 3; dodge distance, m 2.79; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 10; stamina of a blocked melee attack, from the front 0.6.
+
+A dodge lasts 0.52 s. The 12th in a row still goes 73% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
@@ -226,7 +232,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 ## Its bugs, on the Bugs page
 
-- **Limbsplitter, on every weapon that has it** (not tested in game). The code: The bonus comes back only after 3.5 s without any melee hit: each hit starts the wait again. A player who keeps hitting gets it once, on the first attack. On the Cruncher the same rule applies, with +25% Strength and 2 s. https://cogmaxxing.github.io/bugs.html#limbsplitter-on-every-weapon-that-has-it
+- Above, with the blessing: Limbsplitter. https://cogmaxxing.github.io/bugs.html
 
 ## What 1.14 changed
 

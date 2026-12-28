@@ -49,11 +49,13 @@ Over the 45 enemies:
 |---|---|---|
 | Light attacks per second | 1.33 | 1.32 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed bonus, m/s 0.016; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; heavy attacks per second 0.86.
+The same on every mark: dodges in a row 3; dodge distance, m 2.2; sprint speed bonus, m/s 0.016; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75; heavy attacks per second 0.86.
+
+A dodge lasts 0.38 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
@@ -212,6 +214,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 ## Its bugs, on the Bugs page
 
 - **Relic Blade and Power Falchion: Heat of a powered attack** (not tested in game). The Heat that each powered attack should add is written in the code and never used. A powered attack adds the value meant for the time with the power on instead: 5% to 3% on the Relic Blade, 4.5% to 2.5% on the Power Falchion, from the lowest to the highest Heat Management. The unused value goes from 10% to 3%. You gain from it, above all with a low bar. https://cogmaxxing.github.io/bugs.html#relic-blade-and-power-falchion-heat-of-a-powered-attack
+- **Relic Blade: a Heavy attack held longer during a sprint** (not tested in game). The notes of patch 1.13.0 give this attack “Up to 3 Stacks of +8% Melee Strength (max +24%)”. The game gives +8% Damage instead, up to 3 times. Strength would also raise the stagger and the cleave: they stay the same, however long you hold. With the power on, the attack is just short of what staggers a Crusher, and one stack of Strength would be enough. https://cogmaxxing.github.io/bugs.html#relic-blade-a-heavy-attack-held-longer-during-a-sprint
 - **Shock Mauls, Relic Blades and Slab Shields: Weapon Special during a Heavy attack** (tested in game). During some windups of a Heavy attack, pressing Weapon Special starts nothing, and the count of the Heavy attack begins again. With the attack button held, the Heavy attack leaves by itself after about 1.4 or 1.5 s. One press makes it leave up to about 1.5 s later, and a second press can hold it until the windup reaches its limit of 3 s. If you release the button soon after the press, a light attack can leave instead. These numbers were replayed outside the game, with the game’s own code. https://cogmaxxing.github.io/bugs.html#shock-mauls-relic-blades-and-slab-shields-weapon-special-during-a-heavy-attack
 - **Relic Blade and Power Falchion: Cranial Grounding** (not tested in game). The code: A hit to the body does not break the chain. The stacks go only when 3 s pass without a weakspot hit, and they go together. The bonus is not weakspot damage alone. It is Finesse, which counts for critical hits too: at rank IV, five stacks give +20%. https://cogmaxxing.github.io/bugs.html#relic-blade-and-power-falchion-cranial-grounding
 - **Relic Blade and Power Falchion: Heatsink** (not tested in game). The code: At rank IV it removes 10% Heat over 3 s only while the weapon is locked by its Heat. The rest of the time it removes a quarter of that, 2.5%. Only the first enemy hit by an attack counts. https://cogmaxxing.github.io/bugs.html#relic-blade-and-power-falchion-heatsink

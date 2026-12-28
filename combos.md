@@ -17,7 +17,7 @@ Under the comparison, “A group that dies”: when each enemy of the group dies
 ## What is not counted
 
 - Talents, blessings and perks, but for the four bonuses that you type under “Your bonuses”. Bonuses of attack speed. Every bar of the weapon is at 80%.
-- Weakspots and critical hits. Every hit is on the body.
+- Weakspots and critical hits. Every hit is on the body. Some enemies take more or less melee damage than their armor says: ×3 on the torso of a Pox Hound, ×0.7 on the one of a Daemonhost. The damage here counts it, for the torso.
 - When a bonus is there. One that you type counts on every hit, all the time, against every enemy, even if in the game it comes and goes, or is for one type of enemy.
 - The lower hit mass of an enemy that is already staggered, and what a second stagger changes. Each stagger is the one of an enemy at rest.
 - Death, outside “A group that dies”: an enemy keeps taking hits and keeps its hit mass, whatever it has taken.

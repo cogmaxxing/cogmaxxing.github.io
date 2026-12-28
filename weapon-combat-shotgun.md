@@ -8,6 +8,10 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+Mk IX: special button, Special Ammo: loads one special shell for your next shot, one at a time. It costs 1 ammunition of your reserve. From the hip, with every pellet on the enemy, it does 109 damage instead of 740 to an Unarmoured enemy, 0 instead of 43 to a Carapace one, and goes through more enemies (cleave 4.5 instead of 3.5). It puts up to 6 stacks of Burn on the enemy, 10 after several shells: 6 stacks alone do 564 damage to an Unarmoured enemy, 75 to a Carapace one. The damage of the shot does not count the Burn. Pellets: even when only one hits an enemy, the game counts at least: hip fire 6 of 18 (Infested 9, Maniac 7, Unyielding 8, Carapace 3); hip fire and aimed shot with a special shell 6 of 18; aimed shot 9 of 18 (Unyielding 15, Carapace 6). Mk VII: special button, Special Ammo: loads one special shell for your next shot, one at a time. It costs 1 ammunition of your reserve. It is one slug, not pellets, and does 764 damage instead of 439 to an Unarmoured enemy, 216 instead of 25 to a Carapace one, and goes through more enemies (cleave 3 instead of 2.5). The special shell has 75% less spread. Pellets: even when only one hits an enemy, the game counts at least 3 of 7 (Infested 4, Unyielding 4, Carapace 2). Mk VI: special button, Special Ammo: loads one special shell for your next shot, one at a time. It costs 1 ammunition of your reserve. From the hip, with every pellet on the enemy, it does 458 damage instead of 678 to an Unarmoured enemy, 26 instead of 31 to a Carapace one, and goes through more enemies (cleave 6.5 instead of 3). Pellets: even when only one hits an enemy, the game counts at least: hip fire 4 of 13 (Infested 8, Maniac 5, Unyielding 6, Carapace 2); hip fire and aimed shot with a special shell 8 of 13 (Flak 5, Maniac 5, Unyielding 6, Carapace 2); aimed shot 5 of 12 (Flak 6, Carapace 2). Aimed shot with a normal shell, against Unyielding: the game always counts 15 of 12, so each shot that hits does 25% more damage than 12 pellets would.
+
+Mk VII: with the special active, opens a Bulwark’s shield in one hit: shots from the hip, aimed shots and a shot from the hip that cuts the reload.
+
 ## How the marks differ
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -49,8 +53,8 @@ At short distance, on one enemy, every shot landing, the trigger held or pressed
 | Damage/s, Flak, weakspot | 1600 | 2489 | 1976 | Mk VII +26% over the next |
 | Damage/s, Maniac, body | 1220 | 1295 | 1373 | Mk VI +6% over the next |
 | Damage/s, Maniac, weakspot | 1770 | 2753 | 2362 | Mk VII +17% over the next |
-| Damage/s, Unyielding, body | 1220 | 1295 | 1271 | Mk VII +2% over the next |
-| Damage/s, Unyielding, weakspot | 1770 | 2753 | 2186 | Mk VII +26% over the next |
+| Damage/s, Unyielding, body | 1220 | 1295 | 1588 | Mk VI +23% over the next |
+| Damage/s, Unyielding, weakspot | 1770 | 2753 | 2732 | Mk VII and Mk VI, the same |
 | Damage/s, Carapace, body | 65.3 | 69.4 | 68 | Mk VII +2% over the next |
 | Damage/s, Carapace, weakspot | 158 | 315 | 222 | Mk VII +42% over the next |
 | Shots in a magazine | 9 | 13 | 11 | Mk VII +18% over the next |
@@ -125,7 +129,7 @@ Some enemies take another share of every ranged hit in the body, not of an explo
 | Hip fire, Aimed shot, Hip fire that cuts the reload: special active | Mk VII | 764/1795/1537 | 764/1537/1537 | 665/1338/1338 | 745/1498/1498 | 745/1498/1498 | 216/435/435 |
 | Hip fire, Aimed shot, Hip fire that cuts the reload: special active | Mk VI | 458/871/871 | 458/871/871 | 376/714/714 | 447/849/849 | 399/758/758 | 26/102/198 |
 | Aimed shot | Mk IX | 740/1184/1073 | 740/1073/1073 | 722/1046/1046 | 798/1157/1157 | 798/1157/1157 | 43/103/244 |
-| Aimed shot | Mk VI | 544/1066/936 | 544/936/936 | 530/912/912 | 634/1090/1090 | 586/1009/1009 | 31/103/213 |
+| Aimed shot | Mk VI | 544/1066/936 | 544/936/936 | 530/912/912 | 634/1090/1090 | 733/1261/1261 | 31/103/213 |
 | Hip fire, Aimed shot, Hip fire that cuts the reload | Mk VII | 439/1098/933 | 439/933/933 | 428/910/910 | 473/1006/1006 | 473/1006/1006 | 25/115/212 |
 
 The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
@@ -140,7 +144,7 @@ The critical number counts that a critical hit first raises what the armor lets 
 | Hip fire, Aimed shot, Hip fire that cuts the reload: special active | Mk VII | 348/817/699 | 348/699/699 | 340/685/685 | 299/603/603 | 299/603/603 | 87/228/350 |
 | Hip fire, Aimed shot, Hip fire that cuts the reload: special active | Mk VI | 208/396/396 | 208/396/396 | 254/483/483 | 254/483/483 | 254/483/483 | 0/38/198 |
 | Aimed shot | Mk IX | 337/539/488 | 337/488/488 | 410/595/595 | 410/595/595 | 410/595/595 | 0/30/244 |
-| Aimed shot | Mk VI | 248/485/426 | 248/426/426 | 302/519/519 | 302/519/519 | 302/519/519 | 0/36/213 |
+| Aimed shot | Mk VI | 248/485/426 | 248/426/426 | 302/519/519 | 302/519/519 | 377/648/648 | 0/36/213 |
 | Hip fire, Aimed shot, Hip fire that cuts the reload | Mk VII | 200/499/424 | 200/424/424 | 243/517/517 | 243/517/517 | 243/517/517 | 0/45/212 |
 
 ### Which enemies each hit staggers
@@ -172,7 +176,13 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 0.83; sprint speed bonus, m/s 0.597; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.
+|  | Mk IX | Mk VII | Mk VI |
+|---|---|---|---|
+| Walking speed while aiming, % of the normal speed | 62 | 73 | 62 |
+
+The same on every mark: dodges in a row 4; dodge distance, m (Veteran, Zealot, Hive Scum, Sister Novitiate) 2.08; dodge distance, m (Psyker, Arbitrator) 1.66; sprint speed bonus, m/s 0.597; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.
+
+A dodge lasts 0.31 s (Arbitrator and Psyker), 0.33 s (Hive Scum), 0.4 s (Zealot), 0.42 s (Sister Novitiate and Veteran). The 12th in a row still goes 64% as far as the first.
 
 ## Defense
 

@@ -6,6 +6,8 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+Special button, Bash: tap it to push with the shield, hold it for a heavy melee hit. While you block, enemy fire cannot suppress you. Pellets: even when only one hits an enemy, the game counts at least 6 of 16 (Infested 8, Maniac 7, Unyielding 7, Carapace 5).
+
 ## Its shots
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -135,20 +137,22 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-This mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed bonus, m/s 0.016; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; stamina of a push 1.5; stamina of a blocked melee attack, from the front 0.4; stamina of a blocked shot, from the front 0.2.
+This mark: dodges in a row 3; dodge distance, m 1.76; sprint speed bonus, m/s 0.016; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; walking speed while aiming, % of the normal speed 94; stamina of a push 1.5; stamina of a blocked melee attack, from the front 0.4; stamina of a blocked shot, from the front 0.2.
+
+A dodge lasts 0.29 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+Melee from every side, shots from the front. Without stamina, a block stops one hit and breaks. Unblockable attacks: only where the table says so. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|
-| Block | – | melee attacks and shots | yes |
-| Block from bash | – | melee attacks and shots | yes |
-| Block from shoot | – | melee attacks and shots | yes |
+| Block | – | melee attacks and shots, unblockable too | yes |
+| Block from bash | – | melee attacks and shots, unblockable too | yes |
+| Block from shoot | – | melee attacks and shots, unblockable too | yes |
 | Windup of Hip fire, Special heavy or Special push light | from rest, or after Hip fire, Special heavy or Special push light | nothing | yes |
 | Special heavy, the attack itself | – | nothing | yes |
-| Special push light and Special push, without ammunition, the attacks themselves | the first 0.50 s, after its windup, when the action before it blocks | melee attacks and shots | yes |
+| Special push light and Special push, without ammunition, the attacks themselves | the first 0.50 s, after its windup, when the action before it blocks | melee attacks and shots, unblockable too | yes |
 
 ## Blessings, at rank IV
 

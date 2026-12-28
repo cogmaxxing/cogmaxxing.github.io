@@ -10,6 +10,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button: strengthens the next swing, 4 s at most, its explosion not counted. It takes its one charge, which comes back after 10 s.
 
+With the special active, opens a Bulwark’s shield in one hit: every Light and Heavy attack and the push follow-up. With the special active, breaks a Vanguard’s shield in one hit: every Heavy attack, Light 3, Light 4, Light 5, Light 6, the push follow-up and Light while sliding. About 8 Heavy attacks in a row, from the front, open a Bulwark’s shield.
+
 ## Its best combos
 
 | Question | Best combo |
@@ -32,11 +34,13 @@ Special button: strengthens the next swing, 4 s at most, its explosion not count
 
 ## Mobility and stamina
 
-This mark: dodges in a row 3; dodge distance, × that of the class 0.93; sprint speed bonus, m/s 0; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 8; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.7; light attacks per second 2.08; heavy attacks per second 0.85.
+This mark: dodges in a row 3; dodge distance, m 2.79; sprint speed bonus, m/s 0; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 8; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.7; light attacks per second 2.08; heavy attacks per second 0.85.
+
+A dodge lasts 0.52 s. The 12th in a row still goes 73% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|

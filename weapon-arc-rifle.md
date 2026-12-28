@@ -6,6 +6,8 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+Special button, Bash: a melee hit. The arcs of its shots electrocute the enemies they reach for 5 s.
+
 ## Its shots
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -110,7 +112,9 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-This mark: dodges in a row 2; dodge distance, × that of the class 0.715; sprint speed bonus, m/s 0.016; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7.
+This mark: dodges in a row 2; dodge distance, m 1.43; sprint speed bonus, m/s 0.016; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; walking speed while aiming, % of the normal speed 66.
+
+A dodge lasts 0.25 s. The 12th in a row still goes 66% as far as the first.
 
 ## Defense
 

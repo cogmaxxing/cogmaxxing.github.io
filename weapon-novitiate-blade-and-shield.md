@@ -11,6 +11,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button, Blessed Shield: a blessing for 40 s, its bonus and its cost not counted.
 
+Blessed Shield gives, for 40 s: a block costs 50% less stamina, a push 25% less, and a push reaches 25% farther with 25% more Impact (stagger). The numbers here do not count it.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.
@@ -50,16 +52,18 @@ Over the 45 enemies:
 | Light attacks per second | 1.68 | 1.56 |
 | Heavy attacks per second | 0.93 | 1.03 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed bonus, m/s -0.2; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 0.7; stamina of a blocked melee attack, from the front 0.28; stamina of a blocked shot, from the front 0.2.
+The same on every mark: dodges in a row 3; dodge distance, m 2.2; sprint speed bonus, m/s -0.2; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 0.7; stamina of a blocked melee attack, from the front 0.28; stamina of a blocked shot, from the front 0.2.
+
+A dodge lasts 0.42 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+Melee from every side, shots from the front. Without stamina, a block stops one hit and breaks. Unblockable attacks: only where the table says so. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
 | Blessed Shield (Weapon Special) | all | – | melee attacks only | yes |
-| Block | all | – | melee attacks and shots | yes |
+| Block | all | – | melee attacks and shots, unblockable too | yes |
 | Windup of L1 or H1 | Mk Ia | from rest, or after L2 | melee attacks and shots | yes |
 | Windup of L1 or H1 | Mk IIb | from rest | melee attacks and shots | yes |
 | Windup of L1 or H2 | Mk Ia | after H1 or P | melee attacks only | no |

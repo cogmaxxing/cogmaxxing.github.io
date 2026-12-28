@@ -10,6 +10,10 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button, Stoke the Flames: an attack. It takes 40 of its 120 charges. The first enemy that a swing hits gives 3 back for a light attack, 6 for a heavy one.
 
+With 40 charges or more, a swing puts 1 stack of Burn on each enemy it hits; with 80, 2 stacks; with 120, 3. The special puts 1, the second in a row 3, the third 6. 3 stacks alone do 135 damage to an Unarmoured enemy, 90 to a Flak one, 18 to a Carapace one; each new hit adds its own, up to 12. The numbers here do not count the Burn.
+
+About 8 Heavy attacks in a row, from the front, open a Bulwark’s shield.
+
 ## Its best combos
 
 | Question | Best combo |
@@ -31,11 +35,13 @@ Special button, Stoke the Flames: an attack. It takes 40 of its 120 charges. The
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 0.912; sprint speed bonus, m/s -0.2; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.7; light attacks per second 1.44; heavy attacks per second 0.83.
+This mark: dodges in a row 4; dodge distance, m 2.28; sprint speed bonus, m/s -0.2; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.7; light attacks per second 1.44; heavy attacks per second 0.83.
+
+A dodge lasts 0.29 s. The 12th in a row still goes 73% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|

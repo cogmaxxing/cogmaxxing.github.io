@@ -46,7 +46,7 @@ Over the 45 enemies:
 |  | Mk II | Mk IV | Mk V |
 |---|---|---|---|
 | Dodges in a row | 4 | 4 | 5 |
-| Dodge distance, × that of the class | 1.08 | 1.08 | 1.15 |
+| Dodge distance, m (every class, the weapon has a dodge of its own) | 2.97 | 2.97 | 3.16 |
 | Stamina of a push | 1 | 1 | 0.85 |
 | Stamina of a blocked melee attack, from the front | 0.5 | 0.5 | 0.35 |
 | Light attacks per second | 2.36 | 2.26 | 2.52 |
@@ -54,15 +54,17 @@ Over the 45 enemies:
 
 The same on every mark: sprint speed bonus, m/s 0.885; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 3; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 4; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 2.
 
+Mk II, Mk IV: a dodge lasts 0.37 s. The 12th in a row still goes 76% as far as the first. Mk V: a dodge lasts 0.35 s. The 12th in a row still goes 84% as far as the first.
+
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks: only where the table says so. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
 | Block | all | – | melee attacks only | no |
-| Parry special | all | – | melee attacks only | no |
-| Parry special psyker | all | – | melee attacks only | no |
+| Parry special | all | – | melee attacks only, unblockable too | no |
+| Parry special psyker | all | – | melee attacks only, unblockable too | no |
 | P, the attack itself | all | the first 0.50 s, after its windup | melee attacks only | no |
 | Special after a parry and Special after a parry, Psyker, the attacks themselves | all | the first 0.21 s, after its windup, when the action before it blocks | melee attacks only | no |
 
@@ -206,7 +208,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 ## Its bugs, on the Bugs page
 
-None is known on this site.
+- **Relentless Strikes, on every weapon that has it** (not tested in game). The code: A hit on another enemy takes all the stacks away at once, even in the same swing. If each of your swings goes through the same two enemies, you hit the same enemy every time and the stacks never build up. A push that touches two enemies does the same. On one enemy alone, the first hit gives no stack and the sixth one brings the fifth. https://cogmaxxing.github.io/bugs.html#relentless-strikes-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

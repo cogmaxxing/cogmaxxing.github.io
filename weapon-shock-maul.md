@@ -11,6 +11,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button: an attack.
 
+A hit or a push that staggers an enemy electrocutes it for 2 s, unless its armor stops much of the hit. This does no damage by itself: it is for the talents and the blessings that need an electrocuted enemy.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.
@@ -47,11 +49,13 @@ Over the 45 enemies:
 | Light attacks per second | 1.61 | 1.72 |
 | Heavy attacks per second | 1.02 | 0.98 |
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.03; sprint speed bonus, m/s 0.27; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6.5; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7.5; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5.5; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7.5; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7.5; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75.
+The same on every mark: dodges in a row 4; dodge distance, m (Veteran, Zealot, Sister Novitiate) 2.58; dodge distance, m (Psyker, Arbitrator, Skitarius) 2.06; sprint speed bonus, m/s 0.27; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6.5; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7.5; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5.5; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7.5; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7.5; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75.
+
+A dodge lasts 0.27 s (Arbitrator, Skitarius and Psyker), 0.33 s (Zealot), 0.37 s (Sister Novitiate and Veteran). The 12th in a row still goes 68% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|

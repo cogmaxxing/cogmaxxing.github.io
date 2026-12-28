@@ -18,7 +18,7 @@ The columns:
 - Heavy attacks / s: Heavy attacks per second, over the chain that repeats. The page of the weapon says from which attack it repeats.
 - Light cleave: Hit mass that each light attack goes through with damage. 0: the swing stops at the first enemy, which is still hit. One number for each attack, in the order of the chain.
 - Heavy cleave: Hit mass that each heavy attack goes through with damage. 0: the swing stops at the first enemy, which is still hit. One number for each attack, in the order of the chain.
-- Dodges: Dodges in a row before they get shorter.
+- Dodges: Dodges in a row before they get shorter. The next one loses 10% at most.
 
 | Weapon | Address | Classes | All about it | Light | Heavy | Light attacks / s | Heavy attacks / s | Light cleave | Heavy cleave | Dodges |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -107,7 +107,7 @@ The columns:
 - Magazine: Ammunition in a full magazine. One shot can use more than one.
 - Reserve: Ammunition in reserve, the magazine apart.
 - Reload, s: Seconds until the magazine is full, from an empty one.
-- Dodges: Dodges in a row before they get shorter.
+- Dodges: Dodges in a row before they get shorter. The next one loses 10% at most.
 
 | Weapon | Address | Classes | All about it | Hip fire | Aimed | Shots / s | Magazine | Reserve | Reload, s | Dodges |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|

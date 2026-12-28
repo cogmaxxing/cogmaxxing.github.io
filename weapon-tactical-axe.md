@@ -48,11 +48,13 @@ Over the 45 enemies:
 | Light attacks per second | 2.26 | 2.23 | 2.26 |
 | Heavy attacks per second | 1.22 | 1.35 | 1.32 |
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.08; sprint speed bonus, m/s 0.597; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 3; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 4; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 2; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 4; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 4; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 3; stamina of a push 1; stamina of a blocked melee attack, from the front 0.5.
+The same on every mark: dodges in a row 4; dodge distance, m (every class, the weapon has a dodge of its own) 2.97; sprint speed bonus, m/s 0.597; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 3; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 4; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 2; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 4; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 4; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 3; stamina of a push 1; stamina of a blocked melee attack, from the front 0.5.
+
+A dodge lasts 0.37 s. The 12th in a row still goes 76% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
@@ -193,6 +195,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 - **Decimator, on every weapon that has it** (not tested in game). The code: The bonus does not wait for more than two attacks. Each attack that hits gives a stack when it ends, from the first one. At rank IV, the second attack of a chain already has +5% Strength, the third one +10%, and the eleventh one the full +50%. https://cogmaxxing.github.io/bugs.html#decimator-on-every-weapon-that-has-it
 - **Limbsplitter, on every weapon that has it** (not tested in game). The code: The bonus comes back only after 3.5 s without any melee hit: each hit starts the wait again. A player who keeps hitting gets it once, on the first attack. On the Cruncher the same rule applies, with +25% Strength and 2 s. https://cogmaxxing.github.io/bugs.html#limbsplitter-on-every-weapon-that-has-it
+- **Relentless Strikes, on every weapon that has it** (not tested in game). The code: A hit on another enemy takes all the stacks away at once, even in the same swing. If each of your swings goes through the same two enemies, you hit the same enemy every time and the stacks never build up. A push that touches two enemies does the same. On one enemy alone, the first hit gives no stack and the sixth one brings the fifth. https://cogmaxxing.github.io/bugs.html#relentless-strikes-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

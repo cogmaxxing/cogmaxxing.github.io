@@ -11,6 +11,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button, Warpshock Slash: strengthens every swing for 3 s. Only kills give its charges back: they are not counted.
 
+Opens a Bulwark’s shield in one hit: the push follow-up, psychic.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.
@@ -47,11 +49,13 @@ Over the 45 enemies:
 | Light attacks per second | 1.55 | 1.62 |
 | Heavy attacks per second | 0.92 | 0.95 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.93; sprint speed bonus, m/s 0; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; stamina of a blocked shot, from the front 0.5.
+The same on every mark: dodges in a row 3; dodge distance, m 1.86; sprint speed bonus, m/s 0; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full vent, s 3.5; vent from half, s 2.25; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; stamina of a blocked shot, from the front 0.5.
+
+A dodge lasts 0.29 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
@@ -123,6 +127,8 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | H2, H3 | Mk VIII | 544/1025/1025 | 544/1025/1025 | 544/1025/1025 | 495/933/933 | 495/933/933 | 371/700/700 | 60, 55, 55, 55, 55, 55, 60 |
 | L-stab | Mk VIII | 359/855/855 | 359/855/855 | 359/855/855 | 294/700/700 | 327/778/778 | 131/311/311 | 60, 33, 33, 33, 33, 33, 38 |
 | H-stab | Mk VIII | 783/1620/1620 | 783/1620/1620 | 783/1620/1620 | 642/1327/1327 | 891/1843/1843 | 535/1106/1106 | 272, 165, 49, 49, 49, 49, 54 |
+
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
 
 ### Which enemies each hit staggers
 
@@ -216,8 +222,7 @@ When the stacks go: Soulblaze (31 at most, whatever gives them) 8 s after the la
 
 ## Its bugs, on the Bugs page
 
-- **Blaze Force Greatsword: Murderous Tranquility** (not tested in game). The code: Each enemy from the third one on can give the 5% again, in the same attack. Enemies reached at the same instant count for one. Six enemies hit one after the other give 20%. https://cogmaxxing.github.io/bugs.html#blaze-force-greatsword-murderous-tranquility
-- **Blaze Force Greatsword: Unstable Power** (not tested in game). The code: It gives up to +20% Strength at rank IV: +5% for each 20% of Peril, four times at most. It is full from 80% Peril. The text shows one of the four steps as if it was the maximum. The other ranks are written the same way: 3.5%, 4% and 4.5% a step. https://cogmaxxing.github.io/bugs.html#blaze-force-greatsword-unstable-power
+- Above, with the blessing: Murderous Tranquility; Unstable Power. https://cogmaxxing.github.io/bugs.html
 
 ## What 1.14 changed
 

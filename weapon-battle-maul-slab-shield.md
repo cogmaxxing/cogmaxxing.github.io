@@ -11,6 +11,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button, Defensive Stance: a stance without an attack, not used here.
 
+With the shield planted (the special button), a block costs 85% less stamina.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.
@@ -48,16 +50,18 @@ Over the 45 enemies:
 |---|---|---|
 | Light attacks per second | 1.62 | 1.93 |
 
-The same on every mark: dodges in a row 2; dodge distance, × that of the class 0.88; sprint speed bonus, m/s 0; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 7; stamina of a push 0.7; stamina of a blocked melee attack, from the front 0.28; stamina of a blocked shot, from the front 0.2; heavy attacks per second 0.87.
+The same on every mark: dodges in a row 2; dodge distance, m 2.64; sprint speed bonus, m/s 0; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 7; stamina of a push 0.7; stamina of a blocked melee attack, from the front 0.28; stamina of a blocked shot, from the front 0.2; heavy attacks per second 0.87.
+
+A dodge lasts 0.38 s. The 12th in a row still goes 73% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+Melee from every side, shots from the front. Without stamina, a block stops one hit and breaks. Unblockable attacks: only where the table says so. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
-| Block | all | – | melee attacks and shots | yes |
-| Weapon special | all | – | melee attacks and shots | yes |
+| Block | all | – | melee attacks and shots, unblockable too | yes |
+| Weapon special | all | – | melee attacks and shots, unblockable too | yes |
 | Windup of L1 or H1 | Mk I | from rest, or after L4 or P | nothing | yes |
 | Windup of L1 or H1 | all | after H2 | nothing | yes |
 | Windup of L1 or H1 | Mk II | from rest, or after P | nothing | yes |

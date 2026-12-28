@@ -6,6 +6,10 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+Special button, Switch Mode: braces with a stronger flame; press it again to stop. Kept on an Unarmoured enemy, a tick of this flame grows from 195 to 630 damage, instead of 42 to 172, and takes 2 ammunition instead of 1.
+
+With the trigger held, one critical shot makes the next 2 critical too. At 20% critical chance, about 43% of the shots are critical.
+
 ## Its shots
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -148,7 +152,9 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 0.912; sprint speed bonus, m/s 0.597; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6.
+This mark: dodges in a row 4; dodge distance, m 2.28; sprint speed bonus, m/s 0.597; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; walking speed while aiming, % of the normal speed 97; the same with the special active, % 71.
+
+A dodge lasts 0.33 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense
 

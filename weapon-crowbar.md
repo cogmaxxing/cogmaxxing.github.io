@@ -12,6 +12,8 @@ Special button, Switch Mode: strengthens every swing until you turn it off.
 
 Held longer, a heavy gains Strength (damage, stagger and cleave): +7.5% when it is ready, then again every 0.25 s, up to +22.5% after 0.5 s more. The numbers here are those of an attack let go as soon as it is ready.
 
+A dodge frees a stuck blade for 5% of the stamina bar and goes 25% less far. With the special active, breaks a Vanguard’s shield in one hit: every Heavy attack.
+
 ## Its best combos
 
 | Question | Best combo |
@@ -33,11 +35,13 @@ Held longer, a heavy gains Strength (damage, stagger and cleave): +7.5% when it 
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 1.03; sprint speed bonus, m/s 0.27; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; light attacks per second 2; heavy attacks per second 0.98.
+This mark: dodges in a row 4; dodge distance, m 2.58; sprint speed bonus, m/s 0.27; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; light attacks per second 2; heavy attacks per second 0.98.
+
+A dodge lasts 0.29 s. The 12th in a row still goes 68% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|

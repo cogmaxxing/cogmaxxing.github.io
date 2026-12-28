@@ -11,6 +11,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button: an attack. It takes 25 of its 50 charges. Time gives 1 back every 1.5 s.
 
+A hit or a push that staggers an enemy electrocutes it for 2 s, unless its armor stops much of the hit. This does no damage by itself: it is for the talents and the blessings that need an electrocuted enemy.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.
@@ -50,25 +52,27 @@ Over the 45 enemies:
 | Light attacks per second | 1.66 | 1.62 |
 | Heavy attacks per second | 1.13 | 0.96 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.88; sprint speed bonus, m/s -0.2; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; stamina of a push 0.7; stamina of a blocked melee attack, from the front 0.28; stamina of a blocked shot, from the front 0.2.
+The same on every mark: dodges in a row 3; dodge distance, m 1.76; sprint speed bonus, m/s -0.2; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 7; stamina of a push 0.7; stamina of a blocked melee attack, from the front 0.28; stamina of a blocked shot, from the front 0.2.
+
+A dodge lasts 0.29 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+Melee from every side, shots from the front. Without stamina, a block stops one hit and breaks. Unblockable attacks: only where the table says so. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
-| Block | all | – | melee attacks and shots | yes |
+| Block | all | – | melee attacks and shots, unblockable too | yes |
 | Windup of L1 or H1 | Mk VI | from rest, or after L4 or P | melee attacks only | yes |
 | Windup of L1 or H1 | Mk XI | from rest, or after L4 or P | nothing | yes |
 | Windup of L3 or H1 | Mk VI | after L2 or H2 | melee attacks only | no |
 | Windup of L3 or H1 | Mk XI | after L2 | nothing | yes |
-| Windup of S | Mk VI | from rest, or after L1, L2, L3, L4, H1, H2, P or PF | melee attacks and shots | yes |
-| Windup of S | Mk XI | from rest, or after L1, L2, L3, L4, H1, H2, H3, P or PF | melee attacks and shots | yes |
+| Windup of S | Mk VI | from rest, or after L1, L2, L3, L4, H1, H2, P or PF | melee attacks and shots, unblockable too | yes |
+| Windup of S | Mk XI | from rest, or after L1, L2, L3, L4, H1, H2, H3, P or PF | melee attacks and shots, unblockable too | yes |
 | L3, the attack itself | Mk VI | – | nothing | yes |
 | H1 and PF, the attacks themselves | all | – | nothing | yes |
 | P, the attack itself | all | the first 0.40 s, after its windup | melee attacks and shots | no |
-| S, the attack itself | all | the first 0.40 s, after its windup, when the action before it blocks | melee attacks and shots | yes |
+| S, the attack itself | all | the first 0.40 s, after its windup, when the action before it blocks | melee attacks and shots, unblockable too | yes |
 | Windup of L3 | Mk XI | after H2 | nothing | no |
 | Windup of L3 | Mk XI | after H3 | nothing | no |
 | L1 and L2, the attacks themselves | Mk XI | – | nothing | yes |

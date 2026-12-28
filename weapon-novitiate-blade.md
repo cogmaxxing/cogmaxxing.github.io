@@ -10,6 +10,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button, Blessed Blade: a blessing for 40 s, its bonus and its cost not counted. Pressed while an attack is charged, it changes this heavy attack and the next ones, until you do it again.
 
+For 0.65 s after a block, your swings have 25% more Strength (damage, stagger and cleave): the card calls it Riposte. Blessed Blade gives, for 40 s, 10% more Strength in melee, 10% more damage to Infested and Unyielding enemies, and a block costs 10% less stamina. The numbers here do not count any of it.
+
 ## Its best combos
 
 | Question | Best combo |
@@ -32,11 +34,13 @@ Special button, Blessed Blade: a blessing for 40 s, its bonus and its cost not c
 
 ## Mobility and stamina
 
-This mark: dodges in a row 4; dodge distance, × that of the class 0.98; sprint speed bonus, m/s 0.27; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 1.84; heavy attacks per second 0.99.
+This mark: dodges in a row 4; dodge distance, m 2.45; sprint speed bonus, m/s 0.27; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 6; stamina of a push 2; stamina of a blocked melee attack, from the front 1; light attacks per second 1.84; heavy attacks per second 0.99.
+
+A dodge lasts 0.38 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|

@@ -11,6 +11,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button, Throw: an attack. Only kills give its charges back: they are not counted.
 
+A thrown shiv puts 4 stacks of Chem Toxin on the enemy (2 more on a critical hit, 2 more on a weakspot), but not through a shield. If nothing else hits it, this toxin alone does 1110 damage to an Unarmoured enemy, 665 to a Flak one, 399 to a Carapace one. The other attacks put none. The numbers here do not count the toxin.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.
@@ -47,11 +49,13 @@ Over the 45 enemies:
 | Light attacks per second | 2.36 | 2.48 |
 | Heavy attacks per second | 1.27 | 1.16 |
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.13; sprint speed bonus, m/s 0.785; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 4; stamina of a push 1.5; stamina of a blocked melee attack, from the front 0.5.
+The same on every mark: dodges in a row 4; dodge distance, m (every class, the weapon has a dodge of its own) 3.39; sprint speed bonus, m/s 0.785; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 4; stamina of a push 1.5; stamina of a blocked melee attack, from the front 0.5.
+
+A dodge lasts 0.42 s. The 12th in a row still goes 80% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|

@@ -48,16 +48,18 @@ Over the 45 enemies:
 | Light attacks per second | 1.96 | 1.87 | 2.17 |
 | Heavy attacks per second | 0.98 | 1.09 | 1.08 |
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.03; sprint speed bonus, m/s 0.27; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6.5; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7.5; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5.5; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.5; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75.
+The same on every mark: dodges in a row 4; dodge distance, m (Veteran, Zealot, Hive Scum) 2.58; dodge distance, m (Psyker, Skitarius) 2.06; sprint speed bonus, m/s 0.27; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6.5; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7.5; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5.5; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 7.5; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7.5; stamina of a push 2; stamina of a blocked melee attack, from the front 0.75.
+
+A dodge lasts 0.27 s (Skitarius and Psyker), 0.29 s (Hive Scum), 0.33 s (Zealot), 0.37 s (Veteran). The 12th in a row still goes 68% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks: only where the table says so. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
 | Block | all | – | melee attacks only | no |
-| Parry special | all | – | melee attacks only | no |
+| Parry special | all | – | melee attacks only, unblockable too | no |
 | P, the attack itself | all | the first 0.50 s, after its windup | melee attacks only | no |
 | Special after a parry, the attack itself | all | the first 0.50 s, after its windup, when the action before it blocks | melee attacks only | no |
 

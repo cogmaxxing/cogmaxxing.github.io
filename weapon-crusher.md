@@ -11,6 +11,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Mk IVe: special button: strengthens the next swing, 4 s at most, its explosion not counted. Mk VII: special button: strengthens the next swing, 4 s at most, its explosion not counted. It takes its one charge, which comes back after 12 s.
 
+With the special active, opens a Bulwark’s shield and breaks a Vanguard’s shield in one hit: every Light and Heavy attack and the push follow-up.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.
@@ -46,11 +48,13 @@ Over the 45 enemies:
 |---|---|---|
 | Light attacks per second | 1.42 | 1.51 |
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.912; sprint speed bonus, m/s -0.2; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 6; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 1.2; heavy attacks per second 0.96.
+The same on every mark: dodges in a row 3; dodge distance, m (Zealot, Sister Novitiate) 2.28; dodge distance, m (Arbitrator) 1.82; sprint speed bonus, m/s -0.2; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 6; full bar of stamina of the Arbitrator (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Sister Novitiate (1 back per second, from 0.75 s after the last cost) 5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 1.2; heavy attacks per second 0.96.
+
+A dodge lasts 0.23 s (Arbitrator), 0.27 s (Zealot), 0.29 s (Sister Novitiate). The 12th in a row still goes 73% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
@@ -214,7 +218,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 - **Skullcrusher and Thunderstrike, on every weapon that has them** (not tested in game). The code: The enemy does not have to be Staggered before your hit. The hit or the push that staggers it gives the 4 stacks at once. At rank IV, your next hit already has the +40%, and the one after it the full +80%. With the text, the first hit would only stagger, and the +40% would start at the third one. The same goes for Thunderstrike, which has the same sentence with Impact. https://cogmaxxing.github.io/bugs.html#skullcrusher-and-thunderstrike-on-every-weapon-that-has-them
 - **Skullcrusher with Concussive (Arbitrator)** (tested in game). Against an enemy that does not really stagger, the +80% Damage of Skullcrusher can go away and not come back. It works only while Concussive is the older of the two effects on the enemy. If Concussive ends while Skullcrusher is still there, your next hit to the head brings Concussive back as the newer one, and the bonus is lost as long as you keep hitting the head. https://cogmaxxing.github.io/bugs.html#skullcrusher-with-concussive-arbitrator
-- **Trauma, on every weapon that has it** (not tested in game). The code: Every attack that hits adds a stack, whichever enemy it hits. Changing target loses nothing. The first attack gives none. The stacks fall together after 2 s without a hit. https://cogmaxxing.github.io/bugs.html#trauma-on-every-weapon-that-has-it
+- **Trauma, on every weapon that has it** (not tested in game). The code: Every attack that hits adds a stack, whichever enemy it hits. Changing target loses nothing. The first attack gives none, and the first one after you spawn does not count at all. The stacks fall together after 2 s without a hit. https://cogmaxxing.github.io/bugs.html#trauma-on-every-weapon-that-has-it
 
 ## What 1.14 changed
 

@@ -12,6 +12,8 @@ Special button: an attack.
 
 Held longer, a heavy gains Strength (damage, stagger and cleave): +10% when it is ready, then again every 0.25 s, up to +40% after 0.75 s more. The numbers here are those of an attack let go as soon as it is ready.
 
+Breaks a Vanguard’s shield in one hit: every Heavy attack. About 4 Heavy attacks in a row, from the front, open a Bulwark’s shield.
+
 ## Its best combos
 
 | Question | Best combo |
@@ -33,11 +35,13 @@ Held longer, a heavy gains Strength (damage, stagger and cleave): +10% when it i
 
 ## Mobility and stamina
 
-This mark: dodges in a row 3; dodge distance, × that of the class 0.93; sprint speed bonus, m/s -0.2; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 10; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; light attacks per second 1.25; heavy attacks per second 0.72.
+This mark: dodges in a row 3; dodge distance, m 2.79; sprint speed bonus, m/s -0.2; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 10; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; light attacks per second 1.25; heavy attacks per second 0.72.
+
+A dodge lasts 0.52 s. The 12th in a row still goes 73% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | When | Blocks | Not interrupted |
 |---|---|---|---|

@@ -47,11 +47,13 @@ Over the 45 enemies:
 | Light attacks per second | 2.36 | 2.39 |
 | Heavy attacks per second | 1.3 | 1.36 |
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.13; sprint speed bonus, m/s 0.885; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 3; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 4; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 2; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 4; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 4; stamina of a push 1; stamina of a blocked melee attack, from the front 0.5.
+The same on every mark: dodges in a row 4; dodge distance, m (every class, the weapon has a dodge of its own) 3.39; sprint speed bonus, m/s 0.885; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 3; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 4; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 2; full bar of stamina of the Hive Scum (2 back per second, from 0.5 s after the last cost) 4; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 4; stamina of a push 1; stamina of a blocked melee attack, from the front 0.5.
+
+A dodge lasts 0.42 s. The 12th in a row still goes 80% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|

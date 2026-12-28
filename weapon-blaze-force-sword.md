@@ -12,6 +12,8 @@ A combo is its steps: L1 = Light 1 (tap the attack button), H1 = Heavy 1 (hold i
 
 Special button, Warp Charged: strengthens the next swing, 3 s at most.
 
+Mk IV, Mk II: a dodge frees a stuck blade for 60% of the stamina bar and goes 25% less far. Opens a Bulwark’s shield in one hit: the push follow-up, psychic.
+
 ## How the marks differ
 
 Damage/s, or stagger/s, of its best combo.
@@ -49,11 +51,11 @@ Over the 45 enemies:
 | Light attacks per second | 2.14 | 2.12 | 2.11 |
 | Heavy attacks per second | 1.12 | 1.07 | 1.12 |
 
-The same on every mark: dodges in a row 4; dodge distance, × that of the class 1.09; sprint speed bonus, m/s 0.27; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 3; stamina of a push 1; stamina of a blocked melee attack, from the front 1; stamina of a blocked shot, from the front 0.5.
+The same on every mark: dodges in a row 4; dodge distance, m 2.19; sprint speed bonus, m/s 0.27; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 3; full vent, s 3; stamina of a push 1; stamina of a blocked melee attack, from the front 1; stamina of a blocked shot, from the front 0.5.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
-From the front, while some stamina is left. An attack that the game calls unblockable still goes through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop shots or stuns.
+From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|

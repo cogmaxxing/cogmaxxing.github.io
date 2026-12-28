@@ -7,6 +7,8 @@
 
 What the numbers count: every bar of the weapon at 80%, no talent, no blessing, no perk. Read in the code of the game, not tested in game. “The same”: less than 1% apart.
 
+Special button, Push: pushes the enemies in front of you, without damage. The push of a Psyker reaches 10 m instead of 2.5 m, and costs 10% Peril.
+
 ## How the marks differ
 
 At short distance, on one enemy, every shot landing, the trigger held or pressed as fast as the weapon allows. Hip fire: the fire button alone. Braced or aimed shot: the fire button while you hold the aim button; the game has one or the other, by weapon. A shot that charges is at full charge. Recoil, spread and critical hits are not counted. A damage/s is the damage of a shot × the shots per second; a magazine, that damage × its shots. What a shot does beside its own hit, an explosion, an arc or an effect over time, is never in its damage/s: the row then says “without”, and that damage has its own rows.
@@ -112,7 +114,9 @@ While the void shield of a Captain, Champion or Karnak is up, nothing staggers t
 
 ## Mobility and stamina
 
-The same on every mark: dodges in a row 3; dodge distance, × that of the class 0.948; sprint speed bonus, m/s 0.885; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; stamina of a push 2.
+The same on every mark: dodges in a row 3; dodge distance, m (Veteran, Zealot) 2.37; dodge distance, m (Psyker, Skitarius) 1.9; sprint speed bonus, m/s 0.885; full bar of stamina of the Veteran (1 back per second, from 0.5 s after the last cost) 6; full bar of stamina of the Zealot (1.5 back per second, from 0.75 s after the last cost) 7; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full bar of stamina of the Skitarius (1.5 back per second, from 0.75 s after the last cost) 7; walking speed while aiming, % of the normal speed 100; stamina of a push 2.
+
+A dodge lasts 0.25 s (Skitarius and Psyker), 0.29 s (Zealot), 0.33 s (Veteran). The 12th in a row still goes 60% as far as the first.
 
 ## Defense
 
