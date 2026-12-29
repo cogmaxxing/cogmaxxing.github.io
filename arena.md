@@ -10,11 +10,12 @@ The page https://cogmaxxing.github.io/arena.html is a board seen from above. The
 
 It answers: with this weapon, this combo and these enemies around me, whom do I hit, in which order, for how much, and who dies first? Is the head or the torso the better place for each attack? What changes when I turn?
 
-The panel “Find a combo for this board” goes the other way: it searches a combo for the enemies as they are placed. Three questions: who hits the most enemies in 2 attacks, who kills one kind of enemy first, who has the most dead in 5 seconds. It compares the combos of 1 to 4 attacks of the weapon in hand, or of all the melee weapons of the class, plays the most promising ones, and shows three at most, each with its value and its range. One press puts a combo on the board. The answer is an estimate, without blessings, perks or talents. Often there is no clear winner, and the page says so; a combo that is not shown may do as much. It works in the page only: this file has no answer of it.
+The panel “Find a combo for this board” goes the other way: it searches a combo for the enemies as they are placed. Three questions: who hits the most enemies in 2 attacks, who kills one kind of enemy first, who has the most dead in 5 seconds. It compares the combos of 1 to 4 attacks of the weapon in hand, or of all the melee weapons of the class, plays the most promising ones, and shows three at most, each with its value and its range. One press puts a combo on the board. The answer is an estimate, without talents. For the weapon in hand it counts the perks and the blessings that the player chose; for all the weapons of a class it counts none. Often there is no clear winner, and the page says so; a combo that is not shown may do as much. It works in the page only: this file has no answer of it.
 
 It does not answer:
 - which weapon or combo does the most damage per second. The combo maker does, with every enemy within reach: https://cogmaxxing.github.io/combos.md
-- anything with blessings, perks, talents, critical hits or stamina. None is counted.
+- anything with talents or stamina, and the damage of bleeding and burning. None is counted.
+- how often an attack is a critical hit. The player marks the critical ones himself; none is without a mark.
 - a fight that moves: you do not step, the enemies do not strike.
 - ranged weapons.
 
@@ -35,11 +36,13 @@ It does not answer:
 - The order inside a swing is right for about 2 hits of 3, and it sets the damage of each one. The total of the swing is safer than the damage of one enemy.
 - The enemies stand still on their places. In the game they step closer or further to strike. When one dies, the next one comes in at once, at its running speed: its damage is counted apart.
 - A medium or a heavy stagger throws an enemy. The side is a rule of the game, one for each attack. The distance was measured on Poxwalkers: 1.6 m after one second for a medium stagger, about 4 m for a heavy one (3 to 5 m). The other kinds go as far here, and that was not measured. A light stagger moves nobody.
-- An enemy thrown further than 3 m loses its place to the one behind it. It comes back when its stagger ends. Your blessings can make a stagger stronger: they are not counted, so your weapon may throw further than here.
-- Each stagger is the one of an enemy at rest. In a fight, an enemy who is striking is harder to stagger, so it may stay where the page throws it.
+- An enemy thrown further than 3 m loses its place to the one behind it. It comes back when its stagger ends. A blessing can make a stagger stronger: the enemy then goes out of your reach, and may die later than without it.
+- A hit finds an enemy as the hits before left it: still staggered, or closer to the next stagger. The game draws how long a stagger lasts: here, the shortest time. An enemy who is striking is harder to stagger, so it may stay where the page throws it.
 - You do not step, and turn only between two attacks. Your eye is at the middle height of your class: 1.65 m for a human, 2.20 m for an Ogryn.
 - A body is a circle. An enemy that the blade reaches only by an arm or a leg is marked “maybe”: it is not counted. One enemy of each kind was measured; their sizes vary.
-- An attack that the page cannot show says so: psychic hits, shouts, blasts and throws, two blades at once, most attacks of the Shivs. Explosions, electric arcs and burning are left out too. Health and hit mass of Auric. No blessing, perk, talent or critical hit; stamina and staggers are not shown.
+- An attack that the page cannot show says so: psychic hits, shouts, blasts and throws, two blades at once, most attacks of the Shivs. Explosions, electric arcs, bleeding and burning are left out too. No talents. Stamina and staggers are not shown.
+- Perks and blessings: only those that you choose under “Your weapon”, at rank IV. They were read in the code of the game, and few of them were tried in the game. The list says which ones change no hit, and which ones wait for a word from you. No attack is a critical hit until you mark it.
+- Havoc 40 changes the health of the Elites, and the health and the hit mass of the horde. What staggers an enemy stays the same. Read in the files of the game, not tried at rank 40. The two circumstances that each mission draws are not counted.
 
 ## The link of a board
 
@@ -55,18 +58,22 @@ It does not answer:
 | `m` | 8 | 45° | 2.20 m | `mw` |
 | `l` | 5 | 72° | 2.25 m | `lw` |
 
-| Letter | Enemy | Health, Auric | Ring |
-|---|---|---|---|
-| p | Poxwalker | 375 | `n` |
-| g | Groaner | 300 | `n` |
-| r | Dreg Rager | 2,000 | `m` |
-| m | Scab Mauler | 3,700 | `m` |
-| c | Crusher | 6,500 | `l` |
+| Letter | Enemy | Health, Auric | Health, Havoc 40 | Ring |
+|---|---|---|---|---|
+| p | Poxwalker | 375 | 487.5 | `n` |
+| g | Groaner | 300 | 390 | `n` |
+| r | Dreg Rager | 2,000 | 3,000 | `m` |
+| m | Scab Mauler | 3,700 | 5,550 | `m` |
+| c | Crusher | 6,500 | 9,750 | `l` |
 
 - `nw`, `mw`, `lw`, optional: who waits behind each place, written the same way.
 - `a`, optional: `head` or `torso`, where the player aims. Without it: the head, or the torso when the head has more armor.
 - `p`, optional: the class, one of `veteran`, `zealot`, `psyker`, `ogryn`, `arbitrator`, `hive-scum`, `skitarius`, `sister-novitiate`. Without it, the first class that has the weapon. It changes the height of the eye, for the Ogryn only.
 - `r=1`, optional: the combo again and again.
+- `k`, optional: two perks at most, with “.” between them, at rank IV: `critical_strike_chance`, `critical_strike_damage`, `damage`, `damage_vs_elites`, `damage_vs_horde`, `damage_vs_specials`, `finesse_modifier_bonus`, `impact_modifier`, `power_level_modifier`, `weakspot_damage`, `armored_damage`, `berserker_damage`, `disgustingly_resilient_damage`, `resistant_damage`, `super_armor_damage`, `unarmored_damage`.
+- `b`, optional: two blessings at most that this weapon can have, at rank IV: the name in lower case, with “-” for each space or sign, and “.” between the two. A “!” after a name says yes to what the page asks about it, such as “I just dodged an attack” for `precognition!`.
+- `x`, optional: the attacks of the combo that are critical hits, by their place: `x=2` is the second step.
+- `h=40`, optional: the enemies of Havoc 40. Without it: Auric.
 - A big enemy closes the small places beside it. The page moves whoever cannot stand where the link says.
 
 Example, three Scab Maulers in front, Heavy 1 then Heavy 2 of the Orestes Mk IV Assault Chainaxe, at the torso: https://cogmaxxing.github.io/arena.html#w=orestes-mk-iv-assault-chainaxe&m=mm.....m&c=H1.H2&a=torso
