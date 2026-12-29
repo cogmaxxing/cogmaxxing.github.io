@@ -10,6 +10,8 @@ The page https://cogmaxxing.github.io/arena.html is a board seen from above. The
 
 It answers: with this weapon, this combo and these enemies around me, whom do I hit, in which order, for how much, and who dies first? Is the head or the torso the better place for each attack? What changes when I turn?
 
+The panel “Find a combo for this board” goes the other way: it searches a combo for the enemies as they are placed. Three questions: who hits the most enemies in 2 attacks, who kills one kind of enemy first, who has the most dead in 5 seconds. It compares the combos of 1 to 4 attacks of the weapon in hand, or of all the melee weapons of the class, plays the most promising ones, and shows three at most, each with its value and its range. One press puts a combo on the board. The answer is an estimate, without blessings, perks or talents. Often there is no clear winner, and the page says so; a combo that is not shown may do as much. It works in the page only: this file has no answer of it.
+
 It does not answer:
 - which weapon or combo does the most damage per second. The combo maker does, with every enemy within reach: https://cogmaxxing.github.io/combos.md
 - anything with blessings, perks, talents, critical hits or stamina. None is counted.

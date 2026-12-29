@@ -290,7 +290,15 @@ button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var
 .small{font-size:var(--fs-small);color:var(--soft);margin:.4rem 0 0;max-width:none}
 .small b{color:var(--ink)}
 .more{margin:.4rem 0 0;font-size:var(--fs-small)}.more summary{cursor:pointer;color:var(--link);min-height:2.5rem;display:flex;align-items:center;gap:.4rem}.more summary::before{content:"▸"}.more[open] summary::before{content:"▾"}.more summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}.more .small{margin:0 0 .4rem}
-#adds{margin:.5rem 0 .2rem}.note:empty{min-height:0;margin:0}.note{min-height:1.5rem;margin:.4rem 0 0}
+.addline{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:.5rem 0 .2rem}.addline p{margin:0}#find{margin-left:auto;border-color:var(--acc)}#find::after{content:" ▾"}#find[aria-expanded=true]::after{content:" ▴"}
+.panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:.7rem .8rem}.panel>*+*{margin-top:.5rem}.panel button{background:var(--bg);padding:.2rem .7rem}
+.panel .row1>span:not(.move){color:var(--soft);font-size:var(--fs-small);min-width:2.8rem}.panel progress{flex:1;min-width:5rem;height:.6rem;accent-color:var(--acc)}
+.said{margin:.8rem 0 0;font-size:var(--fs-lead);font-weight:600}.panel :is(#said,#answer):empty{margin:0}#answer>*{margin:.4rem 0 0}#answer .plain{border:0;background:none;padding:0 0 0 1.2rem;margin:0}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.5rem}.trio li{display:flex;flex-direction:column;gap:.45rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:.6rem .7rem;margin:0}
+.trio small{color:var(--soft);font-size:var(--fs-note);line-height:1.35}.trio .row1{gap:.3rem}.trio .move{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;min-width:2.5rem;min-height:2rem;line-height:1.1}
+p.arm{display:flex;align-items:center;gap:.5rem;min-height:2.6rem;margin:0;font-weight:600;line-height:1.2}p.arm small{display:block;font-weight:400}
+.val{margin:0}.val b{display:block;color:var(--acc);font-size:var(--fs-part);line-height:1.2}.val small{display:block;color:var(--nink)}.trio button{margin-top:auto;background:var(--card)}
+.note:empty{min-height:0;margin:0}.note{min-height:1.5rem;margin:.4rem 0 0}
 .log{max-height:15rem;overflow:auto;border:1px solid var(--line);border-radius:6px;font-size:var(--fs-small);margin:0;padding:0;list-style:none}
 .log li{margin:0;padding:.35rem .7rem;border-bottom:1px solid var(--line);display:grid;grid-template-columns:3.4rem 3.6rem 1fr;gap:.5rem;font-variant-numeric:tabular-nums}
 .log li:last-child{border-bottom:0}.log li.now{background:var(--nbg)}.log li>b{color:var(--c)}.log time{color:var(--soft)}.log .d{color:var(--acc);font-weight:600}.log i{font-style:normal;color:var(--soft)}.log .each{display:block;color:var(--soft);font-size:var(--fs-note)}.log .guess .d{color:var(--soft)}.log .guess{border-left:2px dashed var(--line)}
@@ -301,7 +309,7 @@ dialog .pick span{color:var(--soft);font-size:var(--fs-note);margin-left:auto}di
 .plain{list-style:disc;padding-left:1.2rem}.plain li{margin:0 0 .35rem;max-width:56rem}
 .after h2{font-size:var(--fs-part);margin:1.75rem 0 .5rem}
 @media (max-width:899px){
- .chips,.bar input,.aim>span{flex:1 0 100%}.aim button{flex:1;padding:.2rem .3rem}.head{margin:.4rem 0}.head h1{font-size:var(--fs-part)}.head p{font-size:var(--fs-small)}.head{align-items:center}.head .weapon{order:0;margin:0;flex:1}.weapon label{display:none}#class{padding:.1rem .4rem;min-width:2.75rem;justify-content:center}#class span{display:none}
+ .chips,.bar input,.aim>span,.addline p,.panel .row1>span:not(.move){flex:1 0 100%}#find{margin:0;flex:1}.panel .row1>button{flex:1 0 auto}.panel .row1>#halt{flex:none}.trio{grid-template-columns:minmax(0,1fr)}.aim button{flex:1;padding:.2rem .3rem}.head{margin:.4rem 0}.head h1{font-size:var(--fs-part)}.head p{font-size:var(--fs-small)}.head{align-items:center}.head .weapon{order:0;margin:0;flex:1}.weapon label{display:none}#class{padding:.1rem .4rem;min-width:2.75rem;justify-content:center}#class span{display:none}
  .arena{display:flex;flex-direction:column;align-items:stretch;gap:.5rem;--side:min(100%,100dvh - 25rem)}.deck .turn span{display:none}.deck .turn{min-width:2.75rem}
  .right>*{order:5}.ready{order:0}.stage{order:1}.combo{order:2;width:100%}.results{order:3}.add{order:4}
  .ready h2,.combo h2{display:none}.groups{display:flex;overflow-x:auto;gap:.4rem;scrollbar-width:none;margin:0 -.75rem;padding:0 .75rem}.groups canvas,.groups span{display:none}.groups button{flex:none;padding:.2rem .7rem;justify-content:center}
@@ -352,7 +360,12 @@ dialog .pick span{color:var(--soft);font-size:var(--fs-note);margin-left:auto}di
 <section class="ready"><h2>Ready groups</h2><div class="groups"><button type="button" data-group="0" aria-pressed="false"><canvas aria-hidden="true"></canvas><b>Horde</b><span>12 Poxwalkers</span></button><button type="button" data-group="1" aria-pressed="false"><canvas aria-hidden="true"></canvas><b>Escorted Crusher</b><span>1 Crusher, 8 Poxwalkers</span></button><button type="button" data-group="2" aria-pressed="false"><canvas aria-hidden="true"></canvas><b>Rager pack</b><span>5 Dreg Ragers</span></button><button type="button" data-group="3" aria-pressed="false"><canvas aria-hidden="true"></canvas><b>Mauler patrol</b><span>3 Scab Maulers, 6 Groaners</span></button></div></section>
 <section class="combo" aria-label="The combo"><h2>Your combo</h2>
 <div class="row1"><div class="chips" id="chips"></div><span class="edit"><button type="button" id="undo" title="Backspace">Undo</button><button type="button" id="clear">Clear combo</button><button type="button" id="copy" title="A link to this weapon, this combo and this board">Copy link</button></span></div>
-<p class="small" id="adds">Add an attack</p><div class="row1 next" id="next" role="group" aria-labelledby="adds"></div>
+<div class="addline"><p class="small" id="adds">Add an attack</p><button type="button" id="find" aria-expanded="false" aria-controls="panel">Find a combo for this board</button></div><div class="row1 next" id="next" role="group" aria-labelledby="adds"></div>
+<div class="panel" id="panel" hidden><div class="row1" role="group" aria-labelledby="goal"><span id="goal">Goal</span><button type="button" data-goal="reach">Hit the most in 2 attacks</button><button type="button" data-goal="kill">Kill first<span id="prey"></span></button><button type="button" data-goal="clear">Most dead in 5 s</button></div>
+<div class="row1" role="group" aria-labelledby="with"><span id="with">With</span><button type="button" data-with="one">This weapon</button><button type="button" data-with="all"></button></div>
+<p class="small" id="nobody" hidden>Put enemies on the board first: take a ready group, or add an enemy.</p>
+<div class="row1" id="works" hidden><span class="wait">Trying combos on your board…</span><progress id="tried" max="1" value="0" aria-label="Combos tried"></progress><button type="button" id="halt">Stop</button></div>
+<p class="said" id="said" role="status"></p><div id="answer"></div></div>
 <div class="row1 aim" role="group" aria-label="Where you aim"><span>Aim</span><button type="button" data-aim="" title="The head, or the torso if the head has more armor">Auto<small></small></button><button type="button" data-aim="head">Head<small></small></button><button type="button" data-aim="torso">Torso<small></small></button></div>
 <p class="small" id="better"></p><details class="more" id="parts" hidden><summary>Head and torso, attack by attack</summary><p class="small"></p></details>
 </section>
@@ -1399,13 +1412,16 @@ const GROUND = (() => {
 // tests/test_arena.py compares the two, so a change is made in both.
 //
 //   const G = ground({view, gaze})
-//   G.areas(swing, height, eye, low)  -> [[convex outline, ...]], one list for each step: the ground from which a body of no radius is reached, between `low`
-//                                   (0 without it) and `height` above the feet
+//   G.area(swing, step, height, eye, low) -> [convex outline, ...]: the ground from which a body of no radius is reached during a step, between `low` (0 without it) and
+//                                   `height` above the feet
+//   G.around(swing, step)             -> [x, y, radius]: a circle that holds the ground of a step, whatever the height. Who is further is not reached
 //   G.path(swing)                     -> [[grip, tip]] at the start, then at the end of each step: the middle line of the box
 //   G.way(swing, step)                -> [x, y]: where the blade goes during a step, on the ground
 //
 // swing: {half: [x, y, z] half extents, poses: [[position, first axis, third axis]]}, nine whole numbers of 0.1 mm for each pose. The second axis is third × first.
 // The frame: the eye of the player, x right, y forward, z up, in meters
+
+const KEPT = new WeakMap();      // by swing: {view, poses: opened, cuts: what the view keeps of each step already asked for}, the same for every look
 
 function ground({view, gaze}) {
   const SMALL = 1e-9, SECTORS = 12, ASPECT = 16 / 9, rad = a => a * Math.PI / 180, GS = Math.sin(rad(gaze)), GC = Math.cos(rad(gaze));
@@ -1491,31 +1507,40 @@ function ground({view, gaze}) {
     }
   }
 
-  function areas(swing, height, eye, low = 0) {
-    const up = Math.tan(rad(view / 2)), half = rad(view * ASPECT / 2), high = [0, GS, GC], poses = swing.poses.map(open), out = [];
-    const middle = p => add(p.at, p.axes[2], swing.half[2]);        // from the grip, along the blade
-    for (let k = 0; k + 1 < poses.length; k++) {
-      const before = poses[k], after = poses[k + 1], a = middle(before), b = middle(after), found = [];
-      for (const {axes} of swing.poses[k].join() === swing.poses[k + 1].join() ? [before] : [before, after]) {
-        const edges = [...axes.map((x, i) => x.map(v => v * swing.half[i])), a.map((v, i) => (b[i] - v) / 2)];
-        let box = solid(a.map((v, i) => (v + b[i]) / 2), edges);
-        box = clipped(clipped(box, high, height - eye), minus(high), eye - low);
-        for (let n = 0; n < SECTORS; n++) {
-          const left = -half + 2 * half * n / SECTORS, right = -half + 2 * half * (n + 1) / SECTORS, mid = (left + right) / 2, slope = up / Math.cos((right - left) / 2);
-          let part = clipped(clipped(box, [-Math.cos(left), Math.sin(left), 0], 0), [Math.cos(right), -Math.sin(right), 0], 0);
-          for (const s of [1, -1]) part = clipped(part, [-slope * Math.sin(mid), -slope * Math.cos(mid), s], 0);
-          const outline = hull(part.flat().map(level));
-          if (outline.length > 2 && surface(outline) > 1e-6) found.push(outline);
-        }
+  const kept = swing => { let k = KEPT.get(swing); if (!k || k.view !== view) KEPT.set(swing, k = {view, poses: swing.poses.map(open), cuts: []}); return k; };
+  const middle = (p, swing) => add(p.at, p.axes[2], swing.half[2]);        // from the grip, along the blade
+  // What the view keeps of the way of the box during a step, sector by sector
+  function cut(swing, k) {
+    const {poses, cuts} = kept(swing);
+    if (cuts[k]) return cuts[k];
+    const up = Math.tan(rad(view / 2)), half = rad(view * ASPECT / 2), [before, after] = [poses[k], poses[k + 1]], a = middle(before, swing), b = middle(after, swing), parts = [];
+    for (const {axes} of swing.poses[k].join() === swing.poses[k + 1].join() ? [before] : [before, after]) {
+      const edges = [...axes.map((x, i) => x.map(v => v * swing.half[i])), a.map((v, i) => (b[i] - v) / 2)], box = solid(a.map((v, i) => (v + b[i]) / 2), edges);
+      for (let n = 0; n < SECTORS; n++) {
+        const left = -half + 2 * half * n / SECTORS, right = -half + 2 * half * (n + 1) / SECTORS, mid = (left + right) / 2, slope = up / Math.cos((right - left) / 2);
+        let part = clipped(clipped(box, [-Math.cos(left), Math.sin(left), 0], 0), [Math.cos(right), -Math.sin(right), 0], 0);
+        for (const s of [1, -1]) part = clipped(part, [-slope * Math.sin(mid), -slope * Math.cos(mid), s], 0);
+        if (part.length) parts.push(part);
       }
-      out.push(merged(found));
     }
-    return out;
+    return cuts[k] = parts;
   }
-  const path = swing => swing.poses.map(open).map(p => [0, 2].map(k => level(add(p.at, p.axes[2], k * swing.half[2]))));
+  function area(swing, k, height, eye, low = 0) {
+    const high = [0, GS, GC], found = [];
+    for (const part of cut(swing, k)) {
+      const outline = hull(clipped(clipped(part, high, height - eye), minus(high), eye - low).flat().map(level));
+      if (outline.length > 2 && surface(outline) > 1e-6) found.push(outline);
+    }
+    return merged(found);
+  }
+  function around(swing, k) {
+    const [a, b] = kept(swing).poses.slice(k, k + 2).map(p => middle(p, swing)), [x, y] = level(a.map((v, i) => (v + b[i]) / 2));
+    return [x, y, Math.hypot(...add(b, a, -1)) / 2 + Math.hypot(...swing.half)];
+  }
+  const path = swing => kept(swing).poses.map(p => [0, 2].map(k => level(add(p.at, p.axes[2], k * swing.half[2]))));
   // Where the blade goes during a step, on the ground: its second axis, halfway between the two places (_calculate_attack_direction, action_sweep.lua:69-72)
-  const way = (swing, k) => { const [a, b] = [k, Math.min(k + 1, swing.poses.length - 1)].map(i => open(swing.poses[i]).axes[1]), v = add(a, b), long = Math.hypot(...v); return level(v.map(x => x / long)).slice(0, 2); };
-  return {areas, path, way};
+  const way = (swing, k) => { const [a, b] = [k, Math.min(k + 1, swing.poses.length - 1)].map(i => kept(swing).poses[i].axes[1]), v = add(a, b), long = Math.hypot(...v); return level(v.map(x => x / long)).slice(0, 2); };
+  return {area, around, path, way};
 }
 
 return {ground};
@@ -1659,7 +1684,9 @@ function arena(C, ground, data, weapon) {
     const sure = [], maybe = [], count = countOf(action);
     for (let k = 0; k < count; k++) for (const f of foes) {
       if (f.gone || sure.some(x => x.f === f)) continue;
-      const {height, body: [trunk, all]} = bodyOf(f.kind), [x, y] = place(f, k / HZ), d = away(areaOf(action, height, gaze)[k] || [], x, y), r = limbs ? all : trunk;
+      const {height, body: [trunk, all]} = bodyOf(f.kind), [x, y] = place(f, k / HZ), [cx, cy, wide] = aroundOf(action, gaze, k);
+      if (Math.hypot(x - cx, y - cy) > wide + all + SPARE) continue;      // most steps are far from most enemies: their ground is never made
+      const d = away(groundOf(action, k, height, gaze), x, y), r = limbs ? all : trunk;
       if (d <= r + NEAR) sure.push({f, step: k, near: Math.hypot(x, y), zone: heads(action, gaze, k, f.kind, x, y) ? "head" : "body", met: met(action, gaze, k, x, y, 0, height, r)});
       else if (d <= all + NEAR && !maybe.some(m => m.f === f)) maybe.push({f, step: k});
     }
@@ -1672,7 +1699,7 @@ function arena(C, ground, data, weapon) {
      the enemy faces the player. Where it is at that moment is not known better: with the look of each swing, the page names the right part for 263 hits of 340 */
   function heads(action, gaze, k, kind, x, y) {
     const [ahead, radius, low, high] = bodyOf(kind).head, near = 1 - ahead / (Math.hypot(x, y) || 1);
-    return away(areaOf(action, high, gaze, low)[k] || [], x * near, y * near) <= radius + NEAR;
+    return away(groundOf(action, k, high, gaze, low), x * near, y * near) <= radius + NEAR;
   }
   // The look, in whole degrees up: at a part of an enemy on the ground at `far` meters. The part: `head` or `torso`, [ahead, , low, high] or [ahead, height]
   const FIRST = Object.keys(KINDS)[0];
@@ -1687,13 +1714,12 @@ function arena(C, ground, data, weapon) {
   }
   // Where a player aims on this enemy: the head, but the torso when the head has more armor (`tougher`, from the breeds of the game). `aim`: his own choice
   const partOf = (kind, aim) => aim || (bodyOf(kind).tougher ? "torso" : "head");
-  // The ground of a swing for a part of a body, between two heights, made once
-  const grounds = new Map(), countOf = action => swings[action].poses.length - 1;
-  function areaOf(action, height, gaze, low = 0) {
-    const key = [action, height, gaze, low].join();
-    if (!grounds.has(key)) grounds.set(key, G(gaze).areas(swings[action], height, eye, low));
-    return grounds.get(key);
-  }
+  // The ground of one step of a swing for a part of a body, between two heights, and the circle that holds it. Each one is made once, when somebody asks for it
+  const grounds = new Map(), circles = new Map(), countOf = action => swings[action].poses.length - 1, SPARE = .01;
+  const listOf = (map, key) => map.get(key) || map.set(key, []).get(key);
+  const groundOf = (action, k, height, gaze, low = 0) => listOf(grounds, action + "," + height + "," + gaze + "," + low)[k] ??= G(gaze).area(swings[action], k, height, eye, low);
+  const aroundOf = (action, gaze, k) => listOf(circles, action + "," + gaze)[k] ??= G(gaze).around(swings[action], k);
+  const areaOf = (action, height, gaze, low = 0) => Array.from({length: countOf(action)}, (_, k) => groundOf(action, k, height, gaze, low));      // every step of it
   const bodyOf = kind => bodies[KINDS[kind]];
   // An enemy as a hit on this part of him meets him: on the head, the same one with the armor of his head, whose columns come after those of the body in each row of damage
   const COLUMNS = data.combos.armour.length, onHead = {}, struckOn = (kind, zone) => {
@@ -1852,21 +1878,413 @@ return {arena};
 })();
 </script>
 <script>
+const SEARCH = (() => {
+// Which combo does the most on the board as it is placed: the search behind « Find a combo for this board ». A plain module: the page holds this file as it holds
+// tools/arena.mjs (tools/arena_page.py, combo_data.calculation(path, "SEARCH")), the tests run it. It knows the fight only by `play` of tools/arena.mjs.
+//
+//   const S = SEARCH.search({arena: ARENA.arena, ground: GROUND.ground, C, data: DATA})      once for the page: it keeps what it worked out about each weapon
+//   const job = S.start(ask)                           nothing is worked out yet
+//   job.work(12)                                       works about 12 ms, then gives the hand back: true when it is over. Call it from requestAnimationFrame or setTimeout
+//   job.progress                                       0 to 1, for a bar
+//   job.answer                                         null until it is over. To stop: do not call `work` any more
+//
+// ask
+//   foes      the board, as `settle` or `fill` of tools/arena.mjs give it: [{kind, ring, n, wait}]
+//   weapons   [code, ...]: one weapon (its combos are compared), or several (each one with its own combo, and the weapons are compared)
+//   question  "reach": the most enemies hit by the first attack (blows: 1) or by the first two (blows: 2)
+//             "kill":  the first death of `target`: a place in `foes`, or a kind (« crusher »: the first one of them that dies)
+//             "clear": the most enemies dead after `seconds` (5 without it)
+//   aim       « head », « torso » or null, as in `play`
+//
+// answer
+//   same      [entry, ...]: those that are not told apart on this board, the likely first one first. One entry alone = it is ahead of all the others. « These three do the same here »
+//   tie       null with one entry. "same": the others do as much as the first on half of the moved boards or more: « These three do the same here ». "open": now one is ahead, now
+//             another: « No clear winner here »
+//   more      true: others did as much as one of `same` on the board as it is placed, and were not played on the moved ones: « Others may do the same »
+//   behind    the first entry that is told apart from the first of `same`, or null
+//   lead      {ahead, least, most, share}: what the first of `same` has more than `behind`: the middle one of the moved boards, 8 boards of 10 between least and most
+//             (seconds sooner, null: the other one does not kill in time; or enemies), and the part of the boards where it is ahead. null without `behind`
+//   placed    {weapon, steps, here}: what did the most on the board exactly as it is placed. For the tests: the page does not show it as the winner, it holds on this one board only
+//   none      null, or why there is nothing to show: "nobody" (no enemy within reach, an empty board), "waits" (the target stands behind another one), "attacks" (nobody is
+//             hit, and these weapons have attacks that cannot be shown), "time" (nothing kills the target within LONG seconds: `same` then holds those that take the most of his health, in `value`, 0 to 1)
+//   skipped   [{weapon, id, name, why}]: the attacks that the page cannot show. A combo that uses one is not ranked, and the reader is told so
+//   tried     {combos, played, boards}: how many combos and looks were compared by a rough count, how many were played here, on how many moved boards the last ones were played
+//
+// entry
+//   weapon, combo: [ids], turn: degrees to the right before the first attack, round: 1 or -1: before each new round, a turn to the next enemy on the right or on the left
+//   steps     what to give to `play`, or to the address (`c`): the turn, the combo as often as it takes, until the kill or until `seconds`
+//   value     the middle one of the moved boards: enemies hit, or the second of the kill (null: more than half of the boards have no kill), or enemies dead
+//   least, most: 8 boards of 10 are between them. For "kill", most may be null: not dead in time
+//   here      the same on the board as it is placed
+//   first     the part of the boards where nothing did more, 0 to 1. level: where it did as much as the first of `same`. done: "kill": the part of the boards where he dies in time
+//
+// How it works
+//   1. every combo of 1 to 4 attacks, at most two waits in it (a block that starts the chain again, the special turned on), never the special turned off, never a blessing action
+//   2. a rough count of what each one does, for each look: `promise`, twice, with those who are thrown out of reach, then within reach. It only says which ones to play first
+//   3. the most promising ones are played on the board, by `play` of tools/arena.mjs
+//   4. the first ones are played again on BOARDS moved boards: everyone stands a little elsewhere, a stagger throws a little further or shorter, a head is a body sometimes, by the
+//      errors known from the recordings (SHIFT, THROW, PART), the look in steps of COARSE degrees, so that the ground is made fewer times. One is ahead of another when it does more on SURE of these boards. The same draws for everyone, and for every search
+// What it does not do: turn inside a round, change the aim, step. What `play` leaves out is left out here
+
+const BLOWS = 4, WAITS = 2, LONG = 12, SECONDS = 5, COARSE = 4, BOARDS = 24, SURE = .9, FINAL = 6;
+const PLAYED = {one: 120, many: 24};               // how many are played for each weapon, when there is one, when there are several
+/* The errors of the board, as random draws, chosen so that the page against a moved page is as wrong as the page against the game (28.12.2026, tests/arena_measured_2.json):
+   SHIFT  meters, each way: with .3, 88 % of the hits of a hammer swing are found and 11 % invented; in the game 88 % and 12 %. On Maulers 81 % and 20 %, in the game 82 % and 18 %
+   PART   a head for a body, or a body for a head: with the shift, the right part for 79 of 100 hits, in the game 76. On Maulers 82, in the game 58 of 100, of 36 hits: not followed
+   THROW  of the way that he is thrown, each way: with .2, the error is under 24 % of the way for 5 of 10 and under 43 % for 9 of 10; in the game 15 % and 45 % (64 enemies) */
+const SHIFT = .3, PART = .11, THROW = .2;
+const LEVEL = {time: .1, part: .05};              // nearer than that is the same: seconds of a kill, part of the health when nobody dies. Enemies: one more is more
+
+function search({arena, C, ground, data}) {
+  const HZ = data.combos.steps_per_s, NEAR = 1e-6, ENEMIES = data.combos.enemies, HALF = data.arena.view * 8 / 9 * Math.PI / 180;
+  const LIST = Object.values(ENEMIES), STOPPER = LIST.find(e => e.stops_swings) || LIST[0], made = new Map(), grounds = new Map();
+  const isBlow = act => !!act && act.on_at === undefined && !act.gives && act.kind !== "block", isBlock = m => m.step === "block";
+  const memo = (map, key, make) => { if (!map.has(key)) map.set(key, make()); return map.get(key); };
+
+  // The ground for a look, each one made once. rough: the look in steps of COARSE degrees
+  const coarse = gaze => Math.round(gaze / COARSE) * COARSE || 0, rough = ({view, gaze}) => exact({view, gaze: coarse(gaze)});
+  function exact({view, gaze}) {
+    return memo(grounds, gaze, () => {
+      const G = ground({view, gaze}), kept = new Map(), lines = new Map();
+      return {way: G.way, around: G.around, path: swing => memo(lines, swing, () => G.path(swing)), area: (swing, ...how) => memo(memo(kept, swing, () => new Map()), how.join(), () => G.area(swing, ...how))};
+    });
+  }
+
+  // ---- what is known of a weapon, whatever the board. A: the board of tools/arena.mjs; moved: the same, its look in steps of COARSE degrees
+  function* hold(weapon) {
+    if (!made.has(weapon)) {
+      const mark = data.combos.marks[weapon], known = yield* combos(mark, data.arena.left[weapon] || {});
+      made.set(weapon, {weapon, mark, A: arena(C, exact, data, weapon), moved: arena(C, rough, data, weapon), eye: data.arena.eyes[mark.classes.includes("ogryn") ? "ogryn" : "human"], swings: data.arena.swings[weapon], warm: new Set(), ...known});
+    }
+    return made.get(weapon);
+  }
+  /* Every combo, the shortest first: {ids, blows: [{act: its place in `acts`, t, stun: the hammer is stopped here, and what follows starts from rest}], long: seconds of a round, 0 when the combo cannot follow itself, block: a new round needs a
+     block first, on: a new round needs no « On », the special still is, twice: a shorter one, played again, is the same}. acts: [[action, special on]]. skipped: {action: its short name} */
+  function* combos(mark, left) {
+    const out = [], skipped = {}, byName = new Map(), acts = [], placeOf = (to, on) => { const k = acts.findIndex(a => a[0] === to && a[1] === on); return k < 0 ? acts.push([to, on]) - 1 : k; };
+    let count = 0;
+    function* go(state, ids, blows, waits, waited) {
+      for (const m of C.choices(mark, state)) {
+        const act = m.to && mark.acts[m.to], blow = isBlow(act);
+        if (!blow && (waited || waits === WAITS || !(isBlock(m) ? ids.length : m.id === "On"))) continue;
+        if (blow && left[m.to]) { skipped[m.to] = m.id; continue; }
+        const path = [...ids, m.id], after = [C.apply(data.combos, mark, state, m, LIST[0], [])];
+        if (blow && act.stun) { const x = C.apply(data.combos, mark, state, m, STOPPER, C.gather(1)); if (x[1].stun) after.push(x); }      // the hammer that is stopped starts again from rest
+        for (const [next, did] of after) {
+          const now = blow ? [...blows, {act: placeOf(m.to, !!did.on), t: did.hit[0], stun: !!did.stun}] : blows, stuns = now.map(b => +b.stun).join("");
+          if (blow) { const c = {ids: path, blows: now, stuns, ...again(mark, path, now, next)}; byName.set(named(path) + stuns, c); out.push(c); }
+          if (++count % 25 === 0) yield;
+          if (now.length < BLOWS) yield* go(next, path, now, waits + !blow, !blow);
+        }
+      }
+    }
+    yield* go(C.REST, [], [], 0, false);
+    for (const [n, c] of out.entries()) { if (n % 200 === 199) yield; c.twice = c.ids.some((_, k) => { const n = c.ids.slice(0, k).filter(id => id !== "B" && id !== "On").length, x = n && byName.get(named(c.ids.slice(0, k)) + c.stuns.slice(0, n)); return x && x.long > 0 && x.stuns.repeat(c.blows.length / n) === c.stuns && named(unrolled({c: x, looks: [0]}, Infinity, c.blows.length / x.blows.length)) === named(c.ids); }); }
+    return {combos: out.sort((a, b) => a.blows.length - b.blows.length || a.ids.length - b.ids.length), skipped, acts};
+  }
+  const named = ids => ids.join(".");
+  function again(mark, ids, blows, state) {
+    const out = {long: 0, block: false, on: ids[0] === "On" && state.on};
+    const step = id => { const m = C.choices(mark, state).find(x => x.id === id); if (!m) return null; const [next, did] = C.apply(data.combos, mark, state, m, LIST[0], []); state = next; return did; };
+    let k = out.on ? 1 : 0, did = step(ids[k]);
+    if (!did && step("B")) { out.block = true; did = step(ids[k]); }
+    if (did && !did.hit) did = step(ids[k + 1]);
+    if (did && did.hit) out.long = did.hit[0] - blows[0].t;
+    return out;
+  }
+
+  // ---- the rough count
+  /* Whom a swing meets, without its ground: the middle line of the blade against each body, at PARTS places of each step, [{f, step, zone}] in the order of the swing. The head counts
+     as soon as the step of the first contact meets it, as in `heads` of tools/arena.mjs: of 4,110 enemies met on the ready groups, 90 % get the part that the fight gives. Looked for
+     at the first contact only, 73 %: a hammer to the head of a Crusher was taken for one to his body, and the combo was not played */
+  function near(it, action, gaze, foes) {
+    const swing = it.swings[action], lines = exact({view: data.arena.view, gaze}).path(swing), w = swing.half[0], out = [], PARTS = 4;
+    const meets = ([p, q], x, y, low, high, r) => {
+      const a = p[2] + it.eye, b = q[2] + it.eye;
+      let lo = 0, hi = 1;                         // the part of the blade between two heights
+      for (const [u, v] of [[a - high - w, b - high - w], [low - w - a, low - w - b]]) { if (u > 0 && v > 0) return false; if (u > 0) lo = Math.max(lo, u / (u - v)); else if (v > 0) hi = Math.min(hi, u / (u - v)); }
+      if (lo > hi) return false;
+      const ax = p[0] + lo * (q[0] - p[0]), ay = p[1] + lo * (q[1] - p[1]), dx = (hi - lo) * (q[0] - p[0]), dy = (hi - lo) * (q[1] - p[1]), m = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+      return Math.hypot(ax + m * dx - x, ay + m * dy - y) <= r + w;
+    };
+    let still = foes.filter(({x, y, far, body: {body: [trunk]}}) => Math.abs(Math.atan2(x, y)) <= HALF + Math.asin(Math.min(1, trunk / far)));
+    for (let k = 0; k + 1 < lines.length && still.length; k++) {
+      const places = Array.from({length: PARTS + 1}, (_, n) => [0, 1].map(e => lines[k][e].map((v, i) => v + (lines[k + 1][e][i] - v) * n / PARTS))), now = [];
+      still = still.filter(f => {
+        const {x, y, far, body: {height, body: [trunk], head: [ahead, radius, low, high]}} = f, c = 1 - ahead / far, n = places.findIndex(l => meets(l, x, y, 0, height, trunk));
+        if (n >= 0) now.push({f, step: k, n, zone: places.some(l => meets(l, x * c, y * c, low, high, radius)) ? "head" : "body"});
+        return n < 0;
+      });
+      out.push(...now.sort((a, b) => a.n - b.n));
+    }
+    return out;
+  }
+  /* What each blow would do, for one look: {gaze, acts: by act of the weapon, {met: [places in `foes`, in the order of the swing], hit: a swing, by: a function}}
+     by(mask): the same swing when only those of `met` whose bit is set are there: {hits: [[place, damage, how it throws]], stuck, stun: this swing is stopped and stuns} */
+  function firsts(it, foes, look, aim) {
+    const {A} = it, here = foes.filter(f => !f.wait).map(f => { const [x, y] = A.seen(A.at(f.ring, f.n), look); return {f, x, y, far: Math.hypot(x, y), aside: Math.round(Math.abs(Math.atan2(x, y)) * 180 / Math.PI), body: A.bodyOf(f.kind)}; });
+    const front = here.filter(x => x.aside < 45).sort((a, b) => a.aside - b.aside || a.far - b.far)[0], gaze = front ? A.gazeOf(front.f.kind, A.partOf(front.f.kind, aim), front.far) : A.gazeOf();
+    return {gaze, acts: it.acts.map(([action, on]) => {
+      const act = it.mark.acts[action], hit = act.kind === "sweep", kept = [];
+      const met = hit ? near(it, action, gaze, here) : here.filter(f => Math.hypot(f.x, f.y - A.push.ahead) <= A.push.radius + f.body.body[0]).map(f => ({f, step: 0, zone: "body"}));
+      const group = met.map(x => ({...C.gather(1)[0], enemy: A.struckOn(x.f.f.kind, x.zone), at: x.step / HZ, side: 0, place: x.f.f.i}));
+      const by = mask => kept[mask] ||= strike(mask);
+      function strike(mask) {
+        const there = group.filter((_, k) => mask >> k & 1);
+        if (!there.length) return {hits: [], stuck: 0, stun: false};
+        const r = C.strike(data.combos, act, on, there[0].enemy, there);
+        return {hits: r.hits.map(h => [there[h.who].place, h.damage, h.stagger && h.stagger.rank > 1 ? h.stagger.rank : 0]), stuck: r.stuck || 0, stun: !!(on && act.stun && r.stopped)};
+      }
+      return {met: group.map(g => g.place), hit, by};
+    })};
+  }
+  /* What a combo would do, by these numbers alone: everyone on his place, out of reach while he is thrown, and the one who waits behind takes the place of a dead one, or of one who is
+     thrown far. rounds: the firsts of each round, one after the other, then the first one again. -> a number, the higher the sooner it is played. -Infinity: over before its last
+     attack, so a shorter combo does the same, or the hammer is not stopped where this one says so: another one of the list does */
+  const left = new Float64Array(64), back = new Float64Array(64), came = new Uint8Array(64);
+  function promise(c, rounds, plan) {
+    const {question, target, until, health, behind, returns} = plan, n = health.length, kill = question === "kill", reach = question === "reach";
+    left.set(health); back.fill(0); came.fill(0);
+    let dead = 0, total = 0, late = 0, most = 0, touched = 0;
+    for (let round = 0; !round || !reach && c.long > 0; round++) for (let k = 0; k < c.blows.length; k++) {
+      const b = c.blows[k], t = b.t + round * c.long + late, v = rounds[round % rounds.length][b.act], {met} = v;
+      if (!reach && t > until) return !round && k ? -Infinity : kill ? most - 1 : dead * 1e6 + total;
+      let mask = 0;
+      for (let j = 0; j < met.length; j++) if (left[met[j]] > 0 && t >= back[met[j]]) mask |= 1 << j;
+      const {hits, stuck, stun} = v.by(mask);
+      if (!round && stun !== b.stun) return -Infinity;
+      for (let j = 0; j < hits.length; j++) {
+        const [i, damage, thrown] = hits[j];
+        if (left[i] <= 0) continue;
+        total += Math.min(left[i], damage);
+        left[i] -= damage;
+        if (v.hit) touched |= 1 << i;
+        const over = left[i] <= NEAR;
+        if (over) { left[i] = 0; dead++; }
+        if (kill && target[i] && !came[i]) { if (over) return round || k === c.blows.length - 1 ? 1000 - t : -Infinity; most = Math.max(most, 1 - left[i] / health[i]); }
+        if ((over || thrown === 3) && behind[i] >= 0 && !came[i]) { came[i] = 1; left[i] = health[behind[i]]; back[i] = t + (over ? .25 : .9); }      // seconds until he is there: he runs less than a meter, at once or when the other one is 3 m away
+        else if (thrown) back[i] = t + returns[i][thrown - 2];
+      }
+      late += stuck;
+    }
+    if (reach) { for (; touched; touched &= touched - 1) dead++; return dead * 1e6 + total; }
+    return kill ? most - 1 : dead * 1e6 + total;
+  }
+
+  // ---- a combo played on the board
+  const signed = a => { const x = Math.round(a) % 360; return x > 180 ? x - 360 : x <= -180 ? x + 360 : x; };
+  // The steps until a moment: the look, the combo, then again and again, each round further by `turns`
+  function unrolled({c, looks}, until, most = Infinity) {
+    const out = [];
+    for (let round = 0, view = 0; !round || round < most && c.long > 0 && c.blows[0].t + round * c.long <= until; round++) {
+      const look = looks[round % looks.length];
+      if (look !== view) { out.push("t" + signed(look - view)); view = look; }
+      if (round && c.block) out.push("B");
+      out.push(...round && c.on ? c.ids.slice(1) : c.ids);
+    }
+    return out;
+  }
+  /* What a fight gave: {score: the higher the better, value, used: how many of its steps count}. A kill: 1000 less its moment. No kill: the part of the health that he lost, less 1.
+     The others: how many enemies, and between two that have as many, the damage */
+  function judged(r, plan) {
+    const {question, targets, until, health} = plan, inTime = t => t <= until + NEAR, damage = list => list.reduce((a, h) => a + h.taken, 0);
+    if (question === "reach") { const n = new Set(r.hits.filter(h => !h.pushed && !h.late && !h.corpse).map(h => h.foe)).size; return {score: n * 1e6 + damage(r.hits), value: n, used: Infinity}; }
+    const steps = until => r.steps.findLastIndex(s => (s.from ?? s.begin) <= until + NEAR);
+    if (question === "clear") { const n = r.kills.filter(inTime).length; return {score: n * 1e6 + damage(r.hits.filter(h => inTime(h.t))), value: n, used: steps(until)}; }
+    const at = Math.min(...targets.map(i => r.foes[i].dead ?? Infinity));
+    return inTime(at) ? {score: 1000 - at, value: at, used: steps(at)} : {score: Math.max(...targets.map(i => Math.min(1, damage(r.hits.filter(h => h.foe === i && inTime(h.t))) / health[i]))) - 1, value: null, used: steps(until)};
+  }
+
+  /* The board number `n` of the moved ones, as a list for `play`. That function makes its enemies with `list.map`, then writes `way`, where each one is, and `zone`, the part that is hit,
+     which it reads again for the armor: here the enemies that it made are moved, and those two are written with an error. Nothing of the rules changes: the places are the same ones */
+  function moved(foes, n) {
+    const draw = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    return {map: make => foes.map(make).map((f, i) => {
+      const next = draw((n + 1) * 7919 + i * 104729), normal = () => Math.sqrt(-2 * Math.log(1 - next())) * Math.cos(2 * Math.PI * next()), [dx, dy] = [SHIFT * normal(), SHIFT * normal()];
+      const off = ([x, y]) => [x + dx, y + dy], first = f.way[0];
+      let way, zone;
+      const keep = list => { way = list; way.push = (...all) => { for (const w of all) way[way.length] = w.thrown ? {...w, dir: w.dir.map(v => v + THROW * normal())} : w; return way.length; }; };
+      keep([{...first, from: off(first.from), to: off(first.to)}]);
+      Object.defineProperty(f, "way", {get: () => way, set: keep, enumerable: true});
+      Object.defineProperty(f, "zone", {get: () => zone, set: z => { zone = z && next() < PART ? z === "head" ? "body" : "head" : z; }, enumerable: true});
+      return f;
+    })};
+  }
+
+  /* A fight from a list of steps. Later rounds may not follow as the first one did: no charge is left for the special, the hammer was stopped, or was not. Then, as a player would do: the
+     attack without the special, or no « On »; else a block before the step; else the step is left out. -> {r: the fight, steps: those that were played, broken: a step before the
+     place `sure` was not played as asked} */
+  function follow(A, list, steps, aim, sure = 0) {
+    for (let tries = 0, broken = false; ; tries++) {
+      const r = A.play(list, steps, {aim}), k = r.stuck_at, id = steps[k], can = x => r.next.some(m => m.id === x), plain = id?.replace(/-on$/, "");
+      if (!r.refused || tries === 16) return {r, steps, broken: broken || !!r.refused && k < sure};
+      broken ||= k < sure;
+      steps = plain !== id && can(plain) ? steps.with(k, plain) : id !== "On" && steps[k - 1] !== "B" && can("B") ? steps.toSpliced(k, 0, "B") : steps.toSpliced(k, 1);
+    }
+  }
+  // The ground of a combo before it is played, a little at a time
+  function* warm(it, board, c, gaze, foes) {
+    for (const b of c.blows) {
+      const [action] = it.acts[b.act];
+      if (it.mark.acts[action].kind !== "sweep") continue;
+      for (const kind of new Set(foes.map(f => f.kind))) {
+        const {height, head: [, , low, high]} = it.A.bodyOf(kind);
+        for (const [up, down] of [[height, 0], [high, low]]) { const key = [board === it.A, action, gaze, up, down].join(); if (!it.warm.has(key)) { it.warm.add(key); board.areaOf(action, up, gaze, down); yield; } }
+      }
+    }
+  }
+
+  // ---- the search. It gives the hand back after each fight; `job.progress` follows it
+  // How long an enemy is out of reach after a medium, then after a heavy stagger: until it ends, then most of the way back
+  const away = ({bodyOf, far}, kind) => [["medium", 1], ["heavy", 2]].map(([how, k]) => { const {staggers: [lasts], run} = bodyOf(kind); return lasts[k] + .6 * far(how, lasts[k]) / run; });
+  function* run({foes: board, weapons, question, blows = 1, target, seconds = SECONDS, aim = null}, job) {
+    const foes = board.map(({kind, ring, n, wait}, i) => ({kind, ring, n, wait: !!wait, i})), standing = foes.filter(f => !f.wait), reach = question === "reach", kill = question === "kill";
+    const targets = kill ? foes.filter(f => f.i === target || f.kind === target).map(f => f.i) : [], health = foes.map(f => ENEMIES[data.kinds[f.kind]].health);
+    const answer = {same: [], tie: null, more: false, behind: null, lead: null, placed: null, none: null, skipped: [], tried: {combos: 0, played: 0, boards: 0}}, over = none => ({...answer, none});
+    if (!standing.length || kill && !targets.length) return over("nobody");
+    if (kill && targets.every(i => foes[i].wait)) return over("waits");
+    const plan = {question, targets, target: foes.map(f => targets.includes(f.i)), health, until: reach ? 0 : kill ? LONG : seconds, behind: foes.map(f => f.wait ? -1 : foes.findIndex(x => x.wait && x.ring === f.ring && x.n === f.n))};
+    const one = weapons.length === 1, found = [];
+
+    for (const [w, weapon] of weapons.entries()) {
+      const it = yield* hold(weapon), {A} = it;
+      const angle = f => Math.round(A.angle(f.ring, f.n)) % 360, around = [...new Set(standing.map(angle))].sort((a, b) => a - b), looks = [...new Set([0, ...around])].sort((a, b) => Math.abs(signed(a)) - Math.abs(signed(b)));
+      for (const [action, id] of Object.entries(it.skipped)) answer.skipped.push({weapon, id, name: it.mark.acts[action].name, why: data.arena.left[weapon][action]});
+      const views = new Map();
+      for (const look of looks) { views.set(look, firsts(it, foes, look, aim)); yield; }
+      // the rough count of every combo, for each look; for « clear », also from one enemy to the next at each round.
+      // Twice: with those who are thrown out of reach until they are back, then with those who are thrown still within reach. The truth is between the two, and depends on the swing
+      const wanted = PLAYED[one ? "one" : "many"], KEEP = 6 * wanted, orders = [];
+      for (const thrown of reach ? [1] : [1, 0]) {
+        let list = [], floor = -Infinity;
+        plan.returns = foes.map(f => away(A, f.kind).map(t => t * thrown));
+        const cut = size => { if (list.length > size) { list.sort((a, b) => b.p - a.p); list.length = KEEP; floor = list.at(-1).p; } };
+        for (const turn of question === "clear" && around.length > 1 ? [0, 1, -1] : [0]) for (const look of turn ? around : looks) {
+          const from = around.indexOf(look), way = turn ? around.map((_, k) => around[(from + turn * k + around.length * k) % around.length]) : [look], rounds = way.map(l => views.get(l).acts);
+          for (const c of it.combos) {
+            if (reach && c.blows.length > blows || !reach && !turn && c.twice || turn && !c.long) continue;
+            if (thrown) answer.tried.combos++;
+            const p = promise(c, rounds, plan);
+            if (p > floor) { list.push({p, c, looks: way, turn}); cut(4 * KEEP); }
+          }
+          yield;
+        }
+        // each combo with its most promising look first, then with its second one, and so on: around a player who stands in a horde, all the looks are worth the same
+        list.sort((a, b) => b.p - a.p);
+        const nth = new Map();
+        for (const x of list) { const key = named(x.c.ids) + x.c.stuns + x.turn; x.nth = nth.get(key) || 0; nth.set(key, x.nth + 1); }
+        orders.push(list.sort((a, b) => a.nth - b.nth || b.p - a.p));
+        yield;
+      }
+      const list = orders[0].flatMap((x, i) => orders.map(o => o[i]).filter(Boolean));
+      // the most promising ones are played. What a shorter list of steps already gave is not played again
+      const known = new Map();
+      let best = -Infinity, played = 0;
+      for (const x of list) {
+        if (played === wanted) break;
+        const long = kill && best > 500 ? Math.min(LONG, (1000 - best) * 1.25 + .5) : plan.until, asked = unrolled(x, long), name = named(asked), sure = x.c.ids.length + (x.looks[0] ? 1 : 0);
+        if ([...known.keys()].some(k => name === k || name.startsWith(k + "."))) continue;
+        yield* warm(it, A, x.c, views.get(x.looks[0]).gaze, foes);
+        const {r, steps, broken} = follow(A, foes, asked, aim, sure);
+        played++; answer.tried.played++;
+        if (!broken) {
+          const j = judged(r, plan), last = r.steps[Math.min(j.used, r.steps.length - 1)], used = last ? steps.slice(0, last.k + 1) : steps;
+          known.set(named(used), 1); known.set(name, 1);
+          best = Math.max(best, j.score);
+          if (r.hits.some(h => !h.pushed)) found.push({it, ...x, steps: used, score: j.score, value: j.value});
+        }
+        job.progress = .75 * (w + played / wanted) / weapons.length;
+        yield;
+      }
+    }
+    if (!found.length) return over(answer.skipped.length ? "attacks" : "nobody");
+
+    // the last ones: for one weapon its combos, each with its look that did the most; for several the weapons, each with its combo that did the most
+    const finals = [], rest = [];
+    for (const x of found.sort((a, b) => b.score - a.score || a.steps.length - b.steps.length)) if (![...finals, ...rest].some(y => one ? named(y.c.ids) === named(x.c.ids) && !y.turn === !x.turn : y.it === x.it)) (finals.length < FINAL ? finals : rest).push(x);
+    const dead = score => score > 500, ahead = (a, b) => kill ? dead(a) !== dead(b) ? a > b : a - b > (dead(a) ? LEVEL.time : LEVEL.part) : Math.floor(a / 1e6) > Math.floor(b / 1e6);
+    const most = k => finals[k].scores.length;
+    for (const x of finals) x.scores = [], x.values = [], x.out = false;
+    for (const {it: {A}, it, c} of finals) for (const gaze of new Set(standing.flatMap(f => [-1, 1].map(s => coarse(A.gazeOf(f.kind, A.partOf(f.kind, aim), A.slots[f.ring].distance + s * SHIFT)))))) yield* warm(it, it.moved, c, gaze, foes);
+    let first = 0;
+    const wins = (a, b) => { const n = Math.min(most(a), most(b)); let w = 0; for (let k = 0; k < n; k++) w += ahead(finals[a].scores[k], finals[b].scores[k]); return n ? w / n : 0; };
+    const boards = a => finals[a].scores.reduce((sum, s, k) => sum + !finals.some(y => k < y.scores.length && ahead(y.scores[k], s)), 0) / most(a);      // where nothing did more
+    // the likely first one first: by the part of the boards where nothing did more, in tenths; then the fewest steps
+    const ranked = () => finals.map((x, i) => [Math.round(10 * boards(i)), x.steps.length, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[2] - b[2]).map(x => x[2]);
+    for (let n = 0; n < BOARDS; n++) {
+      const list = moved(foes, n);
+      for (const x of finals) if (!x.out) {
+        const full = until => judged(follow(x.it.moved, list, unrolled(x, until), aim).r, plan);
+        let j = full(kill && dead(x.score) ? Math.min(LONG, x.value * 1.5 + 1) : plan.until);
+        if (kill && j.value === null && dead(x.score)) j = full(LONG);
+        x.scores.push(j.score); x.values.push(j.value);
+        yield;
+      }
+      if (n >= 7 && n % 4 === 3) {                 // those that are clearly behind are not played any more
+        first = ranked().find(i => !finals[i].out);
+        finals.forEach((x, i) => { if (i !== first && wins(first, i) >= SURE) x.out = true; });
+      }
+      job.progress = .75 + .25 * (n + 1) / BOARDS;
+    }
+    answer.tried.boards = BOARDS;
+    const sorted = list => [...list].sort((a, b) => a - b), at = (list, q) => list[Math.min(list.length - 1, Math.floor(q * list.length))], none = v => v === null ? Infinity : v, finite = v => v === Infinity ? null : v;
+    const entry = i => {
+      const x = finals[i], part = kill && !dead(x.score), v = sorted(part ? x.scores.map(s => dead(s) ? 1 : s + 1) : x.values.map(none));
+      return {weapon: x.it.weapon, combo: x.c.ids, turn: signed(x.looks[0]), round: x.turn, steps: x.steps, value: finite(at(v, .5)), least: finite(at(v, .1)), most: finite(at(v, .9)), here: part ? x.score + 1 : x.value, first: boards(i), level: i === first ? 1 : Math.max(0, +(1 - wins(first, i) - wins(i, first)).toFixed(4)), done: kill ? x.values.filter(v => v !== null).length / x.values.length : null};
+    };
+    first = ranked().find(i => !finals[i].out);
+    const order = ranked().filter(i => i !== first), told = order.filter(i => wins(first, i) >= SURE), next = told[0];
+    if (kill && !dead(finals[0].score)) answer.none = "time";
+    answer.placed = {weapon: finals[0].it.weapon, steps: finals[0].steps, here: kill && !dead(finals[0].score) ? finals[0].score + 1 : finals[0].value};
+    answer.same = [first, ...order.filter(i => !told.includes(i))].map(entry);
+    answer.tie = answer.same.length === 1 ? null : answer.same.every(x => x.level >= .5) ? "same" : "open";
+    const lowest = Math.min(...[first, ...order.filter(i => !told.includes(i))].map(i => finals[i].score));
+    answer.more = rest.some(x => !ahead(lowest, x.score));
+    if (next !== undefined) {
+      const [a, b] = [finals[first], finals[next]], n = Math.min(most(first), most(next)), gaps = sorted(Array.from({length: n}, (_, k) => { const [x, y] = [a, b].map(z => z.values[k]); return !kill ? x - y : x === y ? 0 : none(y) - none(x); }));
+      answer.behind = entry(next);
+      answer.lead = {ahead: finite(at(gaps, .5)), least: finite(at(gaps, .1)), most: finite(at(gaps, .9)), share: wins(first, next)};
+    }
+    return answer;
+  }
+
+  function start(ask) {
+    const job = {progress: 0, answer: null, longest: 0}, steps = run(ask, job);
+    job.work = (ms = 12) => {
+      const end = performance.now() + ms;
+      while (!job.answer) {
+        const from = performance.now();
+        if (from >= end) return false;
+        const {done, value} = steps.next();
+        job.longest = Math.max(job.longest, performance.now() - from);
+        if (done) { job.answer = value; job.progress = 1; }
+      }
+      return true;
+    };
+    return job;
+  }
+  return {start, moved, unrolled};
+}
+
+return {search};
+})();
+</script>
+<script>
 const DATA = (() => {   // the data writes each repeated value once, in T: "$12" is the line 12 of T (`pack` in tools/weapons_page.py)
   const [lines, data] = JSON.parse(document.getElementById("data").textContent), T = [];
   const full = x => Array.isArray(x) ? x.map(full) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, full(v)])) : typeof x === "string" && x[0] === "$" ? T[x.slice(1)] : x;
   for (const l of lines) T.push(full(l));
   return full(data);
 })();
-// The screen of the Arena (tools/arena_page.py puts it in the page, after DATA). ARENA is tools/arena.mjs, GROUND tools/arena_ground.mjs, C is combos.mjs.
+// The screen of the Arena (tools/arena_page.py puts it in the page, after DATA). ARENA is tools/arena.mjs, GROUND tools/arena_ground.mjs, SEARCH tools/arena_search.mjs, C is combos.mjs.
 const $ = id => document.getElementById(id), boards = new Map(), HEIGHTS = [...new Set(Object.values(DATA.arena.enemies).map(e => e.height))].sort((a, b) => a - b);
 // The weapon in hand: its row in DATA.weapons [code, address, name, type, classes], who holds it, and `A`, the board played with it, made once for each weapon
 const weaponOf = key => DATA.weapons.find(w => w[1] === key || w[0] === key);
 let A;
+const boardOf = code => { if (!boards.has(code)) boards.set(code, ARENA.arena(C, GROUND.ground, DATA, code)); return boards.get(code); };
 function take(row, cls = own.cls) {
   own.weapon = row; own.cls = row[4].includes(cls) ? cls : row[4][0];
-  if (!boards.has(row[0])) boards.set(row[0], ARENA.arena(C, GROUND.ground, DATA, row[0]));
-  A = boards.get(row[0]);
+  A = boardOf(row[0]);
 }
 const NAMES = Object.fromEntries(Object.entries(DATA.kinds).map(([k, c]) => [k, DATA.combos.enemies[c].name])), LETTER = DATA.letters, KIND = Object.fromEntries(Object.entries(LETTER).map(([k, l]) => [l, k]));
 const RING = {normal: "n", medium: "m", large: "l"}, TURN = 20, HALF_VIEW = 65 * 16 / 18;
@@ -1933,14 +2351,15 @@ function compute() {
 
 /* `other`: the same fight with another aim, or with every hit on the body, on the head. They are played after the picture, one at a time, so that a press is answered
    at once on a phone; the last two only when their part is open. Then their numbers are written. Last, while nothing moves, what the next press may ask: the ground of
-   a swing is worked out once for each look, and that is most of the time of a fight */
+   a swing is worked out once for each look, and that is most of the time of a fight. All of it waits while a combo is searched: a number that is not known yet is not written */
 const OTHERS = {"": {aim: null}, head: {aim: "head"}, torso: {aim: "torso"}, body: {zone: "body"}, heads: {zone: "head"}}, OPEN = ["body", "heads"];
 let later = 0, ready = [];
+const soon = () => { clearTimeout(later); later = setTimeout(others, 60); };
 function others() {
   clearTimeout(later);
-  const k = Object.keys(OTHERS).find(k => !other[k] && ($("ends").parentElement.open || !OPEN.includes(k)));
+  const k = hunt.job ? undefined : Object.keys(OTHERS).find(k => !other[k] && ($("ends").parentElement.open || !OPEN.includes(k)));
   if (k !== undefined) { other[k] = A.play(own.foes, own.combo, {aim: own.aim, repeat: own.repeat, ...OTHERS[k]}); later = setTimeout(others, 0); }
-  else if (ready.length) { if (!playing) ready.shift()(); later = setTimeout(others, playing ? 400 : 30); return; }
+  else if (ready.length && !hunt.job) { if (!playing) ready.shift()(); later = setTimeout(others, playing ? 400 : 30); return; }
   const of = trust(blows(sim)), some = sim.steps.length && own.foes.length;
   for (const b of document.querySelectorAll("[data-aim]")) { const game = other[b.dataset.aim]; b.lastChild.textContent = some && game ? `${worth(game.damage, of)} · ${game.kills.length} dead` : ""; }
   $("better").innerHTML = aimed();
@@ -2229,7 +2648,7 @@ function redraw() {
   $("ends").parentElement.hidden = !foes;
   $("promise").innerHTML = blows(sim) && foes ? TRUST.slice(1).map(x => `<span class="${x.id}"${x === of ? ' aria-current="true"' : ""}><b>${x.many}</b> ${x.name}</span>`).join("") + `<i>${of.tells()}</i>` : "";
   for (const b of document.querySelectorAll("[data-aim]")) { const k = b.dataset.aim; b.setAttribute("aria-pressed", (own.aim || "") === k); }
-  clearTimeout(later); later = setTimeout(others, 60);
+  offers(); soon();
   const parts = better()[1];
   $("better").innerHTML = aimed(); $("parts").hidden = !parts; $("parts").lastChild.innerHTML = parts;
   $("lacks").innerHTML = lacks(); $("lacks").hidden = !$("lacks").innerHTML;
@@ -2314,7 +2733,7 @@ let chosen = null;
 function menu(p, where) {
   rewind();
   if (p.closed) { say(`This place is closed: the ${NAMES[p.closed.kind]} stands too close to it.`); return; }
-  chosen = p; $("where").textContent = p.foe ? `${NAMES[p.kind]}, ${where}` : `Free place, ${where}`; $("remove").hidden = !p.foe;
+  chosen = p; $("where").textContent = p.foe ? `${NAMES[p.kind]}, ${where}` : `Free place, ${where}`; $("remove").hidden = !p.foe; picks(Object.keys(DATA.kinds));
   $("menu").showModal(); icons();
 }
 function icons() { for (const c of document.querySelectorAll("canvas[data-sprite]")) { const s = sprite(c.dataset.sprite, 2).c; c.width = 88; c.height = 68; c.getContext("2d").drawImage(s, 44 - s.width / 2, 68 - s.height); } }
@@ -2361,8 +2780,11 @@ function nearestFree(kind, n) {
   return free.sort((a, b) => off(a) - off(b) || a - b)[0] ?? n;
 }
 for (const b of document.querySelectorAll("[data-pick]")) b.onclick = () => {
-  const kind = b.dataset.pick, rest = own.foes.filter(f => f !== chosen.foe);
-  $("menu").close(); board([...rest, {kind, n: A.toward(kind, A.angle(chosen.ring, chosen.n)), wait: !!chosen.wait}]);
+  const kind = b.dataset.pick;
+  $("menu").close();
+  if (!chosen) { hunt.target = kind; ask("kill"); return; }      // « Kill first »
+  const rest = own.foes.filter(f => f !== chosen.foe);
+  board([...rest, {kind, n: A.toward(kind, A.angle(chosen.ring, chosen.n)), wait: !!chosen.wait}]);
 };
 $("remove").onclick = () => { $("menu").close(); board(own.foes.filter(f => f !== chosen.foe)); };
 $("close").onclick = () => $("menu").close();
@@ -2448,6 +2870,107 @@ $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(location.href); say("Copied: the link opens this weapon, this combo and this board."); }
   catch { say("The browser did not let the page copy: the address of the page is the link."); }
 };
+/* ---- « Find a combo for this board »: tools/arena_search.mjs, a few ms at each picture, so that a press is answered while it works. What it found is about one board, one aim, one
+   question and one list of weapons (`about`): another one stops the search and closes the answer. A combo that is tried changes none of them: the cards stay */
+const HUNT = SEARCH.search({arena: ARENA.arena, ground: GROUND.ground, C, data: DATA}), SLICE = 10, CARDS = 3, LINK = 60;      // ms at each picture; cards; steps that an address holds
+const hunt = {goal: null, target: null, all: false, job: null, about: ""};
+const life = kind => DATA.combos.enemies[DATA.kinds[kind]].health, kinds = () => [...new Set(own.foes.map(f => f.kind))].sort((a, b) => life(b) - life(a));      // the most health first
+const armory = () => hunt.all ? DATA.weapons.filter(w => w[4].includes(own.cls)).map(w => w[0]) : [own.weapon[0]];
+const about = () => JSON.stringify([own.foes.map(key).sort(), own.aim, hunt.goal, hunt.goal === "kill" && hunt.target, armory()]);
+function offers() {
+  if (hunt.goal && hunt.about !== about()) quit();
+  const list = kinds();
+  if (hunt.goal !== "kill") hunt.target = list[0];
+  for (const b of document.querySelectorAll("[data-goal]")) { b.disabled = !list.length; b.setAttribute("aria-pressed", b.dataset.goal === hunt.goal); }
+  $("prey").textContent = list.length ? `: ${NAMES[hunt.target]}${list.length > 1 ? " ▾" : ""}` : "";
+  for (const b of document.querySelectorAll("[data-with]")) b.setAttribute("aria-pressed", (b.dataset.with === "all") === hunt.all);
+  document.querySelector('[data-with="all"]').textContent = `All my ${DATA.classes[own.cls][0]} weapons`;
+  $("nobody").hidden = !!list.length;
+}
+function ask(goal) {
+  wipe(); hunt.goal = goal; hunt.about = about(); offers();
+  const job = hunt.job = HUNT.start({foes: own.foes, weapons: armory(), question: goal, blows: 2, target: goal === "kill" ? hunt.target : undefined, aim: own.aim});
+  $("works").hidden = false; $("tried").value = 0;
+  const next = () => requestAnimationFrame(() => setTimeout(seek)), seek = () => {      // after the picture and not before it: what a press changed is seen first
+    if (hunt.job !== job) return;
+    const over = job.work(SLICE);
+    $("tried").value = job.progress;
+    if (over) { rest(); tell(job.answer); } else next();
+  };
+  next();
+}
+function rest() {      // the search is over, or stopped: « Stop » goes, the focus that it had is given to the question, and the work ahead goes on
+  hunt.job = null;
+  if ($("works").contains(document.activeElement)) document.querySelector(`[data-goal=${hunt.goal}]`).focus({preventScroll: true});
+  $("works").hidden = true; soon();
+}
+function wipe() { $("said").textContent = ""; $("answer").replaceChildren(); }
+function quit() { rest(); wipe(); hunt.goal = null; }
+// The kinds on the board, in the dialog of the places
+function choose() { chosen = null; $("where").textContent = "Kill first"; $("remove").hidden = true; picks(kinds()); $("menu").showModal(); icons(); }
+function picks(list) { for (const b of document.querySelectorAll("[data-pick]")) b.hidden = !list.includes(b.dataset.pick); $("remove").before(...list.map(k => document.querySelector(`[data-pick=${k}]`))); }
+
+const near = x => x.toFixed(1);
+// What was found, in words. `time`: no combo kills in time, the values are parts of the health
+function tell({same, tie, more, lead, none, skipped, tried}) {
+  const kill = hunt.goal === "kill", prey = NAMES[hunt.target], time = none === "time", late = e => e.value ?? Infinity;
+  const list = (kill && !time ? [...same].sort((a, b) => late(a) === late(b) ? b.done - a.done : late(a) - late(b)) : same).slice(0, CARDS);
+  const tied = tie === "open" ? "No clear winner here: now one is ahead, now another." : tie === "same" ? ["", "This one, and others do the same here.", "These two do the same here.", "These three do the same here."][list.length] : "This one comes out ahead here.";
+  const why = {nobody: "None of these attacks reaches anybody here.", waits: `The ${prey} stands behind another enemy: nothing reaches it yet.`, attacks: "None of the attacks that this page can show reaches anybody here.", time: `No combo tried here kills the ${prey} within 12 s. ${tied}`};
+  const next = !none && !tie && lead ? kill ? lead.ahead === null ? "The next one often does not kill it in time. " : `≈ ${near(lead.ahead)} s sooner than the next one. ` : `≈ ${fmt(lead.ahead)} more than the next one. ` : "";
+  const left = new Map(); for (const s of skipped) { const type = hunt.all ? weaponOf(s.weapon)[3] : ""; left.set(type, (left.get(type) || new Set()).add(s.name)); }
+  const names = [...left].map(([type, set]) => type ? `${type} (${[...set].join(" · ")})` : [...set].join(" · ")), one = left.size === 1 && [...left.values()][0].size === 1;
+  $("said").textContent = why[none] || tied;
+  $("answer").innerHTML = (list.length ? `<p class="small">${next}No blessings, perks or talents.${more || same.length > CARDS ? " Others may do as much." : ""}</p><ul class="trio">${list.map(e => card(e, time)).join("")}</ul>` : "")
+    + (names.length ? `<p class="small">Not compared: ${esc(names.join("; "))}. This page cannot show ${one ? "it" : "them"}.</p>` : "")
+    + (list.length ? `<details class="more"><summary>How sure is that?</summary><ul class="plain">${[
+      "It is an estimate, like every number after the first attack.",
+      `${fmt(tried.combos)} combos were compared by a rough count, each direction to look first counted apart. ${fmt(tried.played)} of them were then played on your board, not all.`,
+      `Those at the top were each played on ${tried.boards} boards more, where everyone stands a little elsewhere. “Ahead” means ahead on 9 of 10 of them. So the board as drawn may give a slightly other number than the card.`,
+      ...own.foes.some(f => f.kind === "mauler") ? ["The game misses the head of a Scab Mauler more often than supposed here: the answer is a little too sure."] : []].map(x => `<li>${x}</li>`).join("")}</ul></details>` : "");
+  for (const [i, b] of $("answer").querySelectorAll(".trio button").entries()) b.onclick = () => attempt(list[i]);
+}
+// The steps of one round: a turn, then the combo
+const round1 = e => [...e.turn ? ["t" + e.turn] : [], ...e.combo], long = e => e.steps.length > LINK;
+function card(e, time) {
+  const row = weaponOf(e.weapon), [value, words] = worthOf(e, time);
+  return `<li>${hunt.all ? `<p class="arm"><span class="arm">${DATA.arms[row[3]]}</span><span>${esc(row[3])}<small>${esc(row[2])}</small></span></p>` : ""}<p class="row1">${chips(e)}</p>`
+    + (e.round ? "<small>Then again, with a turn before each round</small>" : e.steps.length > round1(e).length ? "<small>Then again</small>" : "") + (long(e) ? "<small>Too long for a link: “Try it” gives one round</small>" : "")
+    + `<p class="val"><b>${value}</b><small>${words}</small></p><button type="button">Try it on the board</button></li>`;
+}
+// The colors and the stars of « Your combo », without a fight. A step that does not follow comes after a hammer that was stopped: from rest
+function chips(e) {
+  const mark = DATA.combos.marks[e.weapon], any = Object.values(DATA.combos.enemies)[0];
+  let state = C.REST;
+  return round1(e).map(id => {
+    if (A.isTurn(id)) return `<span class="move t-look">${word(id)}</span>`;
+    const find = () => C.choices(mark, state).find(m => m.id === id), m = find() || (state = C.REST, find());
+    if (!m) return `<span class="move t-look">${id}</span>`;
+    const [after, did] = C.apply(DATA.combos, mark, state, m, any, []);
+    state = after;
+    return `<span class="move t-${m.step}">${id === "On" ? "Special on" : id.replace(/-on$/, "") + (did.on ? "*" : "")}</span>`;
+  }).join("");
+}
+// [the number, what it is]. For a kill, a combo that does not kill on the board as it is placed has a part of the health as its value, never seconds: `dies` tells them apart
+function worthOf(e, time) {
+  const prey = NAMES[hunt.target], whole = x => String(Math.round(x)), part = x => Math.round(100 * x) + "%", dies = () => boardOf(e.weapon).play(own.foes, e.steps, {aim: own.aim}).foes.some(f => f.kind === hunt.target && f.dead !== undefined);
+  const likely = (f, unit = "") => { const [a, b] = [f(e.least), e.most === null ? "more than 12" : f(e.most)]; return a === b ? "" : `, likely ${a} to ${b}${unit}`; };
+  if (hunt.goal === "reach") return [`≈ ${whole(e.value)} hit`, `by the first two attacks${likely(whole)}`];
+  if (hunt.goal === "clear") return [`≈ ${whole(e.value)} dead`, `in 5 s${likely(whole)}`];
+  if (time) return [`≈ ${part(e.value)}`, `of the health of the ${prey}, within 12 s${likely(part)}`];
+  if (e.value !== null && (e.value > 1 || dies())) return [`≈ ${near(e.value)} s`, `to kill the ${prey}${likely(near, " s")}`];
+  return [!e.done ? "Often not dead" : `Dead ${e.done < .2 ? "now and then" : e.done < .42 ? "1 time in 3" : e.done < .59 ? "1 time in 2" : e.done < .75 ? "2 times in 3" : "most of the time"}`, `the ${prey}, within 12 s`];
+}
+// On the board, ready to be played. The steps hold their rounds: with Repeat, the first turn would come again
+function attempt(e) {
+  own.combo = long(e) ? round1(e) : [...e.steps]; own.repeat = false;
+  hold(weaponOf(e.weapon)[1]); named(); show(); $("play").focus({preventScroll: true});
+}
+$("find").onclick = () => { const open = $("panel").hidden; $("panel").hidden = !open; $("find").setAttribute("aria-expanded", open); if (hunt.job) { quit(); offers(); } };
+for (const b of document.querySelectorAll("[data-goal]")) b.onclick = () => b.dataset.goal === "kill" && kinds().length > 1 ? choose() : ask(b.dataset.goal);
+for (const b of document.querySelectorAll("[data-with]")) b.onclick = () => { hunt.all = b.dataset.with === "all"; hunt.goal ? ask(hunt.goal) : offers(); };
+$("halt").onclick = () => { quit(); offers(); };
+
 const thumbs = () => { for (const [i, b] of document.querySelectorAll("[data-group]").entries()) paint(b.querySelector("canvas"), A.fill(DATA.groups[i][1]), null, 0, 0, false); };
 const colors = () => { palette = {}; drawn.clear(); thumbs(); who(); wake(); };
 new MutationObserver(colors).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
