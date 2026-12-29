@@ -11,6 +11,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cogmaxxing: Darktide blessings. The title of the page and one example from it.">
 <meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href*='.html']:not([href^=http])"},"eagerness":"conservative"}]}</script>
 <link rel="describedby" href="llms.txt">
 <meta name="color-scheme" content="dark light"><script>
 const keptTheme = () => { let t; try { t = localStorage.getItem("theme"); } catch { t = window.name.replace("theme=", ""); } return /^(dark|light)$/.test(t) ? t : ""; };
@@ -22,7 +23,7 @@ document.documentElement.dataset.theme = keptTheme();
 :root[data-theme=light]{--bg:#e4dfd4;--card:#eeeae1;--ink:#2b2d30;--soft:#565a5f;--line:#c6bfb0;--nbg:#d8d2c4;--nink:#43474c;--pit:#dad4c7;--lift:#f5f1e8;--pill:#eeeae1;--on:#f6f2e8;--onbug:#f6f2e8;--strong:#17181a;--shade:#3d352466;--faint:#c9c3b7;--went:#6a6e72;--acc:#6f4300;--link:#0a5e7c;--ok:#1e4e37;--okbg:#d5e0cf;--best:#b4d0ab;--onbest:#1d2a1c;--diff:#a21a21;--diffbg:#ecd5cd;--said:#2151b4;--code:#0b6152;--extra:#834900;--agree:#226334;--name-only:#93306a;--not-found:#5c3bae;--veteran:#205104;--zealot:#8c4302;--psyker:#6334c4;--ogryn:#693d35;--arbitrator:#0f54a3;--hive-scum:#655700;--skitarius:#af1117;--sister-novitiate:#9f1d76;--infested:#1a6345;--flak:#615645;--maniac:#a80f4d;--unyielding:#8b1eb0;--carapace:#025f79;--block:#4f5865;--Vanguard:#3340d6;--Strikedown:#854350;--Relentless:#0a6605;--Assassin:#4c4500;--far:.84;--done:.9;color-scheme:light;scrollbar-color:var(--went) var(--bg)}
 .s-different{--c:var(--diff)}.s-extra{--c:var(--extra)}.s-not_found{--c:var(--not-found)}.s-agree{--c:var(--agree)}.s-name_only{--c:var(--name-only)}.s-already{--c:var(--nink)}.s-other{--c:var(--soft)}
 *{box-sizing:border-box}
-html{scrollbar-gutter:stable}/* a short page has no scroll bar: its head keeps its place */
+html{scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-text)/1.55 "Segoe UI",system-ui,sans-serif}
 main{max-width:84rem;margin:0 auto;padding:2rem 1rem 4rem}
 h1{font-size:var(--fs-title);line-height:1.15;margin:0 0 .75rem;text-wrap:balance}
@@ -71,7 +72,6 @@ p.site{display:flex;align-items:center;gap:.75rem}p.site .tosearch{margin-left:a
 .credits::before,.credits .portrait{content:'';position:absolute;right:1.5rem;bottom:calc(100% + 1px);width:60px;height:78px}.credits::before{image-rendering:pixelated;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAaCAMAAACAXYxPAAAAY1BMVEUAAAALDRAvLjQzJx8zSW86KSA/WmtKPTRKSlBKapxLOjFuPSZuYVZvSix6YVKXj4SkYj+mXEeoeiKpu9S5rZDEvrLPpXzSPzTZmV/cxZTgrU7s483u6uDwuYP70qL78dj79OgOAPhaAAAAAXRSTlMAQObYZgAAANNJREFUeNpVkIsagiAMhTmmlVippRYqs/d/ys7AFA+7wP8NmTMmCAagm1SYMc89Y8r6mUsNKaxvF9rtCC8iagdYF4WIFEWdQv89E37PPoUfouAbZIcYhrZth0G3kS0UKRW3G1yQZVnYOYWwcIFelTnHM+GD1LFgZHKAXeFJv2+fFiGfVmhVo8Wd+l+PkJXT1IlYnaHdK6d350Wb0jeRVmpT0Jf/lVPnfegU4mP/vBG1/jur2XfwfSRlmeeIcR8dTwrzA3xRiHFjTdNUFdaUTHmXMeYHuuwUY6NFxvwAAAAASUVORK5CYII=) 0 0/100% 100%}
 .n{color:var(--acc);font-weight:600}
 .name{position:relative}
-/* a title has a colour when its part is about a thing that has one, such as a class */
 [style*="--c:"] :is(h3,.fold>summary),section[style*="--c:"]>h2{color:var(--c)}
 ul{list-style:none;margin:0;padding:0}
 .menu{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem;background:var(--bg);padding:.75rem 0;margin:0 0 1.5rem;border-bottom:1px solid var(--line)}
@@ -80,7 +80,7 @@ ul{list-style:none;margin:0;padding:0}
 .menu a[style]{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 .menu a[aria-current],.menu a[style][aria-current]{background:var(--c);border-color:var(--c);color:var(--on);font-weight:600}
 [data-view]{scroll-margin-top:20rem}
-[data-view][hidden]{display:none}
+[data-view][hidden],[data-opens=first] [data-view]~[data-view],[data-opens=part] [data-view]:not(:target){display:none}
 .row,section>div,section>details{scroll-margin-top:6rem}
 .parts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;max-width:none}
 td .parts{margin:0}
@@ -89,7 +89,6 @@ td .parts{margin:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:.75rem;max-width:70rem;margin:1rem 0}
 .cards a{display:block;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:.8rem .95rem;text-decoration:none}
 .cards a:hover{border-color:var(--acc)}
-/* a card has a colour when it is about a class, which has one */
 .cards a[style]{border-top:4px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}
 .cards a[style]:hover{border-color:var(--c)}
 .cards b.n{display:inline;font-size:inherit;margin:0}
@@ -205,15 +204,13 @@ td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(-
 .plain{list-style:disc;max-width:46rem;padding:.8rem 1rem .8rem 2.2rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 .plain li+li{margin-top:.35rem}
 .plain summary{font-size:inherit;color:var(--link)}.plain ul{list-style:disc;padding:.4rem 0 0 1.2rem}
-@media (max-width:1050px){/* the tabs, on two lines when one is too short */.pages{gap:0;flex-wrap:wrap}.pages a{padding:.45rem .4rem;font-size:var(--fs-small);white-space:nowrap}}
+@media (max-width:1050px){.pages{gap:0;flex-wrap:wrap}.pages a{padding:.45rem .4rem;font-size:var(--fs-small);white-space:nowrap}}
 @media (max-width:860px){.pages a{padding:.65rem .3rem;font-size:var(--fs-note)}}
 @media (max-width:640px){main{padding-top:1rem}p.site{display:grid;grid-template-columns:1fr auto auto;gap:.15rem .5rem;font-size:var(--fs-note)}p.site span{grid-area:2/1/auto/-1;line-height:1.4}.index,.legend,.versions li{grid-template-columns:minmax(0,1fr)}.versions li>p{grid-column:1}.legend dd{margin-bottom:.4rem}.index dd{grid-template-columns:minmax(0,1fr)}.thing th,.thing td{padding-right:.6rem}.thing .num,.thing .num:last-child{min-width:3.2rem}.thing .list th,.thing .list td{padding-right:.45rem}.thing .list .num,.thing .list .num:last-child{min-width:2.5rem}.thing th.num{white-space:normal}.thing .at{min-width:4.3rem}.thing .what{min-width:5rem}.thing h5 small{display:block;margin:0}.chip:first-of-type{margin-left:0}.thing .row>div+div{border-left:0;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.5rem}#overview tr,#overview td{display:block}#overview th{display:none}#overview td{border:0;padding:0}#overview tr{border-bottom:1px solid var(--line);padding:.5rem 0}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px solid var(--line)}.seen{grid-template-columns:minmax(0,1fr)}.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.25rem;padding:.6rem 1rem}.menu a{flex:none}}
-/* under the finger of a player, 40 pixels: the thing itself, or the empty area around it when it stands in a row of its kind */
 @media (max-width:640px){button,select,input:not([type=checkbox]){min-height:2.5rem;box-sizing:border-box}summary{padding-block:max(0px,(2.5rem - 1lh)/2)}
 .places>summary{margin-block:-.35rem}
 .menu a,.parts a{position:relative}.menu a::after,.parts a::after{content:"";position:absolute;inset:-.3rem 0}.parts{row-gap:.5rem}.parts a{padding-block:.2rem}.up{padding-block:.45rem}
-/* a name that is a link at the head of a row: the area is above it, where nothing else is pressed */.name::after{content:"";position:absolute;inset:-.7rem 0 -.3rem}}
-
+.name::after{content:"";position:absolute;inset:-.7rem 0 -.3rem}}
 .bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;background:var(--bg);border-bottom:1px solid var(--line);margin:1.25rem 0 0;padding:.6rem 0}
 .bar :is(input,select,button){font:inherit;font-size:var(--fs-small);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.3rem .7rem}
 .bar input{flex:1 1 11rem;min-width:0}.bar select{flex:0 1 14rem;min-width:0}.bar button{cursor:pointer}.bar button:hover{border-color:var(--acc)}
@@ -244,37 +241,35 @@ section>h2{font-size:var(--fs-part);margin:1.75rem 0 .5rem;scroll-margin-top:7re
 @media (max-width:640px){.bar{position:static}.bar input{flex:1 0 100%}.bar select{flex:1 0 100%}.b,section>h2{scroll-margin-top:1rem}.heads{display:none}
 .b>summary{grid-template-columns:minmax(0,1fr);padding:.6rem .1rem}.b>summary>:not(:first-child){padding-left:1.15rem}.b>summary .when::before{content:"When: ";color:var(--soft)}
 .more{padding:.1rem .5rem .8rem 1.25rem}.more table,.more tbody,.more tr,.more td{display:block}.more thead{display:none}.more tr{border-bottom:1px solid var(--line);padding:.4rem 0}.more td{border:0;padding:.1rem 0}
-.more td[data-h]::before{content:attr(data-h) ": ";color:var(--soft);font-size:var(--fs-note)}.more td i:first-of-type{display:inline}}
-</style></head><body><main>
+.more td[data-h]::before{content:attr(data-h) ": ";color:var(--soft);font-size:var(--fs-note)}.more td i:first-of-type{display:inline}}</style></head><body><main>
 <p class="site"><b><a href="index.html">Cogmaxxing</a></b> <span>Darktide weapons, combos, enemies, talents, blessings, bugs, patches and glossary, checked against the game’s code</span><button type="button" class="tosearch" aria-haspopup="dialog" hidden>Search</button><button type="button" class="theme" hidden>Light mode</button></p>
 <script>
 (() => {
-  const root = document.documentElement, b = document.querySelector(".theme"), device = matchMedia("(prefers-color-scheme:light)");
-  const light = () => root.dataset.theme ? root.dataset.theme === "light" : device.matches, say = () => { b.textContent = light() ? "Dark mode" : "Light mode"; };
-  const again = () => { root.dataset.theme = keptTheme(); say(); };      // another tab, or the page after this one, has changed it
-  b.onclick = () => { const t = root.dataset.theme = light() ? "dark" : "light"; try { localStorage.setItem("theme", t); } catch { window.name = "theme=" + t; } say(); };
-  device.onchange = say; addEventListener("storage", again); addEventListener("pageshow", ev => { if (ev.persisted) again(); });
-  b.hidden = false; say();
+const root = document.documentElement, b = document.querySelector(".theme"), device = matchMedia("(prefers-color-scheme:light)");
+const light = () => root.dataset.theme ? root.dataset.theme === "light" : device.matches, say = () => { b.textContent = light() ? "Dark mode" : "Light mode"; };
+const again = () => { root.dataset.theme = keptTheme(); say(); };
+b.onclick = () => { const t = root.dataset.theme = light() ? "dark" : "light"; try { localStorage.setItem("theme", t); } catch { window.name = "theme=" + t; } say(); };
+device.onchange = say; addEventListener("storage", again); addEventListener("pageshow", ev => { if (ev.persisted) again(); });
+b.hidden = false; say();
 })();
 </script>
 <dialog id="search" aria-label="Search the whole site"><form class="seek" role="search"><input type="search" aria-label="Search the whole site" placeholder="A weapon, a talent, an enemy, a bug" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><p role="status"></p><ul></ul></form><button type="button">Close</button></dialog>
 <script>
 (() => {
-  const form = document.querySelector(".seek"), field = form.querySelector("input"), said = form.querySelector("p"), box = form.closest("dialog"), b = document.querySelector(".tosearch");
-  const show = () => { if (box && !box.open) box.showModal(); field.focus(); field.select(); };
-  let asked = false;
-  field.addEventListener("focus", () => {
-    if (asked) return;
-    const s = document.createElement("script"); asked = true; s.src = "search.js";
-    s.onerror = () => { s.remove(); asked = false; said.textContent = "The search did not load. Leave the field and come back to try again."; };
-    document.head.append(s);
-  });
-  // Ctrl+K, Cmd+K on a Mac. While the search or another dialog is open, the key stays the browser's
-  const mac = /^(Mac|iP)/.test(navigator.platform), at = b || field;
-  at.title = `Search the whole site (${mac ? "Cmd" : "Ctrl"}+K)`; at.setAttribute("aria-keyshortcuts", mac ? "Meta+K" : "Control+K");
-  document.addEventListener("keydown", ev => { if (ev.key.toLowerCase() === "k" && ev.ctrlKey !== mac && ev.metaKey === mac && !ev.altKey && !ev.shiftKey && !document.querySelector("dialog[open]")) { ev.preventDefault(); show(); } });
-  form.onsubmit = ev => ev.preventDefault();
-  if (box) { b.onclick = show; b.hidden = false; box.querySelector("button").onclick = () => box.close(); } else form.hidden = false;
+const form = document.querySelector(".seek"), field = form.querySelector("input"), said = form.querySelector("p"), box = form.closest("dialog"), b = document.querySelector(".tosearch");
+const show = () => { if (box && !box.open) box.showModal(); field.focus(); field.select(); };
+let asked = false;
+field.addEventListener("focus", () => {
+if (asked) return;
+const s = document.createElement("script"); asked = true; s.src = "search.js";
+s.onerror = () => { s.remove(); asked = false; said.textContent = "The search did not load. Leave the field and come back to try again."; };
+document.head.append(s);
+});
+const mac = /^(Mac|iP)/.test(navigator.platform), at = b || field;
+at.title = `Search the whole site (${mac ? "Cmd" : "Ctrl"}+K)`; at.setAttribute("aria-keyshortcuts", mac ? "Meta+K" : "Control+K");
+document.addEventListener("keydown", ev => { if (ev.key.toLowerCase() === "k" && ev.ctrlKey !== mac && ev.metaKey === mac && !ev.altKey && !ev.shiftKey && !document.querySelector("dialog[open]")) { ev.preventDefault(); show(); } });
+form.onsubmit = ev => ev.preventDefault();
+if (box) { b.onclick = show; b.hidden = false; box.querySelector("button").onclick = () => box.close(); } else form.hidden = false;
 })();
 </script>
 <nav class="pages" aria-label="Pages"><a href="weapons.html">Weapons</a><a href="combos.html">Combos</a><a href="arena.html">Arena</a><a href="bestiary.html">Bestiary</a><a href="talents.html">Talents</a><a href="blessings.html" aria-current=page>Blessings</a><a href="bugs.html">Bugs</a><a href="1.14.html">Patch notes</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><a href="assistant.html">AI assistant</a></nav>
@@ -287,6 +282,7 @@ section>h2{font-size:var(--fs-part);margin:1.75rem 0 .5rem;scroll-margin-top:7re
 <select id="w" aria-label="Weapon"><option value="" data-k="" data-s="">Every weapon</option><optgroup label="Melee"><option value="1" data-k="melee" data-s="arbites-shock-maul">Arbites Shock Maul</option><option value="2" data-k="melee" data-s="arc-maul">Arc Maul</option><option value="3" data-k="melee" data-s="assault-chainaxe">Assault Chainaxe</option><option value="4" data-k="melee" data-s="assault-chainsword">Assault Chainsword</option><option value="5" data-k="melee" data-s="battle-maul-slab-shield">Battle Maul &amp; Slab Shield</option><option value="6" data-k="melee" data-s="blaze-force-greatsword">Blaze Force Greatsword</option><option value="7" data-k="melee" data-s="blaze-force-sword">Blaze Force Sword</option><option value="8" data-k="melee" data-s="bone-saw">Bone Saw</option><option value="9" data-k="melee" data-s="bully-club">Bully Club</option><option value="10" data-k="melee" data-s="cleaver">Cleaver</option><option value="11" data-k="melee" data-s="combat-axe">Combat Axe</option><option value="12" data-k="melee" data-s="combat-blade">Combat Blade</option><option value="13" data-k="melee" data-s="crowbar">Crowbar</option><option value="14" data-k="melee" data-s="cruncher">Cruncher</option><option value="15" data-k="melee" data-s="crusher">Crusher</option><option value="16" data-k="melee" data-s="delver-s-pickaxe">Delver&#x27;s Pickaxe</option><option value="17" data-k="melee" data-s="devil-s-claw-sword">Devil&#x27;s Claw Sword</option><option value="18" data-k="melee" data-s="duelling-sword">Duelling Sword</option><option value="19" data-k="melee" data-s="heavy-eviscerator">Heavy Eviscerator</option><option value="20" data-k="melee" data-s="heavy-sword">Heavy Sword</option><option value="21" data-k="melee" data-s="latrine-shovel">Latrine Shovel</option><option value="22" data-k="melee" data-s="mace-of-the-righteous">Mace of the Righteous</option><option value="23" data-k="melee" data-s="mechanicus-power-sword">Mechanicus Power Sword</option><option value="24" data-k="melee" data-s="novitiate-blade">Novitiate Blade</option><option value="25" data-k="melee" data-s="novitiate-blade-and-shield">Novitiate Blade and Shield</option><option value="26" data-k="melee" data-s="paired-transonic-blades">Paired Transonic Blades</option><option value="27" data-k="melee" data-s="penitent-eviscerator">Penitent Eviscerator</option><option value="28" data-k="melee" data-s="power-falchion">Power Falchion</option><option value="29" data-k="melee" data-s="power-maul">Power Maul</option><option value="30" data-k="melee" data-s="power-sword">Power Sword</option><option value="31" data-k="melee" data-s="relic-blade">Relic Blade</option><option value="32" data-k="melee" data-s="sapper-shovel">Sapper Shovel</option><option value="33" data-k="melee" data-s="shivs">Shivs</option><option value="34" data-k="melee" data-s="shock-maul">Shock Maul</option><option value="35" data-k="melee" data-s="shock-maul-and-suppression-shield">Shock Maul and Suppression Shield</option><option value="36" data-k="melee" data-s="tactical-axe">Tactical Axe</option><option value="37" data-k="melee" data-s="thunder-hammer">Thunder Hammer</option></optgroup><optgroup label="Ranged"><option value="38" data-k="ranged" data-s="arc-rifle">Arc Rifle</option><option value="39" data-k="ranged" data-s="bolt-pistol">Bolt Pistol</option><option value="40" data-k="ranged" data-s="braced-autogun">Braced Autogun</option><option value="41" data-k="ranged" data-s="combat-shotgun">Combat Shotgun</option><option value="42" data-k="ranged" data-s="double-barrelled-shotgun">Double-Barrelled Shotgun</option><option value="43" data-k="ranged" data-s="dual-autopistols">Dual Autopistols</option><option value="44" data-k="ranged" data-s="dual-stub-pistols">Dual Stub Pistols</option><option value="45" data-k="ranged" data-s="electrokinetic-force-staff">Electrokinetic Force Staff</option><option value="46" data-k="ranged" data-s="exterminator-shotgun">Exterminator Shotgun</option><option value="47" data-k="ranged" data-s="galvanic-rifle">Galvanic Rifle</option><option value="48" data-k="ranged" data-s="grenadier-gauntlet">Grenadier Gauntlet</option><option value="49" data-k="ranged" data-s="hand-flamer">Hand Flamer</option><option value="50" data-k="ranged" data-s="heavy-laspistol">Heavy Laspistol</option><option value="51" data-k="ranged" data-s="heavy-stubber">Heavy Stubber</option><option value="52" data-k="ranged" data-s="helbore-lasgun">Helbore Lasgun</option><option value="53" data-k="ranged" data-s="huntsman-s-shotgun">Huntsman&#x27;s Shotgun</option><option value="54" data-k="ranged" data-s="infantry-autogun">Infantry Autogun</option><option value="55" data-k="ranged" data-s="infantry-lasgun">Infantry Lasgun</option><option value="56" data-k="ranged" data-s="inferno-force-staff">Inferno Force Staff</option><option value="57" data-k="ranged" data-s="kickback">Kickback</option><option value="58" data-k="ranged" data-s="meltagun">Meltagun</option><option value="59" data-k="ranged" data-s="needle-pistol">Needle Pistol</option><option value="60" data-k="ranged" data-s="phosphor-blast-pistol">Phosphor Blast Pistol</option><option value="61" data-k="ranged" data-s="plasma-gun">Plasma Gun</option><option value="62" data-k="ranged" data-s="purgation-flamer">Purgation Flamer</option><option value="63" data-k="ranged" data-s="quickdraw-stub-revolver">Quickdraw Stub Revolver</option><option value="64" data-k="ranged" data-s="recon-lasgun">Recon Lasgun</option><option value="65" data-k="ranged" data-s="ripper-gun">Ripper Gun</option><option value="66" data-k="ranged" data-s="rumbler">Rumbler</option><option value="67" data-k="ranged" data-s="shredder-autopistol">Shredder Autopistol</option><option value="68" data-k="ranged" data-s="spearhead-boltgun">Spearhead Boltgun</option><option value="69" data-k="ranged" data-s="stakethrower">Stakethrower</option><option value="70" data-k="ranged" data-s="subductor-shotpistol-and-riot-shield">Subductor Shotpistol and Riot Shield</option><option value="71" data-k="ranged" data-s="thugshot">Thugshot</option><option value="72" data-k="ranged" data-s="twin-linked-heavy-stubber">Twin-Linked Heavy Stubber</option><option value="73" data-k="ranged" data-s="vigilant-autogun">Vigilant Autogun</option><option value="74" data-k="ranged" data-s="voidblast-force-staff">Voidblast Force Staff</option><option value="75" data-k="ranged" data-s="voidstrike-force-staff">Voidstrike Force Staff</option></optgroup></select>
 <button type="button" id="gap" aria-pressed="false">The text differs from the code</button>
 <p role="status" hidden><span id="said"></span><button type="button">Show all</button></p></div>
+<script>document.querySelector(".bar").hidden = false;</script>
 <section id="melee"><h2>Melee blessings: <span>89</span></h2>
 <div class="heads"><span>Blessing</span><span>What it gives</span><span>When</span></div>
 <details class="b" id="melee-agile" data-w="18 36"><summary><span><b>Agile</b><small>Duelling Sword and Tactical Axe</small></span><span class="gives"><i><b class="n">+10%</b> Weakspot Damage</i><i>A weakspot hit also sets the count of dodges back to zero.</i></span><span class="when">Always, with the weapon in hand.</span><small class="why" hidden></small></summary><div class="more"><p><b class="said">The game:</b> <span data-says="The game">“Refreshed Dodge Efficiency on Weak Spot Hit. +10% Melee Weakspot Damage.”</span></p><p><b>On</b> <a href="weapons.html#only=duelling-sword">Duelling Sword</a>, <a href="weapons.html#only=tactical-axe">Tactical Axe</a>: <a href="weapons.html#only=agile">their numbers side by side</a>.</p><p><b>See</b> <a href="glossary.html#weakspot">Weakspot</a> in the glossary.</p><p class="where">In the code: <code>base_weapon_trait_buff_templates.lua:2635-2659</code>, <code>check_proc_functions.lua:368-370</code>, <code>check_proc_functions.lua:473-475</code>, <code>check_proc_functions.lua:727-733</code></p></div></details>
@@ -480,69 +476,74 @@ section>h2{font-size:var(--fs-part);margin:1.75rem 0 .5rem;scroll-margin-top:7re
 </main>
 <script>
 const MATCH = (() => {
-  const OTHER = [["armor","armour"],["armored","armoured"],["unarmored","unarmoured"],["defense","defence"],["dueling","duelling"],["duelist","duellist"],["barreled","barrelled"],["honor","honour"],["judgment","judgement"],["pulverize","pulverise"],["demonhost","daemonhost"],["knife","combat blade"],["bolter","boltgun"],["chainsaw","chainsword"],["chain saw","chainsword"],["machine gun","heavy stubber"],["grenade launcher","rumbler"],["flamethrower","flamer"],["trauma","voidblast force staff"],["surge","electrokinetic force staff"],["purgatus","inferno force staff"],["brain burst","brain rupture"],["arbites","arbitrator"],["skitarii","skitarius"],["sororitas","sister novitiate"],["dog","pox hound"],["dog","cyber mastiff"],["bon","beast of nurgle"],["boss","beast of nurgle"],["boss","chaos spawn"],["boss","daemonhost"],["boss","plague ogryn"],["boss","pack master"],["boss","admonition champion"],["boss","rinda karnak"],["boss","rodin karnak"],["boss","scab captain"],["who gets hit","arena"],["position","arena"],["cleave simulator","arena"],["surrounded","arena"]], NUMERAL = /^[ivxlc]+[a-g]?$/;
-  const flat = s => s.normalize("NFD").toLowerCase().replace(/[\u0300-\u036f'’‘]/g, "").replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\bmk(?=[ivxlc])/g, "mk ").trim();
-  const words = s => flat(s).split(" ").filter(Boolean);
-  const read = s => { const t = flat(s), own = ` ${t} `, all = own + OTHER.filter(x => own.includes(` ${x[1]} `)).map(x => x[0] + " ").join(""), w = all.trim().split(" ");
-    return { t, all, w, known:OTHER.filter(x => x[1] === t).map(x => x[0]), tight:" " + w.map((_, i) => w.slice(i, i + 3).join("")).join(" ") }; };
-  const has = (n, w) => NUMERAL.test(w) ? n.all.includes(" " + w) : n.all.includes(w) || n.tight.includes(" " + w);
-  const fits = (n, q) => q.every(w => has(n, w));
-  const rank = (n, q, p = q.join(" ")) => !q.length || !fits(n, q) ? 9 : n.t === p || n.known.includes(p) ? 0 : n.t.startsWith(p) ? 1 : q.every(w => n.all.includes(` ${w} `)) ? 2 : q.every(w => n.all.includes(" " + w)) ? 3 : 4;
-  const far = (a, b) => { let old = [], row = [...Array(b.length + 1).keys()];
-    for (let i = 1; i <= a.length; i++) { const now = [i];
-      for (let j = 1; j <= b.length; j++) { const k = +(a[i - 1] !== b[j - 1]); now[j] = Math.min(row[j] + 1, now[j - 1] + 1, row[j - 1] + k); if (k && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) now[j] = Math.min(now[j], old[j - 2] + 1); }
-      old = row; row = now; }
-    return row[b.length]; };
-  const near = (names, q) => { const known = {}, out = [];
-    const cost = (w, x) => { const most = w.length < 4 || NUMERAL.test(w) ? 0 : w.length < 7 ? 1 : 2; if (Math.abs(w.length - x.length) > most) return 9; const d = known[w + " " + x] ??= far(w, x); return d > most ? 9 : d; };
-    names.forEach((n, i) => { let sum = 0; for (const w of q) { if (!has(n, w)) sum += Math.min(...n.w.map(x => cost(w, x))); if (sum > 8) return; } if (q.length) out.push([sum, n.w.length, i]); });
-    return out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(x => x[2]); };
-  return { words, read, fits, rank, near };
+const OTHER = [["armor","armour"],["armored","armoured"],["unarmored","unarmoured"],["defense","defence"],["dueling","duelling"],["duelist","duellist"],["barreled","barrelled"],["honor","honour"],["judgment","judgement"],["pulverize","pulverise"],["demonhost","daemonhost"],["knife","combat blade"],["bolter","boltgun"],["chainsaw","chainsword"],["chain saw","chainsword"],["machine gun","heavy stubber"],["grenade launcher","rumbler"],["flamethrower","flamer"],["trauma","voidblast force staff"],["surge","electrokinetic force staff"],["purgatus","inferno force staff"],["brain burst","brain rupture"],["arbites","arbitrator"],["skitarii","skitarius"],["sororitas","sister novitiate"],["dog","pox hound"],["dog","cyber mastiff"],["bon","beast of nurgle"],["boss","beast of nurgle"],["boss","chaos spawn"],["boss","daemonhost"],["boss","plague ogryn"],["boss","pack master"],["boss","admonition champion"],["boss","rinda karnak"],["boss","rodin karnak"],["boss","scab captain"],["who gets hit","arena"],["position","arena"],["cleave simulator","arena"],["surrounded","arena"]], NUMERAL = /^[ivxlc]+[a-g]?$/;
+const flat = s => s.normalize("NFD").toLowerCase().replace(/[\u0300-\u036f'’‘]/g, "").replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\bmk(?=[ivxlc])/g, "mk ").trim();
+const words = s => flat(s).split(" ").filter(Boolean);
+const read = s => { const has = {}, once = (k, make) => has[k] ??= make(); return {
+get t() { return once("t", () => flat(typeof s === "function" ? s() : s)); },
+get all() { return once("all", () => { const own = ` ${this.t} `; return own + OTHER.filter(x => own.includes(` ${x[1]} `)).map(x => x[0] + " ").join(""); }); },
+get w() { return once("w", () => this.all.trim().split(" ")); },
+get known() { return once("known", () => OTHER.filter(x => x[1] === this.t).map(x => x[0])); },
+get tight() { return once("tight", () => " " + this.w.map((_, i) => this.w.slice(i, i + 3).join("")).join(" ")); } }; };
+const has = (n, w) => NUMERAL.test(w) ? n.all.includes(" " + w) : n.all.includes(w) || n.tight.includes(" " + w);
+const fits = (n, q) => q.every(w => has(n, w));
+const rank = (n, q, p = q.join(" ")) => !q.length || !fits(n, q) ? 9 : n.t === p || n.known.includes(p) ? 0 : n.t.startsWith(p) ? 1 : q.every(w => n.all.includes(` ${w} `)) ? 2 : q.every(w => n.all.includes(" " + w)) ? 3 : 4;
+const far = (a, b) => { let old = [], row = [...Array(b.length + 1).keys()];
+for (let i = 1; i <= a.length; i++) { const now = [i];
+for (let j = 1; j <= b.length; j++) { const k = +(a[i - 1] !== b[j - 1]); now[j] = Math.min(row[j] + 1, now[j - 1] + 1, row[j - 1] + k); if (k && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) now[j] = Math.min(now[j], old[j - 2] + 1); }
+old = row; row = now; }
+return row[b.length]; };
+const near = (names, q) => { const known = {}, out = [];
+const cost = (w, x) => { const most = w.length < 4 || NUMERAL.test(w) ? 0 : w.length < 7 ? 1 : 2; if (Math.abs(w.length - x.length) > most) return 9; const d = known[w + " " + x] ??= far(w, x); return d > most ? 9 : d; };
+names.forEach((n, i) => { let sum = 0; for (const w of q) { if (!has(n, w)) sum += Math.min(...n.w.map(x => cost(w, x))); if (sum > 8) return; } if (q.length) out.push([sum, n.w.length, i]); });
+return out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(x => x[2]); };
+return { words, read, fits, rank, near };
 })();const marks = (elements, q) => { const all = [], one = q.length && RegExp(q.map(w => [...w].join("['’‘]?")).join("|"), "gi");
-  if (one) for (const e of elements) for (const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); walk.nextNode();) for (const m of walk.currentNode.data.matchAll(one)) { const r = new Range(); r.setStart(walk.currentNode, m.index); r.setEnd(walk.currentNode, m.index + m[0].length); all.push(r); }
-  if (window.Highlight) CSS.highlights.set("found", new Highlight(...all)); };
+if (one) for (const e of elements) for (const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); walk.nextNode();) for (const m of walk.currentNode.data.matchAll(one)) { const r = new Range(); r.setStart(walk.currentNode, m.index); r.setEnd(walk.currentNode, m.index + m[0].length); all.push(r); }
+if (window.Highlight) CSS.highlights.set("found", new Highlight(...all)); };
 (() => {
-  const $ = id => document.getElementById(id), all = [...document.querySelectorAll(".b")], bar = document.querySelector(".bar"), field = $("q"), pick = $("w"), said = $("said"), none = document.querySelector(".none");
-  const names = all.map(e => MATCH.read(e.querySelector("b").textContent)), shown = e => [...e.querySelectorAll("summary b, .gives, .when")], under = e => [...e.querySelectorAll("[data-says]")];
-  const line1 = all.map(e => MATCH.read(shown(e).map(x => x.textContent).join(" "))), whole = all.map(e => MATCH.read([...shown(e), ...under(e)].map(x => x.textContent).join(" "))), kindOf = e => e.id.split("-")[0];
-  const has = (e, w) => e.dataset.w.split(" ").includes(w), slugs = [...pick.options].map(o => o.dataset.s);
-  const first = all.map(e => ["gives", "when"].map(f => e.querySelector("." + f).innerHTML));
-  let S;
-  const read = () => { const h = location.hash.slice(1), p = new URLSearchParams(h.includes("=") ? h : ""), at = slugs.indexOf(p.get("w") || "");
-    S = { k:["melee", "ranged"].includes(p.get("k")) ? p.get("k") : "", w:at > 0 ? slugs[at] : "", gap:p.get("gap") === "1", q:p.get("q") || "" }; };
-  const written = () => { const p = new URLSearchParams(); if (S.k) p.set("k", S.k); if (S.w) p.set("w", S.w); if (S.gap) p.set("gap", "1"); if (S.q) p.set("q", S.q); return "#" + p; };
-  const go = change => { Object.assign(S, change); history.replaceState(null, "", written()); draw(); };
-  function draw() {
-    const words = MATCH.words(S.q), at = slugs.indexOf(S.w), w = at > 0 ? pick.options[at].value : "", seen = { melee:0, ranged:0 };
-    const open = e => (!S.k || kindOf(e) === S.k) && (!w || has(e, w)) && (!S.gap || (w && e.querySelector('[data-f="gap"]') ? line(e, w).querySelector('[data-f="gap"]').textContent !== "–" : "gap" in e.dataset));
-    let right = all.map((e, n) => MATCH.fits(whole[n], words)), close = false;
-    if (!right.some(Boolean)) { const near = MATCH.near(names, words); close = near.some(n => open(all[n])); right = all.map((e, n) => near.includes(n)); }
-    all.forEach((e, n) => {
-      const on = right[n] && open(e);
-      e.hidden = !on; seen[kindOf(e)] += on;
-      const mine = w && on ? line(e, w) : null;
-      ["gives", "when"].forEach((f, k) => { const c = mine && mine.querySelector(`[data-f="${f}"]`), text = c ? c.innerHTML : first[n][k], to = e.querySelector("." + f); if (to.innerHTML !== text) to.innerHTML = text; });
-      e.querySelectorAll("tr[data-w]").forEach(r => r.classList.toggle("on", r === mine));
-      const why = e.querySelector(".why"), from = on && words.length && !close && !MATCH.fits(line1[n], words) ? under(e).find(x => words.some(w => MATCH.fits(MATCH.read(x.textContent), [w]) && !MATCH.fits(line1[n], [w]))) : null;
-      why.hidden = !from; why.textContent = from ? from.dataset.says + ": " + from.textContent : "";
-    });
-    marks(words.length ? all.filter(e => !e.hidden).flatMap(e => [...shown(e), e.querySelector(".why")]) : [], close ? [] : words);
-    for (const k in seen) { $(k).hidden = !seen[k]; $(k).querySelector("h2 span").textContent = seen[k]; }
-    const total = seen.melee + seen.ranged, on = S.k || S.w || S.gap || S.q.trim();
-    bar.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === S.k));
-    $("gap").setAttribute("aria-pressed", S.gap); pick.selectedIndex = Math.max(at, 0);
-    if (document.activeElement !== field) field.value = S.q;
-    said.textContent = !on ? "" : (close ? `No blessing has “${S.q.trim()}”. Close to it: ` : "") + `${total} of ${all.length} blessings. `; said.parentNode.hidden = !on; none.hidden = total > 0;
-  }
-  const line = (e, w) => [...e.querySelectorAll("tr[data-w]")].find(r => has(r, w)) || null;
-  const clear = () => { field.value = ""; go({ k:"", w:"", gap:false, q:"" }); };
-  function reach() { const h = decodeURIComponent(location.hash.slice(1)), e = h && !h.includes("=") && $(h); if (!e || !e.matches(".b")) return false; if (e.hidden) { S = { k:"", w:"", gap:false, q:"" }; field.value = ""; draw(); } e.open = true; e.scrollIntoView(); return true; }
-  bar.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; if ("k" in b.dataset) { const o = pick.options[slugs.indexOf(S.w)]; go({ k:b.dataset.k, w:S.w && b.dataset.k && o.dataset.k !== b.dataset.k ? "" : S.w }); } else if (b.id === "gap") go({ gap:!S.gap }); else clear(); });
-  none.querySelector("button").onclick = () => { clear(); field.focus(); };
-  pick.onchange = () => { const o = pick.selectedOptions[0]; go({ w:o.dataset.s, k:o.dataset.k && S.k && o.dataset.k !== S.k ? "" : S.k }); };
-  field.oninput = () => go({ q:field.value });
-  field.onkeydown = ev => { if (ev.key === "Escape" && field.value) { ev.preventDefault(); field.value = ""; go({ q:"" }); } };
-  addEventListener("hashchange", () => { if (!reach()) { read(); draw(); } });
-  bar.hidden = false; read(); draw(); reach();
+const $ = id => document.getElementById(id), all = [...document.querySelectorAll(".b")], bar = document.querySelector(".bar"), field = $("q"), pick = $("w"), said = $("said"), none = document.querySelector(".none");
+const shown = e => [...e.querySelectorAll("summary b, .gives, .when")], under = e => [...e.querySelectorAll("[data-says]")], kindOf = e => e.id.split("-")[0], said1 = x => x.textContent;
+const has = (e, w) => e.dataset.w.split(" ").includes(w), slugs = [...pick.options].map(o => o.dataset.s);
+let texts; const read1 = () => texts ||= { names:all.map(e => MATCH.read(e.querySelector("b").textContent)), line1:all.map(e => MATCH.read(shown(e).map(said1).join(" "))),
+whole:all.map(e => MATCH.read([...shown(e), ...under(e)].map(said1).join(" "))), first:all.map(e => ["gives", "when"].map(f => e.querySelector("." + f).innerHTML)) };
+let S;
+const read = () => { const h = location.hash.slice(1), p = new URLSearchParams(h.includes("=") ? h : ""), at = slugs.indexOf(p.get("w") || "");
+S = { k:["melee", "ranged"].includes(p.get("k")) ? p.get("k") : "", w:at > 0 ? slugs[at] : "", gap:p.get("gap") === "1", q:p.get("q") || "" }; };
+const written = () => { const p = new URLSearchParams(); if (S.k) p.set("k", S.k); if (S.w) p.set("w", S.w); if (S.gap) p.set("gap", "1"); if (S.q) p.set("q", S.q); return "#" + p; };
+const go = change => { Object.assign(S, change); history.replaceState(null, "", written()); draw(); };
+function draw() {
+const { names, line1, whole, first } = read1(), words = MATCH.words(S.q), at = slugs.indexOf(S.w), w = at > 0 ? pick.options[at].value : "", seen = { melee:0, ranged:0 };
+const open = e => (!S.k || kindOf(e) === S.k) && (!w || has(e, w)) && (!S.gap || (w && e.querySelector('[data-f="gap"]') ? line(e, w).querySelector('[data-f="gap"]').textContent !== "–" : "gap" in e.dataset));
+let right = all.map((e, n) => MATCH.fits(whole[n], words)), close = false;
+if (!right.some(Boolean)) { const near = MATCH.near(names, words); close = near.some(n => open(all[n])); right = all.map((e, n) => near.includes(n)); }
+all.forEach((e, n) => {
+const on = right[n] && open(e);
+e.hidden = !on; seen[kindOf(e)] += on;
+const mine = w && on ? line(e, w) : null;
+["gives", "when"].forEach((f, k) => { const c = mine && mine.querySelector(`[data-f="${f}"]`), text = c ? c.innerHTML : first[n][k], to = e.querySelector("." + f); if (to.innerHTML !== text) to.innerHTML = text; });
+e.querySelectorAll("tr[data-w]").forEach(r => r.classList.toggle("on", r === mine));
+const why = e.querySelector(".why"), from = on && words.length && !close && !MATCH.fits(line1[n], words) ? under(e).find(x => words.some(w => MATCH.fits(MATCH.read(x.textContent), [w]) && !MATCH.fits(line1[n], [w]))) : null;
+why.hidden = !from; why.textContent = from ? from.dataset.says + ": " + from.textContent : "";
+});
+marks(words.length ? all.filter(e => !e.hidden).flatMap(e => [...shown(e), e.querySelector(".why")]) : [], close ? [] : words);
+for (const k in seen) { $(k).hidden = !seen[k]; $(k).querySelector("h2 span").textContent = seen[k]; }
+const total = seen.melee + seen.ranged, on = S.k || S.w || S.gap || S.q.trim();
+bar.querySelectorAll("button[data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === S.k));
+$("gap").setAttribute("aria-pressed", S.gap); pick.selectedIndex = Math.max(at, 0);
+if (document.activeElement !== field) field.value = S.q;
+said.textContent = !on ? "" : (close ? `No blessing has “${S.q.trim()}”. Close to it: ` : "") + `${total} of ${all.length} blessings. `; said.parentNode.hidden = !on; none.hidden = total > 0;
+}
+const line = (e, w) => [...e.querySelectorAll("tr[data-w]")].find(r => has(r, w)) || null;
+const clear = () => { field.value = ""; go({ k:"", w:"", gap:false, q:"" }); };
+function reach() { const h = decodeURIComponent(location.hash.slice(1)), e = h && !h.includes("=") && $(h); if (!e || !e.matches(".b")) return false; if (e.hidden) { S = { k:"", w:"", gap:false, q:"" }; field.value = ""; draw(); } e.open = true; e.scrollIntoView(); return true; }
+bar.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; if ("k" in b.dataset) { const o = pick.options[slugs.indexOf(S.w)]; go({ k:b.dataset.k, w:S.w && b.dataset.k && o.dataset.k !== b.dataset.k ? "" : S.w }); } else if (b.id === "gap") go({ gap:!S.gap }); else clear(); });
+none.querySelector("button").onclick = () => { clear(); field.focus(); };
+pick.onchange = () => { const o = pick.selectedOptions[0]; go({ w:o.dataset.s, k:o.dataset.k && S.k && o.dataset.k !== S.k ? "" : S.k }); };
+field.oninput = () => go({ q:field.value });
+field.onkeydown = ev => { if (ev.key === "Escape" && field.value) { ev.preventDefault(); field.value = ""; go({ q:"" }); } };
+addEventListener("hashchange", () => { if (!reach()) { read(); draw(); } });
+field.addEventListener("focus", () => { const t = read1(); t.whole.forEach(x => x.all); t.line1.forEach(x => x.all); }, { once:true });
+read(); if (location.hash.includes("=")) draw(); reach();
 })();
 </script></body></html>

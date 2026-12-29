@@ -1355,8 +1355,12 @@
     const OTHER = [["armor","armour"],["armored","armoured"],["unarmored","unarmoured"],["defense","defence"],["dueling","duelling"],["duelist","duellist"],["barreled","barrelled"],["honor","honour"],["judgment","judgement"],["pulverize","pulverise"],["demonhost","daemonhost"],["knife","combat blade"],["bolter","boltgun"],["chainsaw","chainsword"],["chain saw","chainsword"],["machine gun","heavy stubber"],["grenade launcher","rumbler"],["flamethrower","flamer"],["trauma","voidblast force staff"],["surge","electrokinetic force staff"],["purgatus","inferno force staff"],["brain burst","brain rupture"],["arbites","arbitrator"],["skitarii","skitarius"],["sororitas","sister novitiate"],["dog","pox hound"],["dog","cyber mastiff"],["bon","beast of nurgle"],["boss","beast of nurgle"],["boss","chaos spawn"],["boss","daemonhost"],["boss","plague ogryn"],["boss","pack master"],["boss","admonition champion"],["boss","rinda karnak"],["boss","rodin karnak"],["boss","scab captain"],["who gets hit","arena"],["position","arena"],["cleave simulator","arena"],["surrounded","arena"]], NUMERAL = /^[ivxlc]+[a-g]?$/;
     const flat = s => s.normalize("NFD").toLowerCase().replace(/[\u0300-\u036f'’‘]/g, "").replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\bmk(?=[ivxlc])/g, "mk ").trim();
     const words = s => flat(s).split(" ").filter(Boolean);
-    const read = s => { const t = flat(s), own = ` ${t} `, all = own + OTHER.filter(x => own.includes(` ${x[1]} `)).map(x => x[0] + " ").join(""), w = all.trim().split(" ");
-      return { t, all, w, known:OTHER.filter(x => x[1] === t).map(x => x[0]), tight:" " + w.map((_, i) => w.slice(i, i + 3).join("")).join(" ") }; };
+    const read = s => { const has = {}, once = (k, make) => has[k] ??= make(); return {
+      get t() { return once("t", () => flat(typeof s === "function" ? s() : s)); },
+      get all() { return once("all", () => { const own = ` ${this.t} `; return own + OTHER.filter(x => own.includes(` ${x[1]} `)).map(x => x[0] + " ").join(""); }); },
+      get w() { return once("w", () => this.all.trim().split(" ")); },
+      get known() { return once("known", () => OTHER.filter(x => x[1] === this.t).map(x => x[0])); },
+      get tight() { return once("tight", () => " " + this.w.map((_, i) => this.w.slice(i, i + 3).join("")).join(" ")); } }; };
     const has = (n, w) => NUMERAL.test(w) ? n.all.includes(" " + w) : n.all.includes(w) || n.tight.includes(" " + w);
     const fits = (n, q) => q.every(w => has(n, w));
     const rank = (n, q, p = q.join(" ")) => !q.length || !fits(n, q) ? 9 : n.t === p || n.known.includes(p) ? 0 : n.t.startsWith(p) ? 1 : q.every(w => n.all.includes(` ${w} `)) ? 2 : q.every(w => n.all.includes(" " + w)) ? 3 : 4;

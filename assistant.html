@@ -11,18 +11,19 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cogmaxxing: AI assistant. The title of the page and one example from it.">
 <meta name="twitter:card" content="summary_large_image">
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href*='.html']:not([href^=http])"},"eagerness":"conservative"}]}</script>
 <link rel="describedby" href="llms.txt">
 <meta name="color-scheme" content="dark light"><script>
 const keptTheme = () => { let t; try { t = localStorage.getItem("theme"); } catch { t = window.name.replace("theme=", ""); } return /^(dark|light)$/.test(t) ? t : ""; };
 document.documentElement.dataset.theme = keptTheme();
-</script>
+</script><script>document.documentElement.dataset.opens = location.hash.length > 1 ? "part" : "first";</script>
 <style>:root{--fs-note:.8125rem;--fs-small:.9375rem;--fs-text:1rem;--fs-lead:1.125rem;--fs-part:1.375rem;--fs-title:clamp(1.625rem,5vw,2.25rem)}
 :root{--bg:#0f1318;--card:#181e26;--ink:#e4e8ee;--soft:#98a4b3;--line:#2f3945;--nbg:#26313d;--nink:#c3ccd8;--pit:#0a0d11;--lift:#1d242e;--pill:#0f1318;--on:#14110a;--onbug:#1c0b08;--strong:#ffffff;--shade:#000000aa;--faint:#2c333d;--went:#7a8594;--acc:#d9b25f;--link:#8fe6ff;--ok:#9bbf9a;--okbg:#1d2c26;--best:#9bbf9a;--onbest:#14110a;--diff:#ff8d7a;--diffbg:#3a2320;--said:#8fb8ff;--code:#7fdcc6;--extra:#ffb454;--agree:#86d19a;--name-only:#eba4c8;--not-found:#b9a5f5;--veteran:#a9cf6b;--zealot:#ffa04d;--psyker:#b7a2ff;--ogryn:#e0a98a;--arbitrator:#6fb4ff;--hive-scum:#e3d95b;--skitarius:#ff8273;--sister-novitiate:#f5a3cb;--infested:#3fcf7f;--flak:#b9a878;--maniac:#ff5f8f;--unyielding:#e27dff;--carapace:#4fc3dc;--block:#a9b4c1;--Vanguard:#728dff;--Strikedown:#d2849c;--Relentless:#4fff8b;--Assassin:#9ea800;--far:.7;--done:.8;--c:var(--acc);color-scheme:dark}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#e4dfd4;--card:#eeeae1;--ink:#2b2d30;--soft:#565a5f;--line:#c6bfb0;--nbg:#d8d2c4;--nink:#43474c;--pit:#dad4c7;--lift:#f5f1e8;--pill:#eeeae1;--on:#f6f2e8;--onbug:#f6f2e8;--strong:#17181a;--shade:#3d352466;--faint:#c9c3b7;--went:#6a6e72;--acc:#6f4300;--link:#0a5e7c;--ok:#1e4e37;--okbg:#d5e0cf;--best:#b4d0ab;--onbest:#1d2a1c;--diff:#a21a21;--diffbg:#ecd5cd;--said:#2151b4;--code:#0b6152;--extra:#834900;--agree:#226334;--name-only:#93306a;--not-found:#5c3bae;--veteran:#205104;--zealot:#8c4302;--psyker:#6334c4;--ogryn:#693d35;--arbitrator:#0f54a3;--hive-scum:#655700;--skitarius:#af1117;--sister-novitiate:#9f1d76;--infested:#1a6345;--flak:#615645;--maniac:#a80f4d;--unyielding:#8b1eb0;--carapace:#025f79;--block:#4f5865;--Vanguard:#3340d6;--Strikedown:#854350;--Relentless:#0a6605;--Assassin:#4c4500;--far:.84;--done:.9;color-scheme:light;scrollbar-color:var(--went) var(--bg)}}
 :root[data-theme=light]{--bg:#e4dfd4;--card:#eeeae1;--ink:#2b2d30;--soft:#565a5f;--line:#c6bfb0;--nbg:#d8d2c4;--nink:#43474c;--pit:#dad4c7;--lift:#f5f1e8;--pill:#eeeae1;--on:#f6f2e8;--onbug:#f6f2e8;--strong:#17181a;--shade:#3d352466;--faint:#c9c3b7;--went:#6a6e72;--acc:#6f4300;--link:#0a5e7c;--ok:#1e4e37;--okbg:#d5e0cf;--best:#b4d0ab;--onbest:#1d2a1c;--diff:#a21a21;--diffbg:#ecd5cd;--said:#2151b4;--code:#0b6152;--extra:#834900;--agree:#226334;--name-only:#93306a;--not-found:#5c3bae;--veteran:#205104;--zealot:#8c4302;--psyker:#6334c4;--ogryn:#693d35;--arbitrator:#0f54a3;--hive-scum:#655700;--skitarius:#af1117;--sister-novitiate:#9f1d76;--infested:#1a6345;--flak:#615645;--maniac:#a80f4d;--unyielding:#8b1eb0;--carapace:#025f79;--block:#4f5865;--Vanguard:#3340d6;--Strikedown:#854350;--Relentless:#0a6605;--Assassin:#4c4500;--far:.84;--done:.9;color-scheme:light;scrollbar-color:var(--went) var(--bg)}
 .s-different{--c:var(--diff)}.s-extra{--c:var(--extra)}.s-not_found{--c:var(--not-found)}.s-agree{--c:var(--agree)}.s-name_only{--c:var(--name-only)}.s-already{--c:var(--nink)}.s-other{--c:var(--soft)}
 *{box-sizing:border-box}
-html{scrollbar-gutter:stable}/* a short page has no scroll bar: its head keeps its place */
+html{scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-text)/1.55 "Segoe UI",system-ui,sans-serif}
 main{max-width:84rem;margin:0 auto;padding:2rem 1rem 4rem}
 h1{font-size:var(--fs-title);line-height:1.15;margin:0 0 .75rem;text-wrap:balance}
@@ -71,7 +72,6 @@ p.site{display:flex;align-items:center;gap:.75rem}p.site .tosearch{margin-left:a
 .credits::before,.credits .portrait{content:'';position:absolute;right:1.5rem;bottom:calc(100% + 1px);width:60px;height:78px}.credits::before{image-rendering:pixelated;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAaCAMAAACAXYxPAAAAY1BMVEUAAAALDRAvLjQzJx8zSW86KSA/WmtKPTRKSlBKapxLOjFuPSZuYVZvSix6YVKXj4SkYj+mXEeoeiKpu9S5rZDEvrLPpXzSPzTZmV/cxZTgrU7s483u6uDwuYP70qL78dj79OgOAPhaAAAAAXRSTlMAQObYZgAAANNJREFUeNpVkIsagiAMhTmmlVippRYqs/d/ys7AFA+7wP8NmTMmCAagm1SYMc89Y8r6mUsNKaxvF9rtCC8iagdYF4WIFEWdQv89E37PPoUfouAbZIcYhrZth0G3kS0UKRW3G1yQZVnYOYWwcIFelTnHM+GD1LFgZHKAXeFJv2+fFiGfVmhVo8Wd+l+PkJXT1IlYnaHdK6d350Wb0jeRVmpT0Jf/lVPnfegU4mP/vBG1/jur2XfwfSRlmeeIcR8dTwrzA3xRiHFjTdNUFdaUTHmXMeYHuuwUY6NFxvwAAAAASUVORK5CYII=) 0 0/100% 100%}
 .n{color:var(--acc);font-weight:600}
 .name{position:relative}
-/* a title has a colour when its part is about a thing that has one, such as a class */
 [style*="--c:"] :is(h3,.fold>summary),section[style*="--c:"]>h2{color:var(--c)}
 ul{list-style:none;margin:0;padding:0}
 .menu{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem;background:var(--bg);padding:.75rem 0;margin:0 0 1.5rem;border-bottom:1px solid var(--line)}
@@ -80,7 +80,7 @@ ul{list-style:none;margin:0;padding:0}
 .menu a[style]{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 .menu a[aria-current],.menu a[style][aria-current]{background:var(--c);border-color:var(--c);color:var(--on);font-weight:600}
 [data-view]{scroll-margin-top:20rem}
-[data-view][hidden]{display:none}
+[data-view][hidden],[data-opens=first] [data-view]~[data-view],[data-opens=part] [data-view]:not(:target){display:none}
 .row,section>div,section>details{scroll-margin-top:6rem}
 .parts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;max-width:none}
 td .parts{margin:0}
@@ -89,7 +89,6 @@ td .parts{margin:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:.75rem;max-width:70rem;margin:1rem 0}
 .cards a{display:block;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:.8rem .95rem;text-decoration:none}
 .cards a:hover{border-color:var(--acc)}
-/* a card has a colour when it is about a class, which has one */
 .cards a[style]{border-top:4px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}
 .cards a[style]:hover{border-color:var(--c)}
 .cards b.n{display:inline;font-size:inherit;margin:0}
@@ -205,14 +204,13 @@ td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(-
 .plain{list-style:disc;max-width:46rem;padding:.8rem 1rem .8rem 2.2rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 .plain li+li{margin-top:.35rem}
 .plain summary{font-size:inherit;color:var(--link)}.plain ul{list-style:disc;padding:.4rem 0 0 1.2rem}
-@media (max-width:1050px){/* the tabs, on two lines when one is too short */.pages{gap:0;flex-wrap:wrap}.pages a{padding:.45rem .4rem;font-size:var(--fs-small);white-space:nowrap}}
+@media (max-width:1050px){.pages{gap:0;flex-wrap:wrap}.pages a{padding:.45rem .4rem;font-size:var(--fs-small);white-space:nowrap}}
 @media (max-width:860px){.pages a{padding:.65rem .3rem;font-size:var(--fs-note)}}
 @media (max-width:640px){main{padding-top:1rem}p.site{display:grid;grid-template-columns:1fr auto auto;gap:.15rem .5rem;font-size:var(--fs-note)}p.site span{grid-area:2/1/auto/-1;line-height:1.4}.index,.legend,.versions li{grid-template-columns:minmax(0,1fr)}.versions li>p{grid-column:1}.legend dd{margin-bottom:.4rem}.index dd{grid-template-columns:minmax(0,1fr)}.thing th,.thing td{padding-right:.6rem}.thing .num,.thing .num:last-child{min-width:3.2rem}.thing .list th,.thing .list td{padding-right:.45rem}.thing .list .num,.thing .list .num:last-child{min-width:2.5rem}.thing th.num{white-space:normal}.thing .at{min-width:4.3rem}.thing .what{min-width:5rem}.thing h5 small{display:block;margin:0}.chip:first-of-type{margin-left:0}.thing .row>div+div{border-left:0;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.5rem}#overview tr,#overview td{display:block}#overview th{display:none}#overview td{border:0;padding:0}#overview tr{border-bottom:1px solid var(--line);padding:.5rem 0}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px solid var(--line)}.seen{grid-template-columns:minmax(0,1fr)}.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.25rem;padding:.6rem 1rem}.menu a{flex:none}}
-/* under the finger of a player, 40 pixels: the thing itself, or the empty area around it when it stands in a row of its kind */
 @media (max-width:640px){button,select,input:not([type=checkbox]){min-height:2.5rem;box-sizing:border-box}summary{padding-block:max(0px,(2.5rem - 1lh)/2)}
 .places>summary{margin-block:-.35rem}
 .menu a,.parts a{position:relative}.menu a::after,.parts a::after{content:"";position:absolute;inset:-.3rem 0}.parts{row-gap:.5rem}.parts a{padding-block:.2rem}.up{padding-block:.45rem}
-/* a name that is a link at the head of a row: the area is above it, where nothing else is pressed */.name::after{content:"";position:absolute;inset:-.7rem 0 -.3rem}}
+.name::after{content:"";position:absolute;inset:-.7rem 0 -.3rem}}
 .give{display:flow-root;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:.9rem 1.1rem 1rem;margin:.75rem 0 0;max-width:52rem;box-sizing:border-box}
 .choose{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:0 0 .8rem;max-width:none}.choose[hidden]{display:none}
 .choose select{font:inherit;font-size:var(--fs-small);max-width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem}
@@ -225,37 +223,35 @@ td,th{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(-
 .files{list-style:none;padding:0;margin:.5rem 0;max-width:52rem}.files li{padding:.35rem 0}
 .short{columns:3 14rem;column-gap:1.5rem}.short li{break-inside:avoid}
 #assistant>h1{margin-top:1.5rem}h3{color:var(--ink);max-width:52rem}
-@media (max-width:640px){.choose select{flex:1 1 8rem;min-width:0;width:8rem}.files a{display:inline-block;padding-block:calc((2.5rem - 1lh)/2)}.files li,.files.short li{padding:0}.short{columns:2 9rem}}
-</style></head><body><main>
+@media (max-width:640px){.choose select{flex:1 1 8rem;min-width:0;width:8rem}.files a{display:inline-block;padding-block:calc((2.5rem - 1lh)/2)}.files li,.files.short li{padding:0}.short{columns:2 9rem}}</style></head><body><main>
 <p class="site"><b><a href="index.html">Cogmaxxing</a></b> <span>Darktide weapons, combos, enemies, talents, blessings, bugs, patches and glossary, checked against the game’s code</span><button type="button" class="tosearch" aria-haspopup="dialog" hidden>Search</button><button type="button" class="theme" hidden>Light mode</button></p>
 <script>
 (() => {
-  const root = document.documentElement, b = document.querySelector(".theme"), device = matchMedia("(prefers-color-scheme:light)");
-  const light = () => root.dataset.theme ? root.dataset.theme === "light" : device.matches, say = () => { b.textContent = light() ? "Dark mode" : "Light mode"; };
-  const again = () => { root.dataset.theme = keptTheme(); say(); };      // another tab, or the page after this one, has changed it
-  b.onclick = () => { const t = root.dataset.theme = light() ? "dark" : "light"; try { localStorage.setItem("theme", t); } catch { window.name = "theme=" + t; } say(); };
-  device.onchange = say; addEventListener("storage", again); addEventListener("pageshow", ev => { if (ev.persisted) again(); });
-  b.hidden = false; say();
+const root = document.documentElement, b = document.querySelector(".theme"), device = matchMedia("(prefers-color-scheme:light)");
+const light = () => root.dataset.theme ? root.dataset.theme === "light" : device.matches, say = () => { b.textContent = light() ? "Dark mode" : "Light mode"; };
+const again = () => { root.dataset.theme = keptTheme(); say(); };
+b.onclick = () => { const t = root.dataset.theme = light() ? "dark" : "light"; try { localStorage.setItem("theme", t); } catch { window.name = "theme=" + t; } say(); };
+device.onchange = say; addEventListener("storage", again); addEventListener("pageshow", ev => { if (ev.persisted) again(); });
+b.hidden = false; say();
 })();
 </script>
 <dialog id="search" aria-label="Search the whole site"><form class="seek" role="search"><input type="search" aria-label="Search the whole site" placeholder="A weapon, a talent, an enemy, a bug" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><p role="status"></p><ul></ul></form><button type="button">Close</button></dialog>
 <script>
 (() => {
-  const form = document.querySelector(".seek"), field = form.querySelector("input"), said = form.querySelector("p"), box = form.closest("dialog"), b = document.querySelector(".tosearch");
-  const show = () => { if (box && !box.open) box.showModal(); field.focus(); field.select(); };
-  let asked = false;
-  field.addEventListener("focus", () => {
-    if (asked) return;
-    const s = document.createElement("script"); asked = true; s.src = "search.js";
-    s.onerror = () => { s.remove(); asked = false; said.textContent = "The search did not load. Leave the field and come back to try again."; };
-    document.head.append(s);
-  });
-  // Ctrl+K, Cmd+K on a Mac. While the search or another dialog is open, the key stays the browser's
-  const mac = /^(Mac|iP)/.test(navigator.platform), at = b || field;
-  at.title = `Search the whole site (${mac ? "Cmd" : "Ctrl"}+K)`; at.setAttribute("aria-keyshortcuts", mac ? "Meta+K" : "Control+K");
-  document.addEventListener("keydown", ev => { if (ev.key.toLowerCase() === "k" && ev.ctrlKey !== mac && ev.metaKey === mac && !ev.altKey && !ev.shiftKey && !document.querySelector("dialog[open]")) { ev.preventDefault(); show(); } });
-  form.onsubmit = ev => ev.preventDefault();
-  if (box) { b.onclick = show; b.hidden = false; box.querySelector("button").onclick = () => box.close(); } else form.hidden = false;
+const form = document.querySelector(".seek"), field = form.querySelector("input"), said = form.querySelector("p"), box = form.closest("dialog"), b = document.querySelector(".tosearch");
+const show = () => { if (box && !box.open) box.showModal(); field.focus(); field.select(); };
+let asked = false;
+field.addEventListener("focus", () => {
+if (asked) return;
+const s = document.createElement("script"); asked = true; s.src = "search.js";
+s.onerror = () => { s.remove(); asked = false; said.textContent = "The search did not load. Leave the field and come back to try again."; };
+document.head.append(s);
+});
+const mac = /^(Mac|iP)/.test(navigator.platform), at = b || field;
+at.title = `Search the whole site (${mac ? "Cmd" : "Ctrl"}+K)`; at.setAttribute("aria-keyshortcuts", mac ? "Meta+K" : "Control+K");
+document.addEventListener("keydown", ev => { if (ev.key.toLowerCase() === "k" && ev.ctrlKey !== mac && ev.metaKey === mac && !ev.altKey && !ev.shiftKey && !document.querySelector("dialog[open]")) { ev.preventDefault(); show(); } });
+form.onsubmit = ev => ev.preventDefault();
+if (box) { b.onclick = show; b.hidden = false; box.querySelector("button").onclick = () => box.close(); } else form.hidden = false;
 })();
 </script>
 <nav class="pages" aria-label="Pages"><a href="weapons.html">Weapons</a><a href="combos.html">Combos</a><a href="arena.html">Arena</a><a href="bestiary.html">Bestiary</a><a href="talents.html">Talents</a><a href="blessings.html">Blessings</a><a href="bugs.html">Bugs</a><a href="1.14.html">Patch notes</a><a href="glossary.html">Glossary</a><a href="methodology.html">Methodology</a><a href="assistant.html" aria-current=page>AI assistant</a></nav>
@@ -271,14 +267,14 @@ My question: ">Read https://cogmaxxing.github.io/llms.txt, open the file that it
 My question: </pre></div>
 <script>
 (() => {
-  const box = document.querySelector(".give"), choice = box.querySelector("select"), text = box.querySelector("pre"), button = box.querySelector("button"), said = box.querySelector("[role=status]"), all = text.textContent;
-  const write = () => { said.textContent = ""; const name = choice.selectedOptions[0].textContent; text.textContent = choice.value ? text.dataset.one.replace("{file}", () => choice.value).replace("{name}", () => name) : all; };
-  choice.onchange = write; addEventListener("pageshow", write);
-  button.onclick = async () => {
-    try { await navigator.clipboard.writeText(text.textContent); said.textContent = "Copied"; }
-    catch { getSelection().selectAllChildren(text); said.textContent = "The text is selected: copy it"; }
-  };
-  box.querySelector(".choose").hidden = false; write();
+const box = document.querySelector(".give"), choice = box.querySelector("select"), text = box.querySelector("pre"), button = box.querySelector("button"), said = box.querySelector("[role=status]"), all = text.textContent;
+const write = () => { said.textContent = ""; const name = choice.selectedOptions[0].textContent; text.textContent = choice.value ? text.dataset.one.replace("{file}", () => choice.value).replace("{name}", () => name) : all; };
+choice.onchange = write; addEventListener("pageshow", write);
+button.onclick = async () => {
+try { await navigator.clipboard.writeText(text.textContent); said.textContent = "Copied"; }
+catch { getSelection().selectAllChildren(text); said.textContent = "The text is selected: copy it"; }
+};
+box.querySelector(".choose").hidden = false; write();
 })();
 </script>
 <h2>Questions that these files answer</h2>
@@ -303,32 +299,37 @@ My question: </pre></div>
 <script>
 const views = [...document.querySelectorAll("[data-view]")];
 function show() {
-  const target = document.getElementById(decodeURIComponent(location.hash.slice(1))), view = target ? target.closest("[data-view]") : views[0];
-  views.forEach(v => { v.hidden = v !== view; });
-  // ?only=STATE keeps the cards that have a line in that state; a link to a card that it hides drops it, and a part that
-  // has no such line shows all its cards
-  let only = new URLSearchParams(location.search).get("only");
-  if (![...view.querySelectorAll(".parts a:not(.all)")].some(a => a.search === "?only=" + only)) only = null;
-  const out = x => !!only && !x.dataset.states.split(" ").includes(only), card = target && target.closest("[data-states]");
-  if (card && out(card)) { only = null; history.replaceState(null, "", location.pathname + location.hash); }
-  document.querySelectorAll("[data-states]").forEach(x => { x.hidden = out(x); });
-  document.querySelectorAll(".group").forEach(g => { g.hidden = !g.querySelector(".thing:not([hidden])"); });
-  document.querySelectorAll(".index dd").forEach(d => { d.hidden = d.previousElementSibling.hidden = !d.querySelector("a:not([hidden])"); });
-  document.querySelectorAll("section .parts a").forEach(a => {
-    if (a.className === "all") a.hidden = !only; else if (a.search === "?only=" + only) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-  document.querySelectorAll(".menu a").forEach(a => { if (a.getAttribute("href") === "#" + view.id) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block:"nearest", inline:"center" }); } else a.removeAttribute("aria-current"); });
-  if (!target || target === view) return scrollTo(0, 0);
-  for (let d = target; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
-  target.scrollIntoView();
+const target = document.getElementById(decodeURIComponent(location.hash.slice(1))), view = target ? target.closest("[data-view]") : views[0];
+document.querySelectorAll(".menu a").forEach(a => {
+const on = a.getAttribute("href") === "#" + view.id; if (on === a.hasAttribute("aria-current")) return;
+if (on) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block:"nearest", inline:"center" }); } else a.removeAttribute("aria-current"); });
+if (!target || target === view) scrollTo(0, 0);
+views.forEach(v => { v.hidden = v !== view; }); delete document.documentElement.dataset.opens;
+let only = new URLSearchParams(location.search).get("only");
+if (![...view.querySelectorAll(".parts a:not(.all)")].some(a => a.search === "?only=" + only)) only = null;
+const out = x => !!only && !x.dataset.states.split(" ").includes(only), card = target && target.closest("[data-states]");
+if (card && out(card)) { only = null; history.replaceState(null, "", location.pathname + location.hash); }
+document.querySelectorAll("[data-states]").forEach(x => { x.hidden = out(x); });
+document.querySelectorAll(".group").forEach(g => { g.hidden = !g.querySelector(".thing:not([hidden])"); });
+document.querySelectorAll(".index dd").forEach(d => { d.hidden = d.previousElementSibling.hidden = !d.querySelector("a:not([hidden])"); });
+document.querySelectorAll("section .parts a").forEach(a => {
+if (a.className === "all") a.hidden = !only; else if (a.search === "?only=" + only) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+if (!target || target === view) return;
+for (let d = target; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+target.scrollIntoView();
 }
 window.addEventListener("hashchange", show);
 window.addEventListener("popstate", show);
 document.addEventListener("click", ev => {
-  const a = ev.target.closest && ev.target.closest(".parts a");
-  if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-  ev.preventDefault();  // a second click on the current choice shows all again
-  history.pushState(null, "", location.pathname + (a.className === "all" || a.hasAttribute("aria-current") ? "" : a.search) + a.hash);
-  show();
+const a = ev.target.closest && ev.target.closest(".parts a");
+if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+ev.preventDefault();
+history.pushState(null, "", location.pathname + (a.className === "all" || a.hasAttribute("aria-current") ? "" : a.search) + a.hash);
+show();
 });
 show();
+{ const rest = window.requestIdleCallback || (f => setTimeout(f, 300)), closed = views.filter(v => v.hidden), frame = f => requestAnimationFrame(() => requestAnimationFrame(f));
+const next = () => { const v = closed.shift(); if (!v) return; if (!v.hidden) return next();
+v.style.cssText = `display:block!important;visibility:hidden;position:fixed;top:0;left:0;width:${v.parentNode.clientWidth}px;height:100vh;overflow:hidden`; frame(() => { v.style.cssText = ""; rest(next); }); };
+addEventListener("load", () => rest(next)); }
 </script></body></html>
