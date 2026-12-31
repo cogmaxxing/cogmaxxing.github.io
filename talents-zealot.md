@@ -4,6 +4,8 @@ All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game, except one point of the 2 talents marked “Tested in game”. 82 talents.
 
+Which enemies 8 of them stagger, and for how long: https://cogmaxxing.github.io/stagger-zealot.md
+
 “Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
 “Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
@@ -52,7 +54,6 @@ Uses:
 
 ### Unkillable
 Until Death, Chorus of Spiritual Fortitude and Zealous Pilgrim make you unkillable for a few seconds, except against instant kills. Holy Revenant, Zealous Pilgrim, Fire and Fury and 1 more act during that time, whoever made you unkillable.
-You can take only one of Holy Revenant and Zealous Pilgrim.
 
 Gives:
 - Until Death: makes you unkillable, after taking lethal damage
@@ -153,7 +154,6 @@ Uses:
 
 ### Cooldown given back
 Martyr's Purpose, Pious Cut-Throat, Invocation of Death and 2 more give cooldown back to your combat ability: you can use it more often.
-You can take only one of Martyr's Purpose, Pious Cut-Throat and Invocation of Death.
 
 Gives. Each one gives cooldown back:
 - Martyr's Purpose: only while Health is missing, and more as it falls
@@ -167,7 +167,6 @@ Uses:
 
 ### Coherency
 7 talents reach your allies in coherency.
-You can take only one of Holy Cause and Ecclesiarch's Call.
 
 Uses:
 - Benediction; Beacon of Purity; Holy Cause; Ecclesiarch's Call; Zealous: reaches your allies in coherency too

@@ -97,14 +97,14 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | S | Mk III | Special | no type given, Hook | 0.50–0.54 | 0.75 | 11.70 | L2 / H2 |
 | S | Mk Ia | Special | no type given, Stab | 0.25–0.38 | 0.73 | 10.50 | L2 / H2 |
 | S | Mk II | Special | no type given, Hook | 0.50–0.54 | 0.71 | 11.10 | L-over / H-over |
-| L-diag | Mk III | Light diagonal | Vanguard (code), Diagonal | 0.46–0.58 | 0.81 | 8.00 | L1 / H1 |
+| L-diag | Mk III | Light diagonal | Vanguard (code) | 0.46–0.58 | 0.81 | 8.00 | L1 / H1 |
 | Light while sliding | Mk III | Light while sliding | Strikedown (code), Diagonal up | 0.37–0.46 | 0.71 | 4.18 | – |
 | Light while sliding | Mk Ia | Light while sliding | Strikedown (code), Diagonal up | 0.33–0.42 | 0.73 | 3.48 | – |
 | Light while sliding | Mk II | Light while sliding | Strikedown (code), Diagonal up | 0.37–0.52 | 0.75 | 3.43 | – |
-| L-horiz | Mk Ia | Light horizontal | Vanguard (code), Horizontal | 0.33–0.54 | 0.87 | 6.50 | L2 / H2 |
+| L-horiz | Mk Ia | Light horizontal | Vanguard (code) | 0.33–0.54 | 0.87 | 6.50 | L2 / H2 |
 | L4 | Mk II | Light 4 | Strikedown, Overhead | 0.40–0.50 | 0.87 | 3.17 | L1 / H1 |
-| L-over | Mk II | Light overhead | Strikedown (code), Overhead | 0.54–0.69 | 0.67 | 3.17 | L4 / H2 |
-| H-over | Mk II | Heavy overhead | Strikedown (code), Overhead | 0.85–0.94 | 1.04 | 3.17 | L4 / H2 |
+| L-over | Mk II | Light overhead | Strikedown (code) | 0.54–0.69 | 0.67 | 3.17 | L4 / H2 |
+| H-over | Mk II | Heavy overhead | Strikedown (code) | 0.85–0.94 | 1.04 | 3.17 | L4 / H2 |
 
 ### Damage of one hit: body/weakspot/critical
 
@@ -173,7 +173,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Crusher | – | – | – | – | L | – | – | – | L | – | L | L | L | – | L | – | – | – | L | – |
 | Beast of Nurgle, Daemonhost, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

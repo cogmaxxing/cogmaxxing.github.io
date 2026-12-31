@@ -49,9 +49,7 @@ Over the 45 enemies:
 | Light attacks per second | 1.55 | 1.62 |
 | Heavy attacks per second | 0.92 | 0.95 |
 
-The same on every mark: dodges in a row 3; dodge distance, m 1.86; sprint speed bonus, m/s 0; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full vent, s 3.5; vent from half, s 2.25; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; stamina of a blocked shot, from the front 0.5.
-
-A dodge lasts 0.29 s. The 12th in a row still goes 60% as far as the first.
+The same on every mark: dodges in a row 3; dodge distance, m 1.86; sprint speed bonus, m/s 0; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full vent, s 3.5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; stamina of a blocked shot, from the front 0.5.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
@@ -60,9 +58,9 @@ From every side. Without stamina, a block stops one hit and breaks. Unblockable 
 | Action | Mark | When | Blocks | Not interrupted |
 |---|---|---|---|---|
 | Block | all | – | melee attacks only | no |
-| L1, L2, L3, L4, L-horiz-on, Heavy while sliding and H-horiz-on, the attacks themselves | all | – | nothing | yes |
+| L1, L2, L3, L4, L-horiz-on, H-horiz-on and Heavy while sliding, the attacks themselves | all | – | nothing | yes |
 | P, the attack itself | all | the first 0.50 s, after its windup | melee attacks only | no |
-| L-horiz, Light after drawing, Light while sliding and H-diag, the attacks themselves | Mk VI | – | nothing | yes |
+| Light after drawing, L-horiz, Light while sliding and H-diag, the attacks themselves | Mk VI | – | nothing | yes |
 | L-stab, Light while sprinting and H-stab, the attacks themselves | Mk VIII | – | nothing | yes |
 
 ## The attacks
@@ -85,21 +83,21 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | H2 | Mk VIII | Heavy 2 | Strikedown, Overhead | 0.50–0.62 | 0.85 | 1.50 | L3 / H3 |
 | P | Mk VI | Push | – | – | 0.40 | – | L-horiz / H1 |
 | P | Mk VIII | Push | – | – | 0.40 | – | L1 / H1 |
-| L-horiz | Mk VI | Light horizontal | Vanguard (code), Horizontal | 0.23–0.38 | 0.56 | 6.50 | L4 / H-diag |
 | Light after drawing | Mk VI | Light after drawing | Vanguard (code), Diagonal | 0.23–0.33 | 0.60 | 6.50 | – |
+| L-horiz | Mk VI | Light horizontal | Vanguard (code) | 0.23–0.38 | 0.56 | 6.50 | L4 / H-diag |
+| L-horiz-on | all | Light horizontal, special active | no type given | 0.29–0.46 | 0.87 | ∞ | L2 / H2 |
 | Light while sliding | Mk VI | Light while sliding | no type given, Diagonal up | 0.52–0.63 | 0.83 | 6.50 | – |
-| L-horiz-on | all | Light horizontal, special active | no type given, Horizontal | 0.29–0.46 | 0.87 | ∞ | L2 / H2 |
-| H-diag | Mk VI | Heavy diagonal | Vanguard (code), Diagonal | 0.63–0.75 | 1.12 | 8.80 | L1 / H1 |
+| H-diag | Mk VI | Heavy diagonal | Vanguard (code) | 0.63–0.75 | 1.12 | 8.80 | L1 / H1 |
+| H-horiz-on | Mk VI | Heavy horizontal, special active | no type given | 0.88–1.06 | 1.48 | ∞ | L2 / H2 |
+| H-horiz-on | Mk VIII | Heavy horizontal, special active | no type given | 0.67–0.85 | 1.27 | ∞ | L2 / H2 |
 | Heavy while sliding | Mk VI | Heavy while sliding | Strikedown (code), Overhead | 0.83–0.94 | 1.19 | 1.50 | – |
 | Heavy while sliding | Mk VIII | Heavy while sliding | Vanguard (code), Diagonal | 0.83–0.94 | 1.08 | 8.00 | – |
-| H-horiz-on | Mk VI | Heavy horizontal, special active | no type given, Horizontal | 0.88–1.06 | 1.48 | ∞ | L2 / H2 |
-| H-horiz-on | Mk VIII | Heavy horizontal, special active | no type given, Horizontal | 0.67–0.85 | 1.27 | ∞ | L2 / H2 |
 | PF-psy | Mk VI | Push follow-up, psychic | – | 0.00 | 0.56 | – | L-horiz / H1 |
 | PF-psy | Mk VIII | Push follow-up, psychic | – | 0.00 | 0.46 | – | L-stab / H-stab |
 | H3 | Mk VIII | Heavy 3 | Strikedown, Overhead | 0.60–0.71 | 0.94 | 1.50 | L4 / H2 |
-| L-stab | Mk VIII | Light stab | no type given, Stab | 0.19–0.25 | 0.44 | 1.50 | L2 / H2 |
+| L-stab | Mk VIII | Light stab | no type given | 0.19–0.25 | 0.44 | 1.50 | L2 / H2 |
 | Light while sprinting | Mk VIII | Light while sprinting | Vanguard (code), Diagonal | 0.23–0.35 | 0.52 | 6.50 | – |
-| H-stab | Mk VIII | Heavy stab | no type given, Stab | 0.52–0.58 | 0.92 | 1.50 | L2 / H2 |
+| H-stab | Mk VIII | Heavy stab | no type given | 0.52–0.58 | 0.92 | 1.50 | L2 / H2 |
 
 ### Damage of one hit: body/weakspot/critical
 
@@ -112,7 +110,7 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 
 | Hit | Mark | Unarmoured | Infested | Flak | Maniac | Unyielding | Carapace | Next enemies |
 |---|---|---|---|---|---|---|---|---|
-| L1, L2, L-horiz, Light after drawing | Mk VI | 172/342/342 | 172/342/342 | 130/258/258 | 125/249/249 | 156/311/311 | 1.6/33/78 | 116, 82, 49, 27, 27, 27, 29 |
+| L1, L2, Light after drawing, L-horiz | Mk VI | 172/342/342 | 172/342/342 | 130/258/258 | 125/249/249 | 156/311/311 | 1.6/33/78 | 116, 82, 49, 27, 27, 27, 29 |
 | L3, Light while sliding | Mk VI | 172/436/436 | 172/436/436 | 130/330/330 | 125/317/317 | 156/397/397 | 1.6/50/99 | 116, 82, 49, 27, 27, 27, 29 |
 | L4 | Mk VI | 299/712/712 | 299/712/712 | 270/643/643 | 272/648/648 | 272/648/648 | 82/194/194 | 116, 27, 27, 27, 27, 27, 29 |
 | H1, Heavy while sliding | Mk VI | 544/1025/1025 | 544/1025/1025 | 544/1025/1025 | 495/933/933 | 495/933/933 | 371/700/700 | 60, 55, 55, 55, 55, 55, 60 |
@@ -128,13 +126,11 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | L-stab | Mk VIII | 359/855/855 | 359/855/855 | 359/855/855 | 294/700/700 | 327/778/778 | 131/311/311 | 60, 33, 33, 33, 33, 33, 38 |
 | H-stab | Mk VIII | 783/1620/1620 | 783/1620/1620 | 783/1620/1620 | 642/1327/1327 | 891/1843/1843 | 535/1106/1106 | 272, 165, 49, 49, 49, 49, 54 |
 
-The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
-
 ### Which enemies each hit staggers
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy.
 
-| Enemies | L1, L2, L3, L-horiz, Light after drawing, Light while sliding, Light while sprinting; P: push, sides; L4 (Mk VIII) | L4 (Mk VI) | H1, Heavy while sliding (Mk VI); H2 (Mk VIII); H3 | H2 (Mk VI) | P: push, center | L-horiz-on | H-diag | H-horiz-on | PF-psy | H1, Heavy while sliding (Mk VIII) | L-stab | H-stab |
+| Enemies | L1, L2, L3, Light after drawing, L-horiz, Light while sliding, Light while sprinting; P: push, sides; L4 (Mk VIII) | L4 (Mk VI) | H1, Heavy while sliding (Mk VI); H2 (Mk VIII); H3 | H2 (Mk VI) | P: push, center | L-horiz-on | H-diag | H-horiz-on | PF-psy | H1, Heavy while sliding (Mk VIII) | L-stab | H-stab |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Mutated Poxwalker, Tentacled Poxwalker, Poxwalker | L | M | H | M | M | L | H | H | H | H | M | M |
 | Groaner, Dreg Bruiser, Dreg Vanguard, Scab Sniper | L | L | H | M | L | L | H | H | H | H | M | M |
@@ -161,7 +157,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Bulwark | – | – | – | – | – | – | – | – | L | – | – | – |
 | Beast of Nurgle, Daemonhost, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 
@@ -222,7 +218,8 @@ When the stacks go: Soulblaze (31 at most, whatever gives them) 8 s after the la
 
 ## Its bugs, on the Bugs page
 
-- Above, with the blessing: Murderous Tranquility; Unstable Power. https://cogmaxxing.github.io/bugs.html
+- **Blaze Force Greatsword: Murderous Tranquility** (not tested in game). The code: Each enemy from the third one on can give the 5% again, in the same attack. Enemies reached at the same instant count for one. Six enemies hit one after the other give 20%. https://cogmaxxing.github.io/bugs.html#blaze-force-greatsword-murderous-tranquility
+- **Blaze Force Greatsword: Unstable Power** (not tested in game). The code: It gives up to +20% Strength at rank IV: +5% for each 20% of Peril, four times at most. It is full from 80% Peril. The text shows one of the four steps as if it was the maximum. The other ranks are written the same way: 3.5%, 4% and 4.5% a step. https://cogmaxxing.github.io/bugs.html#blaze-force-greatsword-unstable-power
 
 ## What 1.14 changed
 

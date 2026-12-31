@@ -12,7 +12,7 @@ Special button, Switch Mode: strengthens every swing until you turn it off.
 
 Held longer, a heavy gains Strength (damage, stagger and cleave): +7.5% when it is ready, then again every 0.25 s, up to +22.5% after 0.5 s more. The numbers here are those of an attack let go as soon as it is ready.
 
-A dodge frees a stuck blade for 5% of the stamina bar and goes 25% less far. With the special active, breaks a Vanguard’s shield in one hit: every Heavy attack.
+A dodge frees a stuck blade for 5% of the stamina bar and goes 25% less far. With the special active, breaks a Vanguard’s shield in one hit: every Heavy attack, Heavy diagonal and Heavy overhead.
 
 ## Its best combos
 
@@ -65,16 +65,16 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | PF | Push follow-up | Relentless (code), Horizontal | 0.35–0.42 | 0.56 | 8.80 | L3 / H1 |
 | L1-on | Light 1, special active | no type given, Overhead | 0.29–0.35 | 0.77 | 0.00 | L4 / H2 |
 | L2-on | Light 2, special active | no type given, Overhead | 0.37–0.54 | 0.77 | 0.00 | L1 / H1 |
-| L-diagup | Light diagonal up | Strikedown (code), Diagonal up | 0.27–0.33 | 0.48 | 3.30 | L2 / H2 |
-| L-over | Light overhead | Strikedown (code), Overhead | 0.31–0.44 | 0.50 | 3.30 | L3 / H1 |
-| L-over2-on | Light overhead, special active (after Light 1) | no type given, Overhead | 0.37–0.54 | 0.77 | 0.00 | L1 / H1 |
-| L-over-on | Light overhead, special active (special first) | no type given, Overhead | 0.29–0.35 | 0.77 | 0.00 | L4 / H2 |
+| L-diagup | Light diagonal up | Strikedown (code) | 0.27–0.33 | 0.48 | 3.30 | L2 / H2 |
+| L-over | Light overhead | Strikedown (code) | 0.31–0.44 | 0.50 | 3.30 | L3 / H1 |
+| L-over2-on | Light overhead, after Light 1 then the special, special active | no type given | 0.37–0.54 | 0.77 | 0.00 | L1 / H1 |
+| L-over-on | Light overhead, after the special, special active | no type given | 0.29–0.35 | 0.77 | 0.00 | L4 / H2 |
 | H1-on | Heavy 1, special active | no type given, Diagonal | 0.58–0.69 | 1.10 | 0.00 | L2 / H2 |
 | H2-on | Heavy 2, special active | no type given, Overhead | 0.65–0.77 | 1.19 | 0.00 | L4 / H2 |
-| H-diagup | Heavy diagonal up | Strikedown (code), Diagonal up | 0.69–0.77 | 0.98 | 7.15 | L2 / H2 |
-| H-horiz | Heavy horizontal | Relentless (code), Horizontal | 0.65–0.77 | 1.06 | 11.55 | L3 / H1 |
-| H-over-on | Heavy overhead, special active | no type given, Overhead | 0.65–0.77 | 1.19 | 0.00 | L4 / H2 |
-| H-diag-on | Heavy diagonal, special active | no type given, Diagonal | 0.58–0.69 | 1.10 | 0.00 | L2 / H2 |
+| H-diagup | Heavy diagonal up | Strikedown (code) | 0.69–0.77 | 0.98 | 7.15 | L2 / H2 |
+| H-diag-on | Heavy diagonal, special active | no type given | 0.58–0.69 | 1.10 | 0.00 | L2 / H2 |
+| H-horiz | Heavy horizontal | Relentless (code) | 0.65–0.77 | 1.06 | 11.55 | L3 / H1 |
+| H-over-on | Heavy overhead, special active | no type given | 0.65–0.77 | 1.19 | 0.00 | L4 / H2 |
 | PF-on | Push follow-up, special active | Relentless (code), Horizontal | 0.35–0.42 | 0.56 | 8.80 | – / – |
 
 ### Damage of one hit: body/weakspot/critical
@@ -98,7 +98,7 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | L-diagup, L-over | 188/289/289 | 188/289/289 | 201/310/397 | 188/289/289 | 169/260/347 | 58/90/177 | 62, 18 |
 | L-over2-on, L-over-on | 198/305/305 | 198/305/305 | 212/327/419 | 198/305/305 | 178/275/366 | 97/150/241 | 62, 18 |
 | H1-on | 361/490/490 | 361/490/490 | 386/525/672 | 361/490/490 | 288/392/539 | 303/412/560 | 116, 74, 53, 41, 28 |
-| H1-on, H2-on, H-over-on, H-diag-on: stuck in the enemy, last | 247/335/335 | 247/335/335 | 292/397/498 | 247/335/335 | 197/268/369 | 236/321/422 | – |
+| H1-on, H2-on, H-diag-on, H-over-on: stuck in the enemy, last | 247/335/335 | 247/335/335 | 292/397/498 | 247/335/335 | 197/268/369 | 236/321/422 | – |
 | H2-on, H-diag-on | 397/539/539 | 397/539/539 | 425/578/740 | 397/539/539 | 317/431/593 | 334/454/615 | 127, 82, 58, 45, 31 |
 | H-diagup | 365/628/628 | 365/628/628 | 391/673/862 | 365/628/628 | 329/565/754 | 179/308/496 | 109, 45, 27, 22 |
 | H-horiz | 219/298/298 | 219/298/298 | 210/285/375 | 219/298/298 | 175/238/328 | 68/93/182 | 127, 82, 58, 45, 31 |
@@ -110,7 +110,7 @@ The critical number counts that a critical hit first raises what the armor lets 
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy.
 
-| Enemies | L1, L2, L3, L4, PF, L-diagup, L-over, PF-on | H1 | H2, H-horiz | P: push, center | P: push, sides | L1-on, L2-on | L1-on, L2-on, L-over2-on, L-over-on: stuck in the enemy, last | L-over2-on, L-over-on | H1-on, H2-on, H-over-on, H-diag-on | H1-on, H2-on, H-over-on, H-diag-on: stuck in the enemy, last | H-diagup |
+| Enemies | L1, L2, L3, L4, PF, L-diagup, L-over, PF-on | H1 | H2, H-horiz | P: push, center | P: push, sides | L1-on, L2-on | L1-on, L2-on, L-over2-on, L-over-on: stuck in the enemy, last | L-over2-on, L-over-on | H1-on, H2-on, H-diag-on, H-over-on | H1-on, H2-on, H-diag-on, H-over-on: stuck in the enemy, last | H-diagup |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Mutated Poxwalker, Tentacled Poxwalker, Poxwalker, Scab Shooter | M | H | H | M | L | L | L | L | H | M | H |
 | Groaner, Dreg Bruiser, Scab Sniper | M | H | M | L | L | L | L | L | H | M | H |
@@ -131,7 +131,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Admonition Champion, Scab Captain, Rinda Karnak: shield down | – | – | – | – | – | – | – | – | – | M | – |
 | Beast of Nurgle, Daemonhost, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

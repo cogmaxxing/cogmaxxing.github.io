@@ -4,6 +4,8 @@ All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game, except one point of the talent marked “Tested in game”. 86 talents.
 
+Which enemies 7 of them stagger, and for how long: https://cogmaxxing.github.io/stagger-arbitrator.md
+
 “Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
 “Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
@@ -33,7 +35,6 @@ Uses:
 
 ### Cyber-Mastiff
 5 talents raise the damage of your Cyber-Mastiff. 9 depend on it.
-You can take only one of Go Get 'Em! and Unleashed Brutality.
 
 Gives. Each one raises the damage of your Cyber-Mastiff:
 - Execution Order: after killing a marked enemy

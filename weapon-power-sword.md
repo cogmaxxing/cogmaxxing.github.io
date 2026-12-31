@@ -80,7 +80,7 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | P | all | Push | – | – | 0.40 | – | L2 / H2 |
 | PF | Mk VI | Push follow-up | no type given, Stab | 0.13–0.21 | 0.40 | 1.80 | L4 / H2 |
 | PF | Mk III | Push follow-up | Strikedown (code), Overhead | 0.25–0.33 | 0.37 | 1.80 | L1 / H1 |
-| H-diag | Mk VI | Heavy diagonal | no type given, Diagonal | 0.71–0.81 | 0.94 | 8.00 | L1 / H1 |
+| H-diag | Mk VI | Heavy diagonal | no type given | 0.71–0.81 | 0.94 | 8.00 | L1 / H1 |
 
 ### Damage of one hit: body/weakspot/critical
 
@@ -126,7 +126,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Beast of Nurgle, Daemonhost, Bulwark, Crusher, Reaper, Pack Master, Plague Ogryn, Chaos Spawn, Mutant, Scab Plasma Gunner | – | – | – | – | – | – | – |
 | Admonition Champion, Scab Captain, Rinda Karnak: shield down | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

@@ -110,12 +110,12 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | S2 | Mk I | Special 2 | no type given, Horizontal | 0.37–0.44 | 0.44 | 6.50 | L1 / H1 |
 | S2 | Mk IIIb | Special 2 | no type given, Horizontal | 0.37–0.44 | 0.44 | 6.50 | L-diagup / H1 |
 | S2 | Mk II | Special 2 | no type given, Horizontal | 0.37–0.44 | 0.44 | 6.50 | L-stab / H1 |
-| H-horiz | Mk I | Heavy horizontal | Relentless (code), Horizontal | 0.73–0.81 | 1.00 | 10.50 | L1 / H1 |
+| H-horiz | Mk I | Heavy horizontal | Relentless (code) | 0.73–0.81 | 1.00 | 10.50 | L1 / H1 |
 | L4 | Mk IIIb | Light 4 | Vanguard, Diagonal | 0.40–0.52 | 0.52 | 6.50 | L1 / H1 |
 | L4 | Mk II | Light 4 | Strikedown, Diagonal | 0.58–0.67 | 0.79 | 3.30 | L1 / H1 |
-| L-diagup | Mk IIIb | Light diagonal up | Vanguard (code), Diagonal up | 0.38–0.52 | 0.73 | 6.50 | L2 / H2 |
-| H-over | Mk IIIb | Heavy overhead | Strikedown (code), Overhead | 0.71–0.79 | 0.83 | 3.00 | L1 / H1 |
-| L-stab | Mk II | Light stab | no type given, Stab | 0.29–0.35 | 0.52 | 3.00 | L4 / H2 |
+| L-diagup | Mk IIIb | Light diagonal up | Vanguard (code) | 0.38–0.52 | 0.73 | 6.50 | L2 / H2 |
+| H-over | Mk IIIb | Heavy overhead | Strikedown (code) | 0.71–0.79 | 0.83 | 3.00 | L1 / H1 |
+| L-stab | Mk II | Light stab | no type given | 0.29–0.35 | 0.52 | 3.00 | L4 / H2 |
 
 ### Damage of one hit: body/weakspot/critical
 
@@ -174,7 +174,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Admonition Champion, Scab Captain, Rinda Karnak: shield down | – | – | – | – | – | – | – | – | – | – | M |
 | Beast of Nurgle, Daemonhost, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

@@ -84,8 +84,8 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | P | Mk XIIIg | Push | – | – | 0.40 | – | L1 / H1 |
 | PF | Mk IV | Push follow-up | no type given, Stab | 0.25–0.31 | 0.37 | 1.50 | L4 / H-diag |
 | PF | Mk XIIIg | Push follow-up | no type given, Diagonal | 0.48–0.62 | 0.60 | 4.95 | L3 / H1 |
-| H-over | Mk IV | Heavy overhead | Strikedown (code), Overhead | 0.58–0.73 | 0.81 | 0.00 | L1 / H1 |
-| H-diag | Mk IV | Heavy diagonal | no type given, Diagonal | 0.65–0.79 | 0.92 | 8.00 | L1 / H1 |
+| H-diag | Mk IV | Heavy diagonal | no type given | 0.65–0.79 | 0.92 | 8.00 | L1 / H1 |
+| H-over | Mk IV | Heavy overhead | Strikedown (code) | 0.58–0.73 | 0.81 | 0.00 | L1 / H1 |
 | H3 | Mk XIIIg | Heavy 3 | Vanguard, Diagonal | 0.67–0.81 | 0.98 | 8.00 | L3 / H1 |
 
 ### Damage of one hit: body/weakspot/critical
@@ -106,8 +106,8 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | L1, L2, L3, L4: stuck in the enemy, last, special active | Mk XIIIg | 619/767/767 | 619/767/767 | 674/836/1066 | 619/767/767 | 773/959/959 | 495/614/767 | – |
 | L2, L3 | Mk IV | 165/274/274 | 206/342/342 | 149/247/329 | 124/205/205 | 165/274/274 | 0/11/68 | 99, 82, 50 |
 | H1, H2, H-diag | Mk IV | 223/370/370 | 278/462/462 | 213/354/465 | 223/370/370 | 223/370/370 | 109/181/255 | 132, 107, 91, 74, 58, 50 |
-| H1, H2, H-over, H-diag: special active | Mk IV | 178/227/227 | 223/284/284 | 170/218/286 | 178/227/227 | 178/227/227 | 87/111/157 | 132, 107, 91, 74, 58, 50 |
-| H1, H2, H-over, H-diag: stuck in the enemy, tick, special active | Mk IV | 371/460/460 | 371/460/460 | 111/138/276 | 371/460/460 | 334/414/414 | 37/55/138 | – |
+| H1, H2, H-diag, H-over: special active | Mk IV | 178/227/227 | 223/284/284 | 170/218/286 | 178/227/227 | 178/227/227 | 87/111/157 | 132, 107, 91, 74, 58, 50 |
+| H1, H2, H-diag, H-over: stuck in the enemy, tick, special active | Mk IV | 371/460/460 | 371/460/460 | 111/138/276 | 371/460/460 | 334/414/414 | 37/55/138 | – |
 | H1, H2, H-diag: stuck in the enemy, last, special active | Mk IV | 825/1023/1023 | 825/1023/1023 | 899/1115/1422 | 825/1023/1023 | 1031/1279/1279 | 660/818/1023 | – |
 | PF | Mk IV | 214/427/427 | 268/534/534 | 157/313/441 | 161/320/320 | 214/427/427 | 0/21/107 | 30, 0 |
 | PF: special active | Mk IV | 172/219/219 | 214/274/274 | 126/161/226 | 129/164/164 | 172/219/219 | 0/4.7/55 | 30, 0 |
@@ -135,7 +135,7 @@ The critical number counts that a critical hit first raises what the armor lets 
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy.
 
-| Enemies | L1, L3; L2, L4 (Mk IV) | L1, L2, L3, L4: special active; PF: special active (Mk XIIIg) | L1, L2, L3, L4: stuck in the enemy, tick, special active; PF: stuck in the enemy, tick, special active (Mk XIIIg) | L1, L2, L3, L4: stuck in the enemy, last, special active; P: push, sides; PF: stuck in the enemy, last, special active (Mk XIIIg) | H1, H2 (Mk IV); H-diag, H3 | H1, H2, H-over, H-diag, H3: special active | H1, H2, H-over, H-diag, H3: stuck in the enemy, tick, special active | H1, H2, H-over, H-diag, H3: stuck in the enemy, last, special active; PF: stuck in the enemy, last, special active (Mk IV) | P: push, center | PF (Mk IV) | PF: special active (Mk IV) | PF: stuck in the enemy, tick, special active (Mk IV) | H-over; H1, H2 (Mk XIIIg) | L2, L4, PF (Mk XIIIg) |
+| Enemies | L1, L3; L2, L4 (Mk IV) | L1, L2, L3, L4: special active; PF: special active (Mk XIIIg) | L1, L2, L3, L4: stuck in the enemy, tick, special active; PF: stuck in the enemy, tick, special active (Mk XIIIg) | L1, L2, L3, L4: stuck in the enemy, last, special active; P: push, sides; PF: stuck in the enemy, last, special active (Mk XIIIg) | H1, H2 (Mk IV); H-diag, H3 | H1, H2, H-diag, H-over, H3: special active | H1, H2, H-diag, H-over, H3: stuck in the enemy, tick, special active | H1, H2, H-diag, H-over, H3: stuck in the enemy, last, special active; PF: stuck in the enemy, last, special active (Mk IV) | P: push, center | PF (Mk IV) | PF: special active (Mk IV) | PF: stuck in the enemy, tick, special active (Mk IV) | H-over; H1, H2 (Mk XIIIg) | L2, L4, PF (Mk XIIIg) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Mutated Poxwalker, Tentacled Poxwalker, Poxwalker, Scab Shooter | M | H | H | L | M | L | H | – | M | L | H | H | M | M |
 | Groaner, Dreg Tox Flamer, Dreg Bruiser, Scab Flamer | M | H | H | L | M | L | H | – | L | L | H | H | M | M |
@@ -159,7 +159,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Beast of Nurgle, Daemonhost, Crusher, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
 | Admonition Champion, Scab Captain, Rinda Karnak: shield down | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

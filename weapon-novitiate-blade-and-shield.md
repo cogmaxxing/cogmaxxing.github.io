@@ -97,10 +97,10 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | P | Mk IIb | Push | – | – | 0.40 | – | L2 / H2 |
 | PF | Mk Ia | Push follow-up | Strikedown (code), Stab | 0.23–0.29 | 0.50 | 1.81 | L1 / H-stab |
 | PF | Mk IIb | Push follow-up | Strikedown (code), Stab | 0.23–0.29 | 0.50 | 2.20 | L1 / H-stab |
-| L-over | Mk Ia | Light overhead | Strikedown (code), Overhead | 0.42–0.54 | 0.71 | 1.65 | L2 / H2 |
+| L-over | Mk Ia | Light overhead | Strikedown (code) | 0.42–0.54 | 0.71 | 1.65 | L2 / H2 |
 | Light while sliding | Mk Ia | Light while sliding | Vanguard (code), Diagonal up | 0.40–0.50 | 0.63 | 4.95 | – |
-| H-stab | Mk Ia | Heavy stab | Strikedown (code), Stab | 0.79–0.87 | 1.06 | 4.95 | L-over / H1 |
-| H-stab | Mk IIb | Heavy stab | Strikedown (code), Stab | 0.69–0.77 | 0.96 | 6.00 | L3 / H3 |
+| H-stab | Mk Ia | Heavy stab | Strikedown (code) | 0.79–0.87 | 1.06 | 4.95 | L-over / H1 |
+| H-stab | Mk IIb | Heavy stab | Strikedown (code) | 0.69–0.77 | 0.96 | 6.00 | L3 / H3 |
 | L3 | Mk IIb | Light 3 | Strikedown, Overhead | 0.40–0.54 | 0.71 | 2.00 | L1 / H-stab |
 | H3 | Mk IIb | Heavy 3 | Vanguard, Diagonal | 0.63–0.73 | 0.98 | 10.50 | L2 / H2 |
 
@@ -155,7 +155,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Bulwark | – | – | L | – | – | – | – | – | – |
 | Beast of Nurgle, Daemonhost, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

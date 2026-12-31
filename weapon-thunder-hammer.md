@@ -87,9 +87,9 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | P | Mk IV | Push | – | – | 0.46 | – | L-over / H3 |
 | PF | Mk II | Push follow-up | no type given, Diagonal | 0.25–0.38 | 0.40 | 8.75 | L2 / H2 |
 | PF | Mk IV | Push follow-up | Vanguard (code), Horizontal | 0.35–0.44 | 0.56 | 8.75 | L-diag / H2 |
-| H-over-on | Mk II | Heavy overhead, special active | no type given, Overhead | 1.00–1.08 | 1.21 | 16.50 | L2 / H2 |
-| L-over | Mk IV | Light overhead | no type given, Overhead | 0.60–0.69 | 0.85 | 3.30 | L1 / H3 |
-| L-diag | Mk IV | Light diagonal | Vanguard (code), Diagonal | 0.58–0.65 | 0.81 | 9.62 | L1 / H3 |
+| H-over-on | Mk II | Heavy overhead, special active | no type given | 1.00–1.08 | 1.21 | 16.50 | L2 / H2 |
+| L-diag | Mk IV | Light diagonal | Vanguard (code) | 0.58–0.65 | 0.81 | 9.62 | L1 / H3 |
+| L-over | Mk IV | Light overhead | no type given | 0.60–0.69 | 0.85 | 3.30 | L1 / H3 |
 
 ### Damage of one hit: body/weakspot/critical
 
@@ -118,10 +118,10 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | H1, H2: hit, enemy that stops the swing, special active | Mk IV | 1064/1463/1463 | 1064/1463/1463 | 998/1373/1373 | 1064/1463/1463 | 2128/2927/2927 | 998/1373/1373 | 1064 |
 | H3 | Mk IV | 532/867/867 | 532/867/867 | 497/810/810 | 479/781/781 | 532/867/867 | 370/604/604 | 54, 0 |
 | H3: hit, enemy that stops the swing, special active | Mk IV | 1197/1736/1736 | 1197/1736/1736 | 1123/1628/1628 | 1197/1736/1736 | 2395/3472/3472 | 1123/1628/1628 | 54, 0 |
-| L-over | Mk IV | 341/750/647 | 307/583/583 | 286/577/543 | 307/583/583 | 341/647/647 | 189/359/359 | 22, 11 |
 | L-diag | Mk IV | 244/390/390 | 220/351/351 | 205/327/327 | 220/351/351 | 244/390/390 | 56/89/98 | 145, 73, 36 |
 | L-diag: special active | Mk IV | 238/380/380 | 214/342/342 | 199/319/319 | 214/342/342 | 238/380/380 | 54/87/95 | 118, 73, 36 |
 | L-diag: hit, enemy that stops the swing, special active | Mk IV | 585/966/814 | 585/890/814 | 547/902/760 | 585/890/814 | 1171/1779/1627 | 547/831/760 | 585 |
+| L-over | Mk IV | 341/750/647 | 307/583/583 | 286/577/543 | 307/583/583 | 341/647/647 | 189/359/359 | 22, 11 |
 
 The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
 
@@ -152,7 +152,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Bulwark, Crusher | – | L | L | L | L | – | – | – | – | – | L |
 | Beast of Nurgle, Daemonhost, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

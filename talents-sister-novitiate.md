@@ -4,6 +4,8 @@ All files of this site: https://cogmaxxing.github.io/llms.txt
 
 Game version 1.14.3 (15 December 2026). Read in the code, not tested in game, except one point of the 3 talents marked “Tested in game”. 101 talents.
 
+Which enemies 12 of them stagger, and for how long: https://cogmaxxing.github.io/stagger-sister-novitiate.md
+
 “Not what the game says”: the game’s sentence follows, the code does otherwise. Detail: https://cogmaxxing.github.io/bugs.html
 
 “Gives”: the talents that bring something. “Uses”: those that profit from it. Largest synergies first.
@@ -14,7 +16,6 @@ Game version 1.14.3 (15 December 2026). Read in the code, not tested in game, ex
 
 ### Faith spent
 The 6 Acts of Faith, 4 talents and the special of some weapons (15 or 20 Faith) spend Faith. 8 talents react when you spend enough at once.
-You can take only one of Pious Scorn and Burning Light.
 
 Gives:
 - Neural Whip: spends 20 Faith
@@ -34,7 +35,6 @@ Uses:
 
 ### Burn or Sanctification
 11 talents put it on enemies, 4 use it.
-You can take only one of Pious Scorn and Burning Light.
 
 Gives:
 - Sanctification Grenade; Pious Sermon; Pious Rebuke; Chastising Neural Whip: gives Sanctification, after using the ability
@@ -85,7 +85,6 @@ Uses:
 
 ### Act of Faith used
 8 talents do something when you use one of the 6 Acts of Faith. “Faith spent” lists them.
-You can take only one of Empowerment Through Repetition and Battlefield Meditation.
 
 Uses:
 - Empowered by the Divine; Sainted Reliquae; Sainted Fury; Echoes of Faith; Empowerment Through Repetition; Inspiring Piety; Deafening Oratory: reacts to an Act of Faith
@@ -155,7 +154,6 @@ Uses:
 
 ### Coherency
 11 talents reach your allies in coherency, or count them. Beacon of Virtue widens the radius.
-You can take only one of Empowerment Through Repetition and Battlefield Meditation.
 
 Gives:
 - Beacon of Virtue: widens the coherency radius from 8 m to 12 m

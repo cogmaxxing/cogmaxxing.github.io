@@ -86,10 +86,10 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | PF | Mk III | Push follow-up | Assassin (code), Diagonal | 0.25–0.37 | 0.40 | 1.50 | L-diagup / H-stab |
 | S | all | Special | – | 0.21 | 0.54 | 0.00 | L1 / H1 |
 | L-H1 | Mk I | Light after Heavy 1 or Push follow-up | Assassin (code) | 0.25–0.33 | 0.37 | 1.50 | L-diag / H1 |
-| L-diag | Mk I | Light diagonal | Assassin (code), Diagonal | 0.27–0.35 | 0.35 | 1.65 | L3 / H1 |
-| L-diag | Mk III | Light diagonal | Assassin (code), Diagonal | 0.27–0.35 | 0.38 | 1.65 | L3 / H1 |
-| L-diagup | Mk III | Light diagonal up | Assassin (code), Diagonal up | 0.17–0.23 | 0.37 | 1.50 | L-diag / H2 |
-| H-stab | Mk III | Heavy stab | no type given, Stab | 0.46–0.52 | 0.73 | 4.00 | L-diagup / H1 |
+| L-diag | Mk I | Light diagonal | Assassin (code) | 0.27–0.35 | 0.35 | 1.65 | L3 / H1 |
+| L-diag | Mk III | Light diagonal | Assassin (code) | 0.27–0.35 | 0.38 | 1.65 | L3 / H1 |
+| L-diagup | Mk III | Light diagonal up | Assassin (code) | 0.17–0.23 | 0.37 | 1.50 | L-diag / H2 |
+| H-stab | Mk III | Heavy stab | no type given | 0.46–0.52 | 0.73 | 4.00 | L-diagup / H1 |
 
 ### Damage of one hit, up to 5 m: body/weakspot/critical
 
@@ -133,7 +133,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Beast of Nurgle, Daemonhost, Bulwark, Crusher, Reaper, Pack Master, Plague Ogryn, Chaos Spawn, Dreg Rager, Mutant, Scab Gunner, Scab Plasma Gunner, Scab Radio Operator | – | – | – | – | – |
 | Admonition Champion, Scab Captain, Rodin Karnak, Rinda Karnak: shield down | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

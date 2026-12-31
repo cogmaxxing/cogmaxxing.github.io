@@ -65,8 +65,8 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | S | Special | – | 0.31 | 0.56 | – | L2 / H2 |
 | S2 | Special 2 | – | 0.35 | 0.62 | – | L1 / H1 |
 | S3 | Special 3 | – | 0.35 | 0.62 | – | L1 / H1 |
-| H-over | Heavy overhead | Strikedown (code), Overhead | 0.90–1.02 | 1.21 | 1.65 | L2 / H2 |
-| H-diag | Heavy diagonal | Strikedown (code), Diagonal | 1.00–1.06 | 1.29 | 1.98 | L3 / H-over |
+| H-diag | Heavy diagonal | Strikedown (code) | 1.00–1.06 | 1.29 | 1.98 | L3 / H-over |
+| H-over | Heavy overhead | Strikedown (code) | 0.90–1.02 | 1.21 | 1.65 | L2 / H2 |
 
 ### Damage of one hit, up to 7.5 m: body/weakspot/critical
 
@@ -84,8 +84,8 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | H1, H2 | 289/419/419 | 289/419/419 | 242/351/351 | 231/335/335 | 231/335/335 | 160/232/232 | 132, 99, 82, 66 |
 | PF | 258/567/567 | 258/567/567 | 193/424/424 | 165/363/363 | 258/567/567 | 114/252/252 | 91, 41 |
 | S, S2, S3: shout | 50 | 50 | 50 | 50 | 50 | 50 | – |
-| H-over | 464/882/882 | 464/882/882 | 347/659/659 | 334/635/635 | 464/882/882 | 258/491/491 | 91, 41 |
 | H-diag | 557/1058/1058 | 557/1058/1058 | 416/791/791 | 401/762/762 | 557/1058/1058 | 310/589/589 | 110, 50 |
+| H-over | 464/882/882 | 464/882/882 | 347/659/659 | 334/635/635 | 464/882/882 | 258/491/491 | 91, 41 |
 
 ### Which enemies each hit staggers
 
@@ -111,7 +111,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Bulwark, Crusher | – | – | L | – | – | – | – |
 | Beast of Nurgle, Daemonhost, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

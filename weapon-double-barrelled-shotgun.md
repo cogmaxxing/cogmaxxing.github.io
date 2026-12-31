@@ -102,7 +102,7 @@ The Mk XI fires 2 shells at once here: these are the numbers of that shot. With 
 
 ### The armor type of each enemy
 
-Of its body, then its health at Auric.
+Of its torso, then its health at Auric. Most of the body has another type on some enemies: Unyielding on the Reaper and Flak on the Scab Rager.
 
 | Armor type | Enemies |
 |---|---|
@@ -159,7 +159,7 @@ The game’s own function, one hit in the body of an enemy at rest: – none, L 
 | Bulwark | – | L | – |
 | Beast of Nurgle, Daemonhost, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## Mobility and stamina
 

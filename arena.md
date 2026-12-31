@@ -16,7 +16,7 @@ It does not answer:
 - which weapon or combo does the most damage per second. The combo maker does, with every enemy within reach: https://cogmaxxing.github.io/combos.md
 - anything with talents or stamina, and the damage of bleeding and burning. None is counted.
 - how often an attack is a critical hit. The player marks the critical ones himself; none is without a mark.
-- a fight that moves: you do not step, the enemies do not strike.
+- a fight that moves: you do not step, and one enemy at a time strikes, once.
 - ranged weapons.
 
 ## What the answer is worth
@@ -37,10 +37,11 @@ It does not answer:
 - The enemies stand still on their places. In the game they step closer or further to strike. When one dies, the next one comes in at once, at its running speed: its damage is counted apart.
 - A medium or a heavy stagger throws an enemy. The side is a rule of the game, one for each attack. The distance was measured on Poxwalkers: 1.6 m after one second for a medium stagger, about 4 m for a heavy one (3 to 5 m). The other kinds go as far here, and that was not measured. A light stagger moves nobody. A blade that stays in an enemy (chain weapons, Bone Saw) holds it in place, then its last blow may throw it.
 - An enemy thrown further than 3 m loses its place to the one behind it. It comes back when its stagger ends. A blessing can make a stagger stronger: the enemy then goes out of your reach, and may die later than without it.
-- A hit finds an enemy as the hits before left it: still staggered, or closer to the next stagger. The game draws how long a stagger lasts: here, the shortest time. An enemy who is striking is harder to stagger, so it may stay where the page throws it.
-- You do not step, and turn only between two attacks. Your eye is at the middle height of your class: 1.65 m for a human, 2.20 m for an Ogryn.
+- A hit finds an enemy as the hits before left it: still staggered, or closer to the next stagger. The game draws how long a stagger lasts: here, the shortest time.
+- One enemy strikes: the one that you choose under “His blow”. He starts at 0 s, he does not step, and a stagger is worked out against the attack that he makes. The other enemies do not strike. A stagger stops his blow up to the moment when it lands. In the game, a push also blocks for a short time: that is not counted.
+- You do not step, and turn only between two attacks. Your eye is at the height of your class, for a character of the middle size: 1.65 m (Arbitrator, Hive Scum, Psyker, Sister Novitiate, Veteran, Zealot), 1.96 m (Skitarius), 2.20 m (Ogryn).
 - A body is a circle. An enemy that the blade reaches only by an arm or a leg is marked “maybe”: it is not counted. One enemy of each kind was measured; their sizes vary.
-- An attack that the page cannot show says so: psychic hits, shouts, blasts and throws, two blades at once, most attacks of the Shivs. Explosions, electric arcs, bleeding and burning are left out too. No talents. Stamina and staggers are not shown.
+- An attack that the page cannot show says so: psychic hits, shouts, blasts and throws, two blades at once, most attacks of the Shivs. Explosions, electric arcs, bleeding and burning are left out too. No talents. Stamina is not shown.
 - Perks and blessings: only those that you choose under “Your weapon”, at rank IV. They were read in the code of the game, and few of them were tried in the game. The list says which ones change no hit, and which ones wait for a word from you. No attack is a critical hit until you mark it.
 - Havoc 40 changes the health of the Elites, and the health and the hit mass of the horde. What staggers an enemy stays the same. Read in the files of the game, not tried at rank 40. The two circumstances that each mission draws are not counted.
 
@@ -67,8 +68,10 @@ It does not answer:
 | c | Crusher | 6,500 | 9,750 | `l` |
 
 - `nw`, `mw`, `lw`, optional: who waits behind each place, written the same way.
+- `pk`, optional: the points of “Packed horde”, one letter for each, the nearest first, “.” for an empty one. Only the kinds that stand on the places of `n`.
+- `s`, optional: the blow of “His blow” that is played, `ENEMY.ATTACK`. Without it: one that cannot be blocked, or the slowest.
 - `a`, optional: `head` or `torso`, where the player aims. Without it: the head, or the torso when the head has more armor.
-- `p`, optional: the class, one of `veteran`, `zealot`, `psyker`, `ogryn`, `arbitrator`, `hive-scum`, `skitarius`, `sister-novitiate`. Without it, the first class that has the weapon. It changes the height of the eye, for the Ogryn only.
+- `p`, optional: the class, one of `veteran`, `zealot`, `psyker`, `ogryn`, `arbitrator`, `hive-scum`, `skitarius`, `sister-novitiate`. Without it, the first class that has the weapon. It changes the height of the eye, for the Ogryn and the Skitarius.
 - `r=1`, optional: the combo again and again.
 - `k`, optional: two perks at most, with “.” between them, at rank IV: `critical_strike_chance`, `critical_strike_damage`, `damage_vs_elites`, `damage_vs_horde`, `damage_vs_specials`, `weakspot_damage`, `armored_damage`, `berserker_damage`, `disgustingly_resilient_damage`, `resistant_damage`, `super_armor_damage`, `unarmored_damage`.
 - `b`, optional: two blessings at most that this weapon can have, at rank IV: the name in lower case, with “-” for each space or sign, and “.” between the two. A “!” after a name says yes to what the page asks about it, such as “I just dodged an attack” for `precognition!`.
@@ -83,6 +86,9 @@ The ready groups of the page:
 - Escorted Crusher: 1 Crusher, 8 Poxwalkers
 - Rager pack: 5 Dreg Ragers
 - Mauler patrol: 3 Scab Maulers, 6 Groaners
+- Packed horde: 14 Poxwalkers
+
+“Packed horde” is the fullest moment recorded in the game (Psykhanium, December 28, 2026): 14 Poxwalkers where they stood, 7 of them in front of you within 2.6 m. Nine times out of ten, 3 or fewer were there. Nobody takes the place of a dead one here.
 
 ## Each attack on a horde
 
@@ -143,7 +149,7 @@ A “–” is an attack that the Arena does not show: a blast, not a swing; a p
 | `crucis-mki-novitiate-blade` | Crucis Mk I Novitiate Blade | L1 2: 311 · H1 2: 507 · H1-on 1: 375 · L2 2: 311 · H2 2: 507 · H2-on 1: 375 · L4 1: 369 · PF 1: 369 · H-over-on 1: 375 · L3 1: 248 |
 | `hallowed-mkia-novitiate-blade-and-shield` | Hallowed Mk Ia Novitiate Blade and Shield | L1 2: 303 · H1 3: 611 · L2 2: 303 · H2 2: 590 · PF 1: 375 · L-over 1: 349 · H-stab 1: 375 |
 | `hallowed-mkiib-novitiate-blade-and-shield` | Hallowed Mk IIb Novitiate Blade and Shield | L1 2: 221 · H1 3: 611 · L2 2: 303 · H2 3: 702 · PF 1: 375 · L3 1: 349 · H3 3: 702 · H-stab 1: 375 |
-| `branx-mk-xi-paired-transonic-blades` | Branx Mk XI Paired Transonic Blades | L1 2: 315 · H1 3: 711 · L2 2: 315 · H2 – · PF 1: 339 · L3 2: 423 · L-over 1: 339 · L1-on 1: 260 · H1-on – · L2-on 1: 280 · H2-on 1: 375 · L3-on 1: 280 |
+| `branx-mk-xi-paired-transonic-blades` | Branx Mk XI Paired Transonic Blades | L1 2: 315 · H1 2: 578 · L2 2: 315 · H2 – · PF 1: 339 · L3 2: 423 · L-over 1: 339 · L1-on 1: 260 · H1-on – · L2-on 1: 280 · H2-on 1: 375 · L3-on 1: 280 |
 | `gloriana-mkiii-penitent-eviscerator` | Gloriana Mk III Penitent Eviscerator | L1 1: 375 · H1 3: 884 · S 2: 625 · L2 1: 375 · H2 3: 884 · S2 3: 911 · PF 3: 825 |
 | `aridin-mk-i-power-falchion` | Aridin Mk I Power Falchion | L1 2: 232 · H1 1: 375 · L2 3: 304 · H2 1: 375 · PF 1: 375 · L3 1: 375 · H3 3: 574 |
 | `lawbringer-mk-iib-power-falchion` | Lawbringer Mk IIb Power Falchion | L1 1: 375 · H1 3: 634 · L2 3: 310 · H2 1: 375 · L-over 1: 375 · PF 3: 279 · L3 3: 327 · L4 1: 189 |

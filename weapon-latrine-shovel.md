@@ -63,7 +63,7 @@ From every side. Without stamina, a block stops one hit and breaks. Unblockable 
 | Windup of L1 or H1 | Mk III | from rest, or after H2, P or PF | nothing | yes |
 | Windup of L1 or H1 | Mk V, Mk XIX | from rest, or after L4, H2, P or PF | nothing | yes |
 | Windup of L2 or H2 | Mk III | after L1 or L3 | nothing | yes |
-| Windup of L2 or H2 | Mk V, Mk XIX | after L1, H1, H-over-on or L-over-on, special off | nothing | yes |
+| Windup of L2 or H2 | Mk V, Mk XIX | after L1, H1, L-over-on or H-over-on, special off | nothing | yes |
 | Windup of L3 or H1 | Mk III | after L2, S or L-diag | nothing | yes |
 | Windup of L3 or H1 | Mk V, Mk XIX | after L2 | nothing | yes |
 | Windup of H2 or L-diag | Mk III | after H1 | nothing | yes |
@@ -73,8 +73,8 @@ From every side. Without stamina, a block stops one hit and breaks. Unblockable 
 | S and L-diag, the attacks themselves | Mk III | – | nothing | yes |
 | Windup of L4 or H2 | Mk V | after L3 | nothing | yes |
 | Windup of L4 or H2 | Mk XIX | after L3, special off | nothing | yes |
-| Windup of H-over-on or L-over-on | Mk V, Mk XIX | from rest, or after P, H-over-on or L-over-on, special active | nothing | yes |
-| L4, H-over-on and L-over-on, the attacks themselves | Mk V, Mk XIX | – | nothing | yes |
+| Windup of L-over-on or H-over-on | Mk V, Mk XIX | from rest, or after P, L-over-on or H-over-on, special active | nothing | yes |
+| L4, L-over-on and H-over-on, the attacks themselves | Mk V, Mk XIX | – | nothing | yes |
 
 ## The attacks
 
@@ -101,11 +101,11 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | PF | Mk V | Push follow-up | Relentless (code), Horizontal | 0.38–0.48 | 0.71 | 9.62 | L1 / H1 |
 | PF | Mk XIX | Push follow-up | Strikedown (code), Diagonal | 0.35–0.42 | 0.58 | 1.65 | L1 / H1 |
 | S | Mk III | Special | no type given, Uppercut | 0.38–0.44 | 0.50 | 7.25 | L3 / H1 |
-| L-diag | Mk III | Light diagonal | Strikedown (code), Diagonal | 0.38–0.48 | 0.75 | 1.65 | L3 / H1 |
+| L-diag | Mk III | Light diagonal | Strikedown (code) | 0.38–0.48 | 0.75 | 1.65 | L3 / H1 |
 | L4 | Mk V | Light 4 | Strikedown, Diagonal | 0.37–0.44 | 0.69 | 1.65 | L1 / H1 |
 | L4 | Mk XIX | Light 4 | Relentless, Horizontal | 0.44–0.54 | 0.56 | 9.28 | L1 / H1 |
-| H-over-on | Mk V, Mk XIX | Heavy overhead, special active | no type given, Overhead | 0.73–0.81 | 1.71 | 11.10 | L2 / H2 |
-| L-over-on | Mk V, Mk XIX | Light overhead, special active | no type given, Overhead | 0.42–0.50 | 0.62 | 11.10 | L2 / H2 |
+| L-over-on | Mk V, Mk XIX | Light overhead, special active | no type given | 0.42–0.50 | 0.62 | 11.10 | L2 / H2 |
+| H-over-on | Mk V, Mk XIX | Heavy overhead, special active | no type given | 0.73–0.81 | 1.71 | 11.10 | L2 / H2 |
 
 ### Damage of one hit: body/weakspot/critical
 
@@ -131,8 +131,8 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | L1 | Mk V | 133/153/153 | 133/153/153 | 120/138/138 | 100/115/115 | 266/306/306 | 8.4/12/38 | 82, 68, 50, 30, 16 |
 | L2, L3, L4 | Mk V | 285/381/370 | 213/278/278 | 337/438/438 | 213/239/278 | 285/370/370 | 88/94/115 | 73, 25, 25, 25, 26 |
 | H1, H2 | Mk V | 253/307/307 | 253/307/307 | 225/272/272 | 142/172/172 | 380/459/459 | 116/140/140 | 165, 112, 75, 38, 21 |
-| H-over-on | Mk V, Mk XIX | 943/1160/1084 | 943/1122/1084 | 1117/1285/1285 | 1414/1627/1627 | 1414/1627/1627 | 1010/1041/1162 | 206, 25, 25, 25, 26 |
 | L-over-on | Mk V, Mk XIX | 556/745/723 | 417/542/542 | 659/857/857 | 1113/1246/1446 | 556/723/723 | 339/359/441 | 110, 25, 25, 25, 26 |
+| H-over-on | Mk V, Mk XIX | 943/1160/1084 | 943/1122/1084 | 1117/1285/1285 | 1414/1627/1627 | 1414/1627/1627 | 1010/1041/1162 | 206, 25, 25, 25, 26 |
 | L3, L4 | Mk XIX | 141/162/162 | 141/162/162 | 127/146/146 | 106/121/121 | 282/324/324 | 8.9/13/40 | 87, 72, 53, 32, 17 |
 
 The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
@@ -141,13 +141,13 @@ The critical number counts that a critical hit first raises what the armor lets 
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy, X the stagger of an explosion.
 
-| Enemies | L1 (Mk III, Mk V); L2 (Mk III) | L3 (Mk III, Mk V); L-diag; L2, L4 (Mk V); PF (Mk XIX) | H1 (Mk III, Mk XIX) | H2 (Mk III, Mk V); H1 (Mk V) | P: push, center | P: push, sides | PF (Mk III, Mk V); L3, L4 (Mk XIX) | S | H-over-on | L-over-on | L1, L2 (Mk XIX) | H2 (Mk XIX) |
+| Enemies | L1 (Mk III, Mk V); L2 (Mk III) | L3 (Mk III, Mk V); L-diag; L2, L4 (Mk V); PF (Mk XIX) | H1 (Mk III, Mk XIX) | H2 (Mk III, Mk V); H1 (Mk V) | P: push, center | P: push, sides | PF (Mk III, Mk V); L3, L4 (Mk XIX) | S | L-over-on | H-over-on | L1, L2 (Mk XIX) | H2 (Mk XIX) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Mutated Poxwalker, Tentacled Poxwalker, Poxwalker | H | M | H | H | M | M | H | X | H | M | M | H |
-| Groaner, Dreg Bruiser, Scab Sniper | M | M | H | H | M | M | M | X | H | M | M | H |
-| Scab Shooter | M | M | H | H | M | M | H | H | H | M | M | H |
-| Dreg Vanguard | M | M | M | H | M | L | M | X | H | M | L | H |
-| Scab Vanguard | M | M | M | H | M | L | M | H | H | M | L | H |
+| Mutated Poxwalker, Tentacled Poxwalker, Poxwalker | H | M | H | H | M | M | H | X | M | H | M | H |
+| Groaner, Dreg Bruiser, Scab Sniper | M | M | H | H | M | M | M | X | M | H | M | H |
+| Scab Shooter | M | M | H | H | M | M | H | H | M | H | M | H |
+| Dreg Vanguard | M | M | M | H | M | L | M | X | M | H | L | H |
+| Scab Vanguard | M | M | M | H | M | L | M | H | M | H | L | H |
 | Scab Stalker | M | M | M | M | M | L | M | H | M | M | M | H |
 | Poxburster, Poxwalker Spewer, Scab Rager | M | M | M | M | M | M | M | M | M | M | M | M |
 | Dreg Tox Bomber | M | M | M | M | M | L | M | X | M | M | L | M |
@@ -155,20 +155,20 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Scab Bruiser | M | M | M | M | M | L | M | M | M | M | M | M |
 | Dreg Rager, Dreg Tox Flamer, Scab Flamer, Scab Trapper | L | M | M | M | L | L | L | X | M | M | L | M |
 | Scab Bomber | M | M | M | M | L | L | M | M | M | M | L | M |
-| Armoured Pox Hound, Armoured Groaner, Dreg Gunner | L | L | M | M | L | L | L | M | M | L | L | M |
-| Dreg Shotgunner | L | L | L | M | L | L | L | M | M | L | L | M |
+| Armoured Pox Hound, Armoured Groaner, Dreg Gunner | L | L | M | M | L | L | L | M | L | M | L | M |
+| Dreg Shotgunner | L | L | L | M | L | L | L | M | L | M | L | M |
 | Pox Hound | L | L | L | M | L | L | L | H | L | L | L | L |
 | Scab Gunner, Scab Radio Operator | L | L | L | L | L | L | L | M | L | L | L | L |
 | Dreg Ritualist, Scab Mauler, Scab Shotgunner | L | L | L | L | L | L | L | L | L | L | L | L |
-| Scab Plasma Gunner | L | L | L | L | L | – | L | M | M | L | – | L |
+| Scab Plasma Gunner | L | L | L | L | L | – | L | M | L | M | – | L |
 | Rodin Karnak: shield down | – | – | – | – | M | – | – | M | M | M | – | – |
-| Reaper | – | – | L | L | – | – | – | L | L | – | – | L |
-| Crusher | – | – | – | – | – | – | – | L | L | – | – | – |
+| Reaper | – | – | L | L | – | – | – | L | – | L | – | L |
+| Crusher | – | – | – | – | – | – | – | L | – | L | – | – |
 | Bulwark | – | – | – | – | – | – | – | L | – | – | – | – |
 | Beast of Nurgle, Daemonhost, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – | – | – | – |
 | Admonition Champion, Scab Captain, Rinda Karnak: shield down | – | – | – | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

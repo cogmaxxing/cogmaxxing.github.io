@@ -91,7 +91,7 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | PF | Mk VI | Push follow-up | Strikedown (code), Overhead | 0.31–0.42 | 0.40 | 1.80 | L2 / H2 |
 | PF | Mk VII, Mk IX | Push follow-up | Strikedown (code), Stab | 0.31–0.37 | 0.40 | 1.80 | L2 / H2 |
 | S | all | Special | no type given, Diagonal | 0.71–0.79 | 0.83 | 1.80 | L-horiz / H1 |
-| L-horiz | all | Light horizontal | no type given, Horizontal | 0.21–0.33 | 0.42 | 8.00 | L2 / H2 |
+| L-horiz | all | Light horizontal | no type given | 0.21–0.33 | 0.42 | 8.00 | L2 / H2 |
 | H3 | Mk IX | Heavy 3 | Vanguard, Diagonal | 0.71–0.85 | 1.13 | 9.50 | L2 / H2 |
 
 ### Damage of one hit: body/weakspot/critical
@@ -145,7 +145,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Beast of Nurgle, Daemonhost, Bulwark, Crusher, Reaper, Pack Master, Plague Ogryn, Chaos Spawn, Mutant, Scab Plasma Gunner | – | – | – | – | – | – | – | – | – |
 | Admonition Champion, Scab Captain, Rinda Karnak: shield down | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 
@@ -213,8 +213,8 @@ None is known on this site.
 - **Heavy Vanguard** (1.14.0; Turtolsky Mk IX: Heavy 2, Heavy 3). The first target goes from 180 to 200 at the top of the range, not 210. It is still 200 in 1.14.3. The bottom of the range, 90 to 110, is as announced (different from the note). 1st target: impact 6–12 → 7–14. 2nd target: impact 5–8 → 6–10. 5th target: damage 20–40 → 30–60. 5th target: impact 3–6 → 4–8. Default target: impact 2–5 → 3–6.
 - **Light Vanguard** (1.14.0; Turtolsky Mk VI: Light 3, Light 4; Turtolsky Mk VII: Light 1, Light 4; Turtolsky Mk IX: Light 1, Light 2, Light 3). 1st target: finesse boost 0.5–1.5 → 0.75–1.5; 1st target: damage 40–80 → 70–110; 1st target: impact 3–6 → 4–8; 2nd target: damage 35–70 → 40–80; 3rd target: impact 2–4 → 3–6.
 - **Light Relentless** (1.14.0; Turtolsky Mk VI: Light 1, Light 2; Turtolsky Mk VII: Light 2, Light 3; Turtolsky Mk IX: Light 4). 1st target: damage 35–70 → 45–90; 2nd target: damage 30–60 → 35–70.
-- **Light Special Follow-up** (1.14.0; Turtolsky Mk VI: Light after Special; Turtolsky Mk VII: Light after Special; Turtolsky Mk IX: Light after Special). 1st target: impact 5–9 → 5–10; 2nd target: impact 3–6 → 4–8; 3rd target: impact 2–4 → 3–6.
-- **Light Special Follow-up** (1.14.3; Turtolsky Mk VI: Light after Special; Turtolsky Mk VII: Light after Special; Turtolsky Mk IX: Light after Special). 1st target: damage against Flak Armoured 0.3 → 0.6.
+- **Light Special Follow-up** (1.14.0; Turtolsky Mk VI: Light horizontal, after Special; Turtolsky Mk VII: Light horizontal, after Special; Turtolsky Mk IX: Light horizontal, after Special). 1st target: impact 5–9 → 5–10; 2nd target: impact 3–6 → 4–8; 3rd target: impact 2–4 → 3–6.
+- **Light Special Follow-up** (1.14.3; Turtolsky Mk VI: Light horizontal, after Special; Turtolsky Mk VII: Light horizontal, after Special; Turtolsky Mk IX: Light horizontal, after Special). 1st target: damage against Flak Armoured 0.3 → 0.6.
 
 https://cogmaxxing.github.io/1.14.html#v1.14.0-heavy-sword https://cogmaxxing.github.io/1.14.html#v1.14.3-heavy-sword For all the melee weapons: https://cogmaxxing.github.io/1.14.html#v1.14.0-all-melee-weapons
 

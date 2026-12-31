@@ -91,10 +91,10 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | S | Mk I | Special | no type given, Stab | 0.19–0.29 | 0.54 | 1.50 | L3 / H1 |
 | L4 | Mk III | Light 4 | Strikedown, Diagonal | 0.48–0.58 | 0.83 | 3.00 | L1 / H1 |
 | L4 | Mk VII | Light 4 | Strikedown, Overhead | 0.31–0.46 | 0.67 | 3.00 | L1 / H1 |
-| H-over-on | Mk III | Heavy overhead, special active | no type given, Overhead | 0.63–0.75 | 1.15 | 2.50 | L4 / H2 |
-| L-over-on | Mk III | Light overhead, special active | no type given, Overhead | 0.27–0.37 | 0.77 | 0.00 | L1 / H1 |
-| L-over-on | Mk VII | Light overhead, special active | no type given, Overhead | 0.27–0.37 | 0.77 | 0.00 | L3 / H1 |
-| H-diag-on | Mk VII | Heavy diagonal, special active | no type given, Diagonal | 0.60–0.71 | 1.15 | 2.50 | L1 / H1 |
+| L-over-on | Mk III | Light overhead, special active | no type given | 0.27–0.37 | 0.77 | 0.00 | L1 / H1 |
+| L-over-on | Mk VII | Light overhead, special active | no type given | 0.27–0.37 | 0.77 | 0.00 | L3 / H1 |
+| H-over-on | Mk III | Heavy overhead, special active | no type given | 0.63–0.75 | 1.15 | 2.50 | L4 / H2 |
+| H-diag-on | Mk VII | Heavy diagonal, special active | no type given | 0.60–0.71 | 1.15 | 2.50 | L1 / H1 |
 
 ### Damage of one hit: body/weakspot/critical
 
@@ -115,10 +115,10 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | L4 | Mk III | 182/275/275 | 182/275/275 | 174/263/346 | 199/300/300 | 182/275/358 | 45/69/151 | 82, 33 |
 | H1 | Mk III | 237/308/308 | 237/308/308 | 227/295/388 | 190/247/247 | 190/247/339 | 144/188/280 | 142, 89, 66, 50, 33 |
 | H2 | Mk III | 279/363/363 | 279/363/363 | 267/347/456 | 223/290/290 | 223/290/399 | 203/264/373 | 142, 89, 66, 50, 33 |
-| H-over-on | Mk III | 512/665/665 | 512/665/665 | 490/637/836 | 683/888/888 | 409/532/732 | 606/788/988 | 142, 89, 66, 50, 33 |
-| H-over-on: stuck in the enemy, last | Mk III | 302/392/392 | 302/392/392 | 289/375/493 | 242/314/314 | 242/314/432 | 220/286/403 | – |
 | L-over-on | Mk III, Mk VII | 412/622/622 | 412/622/622 | 394/595/781 | 449/678/678 | 412/622/808 | 251/379/565 | 82, 33 |
 | L-over-on: stuck in the enemy, last | Mk III, Mk VII | 66/100/100 | 66/100/100 | 63/96/125 | 72/109/109 | 66/100/130 | 40/61/91 | – |
+| H-over-on | Mk III | 512/665/665 | 512/665/665 | 490/637/836 | 683/888/888 | 409/532/732 | 606/788/988 | 142, 89, 66, 50, 33 |
+| H-over-on: stuck in the enemy, last | Mk III | 302/392/392 | 302/392/392 | 289/375/493 | 242/314/314 | 242/314/432 | 220/286/403 | – |
 | L1, L2 | Mk VII | 133/189/189 | 133/189/189 | 120/170/227 | 133/189/189 | 133/189/245 | 17/28/80 | 62, 43, 33, 0 |
 | L3, L4 | Mk VII | 182/275/275 | 182/275/275 | 174/263/346 | 199/300/300 | 182/275/358 | 45/69/151 | 82, 33 |
 | H-diag-on | Mk VII | 512/665/665 | 512/665/665 | 490/637/836 | 683/888/888 | 409/532/732 | 606/788/988 | 142, 89, 66, 50, 33 |
@@ -130,26 +130,26 @@ The critical number counts that a critical hit first raises what the armor lets 
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy.
 
-| Enemies | L1, L2 (Mk I); L3 (Mk I, Mk VII); L4 | H1, H2 | P: push, center | P: push, sides; PF (Mk I, Mk VII) | S | L1, L2 (Mk III, Mk VII); L3, PF (Mk III) | H-over-on, H-diag-on | H-over-on, H-diag-on: stuck in the enemy, last | L-over-on | L-over-on: stuck in the enemy, last |
+| Enemies | L1, L2 (Mk I); L3 (Mk I, Mk VII); L4 | H1, H2 | P: push, center | P: push, sides; PF (Mk I, Mk VII) | S | L1, L2 (Mk III, Mk VII); L3, PF (Mk III) | L-over-on | L-over-on: stuck in the enemy, last | H-over-on, H-diag-on | H-over-on, H-diag-on: stuck in the enemy, last |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Mutated Poxwalker, Tentacled Poxwalker, Poxwalker, Scab Shooter | L | H | M | L | M | M | H | M | L | L |
-| Groaner, Dreg Tox Flamer, Dreg Bruiser, Dreg Vanguard, Scab Stalker, Scab Flamer, Scab Bruiser, Scab Trapper, Scab Sniper, Scab Vanguard | L | M | L | L | M | M | H | M | L | L |
-| Armoured Groaner, Dreg Stalker, Dreg Tox Bomber, Scab Bomber | L | M | L | L | M | L | H | M | L | L |
-| Scab Rager | – | M | L | L | M | M | H | M | L | L |
-| Armoured Pox Hound, Pox Hound, Dreg Gunner, Dreg Ritualist | L | L | L | L | L | L | H | M | L | L |
-| Poxburster, Poxwalker Spewer | L | M | L | L | M | M | – | M | L | L |
-| Dreg Rager | – | M | – | – | M | M | H | M | L | L |
-| Dreg Shotgunner, Scab Mauler, Scab Shotgunner | – | L | L | – | L | L | H | M | L | L |
-| Scab Gunner, Scab Radio Operator | – | L | – | – | L | L | H | M | L | L |
-| Scab Plasma Gunner | – | L | – | – | L | – | H | M | – | L |
-| Crusher | – | – | – | – | L | – | H | – | – | – |
-| Reaper | – | – | – | – | – | – | H | – | – | L |
-| Rodin Karnak: shield down | – | – | – | – | M | – | – | M | – | – |
-| Bulwark | – | – | – | – | – | – | H | – | – | – |
+| Mutated Poxwalker, Tentacled Poxwalker, Poxwalker, Scab Shooter | L | H | M | L | M | M | L | L | H | M |
+| Groaner, Dreg Tox Flamer, Dreg Bruiser, Dreg Vanguard, Scab Stalker, Scab Flamer, Scab Bruiser, Scab Trapper, Scab Sniper, Scab Vanguard | L | M | L | L | M | M | L | L | H | M |
+| Armoured Groaner, Dreg Stalker, Dreg Tox Bomber, Scab Bomber | L | M | L | L | M | L | L | L | H | M |
+| Scab Rager | – | M | L | L | M | M | L | L | H | M |
+| Armoured Pox Hound, Pox Hound, Dreg Gunner, Dreg Ritualist | L | L | L | L | L | L | L | L | H | M |
+| Poxburster, Poxwalker Spewer | L | M | L | L | M | M | L | L | – | M |
+| Dreg Rager | – | M | – | – | M | M | L | L | H | M |
+| Dreg Shotgunner, Scab Mauler, Scab Shotgunner | – | L | L | – | L | L | L | L | H | M |
+| Scab Gunner, Scab Radio Operator | – | L | – | – | L | L | L | L | H | M |
+| Scab Plasma Gunner | – | L | – | – | L | – | – | L | H | M |
+| Crusher | – | – | – | – | L | – | – | – | H | – |
+| Reaper | – | – | – | – | – | – | – | L | H | – |
+| Rodin Karnak: shield down | – | – | – | – | M | – | – | – | – | M |
+| Bulwark | – | – | – | – | – | – | – | – | H | – |
 | Beast of Nurgle, Daemonhost, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – | – |
 | Admonition Champion, Scab Captain, Rinda Karnak: shield down | – | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

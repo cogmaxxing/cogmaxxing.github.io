@@ -65,7 +65,7 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | S2 | Special 2 | Strikedown (code), Overhead | 0.42–0.56 | 0.69 | 0.00 | L3 / H1 |
 | S3 | Special 3 | Relentless (code), Diagonal up | 0.31–0.46 | 0.62 | 1.65 | L4 / H2 |
 | S4 | Special 4 | Vanguard (code), Horizontal | 0.50–0.62 | 0.77 | 1.78 | L1 / H1 |
-| H-horiz | Heavy horizontal | Relentless (code), Horizontal | 0.50–0.65 | 0.77 | 11.10 | L4 / H2 |
+| H-horiz | Heavy horizontal | Relentless (code) | 0.50–0.65 | 0.77 | 11.10 | L4 / H2 |
 
 ### Damage of one hit: body/weakspot/critical
 
@@ -114,7 +114,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Reaper | – | – | – | – | L | – | – | – | – | – |
 | Beast of Nurgle, Daemonhost, Bulwark, Crusher, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 

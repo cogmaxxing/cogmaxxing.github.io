@@ -88,7 +88,7 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | PF | Mk I | Push follow-up | Vanguard (code), Diagonal | 0.35–0.44 | 0.40 | 5.78 | L3 / H1 |
 | PF | Mk IV | Push follow-up | Strikedown (code), Overhead | 0.35–0.44 | 0.40 | 1.80 | L3 / H1 |
 | PF | Mk VII | Push follow-up | Strikedown (code), Stab | 0.29–0.38 | 0.42 | 1.89 | L3 / H1 |
-| H-over | Mk I | Heavy overhead | Strikedown (code), Overhead | 0.62–0.71 | 0.71 | 1.94 | L1 / H1 |
+| H-over | Mk I | Heavy overhead | Strikedown (code) | 0.62–0.71 | 0.71 | 1.94 | L1 / H1 |
 | Special after a parry | all | Special after a parry | no type given | 0.12–0.23 | 0.31 | 8.00 | – |
 | L4 | Mk IV | Light 4 | Vanguard, Diagonal up | 0.35–0.50 | 0.58 | 5.94 | L1 / H1 |
 
@@ -144,7 +144,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Beast of Nurgle, Daemonhost, Bulwark, Crusher, Reaper, Pack Master, Plague Ogryn, Chaos Spawn, Mutant | – | – | – | – | – | – | – | – | – |
 | Admonition Champion, Scab Captain, Rinda Karnak: shield down | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 
@@ -213,7 +213,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 - **Light Vanguard** (1.14.0; Catachan Mk I: Light 1, Light 2, Push follow-up; Catachan Mk IV: Light 1, Light 2, Light 3, Light 4; Catachan Mk VII: Light 1, Light 2). 1st target: finesse boost 1–2 → 0.75–1.5; 1st target: damage 60–100 → 80–130; 1st target: impact 4–8 → 5–9; 2nd target: damage 35–75 → 60–100; 2nd target: impact 3–6 → 4–7; 3rd target: damage 30–60 → 50–80; 3rd target: impact 2–4 → 3–6; 4th target: damage none → 35–60; 4th target: impact none → 3–6; Default target: damage 8–12 → 15–30; Default target: impact 2–4 → 3–5.
 - **Heavy Vanguard** (1.14.0; Catachan Mk I: Heavy 1, Heavy 2; Catachan Mk IV: Heavy 2; Catachan Mk VII: Heavy 1). The first target goes from 180 to 200 at the top of the range, not 210. It is still 200 in 1.14.3. The bottom of the range, 90 to 110, is as announced (different from the note). 1st target: impact 6–12 → 7–14. 2nd target: impact 5–8 → 6–10. 5th target: damage 20–40 → 30–60. 5th target: impact 3–6 → 4–8. Default target: impact 2–5 → 3–6.
 - **Light Vanguard** (1.14.3; Catachan Mk I: Light 1, Light 2, Push follow-up; Catachan Mk IV: Light 1, Light 2, Light 3, Light 4; Catachan Mk VII: Light 1, Light 2). 1st target: damage against Flak Armoured 0.3 → 0.6.
-- **Heavy Strikedown** (1.14.3; Catachan Mk I: Heavy after Light 3; Catachan Mk IV: Heavy 1; Catachan Mk VII: Heavy 2). 1st target: damage against Flak Armoured 0.6 → 0.75.
+- **Heavy Strikedown** (1.14.3; Catachan Mk I: Heavy overhead, after Light 3; Catachan Mk IV: Heavy 1; Catachan Mk VII: Heavy 2). 1st target: damage against Flak Armoured 0.6 → 0.75.
 
 https://cogmaxxing.github.io/1.14.html#v1.14.0-devil-s-claw https://cogmaxxing.github.io/1.14.html#v1.14.3-devil-s-claw For all the melee weapons: https://cogmaxxing.github.io/1.14.html#v1.14.0-all-melee-weapons
 

@@ -60,9 +60,9 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | L1-on | Light 1, special active | Assassin (code), Stab | 0.15–0.19 | 0.38 | 3.60 | – / – |
 | L2-on | Light 2, special active | Strikedown (code), Overhead | 0.42–0.50 | 0.54 | 3.60 | – / – |
 | L3-on | Light 3, special active | Strikedown (code), Overhead | 0.37–0.42 | 0.54 | 3.60 | – / – |
-| L-over | Light overhead | Strikedown (code), Overhead | 0.37–0.42 | 0.54 | 3.60 | L3 / H1 |
-| L-diag-on | Light diagonal, special active | Vanguard (code), Diagonal | 0.33–0.40 | 0.44 | 5.40 | – / – |
 | Light after drawing | Light after drawing | Vanguard (code), Diagonal | 0.38–0.46 | 0.54 | 5.60 | – |
+| L-diag-on | Light diagonal, special active | Vanguard (code) | 0.33–0.40 | 0.44 | 5.40 | – / – |
+| L-over | Light overhead | Strikedown (code) | 0.37–0.42 | 0.54 | 3.60 | L3 / H1 |
 | L-turnoff | Light that turns the special off | Vanguard (code), Diagonal up | 0.27–0.37 | 0.44 | 11.70 | L3 / H1 |
 | L-turnon | Light that turns the special on | Strikedown (code) | 0.29–0.37 | 0.44 | 5.40 | – / – |
 | H1-on | Heavy 1, special active | Strikedown (code), Overhead | 0.73–0.79 | 1.02 | 8.00 | – / – |
@@ -117,7 +117,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Beast of Nurgle, Daemonhost, Bulwark, Crusher, Reaper, Pack Master, Plague Ogryn, Chaos Spawn, Mutant, Scab Gunner, Scab Plasma Gunner, Scab Radio Operator | – | – | – | – | – | – | – | – | – | – | – | – |
 | Admonition Champion, Scab Captain, Rinda Karnak: shield down | – | – | – | – | – | – | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 
@@ -179,7 +179,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 ## What 1.14 changed
 
-- **Light attacks and push follow-up** (1.14.0; Branx Mk XI: Light 1, Light 3, Light 4, Light after Light after Special or Special 2, Light after Push follow-up, Light after Special or Special 2, Push follow-up, Special). The value used against some armor types on the first enemy hit was missing, so the game fell back on the general value of the attack. Krourk Mk IIa Cruncher, both normal Heavy attacks: Impact against Carapace on the first enemy goes from ×0.65 to ×0.8 at middle stats, about 23% more (computed). Branx Mk XI Paired Transonic Blades: the missing value was the Impact against Unyielding and Maniac on the first enemy, for the light attacks, and for the light attacks and the push follow-up with the special active. The new value is ×0.8, the same number the game was already falling back on, so nothing changes in play for the Blades (computed).
+- **Light attacks and push follow-up** (1.14.0; Branx Mk XI: Light 1, Light 1, special active, Light 2, Light 2, special active, Light 3, special active, Light after drawing, Light diagonal, after Push follow-up, special active, Push follow-up, special active). The value used against some armor types on the first enemy hit was missing, so the game fell back on the general value of the attack. Krourk Mk IIa Cruncher, both normal Heavy attacks: Impact against Carapace on the first enemy goes from ×0.65 to ×0.8 at middle stats, about 23% more (computed). Branx Mk XI Paired Transonic Blades: the missing value was the Impact against Unyielding and Maniac on the first enemy, for the light attacks, and for the light attacks and the push follow-up with the special active. The new value is ×0.8, the same number the game was already falling back on, so nothing changes in play for the Blades (computed).
 
 https://cogmaxxing.github.io/1.14.html#v1.14.0-paired-transonic-blades For all the melee weapons: https://cogmaxxing.github.io/1.14.html#v1.14.0-all-melee-weapons
 

@@ -76,7 +76,7 @@ Times in seconds from the start of the windup. “Hits”: its first and last mo
 | PF | Push follow-up | Strikedown (code), Overhead | 0.35–0.44 | 0.50 | 1.80 | L4 / H2 |
 | H1-on | Heavy 1, special active | Strikedown (code), Stab | 0.77–0.81 | 1.15 | 1.80 | – / – |
 | H2-on | Heavy 2, special active | Strikedown (code), Stab | 0.79–0.83 | 1.15 | 1.80 | – / – |
-| H-over-on | Heavy overhead, special active | Strikedown (code), Overhead | 0.77–0.88 | 1.15 | 1.98 | – / – |
+| H-over-on | Heavy overhead, special active | Strikedown (code) | 0.77–0.88 | 1.15 | 1.98 | – / – |
 
 ### Damage of one hit: body/weakspot/critical
 
@@ -93,8 +93,8 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | L3 | 178/310/310 | 142/248/248 | 85/149/149 | 178/310/310 | 107/186/186 | 11/32/62 | 118, 96, 70, 34 |
 | L4, PF | 218/369/369 | 218/369/369 | 175/295/295 | 273/461/461 | 273/461/461 | 109/184/184 | 66, 25, 16 |
 | H1, H2 | 242/542/542 | 194/434/434 | 145/325/325 | 242/542/542 | 145/325/325 | 49/109/109 | 165, 124, 82, 62, 41 |
-| H1-on: special active; H2-on | 341/764/679 | 313/701/623 | 282/630/561 | 313/701/623 | 391/876/779 | 235/525/467 | 68, 41 |
-| H-over-on: special active | 375/840/747 | 344/771/685 | 310/694/617 | 344/771/685 | 430/963/857 | 258/578/514 | 75, 45 |
+| H1-on, H2-on | 341/764/679 | 313/701/623 | 282/630/561 | 313/701/623 | 391/876/779 | 235/525/467 | 68, 41 |
+| H-over-on | 375/840/747 | 344/771/685 | 310/694/617 | 344/771/685 | 430/963/857 | 258/578/514 | 75, 45 |
 
 The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
 
@@ -102,7 +102,7 @@ The critical number counts that a critical hit first raises what the armor lets 
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy.
 
-| Enemies | L1, L2, L3 | L4, PF | H1, H2 | P: push, center | P: push, sides | H1-on, H-over-on: special active; H2-on |
+| Enemies | L1, L2, L3 | L4, PF | H1, H2 | P: push, center | P: push, sides | H1-on, H2-on, H-over-on |
 |---|---|---|---|---|---|---|
 | Mutated Poxwalker, Tentacled Poxwalker, Poxwalker, Scab Shooter | M | M | M | M | L | M |
 | Groaner, Dreg Tox Flamer, Dreg Bruiser, Scab Flamer, Scab Trapper, Scab Sniper | L | M | M | L | L | M |
@@ -116,7 +116,7 @@ The game’s own function, one hit in the body of an enemy at rest, on the first
 | Beast of Nurgle, Daemonhost, Bulwark, Crusher, Reaper, Pack Master, Plague Ogryn, Chaos Spawn, Mutant, Scab Plasma Gunner | – | – | – | – | – | – |
 | Admonition Champion, Scab Captain, Rodin Karnak, Rinda Karnak: shield down | – | – | – | – | – | – |
 
-While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger, for 4 to 7 s. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
+While the void shield of a Captain, Champion or Karnak is up, nothing staggers them. When it breaks, they stagger for 4 s at Auric. Until it comes back, each hit has 11 times its strength against them: “shield down”. The two Karnaks start without it. Their stagger/s count neither.
 
 ## The best combo against every enemy
 
