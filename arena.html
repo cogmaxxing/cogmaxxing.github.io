@@ -855,6 +855,11 @@ if (h.stagger.rank > e.stagger.rank || h.stagger.rank === e.stagger.rank && h.st
 }
 }
 }
+function echo(mark, act, on, {hits, stopped, stuck, locks}) {
+const rule = chargesOf(mark), enemies = rule ? hits.filter(h => h.stagger).length : 0, [first, others] = act.wins && act.wins[on ? "on" : "off"] || [0, 0];
+const pays = !!(rule && rule.swing && on && (act.kind === "weapon_shout" || act.kind === "sweep" && enemies)), stuns = !!(on && act.stun && stopped);
+return {stuck, locks, stuns, pays, stopped: (pays || stuns) && stopped, wins: enemies ? first + (enemies - 1) * others : 0};
+}
 const ended = did => did.stuck ? did.hits.at(-1).t : did.hit[1];
 const closed = did => did.stopped ? did.hits.filter(h => !h.late).at(-1).t : did.hit[1];
 function apply(data, mark, s, move, enemy, group, mortal = false) {
@@ -924,7 +929,8 @@ if (data !== same) did.aim = data.work.aim;
 if (held) did.held = held;
 const {hits, fx: after, ...how} = strike(data, act, next.on, enemy, group, did.power, first, live);
 Object.assign(did, how);
-did.stuck = up(did.stuck);
+const {stuck, locks, stuns, pays, wins} = echo(mark, act, next.on, {hits, ...how});
+did.stuck = up(stuck);
 did.hits = hits;
 for (const h of hits) h.t = did.hit[0] + reached(act, group[h.who]) + (h.late ? did.stuck : 0);
 if (hits.length) {
@@ -938,9 +944,8 @@ if (h.stagger) { did.enemies++; did.staggers[h.works === false ? 0 : h.stagger.r
 }
 }
 if (rule) {
-const [first, others] = act.wins && act.wins[next.on ? "on" : "off"] || [0, 0], wins = did.enemies ? first + (did.enemies - 1) * others : 0;
 if (wins) note({t: did.hit[0], wins});
-if (rule.swing && next.on && (act.kind === "weapon_shout" || act.kind === "sweep" && did.enemies)) {
+if (pays) {
 note({t: closed(did), pays: rule.swing});
 if (charges.n < rule.keeps) { next.on = false; charges = {...charges, ends: true}; }
 }
@@ -949,9 +954,9 @@ if (rows) {
 const over = act.kind === "sweep" ? {word: "over", is: swing, step: stepOf(data, did.stuck ? ended(did) : closed(did))} : act.kind === "push" && {word: "pushed", step: stepOf(data, first)};
 next.fx = over ? {...after, wait: [...after.wait, {...over, hits: did.enemies}]} : after;
 }
-if (did.stuck && did.locks) next.lock = ended(did) + one;
+if (did.stuck && locks) next.lock = ended(did) + one;
 if (act.kind === "sweep" && mark.special.life === "one") next.on = false;
-if (did.on && act.stun && did.stopped) {
+if (stuns) {
 did.stun = act.stun;
 return done({...next, at: null, free: closed(did) + one + up(act.stun), last: (mark.clock[move.to] || {}).sets ? t : last}, did);
 }
@@ -1041,7 +1046,22 @@ state = r.state;
 }
 }
 function loop(data, mark, state, ids, from, enemy, size, back, asked) {
-const turn = [...back, ...ids.slice(from)], turns = [], rule = chargesOf(mark), {on, charges: left} = state, played = state, rows = data.work && data.work.rows, clock = data.work && data.work.clock || rows;
+const {work, memo} = data, rows = work && work.rows, clock = work && work.clock || rows, t = (memo ? memo.timed : timed)(data, mark, state, ids, from, enemy, size, back, asked);
+if (!t) return null;
+const did = memo ? memo.did : r => taken(r.group), a = did(t.second);
+let b = did(t.third), {time} = t;
+if (!rows && (Math.abs(a.group - b.group) > 1e-6 || a.staggered !== b.staggered)) return null;
+if (clock) {
+const s = steady(data, mark, t.start, [...back, ...ids.slice(from)], enemy, size);
+if (!s) return null;
+({time, ...b} = s);
+} else if (t.again) b = did(t.again);
+const kinds = {};
+for (const k in b.kinds) kinds[k] = b.kinds[k] / time;
+return {from, back, time, charges: t.charges, block_at: t.block_at, next_at: t.next_at, stamina: clock ? stamina(data, mark, t.pushes, time) : t.stamina, ...b, first_s: b.first / time, group_s: b.group / time, each_s: b.each.map(x => x / time), stagger_s: b.staggered / time, stagger_kinds: kinds};
+}
+function timed(data, mark, state, ids, from, enemy, size, back, asked) {
+const {work} = data, turn = [...back, ...ids.slice(from)], turns = [], rule = chargesOf(mark), {on, charges: left} = state, played = state, rows = work && work.rows, clock = work && work.clock || rows;
 if (rule) state = {...state, charges: PLENTY};
 for (let k = 0; k < 3; k++) {
 const r = play(data, mark, state, turn, enemy, size);
@@ -1049,25 +1069,55 @@ if (!r.valid) return null;
 turns.push(r);
 state = r.state;
 }
-const at = turns.map(r => r.steps[0].begin), a = taken(turns[1].group);
-let time = at[2] - at[1];
-let b = taken(turns[2].group);
-if (!rows && (Math.abs(time - (turns[2].steps.at(-1).start - turns[1].steps.at(-1).start)) > 1e-6 || Math.abs(a.group - b.group) > 1e-6 || a.staggered !== b.staggered)) return null;
-const pushes = turns[2].steps.filter(s => s.step === "push").map(s => s.hit[0]);
-const last = turns[1].steps.at(-1).begin, next = turns[2].steps[back.length];
+const [, second, third] = turns, at = turns.map(r => r.steps[0].begin), time = at[2] - at[1];
+if (!rows && Math.abs(time - (third.steps.at(-1).start - second.steps.at(-1).start)) > 1e-6) return null;
+const pushes = third.steps.filter(s => s.step === "push").map(s => s.hit[0]), last = second.steps.at(-1).begin, next = third.steps[back.length];
 const events = rule ? turns.map(r => r.steps.flatMap(s => s.charges)) : [];
 let charges = null;
 if (rule && events[2].some(e => e.pays)) {
 charges = balance(rule, left || full(rule), at, events, time, on);
-if (asked) Object.assign(charges, {full: balance(rule, full(rule), at, events, time, on).turns, won: won(rule, events[2], time, turns[1].state.on)});
+if (asked) Object.assign(charges, {full: balance(rule, full(rule), at, events, time, on).turns, won: won(rule, events[2], time, second.state.on)});
 }
-if (clock) {
-const s = steady(data, mark, rule && !(rule.power && lasts({charges})) ? state : played, turn, enemy, size);
-if (!s) return null;
-({time, ...b} = s);
-} else if (rule && rule.power && lasts({charges})) b = taken(settled(data, mark, played, turn, enemy, size).group);
-return {from, back, time, charges, block_at: back.length ? turns[2].steps[0].begin - last : null, next_at: next.begin - last, stamina: stamina(data, mark, pushes, time), ...b, first_s: b.first / time, group_s: b.group / time, each_s: b.each.map(x => x / time), stagger_s: b.staggered / time,
-stagger_kinds: Object.fromEntries(Object.entries(b.kinds).map(([k, v]) => [k, v / time]))};
+const powered = rule && rule.power && lasts({charges});
+return {time, charges, block_at: back.length ? third.steps[0].begin - last : null, next_at: next.begin - last, pushes, stamina: clock ? null : stamina(data, mark, pushes, time), second, third,
+again: powered && !clock ? settled(data, mark, played, turn, enemy, size) : null, start: rule && !powered ? state : played};
+}
+function shared(data, weapon, enemy_code, size, kept = new Map()) {
+if (typeof size !== "number" || data.work && (data.work.rows || data.work.clock)) return data;
+const mark = data.marks[weapon], enemy = data.enemies[enemy_code], rule = chargesOf(mark), strikes = new Map(), numbers = [];
+const attack = (to, on, power) => ({to, on, power, name: power ? `${to} ${on} ${power.hit} ${power.cleave}` : `${to} ${on}`});
+const struck = ({to, on, power, name}) => {
+let did = strikes.get(name);
+if (!did) strikes.set(name, did = strike(data, mark.acts[to], on, enemy, gather(size), power));
+return did;
+};
+const powers = rule && rule.power ? Array.from({length: rule.most + 1}, (_, n) => 1 + rule.power * n) : [], met = act => powers.length && act.kind === "sweep" ? powers.flatMap(hit => powers.map(cleave => ({hit, cleave}))) : [undefined];
+const pace = weapon + JSON.stringify(Object.entries(mark.acts).filter(([, act]) => act.parts).map(([to, act]) => [false, true].map(on => met(act).map(power => Object.values(echo(mark, act, on, struck(attack(to, on, power))))))));
+if (!kept.has(pace)) kept.set(pace, {combos: new Map(), turns: new Map()});
+const times = kept.get(pace), {combos, turns} = times;
+const attacks = r => {
+const list = r.steps.filter(s => s.hit).map(s => attack(s.to, s.on, s.power)), key = list.map(x => x.name).join();
+if (!turns.has(key)) turns.set(key, {place: turns.size, list});
+return turns.get(key);
+};
+return {...data, memo: {
+pace, times,
+timed(_, its, state, ids, from, foe, n, back, asked) {
+if (its !== mark || foe !== enemy || n !== size) throw new RangeError(`these numbers are for ${weapon} on ${size} ${enemy_code}`);
+let all = combos.get(state);
+if (!all || all.ids !== ids) combos.set(state, all = {ids, plain: {}, asked: {}});
+const by = asked ? all.asked : all.plain, what = back.length ? `${from} ${back}` : from;
+if (by[what] !== undefined) return by[what];
+const t = timed(data, mark, state, ids, from, enemy, size, back, asked);
+return by[what] = t && {...t, second: attacks(t.second), third: attacks(t.third), again: t.again && attacks(t.again), start: null};
+},
+did({place, list}) {
+if (numbers[place]) return numbers[place];
+const group = gather(size);
+for (const one of list) land(group, struck(one).hits);
+return numbers[place] = taken(group);
+},
+}};
 }
 const lasts = l => !!l && !(l.charges && l.charges.turns !== null);
 const turnFrom = (data, mark, state, ids, from, enemy, size, asked) =>
@@ -1179,7 +1229,7 @@ const [after, did] = apply(data, mark, played.state, move, enemy, played.group);
 return {...did, after, adds: (did.hit ? ended(did) : did.end) - played.totals.time};
 });
 }
-return {RANKS, REST, PLENTY, BONUSES, THIN, MANY, SMALL, weighs, stops, boosted, worked, more, own, holds, breakpoint, felled, saves, isOn, choices, lacking, gather, strike, land, stagger, needs, stamina, ended, steps, apply, play, loop, steady, lasts, ways, refusal, run, LONGEST, kill, fight, next, taken};
+return {RANKS, REST, PLENTY, BONUSES, THIN, MANY, SMALL, weighs, stops, boosted, worked, more, own, shared, holds, breakpoint, felled, saves, isOn, choices, lacking, gather, strike, land, stagger, needs, stamina, ended, steps, apply, play, loop, steady, lasts, turnFrom, ways, refusal, run, LONGEST, kill, fight, next, taken};
 })();
 </script>
 <script class="calc">
