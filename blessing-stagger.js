@@ -14,7 +14,7 @@ const STAGES = {
 power: {mine: [["power_level_modifier"], ["melee_power_level_modifier", "melee"], ["melee_heavy_power_level_modifier", "heavy"], ["ranged_power_level_modifier", "ranged"],
 ["weakspot_power_level_modifier", "weakspot"], ["melee_weakspot_power_modifier", "melee", "weakspot"]]},
 damage: {mine: [["damage"], ["damage_near"], ["close_range_melee_damage_modifier", "melee"], ["melee_damage", "melee"], ["first_target_melee_damage_modifier", "melee", "first"],
-["melee_heavy_damage", "heavy"], ["first_target_heavy_melee_damage_modifier", "heavy", "first"], ["melee_fully_charged_damage", "heavy", "held"], ["fully_charged_damage"],
+["melee_heavy_damage", "heavy"], ["first_target_heavy_melee_damage_modifier", "heavy", "first"], ["melee_fully_charged_damage", "heavy", "held"], ["fully_charged_damage", "charged"],
 ["weapon_special_damage", "special"], ["warp_damage", "warp"], ["force_weapon_damage", "force"], ["stagger_count_damage", "staggered_before"], ["damage_vs_elites", "elite"],
 ["melee_heavy_damage_vs_elites", "elite", "heavy"], ["damage_vs_specials", "specialist"], ["damage_vs_electrocuted", "electrocuted"], ["damage_vs_burning", "burning"],
 ["damage_vs_bleeding", "bleeding"], ["damage_vs_horde", "horde"], ["damage_vs_healthy", "healthy"], ["damage_vs_ogryn", "ogryn"], ["damage_vs_ogryn_and_monsters", "ogryn_or_monster"],
@@ -91,7 +91,7 @@ const melee = part.attack === "melee", ranged = part.attack === "ranged", t = fo
 if (!melee && (!ranged || part.aimed)) critical = head = false, weakspot = !!part.aimed && !!foe.zones.aimed.spot;
 weakspot ??= head && !!foe.zones.head.spot;
 const s = foe.state || {}, count = Math.min(s.count || 0, 7);
-return {code: foe.code, melee, push: part.attack === "push", heavy: melee && part.strength === "heavy", first: rank === 1, special: !!part.special, held, back, critical, weakspot, ranged, not_warp: !part.warp,
+return {code: foe.code, melee, charged: part.attack !== "buff", push: part.attack === "push", heavy: melee && part.strength === "heavy", first: rank === 1, special: !!part.special, special_proc: !!part.special_proc, held, back, critical, weakspot, ranged, not_warp: !part.warp,
 warp: !!part.warp, force: !!part.force, blunt: !!part.blunt, silent: !!part.silent, elite: t.includes("elite"), specialist: t.includes("special"), horde: t.includes("horde"), ogryn: t.includes("ogryn"), monster: t.includes("monster"),
 ogryn_or_monster: t.includes("ogryn") || t.includes("monster"), captain: t.includes("captain") || t.includes("cultist_captain"), psyker: t.includes("psyker"),
 burning: !!s.burning, bleeding: !!s.bleeding, electrocuted: !!s.electrocuted, poisoned: !!s.poisoned, suppressed: !!s.suppressed, healthy: (s.share ?? 1) > .75,
@@ -118,6 +118,11 @@ if (is.back) out *= 1 + adds("back", mine, its, is) + (part.backstab || 0);
 out *= is.zone[part.attack] ?? 1;
 const by = ARMOUR[armour] + "_damage";
 return out * (1 + (mine[by] || 0)) * (1 + (its[by] || 0));
+}
+function tick(dot, n, foe, mine = {}, its = {}, left = foe.health) {
+const points = dot.share ? Math.min(left * dot.share, dot.most) : dot.damage[n - 1], part = {attack: "buff", warp: dot.warp, targets: [{damage: points, armor: dot.armor}]};
+const own = (dot.stats || []).reduce((sum, stat) => sum + (mine[stat] || 0), 0);
+return damage(part, {...facts(part, foe), zone: {}}, foe.whole, {...mine, damage: (mine.damage || 0) + own}, its);
 }
 function cleave(part, is, mine = {}) {
 const swing = {...is, weakspot: false}, power = 1 + added(STAGES.power.mine, mine, swing), [attack, impact] = part.cleave.map(x => x === "none" ? Infinity : x);
@@ -164,11 +169,13 @@ const kind = blow.kind || (always ? "light" : null);
 if (!kind) return {...state, pool: state.pool + blow.left * own.gathers, since: t};
 const next = {...state, pool: 0, since: t, count: state.count + 1}, impact = clock.impact[kind];
 if (!always && t <= state.immune + MOMENT && !(impact > clock.impact[state.kind])) return next;
-const level = Math.min(impact, 3), lighter = LIGHTER[level - 1], [least, most] = lasts(clock, part, foe, blow, mine);
-const first = state.level ? state.first : lighter, end = state.level && state.end || (push && own.push_most ? t + own.push_most : undefined);
+const level = Math.min(impact, 3), immune = t + (own.immune[kind] || 0);
+if (!shows(foe, kind)) return {...next, kind, level, started: t, until: Infinity, latest: Infinity, immune};
+const lighter = LIGHTER[level - 1], [least, most] = lasts(clock, part, foe, blow, mine);
+const first = state.first ?? lighter, end = state.level && state.end || (push && own.push_most ? t + own.push_most : undefined);
 const ends = luck => Math.min(t + least + (most - least) * luck, end ?? Infinity);
-return {...next, kind, level, started: t, until: ends(luck), latest: ends(1), immune: t + (own.immune[kind] || 0), first, end,
-mass: !state.level || lighter < first ? lighter : state.mass, attack: undefined};
+return {...next, kind, level, started: t, until: ends(luck), latest: ends(1), immune, first, end,
+mass: state.first === undefined || lighter < first ? lighter : state.mass, attack: undefined};
 }
 const shows = (foe, kind) => !foe.plays || foe.plays.includes(kind);
 function needs(settings, part, is, foe, mine = {}, its = {}) {
@@ -182,15 +189,16 @@ const out = {};
 for (const {stat, value, stacks = 1} of bonuses) out[stat] = MULTIPLIES.has(stat) ? (1 + (out[stat] || 0)) * (1 + value) ** stacks - 1 : (out[stat] || 0) + value * stacks;
 return out;
 }
-const knows = ({enemies}) => new Set([...[...Object.values(STAGES), ...Object.values(FACTORS)].flatMap(f => [...f.mine || [], ...f.its || []].map(x => x[0])),
+const knows = ({enemies, ticks = {}}) => new Set([...Object.values(ticks).flatMap(x => x.stats || []), ...[...Object.values(STAGES), ...Object.values(FACTORS)].flatMap(f => [...f.mine || [], ...f.its || []].map(x => x[0])),
 ...ARMOUR.map(a => a + "_damage"), ...Object.keys(enemies).map(code => "damage_vs_" + code)]);
-return {ARMOUR, CARAPACE, REND, OVER, LEAST, LIGHTER, STAGES, FACTORS, MULTIPLIES, LEFT, ASIDE, KEYWORDS, knows, facts, damage, cleave, mass, shrugs, stagger, shows, needs, recovers, lasts, shaken, total};
+return {ARMOUR, CARAPACE, REND, OVER, LEAST, LIGHTER, STAGES, FACTORS, MULTIPLIES, LEFT, ASIDE, KEYWORDS, knows, facts, damage, tick, cleave, mass, shrugs, stagger, shows, needs, recovers, lasts, shaken, total};
 })();
 const E = (() => {
 const RATE = 52;
 const WHOLE_SWING = false;
+const TIE = 1e-9;
 const ATTACK = ["critical", "special_on", "heavy", "blunt", "melee"];
-const WORDS = new Set([...ATTACK, "special", "push", "weakspot", "first", "one_hit", "elite", "specialist", "staggered", "burning", "bleeding", "electrocuted", "poisoned", "back"]);
+const WORDS = new Set([...ATTACK, "special", "special_proc", "hurts", "push", "weakspot", "first", "one_hit", "elite", "specialist", "staggered", "burning", "bleeding", "electrocuted", "poisoned", "back"]);
 const WORD = {hit: "hit", kill: "hit", over: "over", push: "pushed", hold: "held", dodge: "dodge", block: "block", cloud: "cloud"};
 const ENDS = ["all", "one", "chain", "other", "swing", "attacks", "hit", "stamina"];
 const FIELDS = new Set("rule stat each times to state on if enemies once after per_hit blows most seconds every ends broken_by attacks spent renewed combo active switch needs wait".split(" "));
@@ -212,14 +220,17 @@ const most = row => row.most || 1;
 const lasts = row => row.seconds && row.seconds * RATE - !!row.active;
 const begin = row => ({n: row.on === "pause" ? most(row) : 0, since: null, at: -1, left: 0, tick: 0, chain: 0, whom: null, paid: 0, is: null, once: false, dead: false});
 const none = s => ({...s, n: 0, chain: 0});
-function elapse(row, s, step) {
+function elapse(row, s, step, tell) {
 if (step <= s.at) return s;
 const long = lasts(row), from = s.at;
 s = {...s, at: step};
 if (row.on === "pause") return s.since === null || step >= s.since + long ? {...s, n: most(row)} : {...s, n: 0};
 if (!s.n || !long) return s;
 if (row.every) {
-for (let k = from + 1; k <= step && s.n; k++) if (k / RATE > s.tick) s = {...s, n: s.n - (k / RATE > s.since / RATE + row.seconds), tick: k / RATE + row.every};
+for (let k = from + 1; k <= step && s.n; k++) if (k / RATE > s.tick + TIE) {
+tell?.(k, s.n);
+s = {...s, n: s.n - (k / RATE > s.since / RATE + row.seconds + TIE), tick: k / RATE + row.every};
+}
 return s;
 }
 if (row.ends !== "one") return step > s.since + long ? {...none(s), whom: null} : s;
@@ -272,11 +283,15 @@ function count(row, s, step) {
 if (!row.on) return !row.if ? most(row) : s.is && holds(row.if, s.is) ? row.combo ? Math.min(most(row), s.is.combo) : most(row) : 0;
 return s.dead ? 0 : elapse(row, s, step).n;
 }
+function ticks(row, s, step) {
+const list = [];
+return {list, state: elapse(row, s, step, (k, n) => list.push([k, n]))};
+}
 function like(row, s, step) {
 const ago = s.since === null ? null : step - s.since, runs = row.on === "pause" ? ago !== null && ago < lasts(row) : !!s.n;
 return [s.n, runs && ago, s.n && s.left, s.n && row.every ? Math.round((s.tick - step / RATE) * 1e6) : 0, Math.min(s.chain, (row.after || 0) + most(row)), s.chain ? s.whom : null, s.paid, s.once, s.is];
 }
-return {RATE, WHOLE_SWING, WORDS, STATES, begin, after, count, like, refused};
+return {RATE, WHOLE_SWING, WORDS, STATES, begin, after, count, ticks, like, refused};
 })();
 const W = (() => {
 const counts = H => Object.fromEntries([H.STAGES.power.mine, H.STAGES.impact.mine, H.STAGES.impact.its, H.FACTORS.time.mine, H.FACTORS.reduction.mine].flat().map(([stat, ...words]) => [stat, words]));

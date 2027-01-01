@@ -41,8 +41,9 @@ It does not answer:
 - One enemy strikes: the one that you choose under “His blow”. He starts at 0 s, he does not step, and a stagger is worked out against the attack that he makes. The other enemies do not strike. A stagger stops his blow up to the moment when it lands. In the game, a push also blocks for a short time: that is not counted.
 - You do not step, and turn only between two attacks. Your eye is at the height of your class, for a character of the middle size: 1.65 m (Arbitrator, Hive Scum, Psyker, Sister Novitiate, Veteran, Zealot), 1.96 m (Skitarius), 2.20 m (Ogryn).
 - A body is a circle. An enemy that the blade reaches only by an arm or a leg is marked “maybe”: it is not counted. One enemy of each kind was measured; their sizes vary.
-- An attack that the page cannot show says so: psychic hits, shouts, blasts and throws, two blades at once, most attacks of the Shivs. Explosions, electric arcs, bleeding and burning are left out too. No talents. Stamina is not shown.
+- An attack that the page cannot show says so: psychic hits, shouts, blasts and throws, two blades at once, most attacks of the Shivs. Explosions and electric arcs are left out too. No talents. Stamina is not shown.
 - Perks and blessings: only those that you choose under “Your weapon”, at rank IV. They were read in the code of the game, and few of them were tried in the game. The list says which ones change no hit, and which ones wait for a word from you. No attack is a critical hit until you mark it.
+- Bleeding, Soulblaze and the Holy damage of a blessing count, tick by tick, until the last one. An enemy that bleeds carries a drop with his stacks. What the weapon does by itself, such as the poison of the Bone Saw or the fire of a Thunder Hammer, is not counted.
 - Havoc 40 changes the health of the Elites, and the health and the hit mass of the horde. What staggers an enemy stays the same. Read in the files of the game, not tried at rank 40. The two circumstances that each mission draws are not counted.
 
 ## The link of a board
@@ -173,6 +174,6 @@ A “–” is an attack that the Arena does not show: a blast, not a swing; a p
 | `crucis-mk-ii-thunder-hammer` | Crucis Mk II Thunder Hammer | L1 1: 375 · H1 3: 745 · L2 1: 375 · H2 3: 745 · PF 3: 309 · L3 3: 403 · H3 3: 745 · H-over-on 1: 375 |
 | `ironhelm-mk-iv-thunder-hammer` | Ironhelm Mk IV Thunder Hammer | L1 3: 483 · H1 3: 745 · L2 1: 375 · H2 3: 745 · L-over 1: 375 · H3 1: 375 · PF 3: 490 · L-diag 2: 460 |
 
-Model of the default player: Reginald.
+Model of the default player: [Reginald](https://www.youtube.com/@reginald-sc9tk).
 
 This page is not made or approved by Fatshark.
