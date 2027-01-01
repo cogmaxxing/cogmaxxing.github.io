@@ -35,9 +35,9 @@ Damage/s, or stagger/s, of its best combo.
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk IV is higher against 39 and the Mk V against 6. The widest gap: Mk V +37% against Beast of Nurgle.
-- Damage/s on a group of 5: the Mk II is higher against 13, the Mk IV against 25 and the Mk V against 6; against 1 the first two are the same. The widest gap: Mk V +37% against Beast of Nurgle.
-- Damage/s on a group of 12: the Mk II is higher against 13, the Mk IV against 25 and the Mk V against 6; against 1 the first two are the same. The widest gap: Mk V +37% against Beast of Nurgle.
+- Damage/s on one enemy: the Mk IV is higher against 39 and the Mk V against 6. The widest gap: Mk V +37% against Daemonhost.
+- Damage/s on a group of 5: the Mk II is higher against 13, the Mk IV against 25 and the Mk V against 6; against 1 the first two are the same. The widest gap: Mk V +37% against Daemonhost.
+- Damage/s on a group of 12: the Mk II is higher against 13, the Mk IV against 25 and the Mk V against 6; against 1 the first two are the same. The widest gap: Mk V +37% against Daemonhost.
 - Stagger/s on a group of 5: the Mk II is higher against 4, the Mk IV against 2 and the Mk V against 23; against 16 the first two are the same. The widest gap: Mk II +33% against Dreg Rager.
 - Stagger/s on a group of 12: the Mk II is higher against 3, the Mk IV against 2 and the Mk V against 26; against 14 the first two are the same. The widest gap: Mk II +33% against Dreg Rager.
 

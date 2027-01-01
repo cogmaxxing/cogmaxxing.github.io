@@ -37,7 +37,7 @@ Damage/s, or stagger/s, of its best combo.
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk VIII is higher against 39 and the Mk III against 6. The widest gap: Mk VIII +19% against Pox Hound.
+- Damage/s on one enemy: the Mk VIII is higher against 39 and the Mk III against 6. The widest gap: Mk VIII +19% against Armoured Groaner.
 - Damage/s on a group of 5: the Mk VIII is higher against 31, the Mk V against 7 and the Mk III against 7. The widest gap: Mk V +33% against Dreg Stalker.
 - Damage/s on a group of 12: the Mk VIII is higher against 31, the Mk V against 7 and the Mk III against 7. The widest gap: Mk V +33% against Dreg Stalker.
 - Stagger/s on a group of 5: the Mk VIII is higher against 4, the Mk V against 15 and the Mk III against 1; against 25 the first two are the same. The widest gap: Mk VIII +29% against Crusher.

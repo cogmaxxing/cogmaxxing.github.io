@@ -124,13 +124,13 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 | Enemy | Armor type | 1 enemy | 5 | 12 | Stagger/s, 12 |
 |---|---|---|---|---|---|
-| Groaner | Unarmoured | 331 `(H1-on) L4 L1 L2 L3` | 846 `(H1-on) B L1 L2 L3` | as 5 | 12.8 `L1 H2 L1 L2 P` |
-| Dreg Stalker | Unarmoured | 331 `(H1-on) L4 L1 L2 L3` | 788 `(H1-on) B L1 L2 L3` | as 5 | 11.0 `L1 H2 L1 L2 P` |
-| Dreg Tox Bomber | Unarmoured | 662 `(H1-on) L4 L1 L2 L3` | 1393 `L1 H2` | as 5 | 8.7 `H1 H2 L1 P` |
-| Scab Sniper | Unarmoured | 331 `(H1-on) L4 L1 L2 L3` | 697 `L1 H2` | as 5 | 9.5 `L1 H2 L1 L2 P` |
-| Dreg Bruiser | Unarmoured | 331 `(H1-on) L4 L1 L2 L3` | 667 `(H1-on) B L1 L2 L3` | as 5 | 9.2 `L1 H2 L1 L2 P` |
-| Dreg Ritualist | Unarmoured | 331 `(H1-on) L4 L1 L2 L3` | 667 `(H1-on) B L1 L2 L3` | as 5 | 8.1 `L1 H2 L1 L2 P` |
-| Dreg Vanguard | Unarmoured | 331 `(H1-on) L4 L1 L2 L3` | 403 `H1 H2` | as 5 | 6.2 `L1 H2 L1 L2 P` |
+| Groaner | Unarmoured | 331 `L1 L2 L3 L4` | 846 `(H1-on) B L1 L2 L3` | as 5 | 12.8 `L1 H2 L1 L2 P` |
+| Dreg Stalker | Unarmoured | 331 `L1 L2 L3 L4` | 788 `(H1-on) B L1 L2 L3` | as 5 | 11.0 `L1 H2 L1 L2 P` |
+| Dreg Tox Bomber | Unarmoured | 662 `L1 L2 L3 L4` | 1393 `L1 H2` | as 5 | 8.7 `H1 H2 L1 P` |
+| Scab Sniper | Unarmoured | 331 `L1 L2 L3 L4` | 697 `L1 H2` | as 5 | 9.5 `L1 H2 L1 L2 P` |
+| Dreg Bruiser | Unarmoured | 331 `L1 L2 L3 L4` | 667 `(H1-on) B L1 L2 L3` | as 5 | 9.2 `L1 H2 L1 L2 P` |
+| Dreg Ritualist | Unarmoured | 331 `L1 L2 L3 L4` | 667 `(H1-on) B L1 L2 L3` | as 5 | 8.1 `L1 H2 L1 L2 P` |
+| Dreg Vanguard | Unarmoured | 331 `L1 L2 L3 L4` | 403 `H1 H2` | as 5 | 6.2 `L1 H2 L1 L2 P` |
 | Mutated Poxwalker, Poxwalker, Tentacled Poxwalker | Infested | 305 `H1-on L4 P PF L4 B` | 630 `(H1-on) B L1 L2 L3` | 636 `L1 H2` | 11.4 `L1 H2 L1 L2 P` |
 | Poxwalker Spewer | Infested | 915 `H1-on L4 P PF L4 B` | 1602 `(H1-on) B L1 L2 L3` | as 5 | 9.2 `L1 H2 L1 L2 P` |
 | Pox Hound | Infested | 915 `H1-on L4 P PF L4 B` | 1297 `L1 H2` | as 5 | 7.7 `L1 H2 L1 L2 P` |

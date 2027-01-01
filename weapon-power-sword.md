@@ -34,9 +34,9 @@ Damage/s, or stagger/s, of its best combo.
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk VI is higher against 45. The widest gap: Mk VI +8% against Armoured Pox Hound.
-- Damage/s on a group of 5: the Mk VI is higher against 45. The widest gap: Mk VI +8% against Reaper.
-- Damage/s on a group of 12: the Mk VI is higher against 45. The widest gap: Mk VI +8% against Groaner.
+- Damage/s on one enemy: the Mk VI is higher against 45. The widest gap: Mk VI +8% against Armoured Groaner.
+- Damage/s on a group of 5: the Mk VI is higher against 45. The widest gap: Mk VI +8% against Pox Hound.
+- Damage/s on a group of 12: the Mk VI is higher against 45. The widest gap: Mk VI +8% against Armoured Groaner.
 - Stagger/s on a group of 5: the Mk VI is higher against 7 and the Mk III against 9; against 29 they are the same. The widest gap: Mk VI +11% against Dreg Rager.
 - Stagger/s on a group of 12: the Mk VI is higher against 25 and the Mk III against 2; against 18 they are the same. The widest gap: Mk VI +11% against Dreg Rager.
 

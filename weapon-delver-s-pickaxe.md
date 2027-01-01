@@ -39,7 +39,7 @@ Damage/s, or stagger/s, of its best combo.
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk Ia is higher against 45. The widest gap: Mk Ia +23% against Armoured Pox Hound.
+- Damage/s on one enemy: the Mk Ia is higher against 45. The widest gap: Mk Ia +23% against Armoured Groaner.
 - Damage/s on a group of 5: the Mk Ia is higher against 10 and the Mk II against 34; against 1 the first two are the same. The widest gap: Mk II +27% against Dreg Gunner.
 - Damage/s on a group of 12: the Mk Ia is higher against 10 and the Mk II against 34; against 1 the first two are the same. The widest gap: Mk II +27% against Dreg Gunner.
 - Stagger/s on a group of 5: the Mk III is higher against 2 and the Mk II against 24; against 19 the first two are the same. The widest gap: Mk II +12% against Scab Gunner.

@@ -35,8 +35,8 @@ Damage/s, or stagger/s, of its best combo.
 Over the 45 enemies:
 
 - Damage/s on one enemy: the same against every one.
-- Damage/s on a group of 5: the Mk IIb is higher against 36; against 9 they are the same. The widest gap: Mk IIb +11% against Reaper.
-- Damage/s on a group of 12: the Mk IIb is higher against 36; against 9 they are the same. The widest gap: Mk IIb +11% against Reaper.
+- Damage/s on a group of 5: the Mk IIb is higher against 36; against 9 they are the same. The widest gap: Mk IIb +11% against Bulwark.
+- Damage/s on a group of 12: the Mk IIb is higher against 36; against 9 they are the same. The widest gap: Mk IIb +11% against Bulwark.
 - Stagger/s on a group of 5: the Mk I is higher against 15 and the Mk IIb against 8; against 22 they are the same. The widest gap: Mk I +124% against Scab Plasma Gunner.
 - Stagger/s on a group of 12: the Mk I is higher against 8 and the Mk IIb against 15; against 22 they are the same. The widest gap: Mk I +124% against Scab Plasma Gunner.
 

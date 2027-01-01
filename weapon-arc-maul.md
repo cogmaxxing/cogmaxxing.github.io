@@ -125,16 +125,16 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 |---|---|---|---|---|---|
 | Groaner | Unarmoured | 332 `(H1) H2 L3` | 618 `L1 L2 H3 L4` | 796 `On P PF-on Off L4` | 17.8 `L1 L2 P L2 B` |
 | Dreg Stalker | Unarmoured | 332 `(H1) H2 L3` | 597 `L1 L2 H3 L4` | 720 `L1 On P PF-on Off B` | 15.1 `L1 L2 P L2 B` |
-| Dreg Tox Bomber | Unarmoured | 665 `(H1) H2 L3` | 1193 `L1 L2 H3 L4` | 1424 `L1 On P PF-on Off B` | 13.7 `L1 L2 P L2 B` |
+| Dreg Tox Bomber | Unarmoured | 665 `(H1) H2 L3` | 1193 `L1 L2 H3 L4` | 1252 `L1 L2 H3 L4` | 13.7 `L1 L2 P L2 B` |
 | Scab Sniper | Unarmoured | 332 `(H1) H2 L3` | 597 `L1 L2 H3 L4` | 712 `L1 On P PF-on Off B` | 13.7 `L1 L2 P L2 B` |
 | Dreg Bruiser, Dreg Ritualist | Unarmoured | 332 `(H1) H2 L3` | 568 `L1 L2 H3 L4` | 704 `L1 On P PF-on Off B` | 12.3 `L1 L2 P L2 B` |
 | Dreg Vanguard | Unarmoured | 332 `(H1) H2 L3` | 380 `(L1) H4 H3` | as 5 | 8.2 `L1 L2 P L2 B` |
 | Mutated Poxwalker, Poxwalker, Tentacled Poxwalker | Infested | 332 `(H1) H2 L3` | 586 `H1 H2 H3 L4` | 700 `On P PF-on Off L4` | 16.4 `L1 L2 P L2 B` |
-| Poxwalker Spewer | Infested | 997 `(H1) H2 L3` | 1672 `(L1) H4 H3` | 1858 `L1 On P PF-on Off B` | 12.3 `L1 L2 P L2 B` |
+| Poxwalker Spewer | Infested | 997 `(H1) H2 L3` | 1672 `(L1) H4 H3` | as 5 | 12.3 `L1 L2 P L2 B` |
 | Pox Hound | Infested | 997 `(H1) H2 L3` | 1417 `H1 H2 H3 L4` | as 5 | 9.6 `L1 L2 P L2 B` |
 | Poxburster | Infested | 997 `(H1) H2 L3` | 1406 `(L1) H4 H3` | as 5 | 9.6 `L1 L2 P L2 B` |
 | Armoured Groaner, Scab Shooter, Scab Stalker | Flak | 356 `(H1) H2 L3` | 627 `H1 H2 H3 L4` | 949 `On P PF-on Off L4` | 16.4 `L1 L2 P L2 B` |
-| Scab Bomber | Flak | 712 `(H1) H2 L3` | 1194 `(L1) H4 H3` | 1706 `L1 On P PF-on Off B` | 13.7 `L1 L2 P L2 B` |
+| Scab Bomber | Flak | 712 `(H1) H2 L3` | 1194 `(L1) H4 H3` | 1270 `(L1) H4 H3` | 13.7 `L1 L2 P L2 B` |
 | Scab Bruiser | Flak | 356 `(H1) H2 L3` | 554 `(L1) H4 H3` | 839 `L1 On P PF-on Off B` | 10.9 `L1 L2 P L2 B` |
 | Dreg Gunner | Flak | 356 `(H1) H2 L3` | 505 `H1 H2 H3 L4` | as 5 | 9.6 `L1 L2 P L2 B` |
 | Dreg Shotgunner | Flak | 356 `(H1) H2 L3` | 505 `H1 H2 H3 L4` | as 5 | 4.8 `L1 L2 P PF L1 B` |
@@ -147,7 +147,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 | Scab Vanguard | Flak | 356 `(H1) H2 L3` | 356 `(H1) H2 L3` | as 5 | 7.2 `P L2 L3 L4` |
 | Reaper | Flak | 356 `(H1) H2 L3` | 356 `(H1) H2 L3` | as 5 | 1.1 `(L1) H4 H3` |
 | Admonition Champion, Scab Captain | Flak | 712 `(H1) H2 L3` | 712 `(H1) H2 L3` | as 5 | 0 |
-| Dreg Tox Flamer, Scab Flamer | Maniac | 573 `(H1) H2 L3` | 977 `H1 L2 P PF` | 1374 `L1 On P PF-on Off B` | 13.7 `L1 L2 P L2 B` |
+| Dreg Tox Flamer, Scab Flamer | Maniac | 573 `(H1) H2 L3` | 977 `H1 L2 P PF` | 994 `H1 L2 P PF` | 13.7 `L1 L2 P L2 B` |
 | Scab Trapper | Maniac | 286 `(H1) H2 L3` | 432 `H1 L2 P PF` | 675 `L1 On P PF-on Off B` | 10.9 `L1 L2 P L2 B` |
 | Dreg Rager | Maniac | 286 `(H1) H2 L3` | 416 `H1 L2 P PF` | as 5 | 3.2 `(L1) H4 H3` |
 | Mutant | Maniac | 716 `(H1) H2 L3` | 761 `(L1) H4 H3` | as 5 | 0 |

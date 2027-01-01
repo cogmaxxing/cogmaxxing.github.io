@@ -36,8 +36,8 @@ Damage/s, or stagger/s, of its best combo.
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk VI is higher against 45. The widest gap: Mk VI +5% against Daemonhost.
-- Damage/s on a group of 5: the Mk VI is higher against 2 and the Mk VIII against 42; against 1 they are the same. The widest gap: Mk VIII +12% against Poxwalker Spewer.
+- Damage/s on one enemy: the Mk VI is higher against 45. The widest gap: Mk VI +5% against Pack Master.
+- Damage/s on a group of 5: the Mk VI is higher against 2 and the Mk VIII against 42; against 1 they are the same. The widest gap: Mk VIII +12% against Dreg Bruiser.
 - Damage/s on a group of 12: the Mk VI is higher against 2 and the Mk VIII against 43. The widest gap: Mk VIII +10% against Mutated Poxwalker.
 - Stagger/s on a group of 5: the Mk VI is higher against 12 and the Mk VIII against 20; against 13 they are the same. The widest gap: Mk VI +49% against Crusher.
 - Stagger/s on a group of 12: the Mk VI is higher against 22 and the Mk VIII against 12; against 11 they are the same. The widest gap: Mk VI +49% against Crusher.
@@ -49,7 +49,9 @@ Over the 45 enemies:
 | Light attacks per second | 1.55 | 1.62 |
 | Heavy attacks per second | 0.92 | 0.95 |
 
-The same on every mark: dodges in a row 3; dodge distance, m 1.86; sprint speed bonus, m/s 0; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full vent, s 3.5; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; stamina of a blocked shot, from the front 0.5.
+The same on every mark: dodges in a row 3; dodge distance, m 1.86; sprint speed bonus, m/s 0; full bar of stamina of the Psyker (1 back per second, from 0.5 s after the last cost) 5; full vent, s 3.5; vent from half, s 2.25; stamina of a push 1.4; stamina of a blocked melee attack, from the front 0.6; stamina of a blocked shot, from the front 0.5.
+
+A dodge lasts 0.29 s. The 12th in a row still goes 60% as far as the first.
 
 ## Defense: what blocks, and what a hit cannot interrupt
 
@@ -126,6 +128,8 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | L-stab | Mk VIII | 359/855/855 | 359/855/855 | 359/855/855 | 294/700/700 | 327/778/778 | 131/311/311 | 60, 33, 33, 33, 33, 33, 38 |
 | H-stab | Mk VIII | 783/1620/1620 | 783/1620/1620 | 783/1620/1620 | 642/1327/1327 | 891/1843/1843 | 535/1106/1106 | 272, 165, 49, 49, 49, 49, 54 |
 
+The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
+
 ### Which enemies each hit staggers
 
 The game’s own function, one hit in the body of an enemy at rest, on the first enemy of the swing (the next ones get less). A name without a mark: the same on every mark that has it: – none, L light, M medium, H heavy.
@@ -167,7 +171,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 |---|---|---|---|---|---|---|---|---|---|
 | Groaner | Unarmoured | 557 `H1 H2` | 541 `P PF-psy H-stab H2 H3` | 810 `L1 H2 L4` | 811 `H1 L2` | 831 `L1 L2 L3 H-diag` | 897 `H1 L2` | 12.8 `L1 L2 P L-horiz B` | 13.2 `L1 L2 L3 P` |
 | Dreg Stalker | Unarmoured | 557 `H1 H2` | 541 `P PF-psy H-stab H2 H3` | 716 `L1 L2 L3 H-diag` | 794 `H1 L2` | 763 `On H-horiz-on B H-horiz-on H2` | 836 `On H-horiz-on B H-horiz-on L2` | 12.1 `On H-horiz-on P L-horiz-on P` | 11.8 `P On H-horiz-on P L-horiz-on B` |
-| Dreg Tox Bomber | Unarmoured | 1114 `H1 H2` | 1081 `P PF-psy H-stab H2 H3` | 1433 `L1 L2 L3 H-diag` | 1518 `H1 L2` | 1526 `On H-horiz-on B H-horiz-on H2` | 1673 `On H-horiz-on B H-horiz-on L2` | 7.6 `P PF-psy L-horiz L4` | 7.8 `H1 P H1 P H1 B` |
+| Dreg Tox Bomber | Unarmoured | 1114 `H1 H2` | 1082 `P PF-psy H-stab H2 H3` | 1433 `L1 L2 L3 H-diag` | 1518 `H1 L2` | 1526 `On H-horiz-on B H-horiz-on H2` | 1673 `On H-horiz-on B H-horiz-on L2` | 7.6 `P PF-psy L-horiz L4` | 7.8 `H1 P H1 P H1 B` |
 | Scab Sniper | Unarmoured | 557 `H1 H2` | 541 `P PF-psy H-stab H2 H3` | 716 `L1 L2 L3 H-diag` | 759 `H1 L2` | 763 `On H-horiz-on B H-horiz-on H2` | 836 `On H-horiz-on B H-horiz-on L2` | 12.1 `On H-horiz-on P L-horiz-on P` | 11.8 `P On H-horiz-on P L-horiz-on B` |
 | Dreg Bruiser | Unarmoured | 557 `H1 H2` | 541 `P PF-psy H-stab H2 H3` | 648 `L1 L2 L3 H-diag` | 728 `H1 L2` | 763 `On H-horiz-on B H-horiz-on H2` | 824 `On H-horiz-on B H-horiz-on L2` | 12.1 `On H-horiz-on P L-horiz-on P` | 11.8 `P On H-horiz-on P L-horiz-on B` |
 | Dreg Ritualist | Unarmoured | 557 `H1 H2` | 541 `P PF-psy H-stab H2 H3` | 648 `L1 L2 L3 H-diag` | 728 `H1 L2` | 763 `On H-horiz-on B H-horiz-on H2` | 824 `On H-horiz-on B H-horiz-on L2` | 7.6 `P PF-psy L-horiz L4` | 7.8 `H1 P H1 P H1 B` |
@@ -178,7 +182,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 | Poxburster | Infested | 1670 `H1 H2` | 1622 `P PF-psy H-stab H2 H3` | 1771 `On H-horiz-on B H-horiz-on H2` | 1860 `On H-horiz-on B H-horiz-on H2` | 2289 `On H-horiz-on B H-horiz-on H2` | 2428 `On H-horiz-on B H-horiz-on H2` | 10.5 `On H-horiz-on P H-horiz-on P` | 11.6 `On H-horiz-on P H-horiz-on P` |
 | Armoured Groaner, Scab Stalker | Flak | 557 `H1 H2` | 541 `P PF-psy H-stab H2 H3` | 586 `L1 H2 L4` | 642 `H1 H2 L3 L4` | 702 `On H-horiz-on B H-horiz-on H2` | 745 `On H-horiz-on B H-horiz-on L2` | 12.1 `On H-horiz-on P L-horiz-on P` | 11.9 `L1 L2 L3 P` |
 | Scab Shooter | Flak | 557 `H1 H2` | 541 `P PF-psy H-stab H2 H3` | 586 `L1 H2 L4` | 642 `H1 H2 L3 L4` | 702 `On H-horiz-on B H-horiz-on H2` | 745 `On H-horiz-on B H-horiz-on L2` | 8.5 `L1 L2 P B` | 8.0 `L1 B L1 P B` |
-| Scab Bomber | Flak | 1114 `H1 H2` | 1081 `P PF-psy H-stab H2 H3` | 1153 `L1 H2 L4` | 1235 `H1 H2 H3 L4` | 1404 `On H-horiz-on B H-horiz-on H2` | 1485 `On H-horiz-on B H-horiz-on H2` | 7.6 `P PF-psy L-horiz L4` | 7.4 `P PF-psy L-stab H2` |
+| Scab Bomber | Flak | 1114 `H1 H2` | 1082 `P PF-psy H-stab H2 H3` | 1153 `L1 H2 L4` | 1235 `H1 H2 H3 L4` | 1404 `On H-horiz-on B H-horiz-on H2` | 1485 `On H-horiz-on B H-horiz-on H2` | 7.6 `P PF-psy L-horiz L4` | 7.4 `P PF-psy L-stab H2` |
 | Scab Bruiser, Dreg Gunner | Flak | 557 `H1 H2` | 541 `P PF-psy H-stab H2 H3` | 557 `H1 H2` | 572 `On H-horiz-on B H-horiz-on H2` | 702 `On H-horiz-on B H-horiz-on H2` | 743 `On H-horiz-on B H-horiz-on H2` | 12.1 `On H-horiz-on P L-horiz-on P` | 11.8 `P On H-horiz-on P L-horiz-on B` |
 | Dreg Shotgunner, Scab Shotgunner | Flak | 557 `H1 H2` | 541 `P PF-psy H-stab H2 H3` | 557 `H1 H2` | 572 `On H-horiz-on B H-horiz-on H2` | 702 `On H-horiz-on B H-horiz-on H2` | 743 `On H-horiz-on B H-horiz-on H2` | 1.7 `H1 L4 P PF-psy` | 1.6 `P PF-psy H-stab H2` |
 | Rinda Karnak, Admonition Champion, Scab Captain | Flak | 1114 `H1 H2` | 1081 `P PF-psy H-stab H2 H3` | 1114 `H1 H2` | 1144 `On H-horiz-on B H-horiz-on H2` | 1404 `On H-horiz-on B H-horiz-on H2` | 1485 `On H-horiz-on B H-horiz-on H2` | 0 | 0 |
@@ -192,10 +196,11 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 | Scab Trapper | Maniac | 479 `H1 H2` | 472 `(L1) H2 H3` | 525 `On H-horiz-on B H-horiz-on H2` | 564 `On H-horiz-on B H-horiz-on H2` | 681 `On H-horiz-on B H-horiz-on H2` | 736 `On H-horiz-on B H-horiz-on H2` | 12.1 `On H-horiz-on P L-horiz-on P` | 11.8 `P On H-horiz-on P L-horiz-on B` |
 | Dreg Rager | Maniac | 479 `H1 H2` | 472 `(L1) H2 H3` | 525 `On H-horiz-on B H-horiz-on H2` | 564 `On H-horiz-on B H-horiz-on H2` | 681 `On H-horiz-on B H-horiz-on H2` | 736 `On H-horiz-on B H-horiz-on H2` | 1.1 `On H-horiz-on P PF-psy H-horiz-on` | 1.5 `P PF-psy L-stab H2` |
 | Mutant | Maniac | 1197 `H1 H2` | 1181 `(L1) H2 H3` | 1311 `On H-horiz-on B H-horiz-on H2` | 1410 `On H-horiz-on B H-horiz-on H2` | 1703 `On H-horiz-on B H-horiz-on H2` | 1841 `On H-horiz-on B H-horiz-on H2` | 0 | 0 |
-| Bulwark | Unyielding | 576 `H1 H2` | 550 `P PF-psy H-stab H2` | 876 `On H-horiz-on B H-horiz-on H2` | 902 `On H-horiz-on B H-horiz-on H2` | 1151 `On H-horiz-on B H-horiz-on H2` | 1205 `On H-horiz-on B H-horiz-on L2` | 0.5 `L1 B P PF-psy B` | 0.5 `L1 B P PF-psy B` |
-| Beast of Nurgle, Pack Master | Unyielding | 576 `H1 H2` | 550 `P PF-psy H-stab H2` | 876 `On H-horiz-on B H-horiz-on H2` | 902 `On H-horiz-on B H-horiz-on H2` | 1151 `On H-horiz-on B H-horiz-on H2` | 1205 `On H-horiz-on B H-horiz-on L2` | 0 | 0 |
+| Bulwark | Unyielding | 576 `H1 H2` | 551 `P PF-psy H-stab H2` | 876 `On H-horiz-on B H-horiz-on H2` | 902 `On H-horiz-on B H-horiz-on H2` | 1151 `On H-horiz-on B H-horiz-on H2` | 1205 `On H-horiz-on B H-horiz-on L2` | 0.5 `L1 B P PF-psy B` | 0.5 `L1 B P PF-psy B` |
+| Beast of Nurgle | Unyielding | 576 `H1 H2` | 551 `P PF-psy H-stab H2` | 876 `On H-horiz-on B H-horiz-on H2` | 902 `On H-horiz-on B H-horiz-on H2` | 1151 `On H-horiz-on B H-horiz-on H2` | 1205 `On H-horiz-on B H-horiz-on L2` | 0 | 0 |
 | Chaos Spawn, Plague Ogryn | Unyielding | 490 `H1 H2` | 468 `P PF-psy H-stab H2` | 745 `On H-horiz-on B H-horiz-on H2` | 766 `On H-horiz-on B H-horiz-on H2` | 978 `On H-horiz-on B H-horiz-on H2` | 1024 `On H-horiz-on B H-horiz-on L2` | 0 | 0 |
 | Daemonhost | Unyielding | 403 `H1 H2` | 385 `P PF-psy H-stab H2` | 614 `On H-horiz-on B H-horiz-on H2` | 631 `On H-horiz-on B H-horiz-on H2` | 806 `On H-horiz-on B H-horiz-on H2` | 843 `On H-horiz-on B H-horiz-on L2` | 0 | 0 |
+| Pack Master | Unyielding | 576 `H1 H2` | 550 `P PF-psy H-stab H2` | 876 `On H-horiz-on B H-horiz-on H2` | 902 `On H-horiz-on B H-horiz-on H2` | 1151 `On H-horiz-on B H-horiz-on H2` | 1205 `On H-horiz-on B H-horiz-on L2` | 0 | 0 |
 | Scab Rager | Carapace | 380 `H1 H2` | 369 `P PF-psy H-stab H2 H3` | 380 `H1 H2` | 369 `P PF-psy H-stab H2 H3` | as 5 | as 5 | 7.6 `P PF-psy L-horiz L4` | 7.4 `P PF-psy L-stab H2` |
 | Crusher | Carapace | 380 `H1 H2` | 369 `P PF-psy H-stab H2 H3` | 380 `H1 H2` | 369 `P PF-psy H-stab H2 H3` | as 5 | as 5 | 0.8 `P PF-psy L-horiz H-diag` | 0.5 `L1 B P PF-psy B` |
 
@@ -218,8 +223,7 @@ When the stacks go: Soulblaze (31 at most, whatever gives them) 8 s after the la
 
 ## Its bugs, on the Bugs page
 
-- **Blaze Force Greatsword: Murderous Tranquility** (not tested in game). The code: Each enemy from the third one on can give the 5% again, in the same attack. Enemies reached at the same instant count for one. Six enemies hit one after the other give 20%. https://cogmaxxing.github.io/bugs.html#blaze-force-greatsword-murderous-tranquility
-- **Blaze Force Greatsword: Unstable Power** (not tested in game). The code: It gives up to +20% Strength at rank IV: +5% for each 20% of Peril, four times at most. It is full from 80% Peril. The text shows one of the four steps as if it was the maximum. The other ranks are written the same way: 3.5%, 4% and 4.5% a step. https://cogmaxxing.github.io/bugs.html#blaze-force-greatsword-unstable-power
+- Above, with the blessing: Murderous Tranquility; Unstable Power. https://cogmaxxing.github.io/bugs.html
 
 ## What 1.14 changed
 

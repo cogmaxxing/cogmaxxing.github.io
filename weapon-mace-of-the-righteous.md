@@ -121,7 +121,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 |---|---|---|---|---|---|
 | Groaner | Unarmoured | 371 `P PF H-diag H-over` | 569 `(S) H2 L3` | 769 `H1 H2` | 12.6 `L1 B L1 P L3 B` |
 | Dreg Stalker | Unarmoured | 371 `P PF H-diag H-over` | 569 `(S) H2 L3` | 661 `H1 H2` | 10.5 `H1 B L1 P` |
-| Dreg Tox Bomber | Unarmoured | 743 `P PF H-diag H-over` | 1138 `(S) H2 L3` | 1212 `H1 H2` | 10.3 `L1 B L1 P L3 B` |
+| Dreg Tox Bomber | Unarmoured | 743 `P PF H-diag H-over` | 1137 `(S) H2 L3` | 1212 `H1 H2` | 10.3 `L1 B L1 P L3 B` |
 | Scab Sniper | Unarmoured | 371 `P PF H-diag H-over` | 569 `(S) H2 L3` | 606 `H1 H2` | 10.3 `L1 B L1 P L3 B` |
 | Dreg Bruiser, Dreg Ritualist | Unarmoured | 371 `P PF H-diag H-over` | 552 `H1 H2` | as 5 | 9.2 `L1 B P L3 B` |
 | Dreg Vanguard | Unarmoured | 371 `P PF H-diag H-over` | 371 `P PF H-diag H-over` | as 5 | 7.4 `L1 B P L3 B` |

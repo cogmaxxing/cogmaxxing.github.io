@@ -36,7 +36,7 @@ Damage/s, or stagger/s, of its best combo.
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk V is higher against 31; against 14 the first two are the same. The widest gap: Mk V +11% against Armoured Pox Hound.
+- Damage/s on one enemy: the Mk V is higher against 31; against 14 the first two are the same. The widest gap: Mk V +11% against Armoured Groaner.
 - Damage/s on a group of 5: the Mk V is higher against 7 and the Mk XIX against 19; against 19 the first two are the same. The widest gap: Mk XIX +15% against Dreg Stalker.
 - Damage/s on a group of 12: the Mk V is higher against 7 and the Mk XIX against 19; against 19 the first two are the same. The widest gap: Mk XIX +16% against Dreg Stalker.
 - Stagger/s on a group of 5: the Mk III is higher against 32 and the Mk V against 1; against 12 the first two are the same. The widest gap: Mk III +123% against Crusher.

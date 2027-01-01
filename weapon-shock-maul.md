@@ -36,7 +36,7 @@ Damage/s, or stagger/s, of its best combo.
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk III is higher against 45. The widest gap: Mk III +11% against Groaner.
+- Damage/s on one enemy: the Mk III is higher against 45. The widest gap: Mk III +11% against Beast of Nurgle.
 - Damage/s on a group of 5: the Mk III is higher against 44; against 1 they are the same. The widest gap: Mk III +11% against Beast of Nurgle.
 - Damage/s on a group of 12: the Mk III is higher against 42; against 3 they are the same. The widest gap: Mk III +11% against Beast of Nurgle.
 - Stagger/s on a group of 5: the Mk Ia is higher against 1 and the Mk III against 29; against 15 they are the same. The widest gap: Mk III +43% against Dreg Ritualist.

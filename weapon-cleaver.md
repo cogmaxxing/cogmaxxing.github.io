@@ -35,9 +35,9 @@ Damage/s, or stagger/s, of its best combo.
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk IV is higher against 39 and the Mk VI against 6. The widest gap: Mk IV +27% against Armoured Pox Hound.
+- Damage/s on one enemy: the Mk IV is higher against 39 and the Mk VI against 6. The widest gap: Mk IV +27% against Armoured Groaner.
 - Damage/s on a group of 5: the Mk III is higher against 13, the Mk IV against 22 and the Mk VI against 9; against 1 the first two are the same. The widest gap: Mk III +29% against Mutated Poxwalker.
-- Damage/s on a group of 12: the Mk III is higher against 13, the Mk IV against 22 and the Mk VI against 10. The widest gap: Mk IV +27% against Armoured Pox Hound.
+- Damage/s on a group of 12: the Mk III is higher against 13, the Mk IV against 22 and the Mk VI against 10. The widest gap: Mk IV +27% against Reaper.
 - Stagger/s on a group of 5: the Mk III is higher against 20, the Mk IV against 2 and the Mk VI against 8; against 15 the first two are the same. The widest gap: Mk VI +26% against Bulwark.
 - Stagger/s on a group of 12: the Mk III is higher against 10, the Mk IV against 5 and the Mk VI against 16; against 14 the first two are the same. The widest gap: Mk VI +26% against Bulwark.
 

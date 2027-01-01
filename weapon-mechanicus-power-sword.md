@@ -144,9 +144,9 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 | Mutated Poxwalker, Poxwalker, Tentacled Poxwalker | Infested | 608 `L1 L2 B` | 803 `L1 L2 L3 H3` | 840 `H1 H2-on H3 H1 H2 B` | 12.0 `P PF L4 L5 L4` |
 | Poxwalker Spewer | Infested | 1823 `L1 L2 B` | 2207 `H1 H2-on H3 H1 H2 B` | 2250 `H1 H2-on H3 H1 H2 B` | 10.3 `P PF L4 L5 L4` |
 | Pox Hound, Poxburster | Infested | 1823 `L1 L2 B` | 1893 `L1 L2 L3 B` | as 5 | 8.6 `P PF L4 L5 L4` |
-| Armoured Groaner, Scab Shooter, Scab Stalker | Flak | 519 `L1 L2 L3 H3` | 771 `H1 H2 H3-on H1 H2 B` | 822 `H1 H2-on H3 H1 H2 B` | 12.0 `P PF L4 L5 L4` |
-| Scab Bomber | Flak | 1039 `L1 L2 L3 H3` | 1495 `H1 H2 H3-on H1 H2 B` | 1511 `H1 H2-on H3 H1 H2 B` | 10.3 `P PF L4 L5 L4` |
-| Scab Bruiser | Flak | 519 `L1 L2 L3 H3` | 681 `H1 H2-on H3 H1 H2 B` | as 5 | 8.6 `P PF L4 L5 L4` |
+| Armoured Groaner, Scab Shooter, Scab Stalker | Flak | 519 `L1 L2 L3 H3` | 771 `H1 H2 H3-on H1 H2 B` | 822 `H1 H2 H3 H1 H2-on B` | 12.0 `P PF L4 L5 L4` |
+| Scab Bomber | Flak | 1039 `L1 L2 L3 H3` | 1495 `H1 H2 H3-on H1 H2 B` | 1511 `H1 H2 H3 H1 H2-on B` | 10.3 `P PF L4 L5 L4` |
+| Scab Bruiser | Flak | 519 `L1 L2 L3 H3` | 681 `H1 H2 H3 H1 H2-on B` | as 5 | 8.6 `P PF L4 L5 L4` |
 | Dreg Gunner | Flak | 519 `L1 L2 L3 H3` | 597 `H1 H2 H3-on H1 H2 B` | as 5 | 8.6 `P PF L4 L5 L4` |
 | Dreg Shotgunner | Flak | 519 `L1 L2 L3 H3` | 597 `H1 H2 H3-on H1 H2 B` | as 5 | 3.9 `P PF L4 L5 L4` |
 | Rinda Karnak, Rodin Karnak | Flak | 1039 `L1 L2 L3 H3` | 1194 `H1 H2 H3-on H1 H2 B` | as 5 | 0 |

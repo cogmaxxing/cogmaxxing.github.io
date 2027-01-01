@@ -38,7 +38,7 @@ Damage/s, or stagger/s, of its best combo.
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk I is higher against 43; against 2 they are the same. The widest gap: Mk I +4% against Mutated Poxwalker.
+- Damage/s on one enemy: the Mk I is higher against 43; against 2 they are the same. The widest gap: Mk I +4% against Pox Hound.
 - Damage/s on a group of 5: the Mk I is higher against 2 and the Mk II against 33; against 10 they are the same. The widest gap: Mk II +23% against Scab Bomber.
 - Damage/s on a group of 12: the Mk I is higher against 7 and the Mk II against 28; against 10 they are the same. The widest gap: Mk II +22% against Scab Bomber.
 - Stagger/s on a group of 5: the Mk I is higher against 1 and the Mk II against 21; against 23 they are the same. The widest gap: Mk II +27% against Dreg Rager.

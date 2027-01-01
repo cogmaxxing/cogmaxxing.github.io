@@ -37,7 +37,7 @@ Damage/s, or stagger/s, of its best combo.
 
 Over the 45 enemies:
 
-- Damage/s on one enemy: the Mk II is higher against 45. The widest gap: Mk II +14% against Beast of Nurgle.
+- Damage/s on one enemy: the Mk II is higher against 45. The widest gap: Mk II +14% against Armoured Groaner.
 - Damage/s on a group of 5: the Mk II is higher against 29; against 16 they are the same. The widest gap: Mk II +17% against Armoured Pox Hound.
 - Damage/s on a group of 12: the Mk II is higher against 29 and the Mk X against 13; against 3 they are the same. The widest gap: Mk II +17% against Armoured Pox Hound.
 - Stagger/s on a group of 5: the Mk II is higher against 27 and the Mk X against 1; against 17 they are the same. The widest gap: Mk II +17% against Armoured Groaner.
