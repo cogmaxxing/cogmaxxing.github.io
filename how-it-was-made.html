@@ -39,6 +39,7 @@ a code{color:inherit}
 [hidden]{display:none!important}
 sup{font-size:.75em;font-weight:600;line-height:1;color:var(--code);margin-left:.15em}
 .lead{font-size:var(--fs-lead)}
+.howto{font-size:var(--fs-small);font-weight:400;white-space:nowrap}.guide{line-height:1.9;max-width:70rem}
 .site{max-width:none;color:var(--soft);margin:0 0 .5rem}
 p.site{display:flex;align-items:center;gap:.75rem}p.site .tosearch{margin-left:auto}
 :is(.theme,.tosearch){position:relative;flex:none;font:inherit;font-size:var(--fs-small);line-height:1.5;white-space:nowrap;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--nink);padding:.2rem .7rem;margin:0;cursor:pointer}
@@ -273,7 +274,7 @@ if (box) { b.onclick = show; b.hidden = false; box.querySelector("button").oncli
 <h1>How this site was made</h1>
 <p class="lead">One player, one AI assistant, and one rule: look at the game’s code before believing a sentence, even one of this site.</p>
 <h2>In short</h2>
-<p>The site opened on 16 December 2026 with two pages. On 1 January 2027 it has <b class="n">11</b> tabs: <b class="n">140</b> weapons, <b class="n">174</b> blessings, <b class="n">45</b> enemies and the talents of the <b class="n">8</b> classes. The idea came from the patch notes: is each sentence of a patch note true in the code?</p>
+<p>The site opened on 16 December 2026 with two pages. On 2 January 2027 it has <b class="n">11</b> tabs: <b class="n">140</b> weapons, <b class="n">174</b> blessings, <b class="n">45</b> enemies and the talents of the <b class="n">8</b> classes. The idea came from the patch notes: is each sentence of a patch note true in the code?</p>
 <h2>How a number is read</h2>
 <p>One talent of the Sister Novitiate, <a href="talents-sister-novitiate.html#restored-by-violence">Restored by Violence</a>, from the sentence of the game to the sentence of this site.</p>
 <ol class="path">
@@ -303,7 +304,7 @@ if (box) { b.onclick = show; b.hidden = false; box.querySelector("button").oncli
 <p>An error on a page? <a href="https://github.com/cogmaxxing/cogmaxxing.github.io/issues">Tell it here</a>.</p>
 <h2>Who does what</h2>
 <div class="duo">
-<section><h3><img class="me" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAaCAMAAACAXYxPAAAAY1BMVEUAAAALDRAvLjQzJx8zSW86KSA/WmtKPTRKSlBKapxLOjFuPSZuYVZvSix6YVKXj4SkYj+mXEeoeiKpu9S5rZDEvrLPpXzSPzTZmV/cxZTgrU7s483u6uDwuYP70qL78dj79OgOAPhaAAAAAXRSTlMAQObYZgAAANNJREFUeNpVkIsagiAMhTmmlVippRYqs/d/ys7AFA+7wP8NmTMmCAagm1SYMc89Y8r6mUsNKaxvF9rtCC8iagdYF4WIFEWdQv89E37PPoUfouAbZIcYhrZth0G3kS0UKRW3G1yQZVnYOYWwcIFelTnHM+GD1LFgZHKAXeFJv2+fFiGfVmhVo8Wd+l+PkJXT1IlYnaHdK6d350Wb0jeRVmpT0Jf/lVPnfegU4mP/vBG1/jur2XfwfSRlmeeIcR8dTwrzA3xRiHFjTdNUFdaUTHmXMeYHuuwUY6NFxvwAAAAASUVORK5CYII=" alt="">Keet, a player</h3><ul><li>Chooses the question that a page answers</li><li>Sets the rules of the pages: <b class="n">30</b> so far</li><li>Tries things in game</li><li>Decides what goes online, and what is not worth its cost</li></ul></section>
+<section><h3><img class="me" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAaCAMAAACAXYxPAAAAY1BMVEUAAAALDRAvLjQzJx8zSW86KSA/WmtKPTRKSlBKapxLOjFuPSZuYVZvSix6YVKXj4SkYj+mXEeoeiKpu9S5rZDEvrLPpXzSPzTZmV/cxZTgrU7s483u6uDwuYP70qL78dj79OgOAPhaAAAAAXRSTlMAQObYZgAAANNJREFUeNpVkIsagiAMhTmmlVippRYqs/d/ys7AFA+7wP8NmTMmCAagm1SYMc89Y8r6mUsNKaxvF9rtCC8iagdYF4WIFEWdQv89E37PPoUfouAbZIcYhrZth0G3kS0UKRW3G1yQZVnYOYWwcIFelTnHM+GD1LFgZHKAXeFJv2+fFiGfVmhVo8Wd+l+PkJXT1IlYnaHdK6d350Wb0jeRVmpT0Jf/lVPnfegU4mP/vBG1/jur2XfwfSRlmeeIcR8dTwrzA3xRiHFjTdNUFdaUTHmXMeYHuuwUY6NFxvwAAAAASUVORK5CYII=" alt="">Keet, a player</h3><ul><li>Chooses the question that a page answers</li><li>Sets the rules of the pages: <b class="n">31</b> so far</li><li>Tries things in game</li><li>Decides what goes online, and what is not worth its cost</li></ul></section>
 <p class="trade"><span><b>→</b>a question, a remark</span><span><b>←</b>a page, a doubt</span><span><b>→</b>a trial, a yes or a no</span></p>
 <section><h3><span class="ai" aria-hidden="true">AI</span>Claude, an AI assistant</h3><ul><li>Reads the game’s code</li><li>Writes the programs and the tests</li><li>Writes the first version of the texts</li><li>Works on several pieces at once; one alone puts them together</li></ul></section>
 </div>

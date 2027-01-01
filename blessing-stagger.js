@@ -201,8 +201,8 @@ const ATTACK = ["critical", "special_on", "heavy", "blunt", "melee"];
 const WORDS = new Set([...ATTACK, "special", "special_proc", "hurts", "push", "weakspot", "first", "one_hit", "elite", "specialist", "staggered", "burning", "bleeding", "electrocuted", "poisoned", "back"]);
 const WORD = {hit: "hit", kill: "hit", over: "over", push: "pushed", hold: "held", dodge: "dodge", block: "block", cloud: "cloud"};
 const ENDS = ["all", "one", "chain", "other", "swing", "attacks", "hit", "stamina"];
-const FIELDS = new Set("rule stat each times to state on if enemies once after per_hit blows most seconds every ends broken_by attacks spent renewed combo active switch needs wait".split(" "));
-const STATES = {bleed: "bleeding", warp_fire: "burning", flamer_assault: "burning", shock_effect: "electrocuted", power_maul_p2_activated_stun_extra: "electrocuted", powermaul_p3_shock_effect_long: "electrocuted",
+const FIELDS = new Set("rule stat each times to state on if enemies once after per_hit blows most seconds every ends broken_by attacks spent renewed combo active unowned switch needs wait".split(" "));
+const STATES = {bleed: "bleeding", warp_fire: "burning", flamer_assault: "burning", holy: "burning", shock_effect: "electrocuted", power_maul_p2_activated_stun_extra: "electrocuted", powermaul_p3_shock_effect_long: "electrocuted",
 saw_rending_debuff: "poisoned", neurotoxin_interval_buff3: "poisoned"};
 const holds = (list, is) => (list || []).every(w => Array.isArray(w) ? w.some(x => is[x]) : w[0] === "!" ? !is[w.slice(1)] : is[w]);
 const words = list => (list || []).flat().map(w => w.replace("!", ""));

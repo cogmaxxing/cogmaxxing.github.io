@@ -10,11 +10,13 @@ The page https://cogmaxxing.github.io/arena.html is a board seen from above. The
 
 It answers: with this weapon, this combo and these enemies around me, whom do I hit, in which order, for how much, and who dies first? Is the head or the torso the better place for each attack? What changes when I turn?
 
+Two weapons side by side: “Compare another weapon” keeps the one in hand with its combo, perks, blessings and talents, and puts another one beside it. For each of the two: when the enemy with the most health dies (the first one of its kind), how many are dead in 5 s, the damage in 5 s. An estimate: each combo again and again, on 24 boards where everyone stands a little elsewhere. The number is the middle one. “Ahead” means on 9 boards of 10.
+
 The panel “Find a combo for this board” goes the other way: it searches a combo for the enemies as they are placed. Three questions: who hits the most enemies in 2 attacks, who kills one kind of enemy first, who has the most dead in 5 seconds. It compares the combos of 1 to 4 attacks of the weapon in hand, or of all the melee weapons of the class, plays the most promising ones, and shows three at most, each with its value and its range. One press puts a combo on the board. The answer is an estimate, without talents. For the weapon in hand it counts the perks and the blessings that the player chose; for all the weapons of a class it counts none. Often there is no clear winner, and the page says so; a combo that is not shown may do as much. It works in the page only: this file has no answer of it.
 
 It does not answer:
 - which weapon or combo does the most damage per second. The combo maker does, with every enemy within reach: https://cogmaxxing.github.io/combos.md
-- anything with talents or stamina, and the damage of bleeding and burning. None is counted.
+- anything with stamina, or with a talent that is not in the list below. None is counted.
 - how often an attack is a critical hit. The player marks the critical ones himself; none is without a mark.
 - a fight that moves: you do not step, and one enemy at a time strikes, once.
 - ranged weapons.
@@ -41,9 +43,10 @@ It does not answer:
 - One enemy strikes: the one that you choose under “His blow”. He starts at 0 s, he does not step, and a stagger is worked out against the attack that he makes. The other enemies do not strike. A stagger stops his blow up to the moment when it lands. In the game, a push also blocks for a short time: that is not counted.
 - You do not step, and turn only between two attacks. Your eye is at the height of your class, for a character of the middle size: 1.65 m (Arbitrator, Hive Scum, Psyker, Sister Novitiate, Veteran, Zealot), 1.96 m (Skitarius), 2.20 m (Ogryn).
 - A body is a circle. An enemy that the blade reaches only by an arm or a leg is marked “maybe”: it is not counted. One enemy of each kind was measured; their sizes vary.
-- An attack that the page cannot show says so: psychic hits, shouts, blasts and throws, two blades at once, most attacks of the Shivs. Explosions and electric arcs are left out too. No talents. Stamina is not shown.
+- An attack that the page cannot show says so: psychic hits, shouts, blasts and throws, two blades at once, most attacks of the Shivs. Explosions and electric arcs are left out too. Stamina is not shown.
+- Talents: those of the Sister Novitiate that her attacks start by themselves, twelve of them. Not those of an ability, of a block or of Faith, and none of the seven other classes yet. Radiance counts the enemies that the combo staggers.
 - Perks and blessings: only those that you choose under “Your weapon”, at rank IV. They were read in the code of the game, and few of them were tried in the game. The list says which ones change no hit, and which ones wait for a word from you. No attack is a critical hit until you mark it.
-- Bleeding, Soulblaze and the Holy damage of a blessing count, tick by tick, until the last one. An enemy that bleeds carries a drop with his stacks. What the weapon does by itself, such as the poison of the Bone Saw or the fire of a Thunder Hammer, is not counted.
+- Bleeding, burning, Soulblaze and Sanctification count, tick by tick, until the last one. An enemy that bleeds carries a drop with his stacks. What the weapon does by itself, such as the poison of the Bone Saw or the fire of a Thunder Hammer, is not counted.
 - Havoc 40 changes the health of the Elites, and the health and the hit mass of the horde. What staggers an enemy stays the same. Read in the files of the game, not tried at rank 40. The two circumstances that each mission draws are not counted.
 
 ## The link of a board
@@ -75,9 +78,11 @@ It does not answer:
 - `p`, optional: the class, one of `veteran`, `zealot`, `psyker`, `ogryn`, `arbitrator`, `hive-scum`, `skitarius`, `sister-novitiate`. Without it, the first class that has the weapon. It changes the height of the eye, for the Ogryn and the Skitarius.
 - `r=1`, optional: the combo again and again.
 - `k`, optional: two perks at most, with “.” between them, at rank IV: `critical_strike_chance`, `critical_strike_damage`, `damage_vs_elites`, `damage_vs_horde`, `damage_vs_specials`, `weakspot_damage`, `armored_damage`, `berserker_damage`, `disgustingly_resilient_damage`, `resistant_damage`, `super_armor_damage`, `unarmored_damage`.
+- `t`, optional: the talents of the class that count, in lower case, with “-” for each space or sign, and “.” between them: Sister Novitiate: `auto-chastise`, `divine-weapon`, `driven-by-faith`, `hammer-blows`, `lethal-proximity`, `might-of-the-ecclesiarchy`, `press-the-advantage`, `punishing-strike`, `purifying-flame`, `righteous-fury`, `sanctified-punishment`, `zealous-focus`. Each one acts from the attacks of the combo alone. Two keystones exclude each other.
 - `b`, optional: two blessings at most that this weapon can have, at rank IV: the name in lower case, with “-” for each space or sign, and “.” between the two. A “!” after a name says yes to what the page asks about it, such as “I just dodged an attack” for `precognition!`.
 - `x`, optional: the attacks of the combo that are critical hits, by their place: `x=2` is the second step.
 - `h=40`, optional: the enemies of Havoc 40. Without it: Auric.
+- `w2`, `c2`, `k2`, `b2`, `x2`, `a2`, `p2`, optional: a second weapon, written as the first one. The page shows the two side by side on the same board.
 - A big enemy closes the small places beside it. The page moves whoever cannot stand where the link says.
 
 Example, three Scab Maulers in front, Heavy 1 then Heavy 2 of the Orestes Mk IV Assault Chainaxe, at the torso: https://cogmaxxing.github.io/arena.html#w=orestes-mk-iv-assault-chainaxe&m=mm.....m&c=H1.H2&a=torso
