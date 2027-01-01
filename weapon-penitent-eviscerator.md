@@ -172,6 +172,7 @@ When the stacks go: Bleed (16 at most, whatever gives them) 1.5 s after the last
 ## Its bugs, on the Bugs page
 
 - **Penitent Eviscerator: a sprint during the special charge** (not tested in game). If you start to sprint while you charge the special attack, it stops gaining Strength. Up to +50% is lost. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-a-sprint-during-the-special-charge
+- **Penitent Eviscerator: the bars and the special attacks** (not tested in game). On the special attacks, the bars for armor penetration and for cleave raise the damage and nothing else. The sum of three bars stops at the highest damage, which they reach as soon as they add up to 50%. So these attacks deal the same damage whatever the three bars say, and the two bars change neither their armor penetration nor their cleave. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-the-bars-and-the-special-attacks
 - **Penitent Eviscerator: Bloodletter** (not tested in game). On the Penitent Eviscerator, a special attack that cleaves through enemies, instead of sticking to one, applies no Bleed from Bloodletter. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-bloodletter
 - **Penitent Eviscerator: Opportunist** (not tested in game). On the Penitent Eviscerator, Opportunist at rank IV gives less rending against staggered enemies than at rank III. https://cogmaxxing.github.io/bugs.html#penitent-eviscerator-opportunist
 

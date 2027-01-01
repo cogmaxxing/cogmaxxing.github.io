@@ -304,7 +304,7 @@ Each melee weakspot kill removes 10 points of Peril. It also gives 20% less Peri
 A fully charged secondary attack of a force staff gives +20% damage to its primary attacks for 5 s, refreshed by each new one. A primary attack gives +10% damage to its secondary attacks for 5 s, refreshed by each new one. A charge you release or quell without attacking gives nothing. With the Inferno Staff, only the direct flame gets these bonuses, not Soulblaze.
 
 ### Crystalline Will
-Exploding at 100% Peril no longer knocks you down, but costs you 1 Wound. It costs nothing if the explosion kills an elite. With a single Wound left, you are knocked down. The explosion deals +100% damage in a 25% larger radius, 12.5 m.
+Exploding at 100% Peril no longer knocks you down, but costs you 1 Wound. It costs nothing if the explosion kills an elite. With a single Wound left, you die. The explosion deals +100% damage in a 25% larger radius, 12.5 m.
 
 ### Empathic Evasion
 For 1 s after a critical hit you count as dodging against ranged attacks, refreshed by each new critical hit.

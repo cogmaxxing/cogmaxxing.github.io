@@ -210,7 +210,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 - **High Voltage**. The game: “+25% Damage vs Electrocuted enemies.” When: The enemy is electrocuted.
 - **Last Guard**. The game: “Block Breaks push Enemies, 9s cooldown. -30% Block Cost.” When: The lower Block Cost is always there, even with the other weapon in hand. The push comes when an enemy breaks your block with this weapon in hand.
 - **Lightning Reflexes**. The game: “Blocking an attack grants you +25% Melee Strength for 3 seconds. Additionally, on Perfect Block, this also Stuns the attacker. Cooldown 3 seconds.” When: Block a melee attack. One block for each bonus: it cannot be renewed before it ends. Damage at full: light and heavy chain +25%.
-- **Offensive Defence**. The game: “Gain a stack for each stamina spent blocking. Your next melee attack gains +10% strength per stack and consumes one stack. Last 3.5s. Stacks 5 times.” When: Block: one stack for each point of stamina that the blocks cost, counted from the first part of a point. Each attack uses up one stack. Each attack is weaker than the one before: five stacks, then four, then three. Damage at full: light and heavy chain +50%.
+- **Offensive Defence**. The game: “Gain a stack for each stamina spent blocking. Your next melee attack gains +10% strength per stack and consumes one stack. Last 3.5s. Stacks 5 times.” When: Block: one stack, and one more for each full point of stamina that the blocks cost. Each attack uses up one stack, one that hits nobody too. Each attack is weaker than the one before: five stacks, then four, then three. Damage at full: light and heavy chain +50%.
 - **Opportunist**. The game: “+25% Melee Rending vs Staggered Enemies.” When: The enemy is staggered.
 
 ## Its bugs, on the Bugs page

@@ -134,7 +134,7 @@ When the stacks go: Burn (31 at most, whatever gives them) 4 s after the last hi
 
 ## Its bugs, on the Bugs page
 
-None is known on this site.
+- **Recon Lasgun: the kick when you walk crouched** (not tested in game). With the Recon Lasguns, aiming while you walk crouched makes the kick stronger. At each step of the calculation the sight goes 48% of the way to where the shot pushes it, against 16% when you walk upright and 11% when you crouch without moving. On this weapon and the others, crouching makes the kick smaller. https://cogmaxxing.github.io/bugs.html#recon-lasgun-the-kick-when-you-walk-crouched
 
 ## What 1.14 changed
 

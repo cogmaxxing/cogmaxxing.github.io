@@ -14,10 +14,12 @@ Under “Damage, group”, the page says how many of the enemies within reach ta
 
 Under the comparison, “A group that dies”: when each enemy of the group dies, for each combo of the comparison. The nearest enemy is always hit first.
 
+“Breakpoints, attack by attack”: for each attack of the weapon, repeated alone, the enemies that a swing hits, the swing at which each one dies, and the smallest bonus of Strength, Damage or Cleave that changes one of them, up to +100%. It counts two perks and two blessings at rank IV, chosen there, with every hit on the body or on the head. A blessing follows its own rules from one swing to the next. At the first swing the player has all its stacks, or none. What it puts on an enemy starts from zero.
+
 ## What is not counted
 
-- Talents, blessings and perks, but for the four bonuses that you type under “Your bonuses”. Bonuses of attack speed. Every bar of the weapon is at 80%.
-- Weakspots and critical hits. Every hit is on the body. Only the psychic push follow-up of a Force Sword aims by itself, at a weakspot when the enemy has one. Some enemies take more or less melee damage than their armor says: ×3 on the torso of a Pox Hound, ×0.7 on the one of a Daemonhost. The damage here counts it, for the torso.
+- Talents, blessings and perks, but for the four bonuses that you type under “Your bonuses”, and the perks and blessings that you choose under “Breakpoints, attack by attack”, counted there only. Bonuses of attack speed. Every bar of the weapon is at 80%.
+- Weakspots and critical hits. Every hit is on the body. Under “Breakpoints, attack by attack”, you can choose the head. Only the psychic push follow-up of a Force Sword aims by itself, at a weakspot when the enemy has one. Some enemies take more or less melee damage than their armor says: ×3 on the torso of a Pox Hound, ×0.7 on the one of a Daemonhost. The damage here counts it, for the torso.
 - Distance. A shockwave, a throw and a psychic push follow-up are counted on an enemy close to you.
 - When a bonus is there. One that you type counts on every hit, all the time, against every enemy, even if in the game it comes and goes, or is for one type of enemy.
 - The lower hit mass of an enemy that is already staggered, and what a second stagger changes. Each stagger is the one of an enemy at rest.
@@ -46,9 +48,11 @@ Under the comparison, “A group that dies”: when each enemy of the group dies
 - `o`, optional: the order of the lists, `first_s` (Damage / s, one enemy), `group_s` (Damage / s, group) or `stagger_s` (Staggers / s). Without it, `group_s` when `n` is 2 or more, `first_s` when `n` is 1. A group of one has no `group_s`: the list is then in the order of `first_s`.
 - `no`, optional: the steps that the combos in order never play, with “.” between them. The names are those of `c`, and here “-on” is for every attack when it hits with the special active: `no=H3` takes out Heavy 3 without the special, `no=H3.H3-on` both. `special` is everything that the special button gives, in the place of S, On and Off. The combo of `c` does not change, and a step that the weapon does not have is left aside.
 - `vs`, optional: two to 12 weapons side by side, by their addresses with “_” between them. The page shows for each one its highest combo in the situations of “Which combo, and when”.
-- The link opens on what it holds: the comparison (`cmp`), else the weapons side by side (`vs`), else the combos in order (`no`, `min`), else the combo (`c`).
+- The link opens on what it holds: the comparison (`cmp`), else the weapons side by side (`vs`), else the combos in order (`no`, `min`), else the breakpoints (`k`, `b`, `aim`, `cold`, `bp`), else the combo (`c`).
 - `min`, optional: the least staggers / s of the combos in order, as `min=2.5`: the highest damage among the combos that stagger so often.
 - `plus`, optional: the bonuses of the player in percent, four numbers from 0 to 300 with “,” between them, in the order Strength, Damage, Impact, Cleave: `plus=25,0,0,50`.
+- `k`, `b`, optional: two perks and two blessings at most, for the breakpoints, with “.” between them, written as in the link of the Arena (https://cogmaxxing.github.io/arena.md). Perks: `critical_strike_damage`, `damage_vs_elites`, `damage_vs_horde`, `damage_vs_specials`, `weakspot_damage`, `armored_damage`, `berserker_damage`, `disgustingly_resilient_damage`, `resistant_damage`, `super_armor_damage`, `unarmored_damage`. A blessing: its name in lower case, with “-” for each space or sign.
+- `aim=head`, optional: for the breakpoints, every hit is on the head. `cold=1`, optional: no stack of a blessing before the first swing. Without it, all of them. `bp`, optional: the attack that is open there, as `bp=H1`.
 
 Example, Mk IIb, Heavy 1 and block, against a group: https://cogmaxxing.github.io/combos.html#w=hallowed-mkiib-novitiate-blade-and-shield&e=dreg-rager&n=3&c=H1.B
 

@@ -226,7 +226,7 @@ Aura: +20% toughness replenished, for you and allies in coherency. It raises the
 ## Keystones
 
 ### Burst Limiter Override
-Each shot has a 15% chance to be a Lucky Bullet, which costs no ammo. When one click fires several shots, as Ripper Guns do, one roll covers them all. +2% ranged damage per ranged kill, stacking 10 times. Kills by the explosions of the Rumbler and the Grenadier Gauntlet count. All stacks drop together after 10 s without a ranged kill.
+Each shot has a 15% chance to be a Lucky Bullet, which costs no ammo. When one click fires several shots, as Ripper Guns do, one roll covers them all. +2% ranged damage per ranged kill, stacking 10 times. Kills by the explosions of the Rumbler and the Grenadier Gauntlet count. All stacks drop together after 10 s without a ranged kill. Each Lucky Bullet makes the next critical hit less likely (bug): with a 2.5% critical hit chance, about 0.6% of the shots are critical hits.
 
 ### Back Off! (upgrade of Burst Limiter Override)
 +10% Lucky Bullet chance on your next shot per melee swing that kills, stacking 10 times. A swing gives 1 stack, however many enemies it kills. The next shot uses up all the stacks, Lucky Bullet or not. With 9 stacks or more, that shot is always a Lucky Bullet. The stacks have no time limit.

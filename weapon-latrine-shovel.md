@@ -51,8 +51,6 @@ Over the 45 enemies:
 
 The same on every mark: dodges in a row 3; dodge distance, m 2.74; sprint speed bonus, m/s 0; full bar of stamina of the Ogryn (1.5 back per second, from 1 s after the last cost) 10; stamina of a push 1.05; stamina of a blocked melee attack, from the front 0.6.
 
-A dodge lasts 0.52 s. The 12th in a row still goes 71% as far as the first.
-
 ## Defense: what blocks, and what a hit cannot interrupt
 
 From every side. Without stamina, a block stops one hit and breaks. Unblockable attacks go through. “Not interrupted”: a hit that goes through does not stun you out of it, some enemy attacks excepted. A blocked one does not stun you, unless it breaks the block. What is not in the table does neither. Some talents stop them, shots or stuns.
@@ -134,8 +132,6 @@ The first enemy of the swing. “Next enemies”: the second, the third and so o
 | L-over-on | Mk V, Mk XIX | 556/745/723 | 417/542/542 | 659/857/857 | 1113/1246/1446 | 556/723/723 | 339/359/441 | 110, 25, 25, 25, 26 |
 | H-over-on | Mk V, Mk XIX | 943/1160/1084 | 943/1122/1084 | 1117/1285/1285 | 1414/1627/1627 | 1414/1627/1627 | 1010/1041/1162 | 206, 25, 25, 25, 26 |
 | L3, L4 | Mk XIX | 141/162/162 | 141/162/162 | 127/146/146 | 106/121/121 | 282/324/324 | 8.9/13/40 | 87, 72, 53, 32, 17 |
-
-The critical number counts that a critical hit first raises what the armor lets through, to 25% at least. Points that the attacks add themselves (“crit mod”): nothing.
 
 ### Which enemies each hit staggers
 
@@ -225,6 +221,7 @@ Damage/s, then stagger/s on 12. “As 5”: the same as on 5.
 
 ## Its bugs, on the Bugs page
 
+- **Brute-Brainer Mk III: the punch** (not tested in game). The game: “A heavy punch that ignores Stagger reduction and sets enemies up for follow-up attacks.” The code: The punch does not ignore Stagger reduction. It does not stagger a Scab Rager during its series of blows. If it did what its text says, it would. https://cogmaxxing.github.io/bugs.html#brute-brainer-mk-iii-the-punch
 - Above, with the blessing: Skullcrusher and Thunderstrike. https://cogmaxxing.github.io/bugs.html
 
 ## What 1.14 changed
