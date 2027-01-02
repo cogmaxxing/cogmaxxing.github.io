@@ -427,7 +427,7 @@ function sprite(name, cell, {white = false, turn = 0, tint = ""} = {}) {
   return out;
 }
 // The drawings of the player: {body, hands: their height in cells, rest: the drawing at rest with this weapon in it, tint, right and left: the pieces, beside: who comes along}
-const lookOf = () => { const {own} = scene(), [body, hands] = DATA.players[own.cls], [right, left] = DATA.pieces[own.weapon[3]]; return {body, hands, right, left, tint: body, rest: DATA.rests[body + " " + right], beside: DATA.beside[body]}; };
+const lookOf = () => { const {own} = scene(), [body, hands] = DATA.players[own.cls], [right, left] = DATA.pieces[own.weapon[3]]; return {body, hands, right, left, tint: body, rest: DATA.rests[body + " " + right], beside: own.talents?.includes("lone-wolf") ? null : DATA.beside[body]}; };      // « Lone Wolf »: an Arbitrator without his dog
 // The way of the blade, one direction for each step of the swing (degrees, right of the front): the middle of its ground. The axe on the screen follows it
 const ways = new Map();
 function wayOf(step) {

@@ -199,15 +199,15 @@ const WHOLE_SWING = false;
 const TIE = 1e-9;
 const ATTACK = ["critical", "special_on", "heavy", "blunt", "melee"];
 const WORDS = new Set([...ATTACK, "special", "special_proc", "hurts", "push", "weakspot", "first", "one_hit", "elite", "specialist", "staggered", "burning", "bleeding", "electrocuted", "poisoned", "back"]);
-const WORD = {hit: "hit", kill: "hit", over: "over", push: "pushed", hold: "held", dodge: "dodge", block: "block", cloud: "cloud"};
-const ENDS = ["all", "one", "chain", "other", "swing", "attacks", "hit", "stamina"];
-const FIELDS = new Set("rule stat each times to state on if enemies once after per_hit blows most seconds every ends broken_by attacks spent renewed combo active unowned switch needs wait".split(" "));
+const WORD = {hit: "hit", kill: "hit", start: "start", powered: "powered", over: "over", push: "pushed", hold: "held", dodge: "dodge", block: "block", cloud: "cloud"};
+const ENDS = ["all", "one", "chain", "other", "fewer", "swing", "attacks", "hit", "stamina"];
+const FIELDS = new Set("rule stat each times to state on if enemies once after per_hit more set blows most seconds every ends broken_by attacks spent renewed combo active unowned switch needs wait".split(" "));
 const STATES = {bleed: "bleeding", warp_fire: "burning", flamer_assault: "burning", holy: "burning", shock_effect: "electrocuted", power_maul_p2_activated_stun_extra: "electrocuted", powermaul_p3_shock_effect_long: "electrocuted",
 saw_rending_debuff: "poisoned", neurotoxin_interval_buff3: "poisoned"};
 const holds = (list, is) => (list || []).every(w => Array.isArray(w) ? w.some(x => is[x]) : w[0] === "!" ? !is[w.slice(1)] : is[w]);
 const words = list => (list || []).flat().map(w => w.replace("!", ""));
 function refused(row) {
-const field = Object.keys(row).find(k => !FIELDS.has(k)), word = [...words(row.if), ...words(row.broken_by)].find(w => !WORDS.has(w));
+const field = Object.keys(row).find(k => !FIELDS.has(k)), word = [...words(row.if), ...words(row.broken_by), ...Object.keys(row.more || {})].find(w => !WORDS.has(w));
 if (field) return `no such field: ${field}`;
 if (word) return `no such word: ${word}`;
 if (row.on && row.on !== "pause" && !WORD[row.on]) return `${row.on}: a combo does not say it. Give the bonus itself, with its stacks`;
@@ -237,13 +237,14 @@ if (row.ends !== "one") return step > s.since + long ? {...none(s), whom: null} 
 while (s.n && step > s.since + long) s = {...s, n: s.n - 1, since: Math.floor(s.since + long) + 1};
 return s;
 }
-function give(row, s, step, cost) {
+function give(row, s, step, cost, is) {
+const more = Object.entries(row.more || {}).reduce((n, [w, x]) => n + (is[w] ? x : 0), row.per_hit || 1);
 if (row.ends === "stamina") {
 const paid = (step > s.since + lasts(row) ? 0 : s.paid) + cost;
 return {...s, paid, n: Math.min(most(row), Math.floor(paid) + 1), since: step};
 }
 if (row.renewed === false && s.n) return s;
-return {...s, n: Math.min(most(row), s.n + (row.per_hit || 1)), since: step, left: row.attacks, tick: s.n ? s.tick : step / RATE + row.every};
+return {...s, n: Math.min(most(row), s.n + more), since: step, left: row.attacks, tick: s.n ? s.tick : step / RATE + row.every};
 }
 function after(row, s, {step: at, word, is = {}, n = 0, hits = 0, died = false, who = null, cost = 1}) {
 const step = at + 1, spend = s => s.n && s.left <= 1 ? none({...s, left: 0}) : s.n ? {...s, left: s.left - 1} : s;
@@ -257,7 +258,7 @@ if (word === "hit") {
 if (row.to === "enemy" && died) return {...none(s), dead: true};
 if (is.silent && row.on !== "kill" && !row.blows) return s;
 if (row.on === "pause") return holds(row.if, is) ? {...s, since: step} : s;
-if (row.ends === "chain" && row.broken_by && holds(row.broken_by, is)) s = none(s);
+if (row.broken_by && holds(row.broken_by, is) || row.ends === "fewer" && n < row.enemies) s = none(s);
 }
 if (WORD[row.on] === word && !(row.on === "kill" && !died) && !s.dead) {
 if (!(row.enemies > (word === "hit" ? n : hits)) && holds(row.if, is) && !(row.once && s.once)) {
@@ -266,7 +267,8 @@ if (row.after) {
 const other = row.ends === "other" && s.whom !== who, chain = other ? 1 : s.chain + 1;
 s = {...s, chain, whom: who, n: other ? 0 : s.n};
 if (chain > row.after) s = {...s, n: Math.min(most(row), chain - row.after), since: step};
-} else s = give(row, s, step, cost);
+} else if (row.set) s = {...s, n: Math.min(most(row), hits)};
+else s = give(row, s, step, cost, is);
 if (row.ends === "attacks" && row.spent === "over") s = {...s, left: row.attacks + 1};
 }
 }
@@ -288,7 +290,7 @@ const list = [];
 return {list, state: elapse(row, s, step, (k, n) => list.push([k, n]))};
 }
 function like(row, s, step) {
-const ago = s.since === null ? null : step - s.since, runs = row.on === "pause" ? ago !== null && ago < lasts(row) : !!s.n;
+const ago = s.since === null ? null : step - s.since, runs = row.on === "pause" ? ago !== null && ago < lasts(row) : !!s.n && !!row.seconds;
 return [s.n, runs && ago, s.n && s.left, s.n && row.every ? Math.round((s.tick - step / RATE) * 1e6) : 0, Math.min(s.chain, (row.after || 0) + most(row)), s.chain ? s.whom : null, s.paid, s.once, s.is];
 }
 return {RATE, WHOLE_SWING, WORDS, STATES, begin, after, count, ticks, like, refused};
